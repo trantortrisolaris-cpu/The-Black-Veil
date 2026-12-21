@@ -3,6 +3,8 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { SpeechSegment } from '../engine/narrative/speech-text';
+import type { Mood } from '../engine/narrative/content-schema';
+import { currentBeat, currentScene } from '../engine/state/engine';
 import { hush, narrate, voiceAvailable } from '../services/voice';
 import { useGame } from './store';
 
@@ -10,9 +12,15 @@ export function useNarrator() {
   const { game, campaign } = useGame();
   const { voice, voiceSpeed } = game.settings;
   const enabled = voice && voiceAvailable();
+  // El ambiente del momento da el tono al narrador (calma, tensión, misterio…).
+  let mood: Mood = 'calma';
+  if (game.phase === 'juego') {
+    const scene = currentScene(game, campaign);
+    mood = currentBeat(game, campaign).mood ?? scene.mood;
+  }
   const say = useCallback(
-    (segments: SpeechSegment[], queued = false) => narrate(segments, { cast: campaign.cast, speed: voiceSpeed, enabled }, queued),
-    [campaign.cast, voiceSpeed, enabled],
+    (segments: SpeechSegment[], queued = false) => narrate(segments, { cast: campaign.cast, speed: voiceSpeed, enabled, mood }, queued),
+    [campaign.cast, voiceSpeed, enabled, mood],
   );
   return useMemo(() => ({ enabled, say, hush }), [enabled, say]);
 }
@@ -39,11 +47,15 @@ export function useParagraphReveal(key: string, paragraphs: SpeechSegment[][], i
   useEffect(() => {
     if (!enabled || !Number.isFinite(n) || shown < 1) return;
     let cancelled = false;
+    let pause: ReturnType<typeof setTimeout> | undefined;
     void say(paragraphs[shown - 1] ?? []).then((done) => {
-      if (done && !cancelled && game.settings.autoAdvance && shown < paragraphs.length) setState({ key, n: shown + 1 });
+      // Un respiro entre párrafos, como haría un narrador.
+      if (done && !cancelled && game.settings.autoAdvance && shown < paragraphs.length)
+        pause = setTimeout(() => !cancelled && setState({ key, n: shown + 1 }), 650);
     });
     return () => {
       cancelled = true;
+      clearTimeout(pause);
     };
     // Solo al cambiar de párrafo o de bloque.
     // eslint-disable-next-line react-hooks/exhaustive-deps

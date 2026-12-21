@@ -36,9 +36,23 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
       {voices && voices.length > 0 && (
         <>
           <p className="small muted">
-            Hay {voices.length} {voices.length === 1 ? 'voz' : 'voces'} en español. Cada papel tiene además su propio tono y ritmo. Para más variedad, instala más
-            voces de Google en Ajustes de Android.
+            Hay {voices.length} {voices.length === 1 ? 'voz' : 'voces'} en español. Cada papel tiene además su propio tono, ritmo y emoción. La app elige
+            primero las voces de alta calidad.
           </p>
+          <details className="card" style={{ marginBottom: 12 }}>
+            <summary><strong>Cómo conseguir voces más naturales (gratis)</strong></summary>
+            <ol className="small">
+              <li>Ajustes de Android → Sistema → Idioma → <em>Salida de texto a voz</em>.</li>
+              <li>Motor preferido: <em>Servicios de voz de Google</em>. Toca el engranaje → <em>Instalar datos de voz</em> → <em>Español (España)</em>.</li>
+              <li>Descarga todas las voces (I, II, III, IV…): así cada personaje tendrá una distinta.</li>
+              <li>Con conexión a internet, Google usa sus voces «de red», más humanas; sin conexión, la app usa las locales.</li>
+            </ol>
+            {Capacitor.isNativePlatform() && (
+              <button className="btn small block" onClick={() => void openVoiceInstall()}>
+                Abrir la instalación de voces
+              </button>
+            )}
+          </details>
           <div className="stack">
             {campaign.cast.map((role) => (
               <div key={role.id} className="card" style={{ marginBottom: 0 }}>
@@ -61,7 +75,7 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
                 >
                   {voices.map((v) => (
                     <option key={v.uri} value={v.uri}>
-                      {v.name} ({v.lang}){v.gender ? ` · ${v.gender === 'f' ? 'femenina' : 'masculina'}` : ''}
+                      {v.name} ({v.lang}){v.gender ? ` · ${v.gender === 'f' ? 'femenina' : 'masculina'}` : ''}{v.quality >= 3 ? ' · alta calidad' : ''}
                     </option>
                   ))}
                 </select>

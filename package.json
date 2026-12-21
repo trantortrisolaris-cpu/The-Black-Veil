@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "android:add": "cap add android",
     "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "music:render": "node scripts/render-music.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",

@@ -26,6 +26,12 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 - [x] Pantalla encendida durante la partida.
 - [x] Contrato de respuesta del futuro máster con IA (`GmResponseSchema`), sin backend todavía.
 
+## Ajustes tras la primera prueba en el móvil (entregados)
+
+- [x] Música pregrabada: las piezas se graban en MP3 y el juego solo las reproduce (en bucle con fundido), sin cortes.
+- [x] Voz más humana sin coste: voces de más calidad del dispositivo, frases con pausas y entonación, emoción por línea y por ambiente, lectura de abreviaturas y horas, tonos sin forzar.
+- [ ] Opcional, en el futuro: voces neuronales (de pago) si se quiere un salto mayor de calidad.
+
 ## Fase 2 — Investigación (propuesta)
 
 - [ ] **Tablero de hipótesis**: el grupo vincula pruebas y formula teorías; el motor no las valida como verdaderas, solo registra.

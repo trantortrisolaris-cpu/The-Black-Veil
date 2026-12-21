@@ -5,6 +5,10 @@
  *   plugin de Capacitor; en el navegador, la Web Speech API.
  * - Cada papel del reparto (narrador, inspector, portero…) tiene tono y
  *   velocidad propios y, si hay varias voces en español, una voz distinta.
+ * - Se eligen primero las voces de más calidad del dispositivo (las «network»
+ *   de Google, las «Natural» de Microsoft…), con respaldo local si fallan.
+ * - Cada fragmento se dice frase a frase con la entonación de prosody.ts:
+ *   pausas, preguntas, emoción del personaje y ambiente del momento.
  * - La asignación de voces es una preferencia del dispositivo (localStorage),
  *   no del estado de la partida.
  * - Nunca se narran en voz alta los secretos ni las notas privadas, salvo que
@@ -12,7 +16,8 @@
  */
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech, QueueStrategy, type SpeechSynthesisVoice } from '@capacitor-community/text-to-speech';
-import type { VoiceProfile } from '../engine/narrative/content-schema';
+import type { Mood, VoiceProfile } from '../engine/narrative/content-schema';
+import { MOOD_EMOTION, phrasesOf, type Phrase } from '../engine/narrative/prosody';
 import { NARRATOR, type SpeechSegment } from '../engine/narrative/speech-text';
 
 export interface DeviceVoice {
@@ -22,6 +27,29 @@ export interface DeviceVoice {
   lang: string;
   uri: string;
   gender?: 'f' | 'm';
+  /** Calidad estimada (más es mejor). */
+  quality: number;
+  /** Variante local de la misma voz, por si la de red falla sin conexión. */
+  fallbackIndex?: number;
+}
+
+// Pistas de calidad en los nombres de las voces de Android, Windows, macOS y Chrome.
+const HIGH_QUALITY = /network|online|natural|neural|wavenet|enhanced|premium|studio/i;
+const LOW_QUALITY = /compact|espeak|eloquence|novelty/i;
+
+function qualityOf(name: string, uri: string, local: boolean): number {
+  const id = `${name} ${uri}`;
+  let q = 0;
+  if (HIGH_QUALITY.test(id)) q += 3;
+  if (LOW_QUALITY.test(id)) q -= 3;
+  if (/google/i.test(id)) q += 1;
+  if (!local) q += 1;
+  return q;
+}
+
+/** Código de timbre de una voz de Google («es-es-x-eed-network» → «es-es-x-eed»). */
+function timbreOf(v: { name: string; uri: string }): string {
+  return (v.uri || v.name).replace(/-(network|local)$/i, '').toLowerCase();
 }
 
 const PREFS_KEY = 'tbv:voces';
@@ -78,11 +106,29 @@ export async function spanishVoices(): Promise<DeviceVoice[]> {
     // En algunos navegadores la lista llega con retraso.
     await new Promise((r) => setTimeout(r, 250));
   }
-  const all = list.map((v, index) => ({ index, name: v.name, lang: v.lang.replace('_', '-'), uri: v.voiceURI, gender: guessGender(`${v.name} ${v.voiceURI}`) }));
+  const all: DeviceVoice[] = list.map((v, index) => ({
+    index,
+    name: v.name,
+    lang: v.lang.replace('_', '-'),
+    uri: v.voiceURI,
+    gender: guessGender(`${v.name} ${v.voiceURI}`),
+    quality: qualityOf(v.name, v.voiceURI, v.localService),
+  }));
   const es = all.filter((v) => v.lang.toLowerCase().startsWith('es'));
-  es.sort((a, b) => Number(b.lang === 'es-ES') - Number(a.lang === 'es-ES'));
-  voicesCache = es;
-  return es;
+  // Una entrada por timbre: la de más calidad, con la otra como respaldo.
+  const byTimbre = new Map<string, DeviceVoice>();
+  for (const v of es) {
+    const k = timbreOf(v);
+    const prev = byTimbre.get(k);
+    if (!prev) byTimbre.set(k, v);
+    else if (v.quality > prev.quality) byTimbre.set(k, { ...v, fallbackIndex: prev.index });
+    else if (prev.fallbackIndex === undefined) prev.fallbackIndex = v.index;
+  }
+  const unique = [...byTimbre.values()];
+  // España primero; dentro, la mejor calidad.
+  unique.sort((a, b) => Number(b.lang === 'es-ES') - Number(a.lang === 'es-ES') || b.quality - a.quality);
+  voicesCache = unique;
+  return unique;
 }
 
 type Prefs = Record<string, string>; // id del papel → uri de la voz
@@ -134,29 +180,50 @@ export function assignVoices(cast: VoiceProfile[], voices: DeviceVoice[]): Recor
 export interface NarrateOptions {
   cast: VoiceProfile[];
   speed?: number;
+  /** Ambiente del momento: da el tono al narrador. */
+  mood?: Mood;
   /** Solo se narra si es true (ajuste «narración en voz alta»). */
   enabled?: boolean;
 }
 
-async function sayOne(seg: SpeechSegment, opts: NarrateOptions, assigned: Record<string, DeviceVoice | undefined>): Promise<void> {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function sayOne(seg: SpeechSegment, opts: NarrateOptions, assigned: Record<string, DeviceVoice | undefined>, my: number): Promise<void> {
   const role = opts.cast.find((c) => c.id === seg.voice) ?? opts.cast.find((c) => c.id === NARRATOR);
   const v = assigned[role?.id ?? NARRATOR];
-  // Algunos motores no avisan al terminar (o se cortan en textos largos): margen de seguridad.
-  const rate = Math.max(0.5, Math.min(2, (role?.rate ?? 1) * (opts.speed ?? 1)));
-  const estimate = (seg.text.length / 13 / rate) * 1000 * 1.6 + 2500;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const safety = new Promise<void>((resolve) => (timer = setTimeout(resolve, estimate)));
-  await Promise.race([speakNow(seg, role, v, rate), safety]).finally(() => clearTimeout(timer));
+  const emotion = seg.emotion ?? (seg.voice === NARRATOR ? MOOD_EMOTION[opts.mood ?? 'investigacion'] : 'neutra');
+  const phrases = phrasesOf(seg.text, { rate: (role?.rate ?? 1) * (opts.speed ?? 1), pitch: role?.pitch ?? 1 }, emotion);
+  for (const ph of phrases) {
+    if (my !== token) return;
+    await sayPhrase(ph, v, my);
+    if (ph.pauseAfter && my === token) await sleep(ph.pauseAfter);
+  }
 }
 
-function speakNow(seg: SpeechSegment, role: VoiceProfile | undefined, v: DeviceVoice | undefined, rate: number): Promise<void> {
+async function sayPhrase(ph: Phrase, v: DeviceVoice | undefined, my: number): Promise<void> {
+  // Algunos motores no avisan al terminar (o se cortan en textos largos): margen de seguridad.
+  const estimate = (ph.text.length / 13 / ph.rate) * 1000 * 1.6 + 2500;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const safety = new Promise<void>((resolve) => (timer = setTimeout(resolve, estimate)));
+  try {
+    await Promise.race([speakNow(ph, v?.index, v?.lang), safety]);
+  } catch (e) {
+    // Si la voz de red falla (sin conexión), se repite con su variante local o la voz por defecto.
+    if (my !== token) throw e;
+    await Promise.race([speakNow(ph, v?.fallbackIndex, v?.lang), safety]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function speakNow(ph: Phrase, voiceIndex: number | undefined, lang = 'es-ES'): Promise<void> {
   return TextToSpeech.speak({
-    text: seg.text,
-    lang: v?.lang ?? 'es-ES',
-    rate,
-    pitch: role?.pitch ?? 1,
-    volume: 1,
-    voice: v?.index,
+    text: ph.text,
+    lang,
+    rate: ph.rate,
+    pitch: ph.pitch,
+    volume: ph.volume,
+    voice: voiceIndex,
     queueStrategy: QueueStrategy.Flush,
   });
 }
@@ -169,7 +236,7 @@ async function run(segments: SpeechSegment[], opts: NarrateOptions): Promise<boo
   try {
     for (const seg of segments) {
       if (my !== token) return false;
-      await sayOne(seg, opts, assigned);
+      await sayOne(seg, opts, assigned, my);
     }
     return my === token;
   } catch {
@@ -217,14 +284,11 @@ export async function previewVoice(role: VoiceProfile, voice: DeviceVoice | unde
   current = Promise.resolve(true);
   setSpeaking(true);
   try {
-    await TextToSpeech.speak({
-      text: `Soy ${role.name}. ${role.description}`,
-      lang: voice?.lang ?? 'es-ES',
-      rate: role.rate * speed,
-      pitch: role.pitch,
-      voice: voice?.index,
-      queueStrategy: QueueStrategy.Flush,
-    });
+    for (const ph of phrasesOf(`Soy ${role.name}. ${role.description}`, { rate: role.rate * speed, pitch: role.pitch }, 'neutra')) {
+      if (my !== token) break;
+      await sayPhrase(ph, voice, my);
+      if (ph.pauseAfter) await sleep(ph.pauseAfter);
+    }
   } catch {
     /* interrumpida */
   } finally {

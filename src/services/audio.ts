@@ -7,7 +7,7 @@
  */
 
 import type { Mood } from '../engine/narrative/content-schema';
-import { makeReverb, MusicPiece } from './music';
+import { MusicPlayer } from './music-player';
 
 export type AmbienceLayer = 'lluvia' | 'reloj' | 'dron' | 'fuego' | 'viento' | 'tren';
 export type Sting = 'telefono' | 'golpe' | 'campana' | 'ninguno';
@@ -24,11 +24,8 @@ class AudioEngine {
   private wanted: AmbienceLayer[] = [];
   private enabled = true;
   private volume = 0.6;
-  private musicBus: GainNode | null = null;
-  private reverb: ConvolverNode | null = null;
-  private piece: MusicPiece | null = null;
+  private music = new MusicPlayer();
   private mood: Mood = 'silencio';
-  private playingMood: Mood = 'silencio';
   private musicOn = true;
   private ducked = false;
 
@@ -43,14 +40,10 @@ class AudioEngine {
       this.master.gain.value = this.enabled ? this.volume : 0;
       this.master.connect(this.ctx.destination);
       this.noise = this.makeNoise();
-      this.musicBus = this.ctx.createGain();
-      this.musicBus.gain.value = this.musicLevel();
-      this.musicBus.connect(this.master);
-      this.reverb = makeReverb(this.ctx);
-      this.reverb.connect(this.musicBus);
       this.sync();
     }
     if (this.ctx.state === 'suspended' && this.enabled) void this.ctx.resume();
+    if (this.enabled) this.music.resume();
   }
 
   setEnabled(on: boolean): void {
@@ -70,9 +63,10 @@ class AudioEngine {
   setVolume(v: number): void {
     this.volume = Math.max(0, Math.min(1, v));
     if (this.ctx && this.master && this.enabled) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.1);
+    this.music.setGain(this.musicGain());
   }
 
-  /** Estado de ánimo de la música generativa. */
+  /** Estado de ánimo de la música (pieza pregrabada que suena en bucle). */
   setMood(mood: Mood): void {
     this.mood = mood;
     this.syncMusic();
@@ -86,21 +80,17 @@ class AudioEngine {
   /** Baja la música mientras habla el narrador. */
   duck(on: boolean): void {
     this.ducked = on;
-    if (this.ctx && this.musicBus) this.musicBus.gain.setTargetAtTime(this.musicLevel(), this.ctx.currentTime, on ? 0.15 : 0.8);
+    this.music.setGain(this.musicGain());
   }
 
-  private musicLevel(): number {
-    return this.ducked ? 0.35 : 1;
+  private musicGain(): number {
+    // La música va por debajo de la conversación de la mesa.
+    return (this.enabled ? this.volume : 0) * 0.6 * (this.ducked ? 0.35 : 1);
   }
 
   private syncMusic(): void {
-    if (!this.ctx || !this.musicBus || !this.reverb) return;
-    const want: Mood = this.enabled && this.musicOn ? this.mood : 'silencio';
-    if (want === this.playingMood && (this.piece || want === 'silencio')) return;
-    this.piece?.stop();
-    this.piece = null;
-    this.playingMood = want;
-    if (want !== 'silencio') this.piece = new MusicPiece(this.ctx, this.musicBus, this.reverb, want);
+    this.music.setGain(this.musicGain());
+    this.music.setMood(this.enabled && this.musicOn ? this.mood : 'silencio');
   }
 
   setAmbience(layers: AmbienceLayer[]): void {
@@ -134,9 +124,7 @@ class AudioEngine {
   private stopAll(): void {
     for (const l of this.layers.values()) l.stop();
     this.layers.clear();
-    this.piece?.stop();
-    this.piece = null;
-    this.playingMood = 'silencio';
+    this.music.setMood('silencio');
   }
 
   private makeNoise(): AudioBuffer {

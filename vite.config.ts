@@ -29,7 +29,15 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,avif,woff,woff2}'],
+        // La música (varios MB) se guarda en caché la primera vez que suena.
+        runtimeCaching: [
+          {
+            urlPattern: /\/music\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'musica', rangeRequests: true, expiration: { maxEntries: 12 } },
+          },
+        ],
       },
     }),
   ],

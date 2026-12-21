@@ -25,8 +25,8 @@ Juego de rol presencial (3–6 jugadores) con el móvil como máster. Especifica
 
 - Pista nueva: `src/data/campaigns/room17/clues.ts` (marca `type`; los campos `proves`, `supports`, `doesNotProve` y `gmNotes` son solo para el máster).
 - Acción nueva: en el elemento o momento correspondiente de la escena. Toda acción con tirada necesita resultado de `exito` y `fallo`.
-- Diálogo: el párrafo empieza por `@id ` (id del reparto `cast.ts`); lo que va entre «» o tras raya lo dice ese personaje con su voz. Sin marca, lo dice el narrador. Las notas privadas nunca se narran en voz alta.
-- Estado de ánimo musical: `mood` en la escena o en el momento (`calma`, `investigacion`, `tension`, `horror`, `silencio`).
+- Diálogo: el párrafo empieza por `@id ` o `@id:emocion ` (id del reparto `cast.ts`; emociones en `prosody.ts`: susurro, miedo, cansado, frio, urgente, triste, ironia, calma, misterio, tension). Lo que va entre «» o tras raya lo dice ese personaje con su voz. Sin marca, lo dice el narrador (`@narrador:susurro ` para darle emoción). Las notas privadas nunca se narran en voz alta.
+- Estado de ánimo: `mood` en la escena o en el momento (`calma`, `investigacion`, `tension`, `horror`, `silencio`). Elige la música (`public/music/<mood>.mp3`) y el tono del narrador. Si se cambia el compositor (`src/services/music.ts`), regenerar con `npm run music:render`.
 - Ilustraciones: archivos en `src/assets/art/<carpeta>/<id>.webp` según `docs/ART_LIST.md`; no requieren código.
 - Tras cambiar contenido, ejecuta `npm test`: las pruebas de integridad detectan referencias rotas, flags que nada establece y pistas esenciales bloqueables.
 

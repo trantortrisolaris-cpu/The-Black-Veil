@@ -61,3 +61,20 @@ describe('reparto de la campaña', () => {
     for (const t of strings(campaign)) expect(stripSpeaker(t)).not.toMatch(/(^|\s)@[a-z_]+\s/);
   });
 });
+
+describe('emociones del contenido', () => {
+  it('toda emoción marcada existe', async () => {
+    const { EMOTIONS } = await import('../src/engine/narrative/prosody');
+    const { emotionOf } = await import('../src/engine/narrative/speech-text');
+    const all: string[] = [];
+    const walk = (x: unknown): void => {
+      if (typeof x === 'string') all.push(x);
+      else if (Array.isArray(x)) x.forEach(walk);
+      else if (x && typeof x === 'object') Object.values(x).forEach(walk);
+    };
+    walk(getCampaign('habitacion17'));
+    const used = all.map(emotionOf).filter(Boolean) as string[];
+    expect(used.length).toBeGreaterThan(5);
+    for (const e of used) expect(EMOTIONS[e], `emoción desconocida: ${e}`).toBeDefined();
+  });
+});

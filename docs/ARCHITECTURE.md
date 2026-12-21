@@ -25,8 +25,8 @@ El juego no necesita servidor hasta que entre la IA: todo el estado vive en el d
 | Document Engine | Documentos en el contenido + `components/DocumentView.tsx` |
 | Persistence Layer | `src/services/storage.ts` (IndexedDB, validación Zod, exportar/importar) |
 | UI Layer | `src/features/`, `src/components/`, `src/app/` |
-| Atmósfera | `src/services/audio.ts` (ambiente procedural), `src/services/music.ts` (música generativa por estado de ánimo) |
-| Voz del máster | `src/engine/narrative/speech-text.ts` (quién dice cada fragmento), `src/services/voice.ts` (TTS nativo o Web Speech, reparto de voces), `src/app/narration.ts` (narración automática) |
+| Atmósfera | `src/services/audio.ts` (ambiente procedural), `src/services/music-player.ts` (reproduce `public/music/*.mp3` en bucle con fundido), `src/services/music.ts` (compositor, solo para `npm run music:render`) |
+| Voz del máster | `src/engine/narrative/speech-text.ts` (quién dice cada fragmento y con qué emoción), `src/engine/narrative/prosody.ts` (frases, pausas, entonación, lectura de abreviaturas y horas), `src/services/voice.ts` (TTS nativo o Web Speech, reparto de voces), `src/app/narration.ts` (narración automática) |
 | Ilustraciones | `src/services/art.ts` (descubre `src/assets/art/**`), `src/components/Art.tsx`, huecos en `src/data/art/slots.ts` |
 
 ## Flujo de una acción

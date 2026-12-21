@@ -99,7 +99,7 @@ export const WREN_OFFICE: SceneDef = {
           time: 5,
           outcomes: {
             critico: {
-              text: '@dobbs Mr. Dobbs se ablanda enseguida. Desliza un periódico bajo la puerta, empuja la llave interior con un alambre, la recoge y abre con la maestra. «El señor Wren subió a las ocho y nadie más ha subido, eso se lo juro», añade sin que nadie se lo pregunte.',
+              text: '@dobbs:miedo Mr. Dobbs se ablanda enseguida. Desliza un periódico bajo la puerta, empuja la llave interior con un alambre, la recoge y abre con la maestra. «El señor Wren subió a las ocho y nadie más ha subido, eso se lo juro», añade sin que nadie se lo pregunte.',
               ops: [
                 { op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'base' },
                 { op: 'set_flag', key: 'puerta_abierta', value: 'portero' },
@@ -112,7 +112,7 @@ export const WREN_OFFICE: SceneDef = {
               ops: [{ op: 'set_flag', key: 'puerta_abierta', value: 'portero' }, { op: 'set_flag', key: 'dobbs_amable', value: true }, { op: 'goto_beat', beat: 'despacho' }],
             },
             fallo: {
-              text: '@dobbs «Sin la policía, no», dice Mr. Dobbs, y baja a buscar a un agente. Vuelve media hora después, solo, empapado y de peor humor, y abre de mala gana.',
+              text: '@dobbs:miedo «Sin la policía, no», dice Mr. Dobbs, y baja a buscar a un agente. Vuelve media hora después, solo, empapado y de peor humor, y abre de mala gana.',
               ops: [
                 { op: 'advance_time', minutes: 25 },
                 { op: 'set_flag', key: 'policia_avisada', value: true },
@@ -144,9 +144,9 @@ export const WREN_OFFICE: SceneDef = {
       title: 'Un inspector en la puerta',
       narration: [
         'Unos pasos pesados suben la escalera. Un hombre de unos cincuenta años, bigote encerado y gabardina empapada, se detiene en el umbral y os mira uno por uno.',
-        '@hargreaves —Inspector Miles Hargreaves, Scotland Yard. —No se quita el sombrero—. Me han avisado de que había gente forzando un despacho en Hatton Row.',
+        '@hargreaves:frio —Inspector Miles Hargreaves, Scotland Yard. —No se quita el sombrero—. Me han avisado de que había gente forzando un despacho en Hatton Row.',
         'Recorre la habitación con la mirada sin detenerse en nada, como quien hace inventario de algo que no quiere ver.',
-        '@hargreaves —Les ahorraré tiempo: aquí no hay ningún notario. Frederick Wren no existe. No figura en el Colegio de Notarios ni en el censo. Este despacho está alquilado a nombre de una sociedad. Les ruego que recojan sus cosas.',
+        '@hargreaves:frio —Les ahorraré tiempo: aquí no hay ningún notario. Frederick Wren no existe. No figura en el Colegio de Notarios ni en el censo. Este despacho está alquilado a nombre de una sociedad. Les ruego que recojan sus cosas.',
       ],
       onEnter: [{ op: 'log', kind: 'evento', text: 'El inspector Miles Hargreaves llega al despacho.' }],
       actions: [
@@ -159,7 +159,7 @@ export const WREN_OFFICE: SceneDef = {
           time: 10,
           outcomes: {
             critico: {
-              text: '@hargreaves Hargreaves se sienta en el borde del escritorio y, por un momento, parece mucho más viejo. «Me ordenaron decir que Wren no existe. Desde muy arriba. No sé por qué». Os deja su tarjeta: «Si encuentran algo… no lo traigan a la comisaría. Tráiganmelo a mí». Y se marcha.',
+              text: '@hargreaves:cansado Hargreaves se sienta en el borde del escritorio y, por un momento, parece mucho más viejo. «Me ordenaron decir que Wren no existe. Desde muy arriba. No sé por qué». Os deja su tarjeta: «Si encuentran algo… no lo traigan a la comisaría. Tráiganmelo a mí». Y se marcha.',
               ops: [
                 { op: 'discover_clue', clue: 'declaracion_hargreaves', detail: 'critico' },
                 { op: 'add_item', target: '$actor', item: 'Tarjeta del inspector Hargreaves', note: 'Con su dirección particular escrita a mano.' },
@@ -167,7 +167,7 @@ export const WREN_OFFICE: SceneDef = {
               ],
             },
             exito: {
-              text: '@hargreaves El inspector duda. «Media hora», concede. «Y no he estado aquí». Antes de irse, en voz baja: «En el Yard hay un cajón de expedientes que nadie quiere abrir. Lo llaman Casos Especiales. Este acabará ahí». Os deja su tarjeta.',
+              text: '@hargreaves:cansado El inspector duda. «Media hora», concede. «Y no he estado aquí». Antes de irse, en voz baja: «En el Yard hay un cajón de expedientes que nadie quiere abrir. Lo llaman Casos Especiales. Este acabará ahí». Os deja su tarjeta.',
               ops: [
                 { op: 'discover_clue', clue: 'declaracion_hargreaves', detail: 'detalle' },
                 { op: 'add_item', target: '$actor', item: 'Tarjeta del inspector Hargreaves' },
@@ -229,7 +229,7 @@ export const WREN_OFFICE: SceneDef = {
               ops: [{ op: 'set_flag', key: 'foto_oculta', value: true }],
             },
             fallo: {
-              text: '@hargreaves El inspector ve el gesto. Toma la fotografía, la mira… y se pone pálido. La deja sobre la mesa como si quemara. «Quédensela. No la quiero en mi comisaría».',
+              text: '@hargreaves:miedo El inspector ve el gesto. Toma la fotografía, la mira… y se pone pálido. La deja sobre la mesa como si quemara. «Quédensela. No la quiero en mi comisaría».',
               ops: [{ op: 'set_flag', key: 'hargreaves_vio_foto', value: true }],
             },
           },
@@ -315,7 +315,7 @@ export const WREN_OFFICE: SceneDef = {
           kind: 'free',
           time: 1,
           result: {
-            text: '@voz_telefono {actor} descuelga. Al otro lado, un siseo como de lluvia lejana. Luego, una voz pronuncia despacio un nombre: «{noteAuthor}». Una pausa. «Las tres y diecisiete. La habitación os espera». La línea queda muerta. El cable cuelga cortado, como siempre.',
+            text: '@voz_telefono:susurro {actor} descuelga. Al otro lado, un siseo como de lluvia lejana. Luego, una voz pronuncia despacio un nombre: «{noteAuthor}». Una pausa. «Las tres y diecisiete. La habitación os espera». La línea queda muerta. El cable cuelga cortado, como siempre.',
             ops: [
               { op: 'stability_check', target: '$actor', intensity: 'moderada', reason: 'Escuchar una voz por un teléfono desconectado' },
               { op: 'private_message', to: '$noteAuthor', message: 'msg_voz' },
@@ -329,7 +329,7 @@ export const WREN_OFFICE: SceneDef = {
           kind: 'free',
           time: 2,
           result: {
-            text: '@voz_telefono Nadie se mueve. El teléfono suena diecisiete veces y se calla. En el silencio que deja, desde el auricular colgado, una voz diminuta dice un nombre: «{noteAuthor}».',
+            text: '@voz_telefono:susurro Nadie se mueve. El teléfono suena diecisiete veces y se calla. En el silencio que deja, desde el auricular colgado, una voz diminuta dice un nombre: «{noteAuthor}».',
             ops: [
               { op: 'stability_check', target: '$all', intensity: 'leve', reason: 'El teléfono desconectado suena diecisiete veces' },
               { op: 'private_message', to: '$noteAuthor', message: 'msg_voz' },
@@ -832,15 +832,15 @@ export const WREN_OFFICE: SceneDef = {
           time: 10,
           outcomes: {
             critico: {
-              text: '@dobbs «El señor Wren me pagó para que llevara yo mismo las invitaciones. Y me dijo una cosa rara: “Si no bajo, dígales que no abran la habitación”. Yo pensé que hablaba del despacho…».',
+              text: '@dobbs:susurro «El señor Wren me pagó para que llevara yo mismo las invitaciones. Y me dijo una cosa rara: “Si no bajo, dígales que no abran la habitación”. Yo pensé que hablaba del despacho…».',
               ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'critico' }],
             },
             exito: {
-              text: '@dobbs «A eso de las nueve le oí hablar con una señora mayor, muy educada. Pero nadie subió, se lo juro». Baja la voz: «El señor Wren tiene ese despacho desde que yo era un crío. Y siempre ha tenido la misma cara».',
+              text: '@dobbs:susurro «A eso de las nueve le oí hablar con una señora mayor, muy educada. Pero nadie subió, se lo juro». Baja la voz: «El señor Wren tiene ese despacho desde que yo era un crío. Y siempre ha tenido la misma cara».',
               ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'detalle' }],
             },
             fallo: {
-              text: '@dobbs «Subió a las ocho y nadie más ha subido. Yo no he visto nada, ¿eh? Nada de nada». No hay manera de sacarle más.',
+              text: '@dobbs:miedo «Subió a las ocho y nadie más ha subido. Yo no he visto nada, ¿eh? Nada de nada». No hay manera de sacarle más.',
               ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs' }],
             },
           },

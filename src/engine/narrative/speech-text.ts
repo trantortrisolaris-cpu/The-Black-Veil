@@ -2,7 +2,9 @@
  * Texto hablado: quién dice cada fragmento de un párrafo.
  *
  * En el contenido, un párrafo con diálogo empieza por `@id ` (el hablante,
- * definido en el reparto de la campaña). Dentro de ese párrafo:
+ * definido en el reparto de la campaña), opcionalmente con una emoción:
+ * `@hargreaves:cansado `. Con `@narrador:susurro ` todo el párrafo lo dice el
+ * narrador con esa emoción. Dentro de un párrafo con hablante:
  *  - lo que va entre comillas angulares «…» lo dice el hablante;
  *  - si el párrafo empieza por raya (—), sigue la convención del español:
  *    —diálogo —inciso del narrador—. Más diálogo.
@@ -18,9 +20,16 @@ export interface SpeechSegment {
   /** Id del reparto: 'narrador' o el id de un personaje. */
   voice: string;
   text: string;
+  /** Emoción con que se dice (ver prosody.ts). */
+  emotion?: string;
 }
 
-const SPEAKER_RE = /^@([a-z0-9_]+)\s+/;
+const SPEAKER_RE = /^@([a-z0-9_]+)(?::([a-z]+))?\s+/;
+
+/** Emoción declarada junto al hablante, si la hay. */
+export function emotionOf(text: string): string | undefined {
+  return SPEAKER_RE.exec(text)?.[2];
+}
 
 /** Hablante declarado al principio del texto, si lo hay. */
 export function speakerOf(text: string): string | undefined {
@@ -43,10 +52,11 @@ function tidy(s: string): string {
 /** Divide un texto en fragmentos con su voz. */
 export function splitSpeech(text: string): SpeechSegment[] {
   const speaker = speakerOf(text);
+  const emotion = emotionOf(text);
   const body = stripSpeaker(text);
-  if (!speaker) {
+  if (!speaker || speaker === NARRATOR) {
     const t = tidy(body);
-    return t ? [{ voice: NARRATOR, text: t }] : [];
+    return t ? [{ voice: NARRATOR, text: t, ...(emotion ? { emotion } : {}) }] : [];
   }
 
   const out: SpeechSegment[] = [];
@@ -58,7 +68,7 @@ export function splitSpeech(text: string): SpeechSegment[] {
     if (t && /[\p{L}\p{N}]/u.test(t)) {
       const last = out[out.length - 1];
       if (last && last.voice === voice) last.text = `${last.text} ${t}`;
-      else out.push({ voice, text: t });
+      else out.push({ voice, text: t, ...(emotion && voice === speaker ? { emotion } : {}) });
     }
     buf = '';
   };
