@@ -389,7 +389,7 @@ export const WREN_OFFICE: SceneDef = {
       id: 'fotografia',
       label: 'La fotografía',
       icon: '▣',
-      map: { x: 44, y: 40 },
+      map: { x: 42, y: 40 },
       description: 'Una fotografía en un marco dorado, gastado, de los que se cuelgan en los salones de campo.',
       actions: [
         {
@@ -446,7 +446,7 @@ export const WREN_OFFICE: SceneDef = {
           label: 'Volver a mirar la fotografía',
           kind: 'free',
           time: 1,
-          requires: { all: [{ flag: 'inspector_se_fue' }, { notFlag: 'foto_cambio' }] },
+          requires: { all: [{ done: 'fotografia/mirar' }, { flag: 'inspector_se_fue' }, { notFlag: 'foto_cambio' }] },
           result: { text: 'Algo en la fotografía no está como lo recordabais.', ops: [{ op: 'goto_beat', beat: 'foto_cambia' }] },
         },
       ],
@@ -455,7 +455,7 @@ export const WREN_OFFICE: SceneDef = {
       id: 'marco',
       label: 'El marco',
       icon: '⌑',
-      map: { x: 38, y: 50 },
+      map: { x: 34, y: 48 },
       description: 'Madera dorada a la hoja, desconchada en las esquinas. Por detrás, un cartón sujeto con clavitos.',
       visibleIf: { done: 'fotografia/mirar' },
       actions: [
@@ -490,7 +490,7 @@ export const WREN_OFFICE: SceneDef = {
       id: 'taza',
       label: 'La taza',
       icon: '☕',
-      map: { x: 62, y: 52 },
+      map: { x: 66, y: 47 },
       description: 'Porcelana blanca con un filete dorado. Todavía humea.',
       actions: [
         {
@@ -578,7 +578,7 @@ export const WREN_OFFICE: SceneDef = {
       id: 'cajon',
       label: 'El cajón cerrado',
       icon: '▤',
-      map: { x: 50, y: 58 },
+      map: { x: 50, y: 53 },
       description: 'El cajón central del escritorio tiene cerradura. Está cerrado.',
       actions: [
         {
@@ -648,7 +648,7 @@ export const WREN_OFFICE: SceneDef = {
       id: 'escritorio',
       label: 'El escritorio',
       icon: '✒',
-      map: { x: 50, y: 34 },
+      map: { x: 50, y: 26 },
       description: 'Caoba, secante verde, tintero de cristal, una pluma apoyada en el borde. Todo alineado con escuadra.',
       actions: [
         {

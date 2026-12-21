@@ -1,0 +1,80 @@
+# Arquitectura
+
+## Decisión
+
+**PWA con React + TypeScript (Vite), empaquetada para Android con Capacitor.** Sin servidor en la Fase 1.
+
+| Opción | Ventajas | Inconvenientes |
+|---|---|---|
+| **PWA + Capacitor** (elegida) | Un único código para Android, navegador e iOS; APK sin reescribir nada; funciona sin conexión; el diseño la recomienda | WebView: la síntesis de voz depende del sistema |
+| Nativo Kotlin | Integración total con Android | Dos códigos si algún día hay iOS/web; más lento de iterar |
+| React Native | Componentes nativos | El SVG del mapa, el audio procedural y el estilo «papel» son más costosos |
+
+El juego no necesita servidor hasta que entre la IA: todo el estado vive en el dispositivo (IndexedDB) y el contenido va empaquetado.
+
+## Módulos (diseño §11.2)
+
+| Módulo del diseño | Implementación |
+|---|---|
+| Rules Engine | `src/engine/rules/` — `dice.ts`, `skills.ts`, `stability.ts` (funciones puras) |
+| Campaign Manager + Game Master (guionizado) | `src/engine/state/engine.ts` + `src/engine/narrative/` |
+| Investigator Manager | `src/data/investigators/`, funciones de asignación en el motor, `features/investigators/` |
+| Clue Manager | `evidence` en el estado, `discover`/`shareClue` en el motor, `features/clues/` |
+| NPC Manager | PNJ definidos en el contenido (`npcs`); conversación libre en Fase 2 |
+| Map Engine | Coordenadas en el contenido + `features/maps/OfficeMap.tsx` (SVG) |
+| Document Engine | Documentos en el contenido + `components/DocumentView.tsx` |
+| Persistence Layer | `src/services/storage.ts` (IndexedDB, validación Zod, exportar/importar) |
+| UI Layer | `src/features/`, `src/components/`, `src/app/` |
+| Atmósfera | `src/services/audio.ts` (Web Audio procedural), `src/services/speech.ts` |
+
+## Flujo de una acción
+
+```text
+UI (jugador elige acción, investigador, habilidad, introduce el dado)
+  → engine.performAction(estado, campaña, ref, actor, {stat, rolls, modifier})
+      ├─ comprueba disponibilidad (requisitos, una sola vez, pruebas pendientes)
+      ├─ resolveCheck(valor de la ficha, dados) → grado          (rules/dice.ts)
+      ├─ elige el resultado del contenido para ese grado
+      ├─ validateOperations + applyOps (pistas, tiempo, flags, notas privadas, Estabilidad…)
+      └─ comprueba sucesos (p. ej. llega el inspector)
+  → nuevo GameState → React lo muestra → autoguardado en IndexedDB
+```
+
+El estado es inmutable desde fuera: cada operación del motor trabaja sobre una copia y devuelve un estado nuevo. Eso hace el motor trivial de probar y deja la puerta abierta a «deshacer» en el futuro.
+
+## Separación IA / motor (diseño §11.3 y §12)
+
+En la Fase 1 el máster es **guionizado**: el contenido declara narraciones, acciones y resultados por grado. La Fase 2 añadirá un **máster con IA** sin cambiar el motor:
+
+```text
+Móvil ──(estado resumido + acción declarada)──▶ Backend propio ──▶ API de Claude
+Móvil ◀──────── GmResponse (JSON validado con GmResponseSchema) ◀──
+          └─ state_change_proposals → validateOperations → la mesa confirma → applyOps
+```
+
+- La clave de la API vive solo en el backend (nunca en el APK ni en la PWA).
+- La respuesta se pide como salida estructurada conforme a `GmResponseSchema` (`src/engine/game-master/contract.ts`) y se vuelve a validar en el móvil.
+- La IA nunca calcula tiradas ni cambia fichas: sugiere habilidad y circunstancias; el motor resuelve.
+- El contexto que recibe la IA sale del estado persistente (no del historial de chat): escena, pistas conocidas, secretos y su estado, PNJ y sus objetivos.
+- El modo guionizado sigue disponible sin conexión.
+
+## Persistencia
+
+- Una clave por partida en IndexedDB (`the-black-veil/partidas`).
+- Guardado automático 250 ms después de cada cambio.
+- Al cargar, `GameStateSchema` valida todo; un guardado dañado o de otra versión se rechaza con un mensaje claro y no impide abrir los demás.
+- Exportar/importar en JSON para copias de seguridad o para pasar una partida a otro móvil.
+
+## Privacidad en un único móvil
+
+El diseño reconoce que no se puede garantizar privacidad física. La app solo garantiza que el contenido privado **no queda en la pantalla común ni en el registro**: se muestra tras una pantalla «Pasa el dispositivo a X» y desaparece al pulsar «Cerrar y devolver». El jugador puede releer sus notas en su ficha privada.
+
+## Riesgos identificados
+
+| Riesgo | Mitigación |
+|---|---|
+| La IA contradice el estado o inventa pistas | Contrato validado; operaciones verificadas contra el contenido; la mesa confirma cambios |
+| Coste/latencia de la IA en mesa | Modo guionizado sin conexión como base; IA solo donde aporta (PNJ, acciones libres) |
+| Síntesis de voz ausente en algunos WebView | La opción se oculta si no hay voz; se valorará un plugin nativo |
+| Pérdida de partida al reinstalar | Exportación JSON; en el futuro, copia en la nube opcional |
+| Contenido que rompe la regla de oro | Pruebas de integridad sobre el contenido + recuperación de esenciales al cerrar la escena |
