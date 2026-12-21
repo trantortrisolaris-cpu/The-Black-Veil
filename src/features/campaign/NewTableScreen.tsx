@@ -8,13 +8,14 @@ export function NewTableScreen() {
   const { go, openGame, run } = useStore();
   const [tableName, setTableName] = useState('La mesa de los jueves');
   const [names, setNames] = useState<string[]>(['', '', '']);
+  const [diceMode, setDiceMode] = useState<'fisico' | 'digital'>('fisico');
   const campaign = getCampaign(DEFAULT_CAMPAIGN_ID);
 
   const setCount = (n: number) => setNames((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? ''));
   const filled = names.map((n, i) => n.trim() || `Jugador ${i + 1}`);
 
   const create = () => {
-    const g = run(() => createGame({ id: newId(), tableName, playerNames: filled, campaign, now: new Date().toISOString() }));
+    const g = run(() => createGame({ id: newId(), tableName, playerNames: filled, campaign, now: new Date().toISOString(), settings: { diceMode } }));
     if (g) openGame(g);
   };
 
@@ -50,8 +51,16 @@ export function NewTableScreen() {
         </label>
       ))}
 
+      <div className="section-label">Dados</div>
+      <div className="row">
+        <button className={`chip ${diceMode === 'fisico' ? 'on' : ''}`} onClick={() => setDiceMode('fisico')}>Dados físicos</button>
+        <button className={`chip ${diceMode === 'digital' ? 'on' : ''}`} onClick={() => setDiceMode('digital')}>Dados digitales</button>
+      </div>
       <p className="small muted">
-        Necesitáis dados de percentil (dos d10) o un d100. Si no tenéis, la app puede tirar por vosotros (se cambia en Ajustes).
+        {diceMode === 'fisico'
+          ? 'Tiráis dos d10 (decenas y unidades) o un d100 en la mesa e introducís el número; la app calcula el resultado.'
+          : 'La app tira los dados por vosotros.'}{' '}
+        Se puede cambiar durante la partida en Ajustes (⚙).
       </p>
       <button className="btn primary block" onClick={create}>
         Sentarse a la mesa

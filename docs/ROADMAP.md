@@ -59,14 +59,14 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 - [ ] Copia de seguridad en la nube opcional.
 - [ ] Pruebas de interfaz automatizadas en CI (hoy se han verificado con Playwright de forma manual).
 
-## Decisiones pendientes de validar
+## Decisiones validadas
 
-1. **Número mínimo de jugadores**: el diseño habla de 3–6; con 3 la app recomienda un trío equilibrado. ¿Se quiere un modo de 1–2 jugadores (con investigadores llevados por la app)?
-2. **Habilidad añadida** `investigacion_documental` (archivos, registros, agendas). No figuraba literalmente en el diseño; ¿se mantiene o se funde con otra?
-3. **Tiradas enfrentadas**: gana el mayor grado; con empate de grado, el mayor valor de habilidad; si persiste, empate. ¿Es la interpretación deseada?
-4. **Dados**: por defecto se tiran dados físicos y se introducen los números; el modo digital es opcional. ¿Correcto como predeterminado?
-5. **Llegada del inspector**: se dispara tras 7 acciones, 70 minutos de juego, o antes si el grupo hace ruido o avisó a la policía. ¿Ritmo adecuado en mesa?
-6. **Nombres** de PNJ y la esposa de Ashcombe (Catherine, para no confundir con Lady Margaret).
+1. **Jugadores**: mínimo 3, máximo 6.
+2. **Habilidad `investigacion_documental`** (archivos, registros, agendas): se mantiene.
+3. **Tiradas enfrentadas**: gana el mayor grado; con empate de grado, el mayor valor de habilidad; si persiste, empate.
+4. **Dados**: físicos o digitales, a elegir al crear la partida y cambiables en Ajustes durante el juego. Por defecto, físicos.
+5. **Llegada del inspector**: tras 7 acciones o 70 minutos de juego, antes si hay ruido o se avisó a la policía.
+6. **Nombres**: la esposa de Ashcombe se llama Catherine.
 
 ## Riesgos conocidos
 

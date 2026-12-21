@@ -68,7 +68,7 @@ export interface NewGameInput {
 
 export function createGame(input: NewGameInput): GameState {
   const names = input.playerNames.map((n) => n.trim()).filter(Boolean);
-  if (names.length < 1 || names.length > MAX_PLAYERS) throw new GameError(`Hacen falta entre ${MIN_PLAYERS} y ${MAX_PLAYERS} jugadores.`);
+  if (names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) throw new GameError(`Hacen falta entre ${MIN_PLAYERS} y ${MAX_PLAYERS} jugadores.`);
   const scene = input.campaign.scenes[0]!;
   const players: Player[] = names.map((name, i) => ({ id: `J${i + 1}`, name }));
   return {

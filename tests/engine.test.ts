@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   actionAvailability,
   assignInvestigator,
+  createGame,
   canFinishSelection,
   canLeaveScene,
   chooseReaction,
@@ -55,8 +56,12 @@ describe('selección de investigadores', () => {
     expect(statValue(s, 'pembroke', 'sigilo')).toBe(11);
   });
   it('exige al menos 3 jugadores con investigador', () => {
-    const s = newGame(['shaw', 'pembroke']);
+    // Con 3 jugadores, si uno no ha elegido investigador no se puede seguir.
+    let s = createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B', 'C'], campaign, now: '2026-01-01T00:00:00Z' });
+    s = assignInvestigator(assignInvestigator(s, 'J1', 'shaw'), 'J2', 'pembroke');
     expect(canFinishSelection(s).ok).toBe(false);
+    // Y no se puede crear una mesa de menos de 3.
+    expect(() => createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B'], campaign, now: '2026-01-01T00:00:00Z' })).toThrow(/entre 3 y 6/);
   });
   it('recomienda perfiles complementarios para 3 jugadores', () => {
     expect(new Set(recommendedForThree()).size).toBe(3);
@@ -245,5 +250,14 @@ describe('otras acciones de mesa', () => {
     expect(s.evidence.taza?.knownBy).toEqual(['pembroke']);
     s = shareClue(s, 'taza');
     expect(s.evidence.taza?.knownBy.sort()).toEqual(['ashcombe', 'pembroke', 'shaw']);
+  });
+});
+
+describe('ajustes al crear la partida', () => {
+  it('dados físicos por defecto, digitales si se eligen al empezar', () => {
+    const base = { id: 'x', tableName: 'Mesa', playerNames: ['A', 'B', 'C'], campaign, now: '2026-01-01T00:00:00Z' };
+    expect(createGame(base).settings.diceMode).toBe('fisico');
+    expect(createGame({ ...base, settings: { diceMode: 'digital' } }).settings.diceMode).toBe('digital');
+    expect(() => createGame({ ...base, playerNames: ['A', 'B'] })).toThrow();
   });
 });
