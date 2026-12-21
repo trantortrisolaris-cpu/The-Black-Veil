@@ -20,7 +20,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # El paquete 'tools' ya no existe en el SDK; solo hacen falta platform-tools.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - run: npm ci
       - run: npm test
       - run: npm run build
