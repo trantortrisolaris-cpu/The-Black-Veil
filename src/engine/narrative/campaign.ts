@@ -1,0 +1,86 @@
+/**
+ * Acceso al contenido de campaña ya validado y utilidades de narración.
+ */
+import type { z } from 'zod';
+import { ROOM_17 } from '../../data/campaigns/room17';
+import { CampaignDefSchema } from './content-schema';
+import type { GameState } from '../state/schema';
+
+export type Campaign = z.output<typeof CampaignDefSchema>;
+export type Scene = Campaign['scenes'][number];
+export type Beat = Scene['beats'][number];
+export type Element = Scene['elements'][number];
+export type Action = Beat['actions'][number];
+export type Clue = Campaign['clues'][number];
+
+const CAMPAIGNS: Record<string, Campaign> = {};
+
+export function getCampaign(id: string): Campaign {
+  if (!CAMPAIGNS[id]) {
+    if (id !== ROOM_17.id) throw new Error(`Campaña desconocida: ${id}`);
+    CAMPAIGNS[id] = CampaignDefSchema.parse(ROOM_17);
+  }
+  return CAMPAIGNS[id]!;
+}
+
+export const DEFAULT_CAMPAIGN_ID = ROOM_17.id;
+
+export function getScene(c: Campaign, sceneId: string): Scene {
+  const s = c.scenes.find((x) => x.id === sceneId);
+  if (!s) throw new Error(`Escena desconocida: ${sceneId}`);
+  return s;
+}
+
+export function getBeat(scene: Scene, beatId: string): Beat {
+  const b = scene.beats.find((x) => x.id === beatId);
+  if (!b) throw new Error(`Momento desconocido: ${beatId}`);
+  return b;
+}
+
+export function getClue(c: Campaign, clueId: string): Clue {
+  const cl = c.clues.find((x) => x.id === clueId);
+  if (!cl) throw new Error(`Pista desconocida: ${clueId}`);
+  return cl;
+}
+
+export function getDocument(c: Campaign, docId: string) {
+  const d = c.documents.find((x) => x.id === docId);
+  if (!d) throw new Error(`Documento desconocido: ${docId}`);
+  return d;
+}
+
+/** Nombre visible de un investigador presente (o el id si no está). */
+export function investigatorName(state: GameState, id: string): string {
+  return state.investigators.find((i) => i.id === id)?.name ?? id;
+}
+
+/**
+ * Sustituye los marcadores {actor} {noteAuthor} {photoA} {photoB} {hora}.
+ */
+export function render(text: string, state: GameState, actorId?: string): string {
+  const v = state.campaign.vars;
+  return text
+    .replaceAll('{actor}', actorId ? investigatorName(state, actorId) : 'Alguien')
+    .replaceAll('{noteAuthor}', investigatorName(state, v.noteAuthor))
+    .replaceAll('{photoA}', investigatorName(state, v.photoA))
+    .replaceAll('{photoB}', investigatorName(state, v.photoB))
+    .replaceAll('{hora}', formatClock(state.clock.start, state.clock.minutes).time);
+}
+
+/** Hora de juego a partir del inicio "YYYY-MM-DDTHH:MM" y los minutos transcurridos. */
+export function formatClock(start: string, minutes: number): { time: string; dayOffset: number; dateLabel: string } {
+  const m = /T(\d{2}):(\d{2})/.exec(start);
+  const startMin = m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+  const total = startMin + minutes;
+  const dayOffset = Math.floor(total / 1440);
+  const inDay = total % 1440;
+  const hh = String(Math.floor(inDay / 60)).padStart(2, '0');
+  const mm = String(inDay % 60).padStart(2, '0');
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(start);
+  let dateLabel = '';
+  if (dateMatch) {
+    const d = new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]) + dayOffset));
+    dateLabel = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+  return { time: `${hh}:${mm}`, dayOffset, dateLabel };
+}

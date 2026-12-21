@@ -1,0 +1,879 @@
+/**
+ * Capítulo I — La invitación. Escena: el despacho de Frederick Wren.
+ *
+ * Regla de oro aplicada en cada acción: las pistas esenciales se obtienen
+ * también con un fallo; el fallo cuesta tiempo, ruido o detalle.
+ */
+import type { SceneDef } from '../../../engine/narrative/content-schema';
+
+export const WREN_OFFICE: SceneDef = {
+  id: 'despacho_wren',
+  title: 'El despacho de Frederick Wren',
+  location: 'Hatton Row, n.º 9 — Bloomsbury',
+  ambience: ['lluvia', 'dron'], // sin «reloj»: el reloj del despacho está parado
+  startBeat: 'llegada',
+  beats: [
+    // ------------------------------------------------------------------ LLEGADA
+    {
+      id: 'llegada',
+      title: 'Una puerta cerrada',
+      narration: [
+        'La escalera huele a cera y a lana mojada. Mr. Dobbs, el portero, os ha acompañado hasta el segundo piso con un quinqué en la mano, murmurando que el señor Wren «subió a las ocho en punto, como siempre».',
+        'La puerta del despacho tiene un cristal esmerilado con el nombre pintado en letras doradas: F. WREN — NOTARIO. Detrás hay luz. Nadie contesta.',
+        'El picaporte no cede. Por el ojo de la cerradura se ve el extremo de una llave: está puesta por dentro. Del otro lado llega un olor tenue, amargo, como de té demasiado reposado.',
+      ],
+      actions: [
+        {
+          id: 'llamar',
+          label: 'Llamar y escuchar',
+          kind: 'free',
+          time: 2,
+          result: {
+            text: 'Golpeáis el cristal. Nada. Solo el tictac… no: no hay tictac. En un despacho de notario siempre hay un reloj, y este está en silencio. Al otro lado, la lluvia contra una ventana.',
+            ops: [{ op: 'set_flag', key: 'escucharon', value: true }],
+          },
+        },
+        {
+          id: 'ganzua',
+          label: 'Abrir la cerradura',
+          hint: 'Empujar la llave interior y forzar el pestillo con una ganzúa o una horquilla.',
+          kind: 'check',
+          skills: ['cerrajeria', 'agilidad'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: '{actor} empuja la llave interior con un alambre y gira el pestillo con un clic limpio. Al abrir nota algo más: la llave estaba girada dos veces, con cuidado, como quien se encierra para no ser molestado.',
+              ops: [{ op: 'set_flag', key: 'puerta_abierta', value: 'ganzua' }, { op: 'goto_beat', beat: 'despacho' }],
+            },
+            exito: {
+              text: 'Tras unos minutos de paciencia, la llave interior cae al suelo con un tintineo y el pestillo cede. La puerta se abre.',
+              ops: [{ op: 'set_flag', key: 'puerta_abierta', value: 'ganzua' }, { op: 'goto_beat', beat: 'despacho' }],
+            },
+            fallo: {
+              text: 'La horquilla se resbala una y otra vez. Pasa un cuarto de hora largo antes de que el pestillo, por fin, ceda. Mr. Dobbs carraspea a vuestra espalda.',
+              ops: [{ op: 'advance_time', minutes: 10 }, { op: 'set_flag', key: 'puerta_abierta', value: 'ganzua' }, { op: 'goto_beat', beat: 'despacho' }],
+            },
+            pifia: {
+              text: 'La horquilla se parte dentro de la cerradura. Mr. Dobbs, alarmado, baja a buscar a un agente mientras vosotros conseguís por fin abrir a base de paciencia y uñas.',
+              ops: [
+                { op: 'advance_time', minutes: 15 },
+                { op: 'set_flag', key: 'policia_avisada', value: true },
+                { op: 'set_flag', key: 'puerta_abierta', value: 'ganzua' },
+                { op: 'goto_beat', beat: 'despacho' },
+              ],
+            },
+          },
+        },
+        {
+          id: 'derribar',
+          label: 'Forzar la puerta',
+          hint: 'Un buen empujón de hombro. Rápido, pero ruidoso.',
+          kind: 'check',
+          skills: ['atletismo', 'fisico'],
+          time: 2,
+          outcomes: {
+            exito: {
+              text: 'Al segundo empujón el marco cruje y la puerta se abre de golpe. El estruendo resuena por toda la escalera; abajo, alguien abre una puerta para mirar.',
+              ops: [{ op: 'set_flag', key: 'ruido', value: true }, { op: 'set_flag', key: 'puerta_abierta', value: 'forzada' }, { op: 'goto_beat', beat: 'despacho' }],
+            },
+            fallo: {
+              text: 'La puerta es más sólida de lo que parece. {actor} se resiente del hombro antes de que el marco, por fin, ceda. Todo el edificio se ha enterado.',
+              ops: [
+                { op: 'adjust', target: '$actor', stat: 'hp', delta: -1, reason: 'Golpe en el hombro' },
+                { op: 'advance_time', minutes: 5 },
+                { op: 'set_flag', key: 'ruido', value: true },
+                { op: 'set_flag', key: 'puerta_abierta', value: 'forzada' },
+                { op: 'goto_beat', beat: 'despacho' },
+              ],
+            },
+          },
+        },
+        {
+          id: 'portero',
+          label: 'Convencer al portero',
+          hint: 'Mr. Dobbs tiene una llave maestra… y miedo a perder el empleo.',
+          kind: 'check',
+          skills: ['persuasion', 'trato_social', 'elocuencia', 'investigacion_policial'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: 'Mr. Dobbs se ablanda enseguida. Desliza un periódico bajo la puerta, empuja la llave interior con un alambre, la recoge y abre con la maestra. «El señor Wren subió a las ocho y nadie más ha subido, eso se lo juro», añade sin que nadie se lo pregunte.',
+              ops: [
+                { op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'base' },
+                { op: 'set_flag', key: 'puerta_abierta', value: 'portero' },
+                { op: 'set_flag', key: 'dobbs_amable', value: true },
+                { op: 'goto_beat', beat: 'despacho' },
+              ],
+            },
+            exito: {
+              text: 'Con un suspiro, Mr. Dobbs desliza un periódico bajo la puerta, empuja la llave interior con un alambre hasta que cae sobre el papel, la recoge y abre con su llave maestra. Un truco de portero viejo.',
+              ops: [{ op: 'set_flag', key: 'puerta_abierta', value: 'portero' }, { op: 'set_flag', key: 'dobbs_amable', value: true }, { op: 'goto_beat', beat: 'despacho' }],
+            },
+            fallo: {
+              text: '«Sin la policía, no», dice Mr. Dobbs, y baja a buscar a un agente. Vuelve media hora después, solo, empapado y de peor humor, y abre de mala gana.',
+              ops: [
+                { op: 'advance_time', minutes: 25 },
+                { op: 'set_flag', key: 'policia_avisada', value: true },
+                { op: 'set_flag', key: 'puerta_abierta', value: 'portero' },
+                { op: 'goto_beat', beat: 'despacho' },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    // ------------------------------------------------------------------ DESPACHO
+    {
+      id: 'despacho',
+      title: 'El despacho',
+      exploration: true,
+      narration: [
+        'No hay nadie.',
+        'El despacho es pequeño y ordenado hasta la obsesión. Una lámpara de gas arde sobre el escritorio. A su lado, una taza de té todavía humea, aunque la chimenea está apagada y hace un frío de sótano.',
+        'El reloj de pared se ha detenido. Sobre el secante hay una fotografía enmarcada boca arriba y, junto a ella, una hoja doblada con una sola línea escrita.',
+        'La ventana tiene el pestillo echado. La lluvia corre por el cristal. Fuera, la niebla se traga las farolas de Hatton Row.',
+      ],
+      onEnter: [{ op: 'log', kind: 'narracion', text: 'Entráis en el despacho de Frederick Wren. Está vacío.' }],
+    },
+    // ------------------------------------------------------------------ INSPECTOR
+    {
+      id: 'inspector',
+      title: 'Un inspector en la puerta',
+      narration: [
+        'Unos pasos pesados suben la escalera. Un hombre de unos cincuenta años, bigote encerado y gabardina empapada, se detiene en el umbral y os mira uno por uno.',
+        '—Inspector Miles Hargreaves, Scotland Yard. —No se quita el sombrero—. Me han avisado de que había gente forzando un despacho en Hatton Row.',
+        'Recorre la habitación con la mirada sin detenerse en nada, como quien hace inventario de algo que no quiere ver.',
+        '—Les ahorraré tiempo: aquí no hay ningún notario. Frederick Wren no existe. No figura en el Colegio de Notarios ni en el censo. Este despacho está alquilado a nombre de una sociedad. Les ruego que recojan sus cosas.',
+      ],
+      onEnter: [{ op: 'log', kind: 'evento', text: 'El inspector Miles Hargreaves llega al despacho.' }],
+      actions: [
+        {
+          id: 'hablar',
+          label: 'Hablar con el inspector',
+          hint: 'Convencerle de que os deje quedaros, o de que cuente lo que sabe.',
+          kind: 'check',
+          skills: ['persuasion', 'trato_social', 'elocuencia', 'investigacion_policial'],
+          time: 10,
+          outcomes: {
+            critico: {
+              text: 'Hargreaves se sienta en el borde del escritorio y, por un momento, parece mucho más viejo. «Me ordenaron decir que Wren no existe. Desde muy arriba. No sé por qué». Os deja su tarjeta: «Si encuentran algo… no lo traigan a la comisaría. Tráiganmelo a mí». Y se marcha.',
+              ops: [
+                { op: 'discover_clue', clue: 'declaracion_hargreaves', detail: 'critico' },
+                { op: 'add_item', target: '$actor', item: 'Tarjeta del inspector Hargreaves', note: 'Con su dirección particular escrita a mano.' },
+                { op: 'goto_beat', beat: 'tras_inspector' },
+              ],
+            },
+            exito: {
+              text: 'El inspector duda. «Media hora», concede. «Y no he estado aquí». Antes de irse, en voz baja: «En el Yard hay un cajón de expedientes que nadie quiere abrir. Lo llaman Casos Especiales. Este acabará ahí». Os deja su tarjeta.',
+              ops: [
+                { op: 'discover_clue', clue: 'declaracion_hargreaves', detail: 'detalle' },
+                { op: 'add_item', target: '$actor', item: 'Tarjeta del inspector Hargreaves' },
+                { op: 'goto_beat', beat: 'tras_inspector' },
+              ],
+            },
+            fallo: {
+              text: '«Un cuarto de hora. Ni un minuto más», dice Hargreaves, y baja a esperar en el portal. Desde la ventana podéis ver la brasa de su cigarro bajo la farola.',
+              ops: [
+                { op: 'discover_clue', clue: 'declaracion_hargreaves', detail: 'base' },
+                { op: 'set_flag', key: 'prisa', value: true },
+                { op: 'goto_beat', beat: 'tras_inspector' },
+              ],
+            },
+          },
+        },
+        {
+          id: 'leer',
+          label: 'Observar al inspector',
+          hint: '¿Hostil, asustado, mintiendo?',
+          kind: 'check',
+          skills: ['psicologia', 'empatia', 'investigacion_policial'],
+          time: 2,
+          outcomes: {
+            exito: {
+              text: 'No es hostilidad: es miedo. Cada vez que dice «Wren no existe» se pasa el pulgar por el bigote. Y evita mirar el escritorio, donde está la fotografía, como quien evita mirar un precipicio.',
+              ops: [{ op: 'set_flag', key: 'hargreaves_miente', value: true }],
+            },
+            fallo: {
+              text: 'El inspector es un muro de corrección. No sabéis si miente o si simplemente está cansado.',
+            },
+          },
+        },
+        {
+          id: 'comparar',
+          label: 'Comparar su rostro con la fotografía',
+          hint: 'El hombre del bigote de la última fila…',
+          kind: 'free',
+          time: 1,
+          requires: { flag: 'vio_bigote' },
+          result: {
+            text: 'Ahora lo veis. El hombre de la última fila, el del bigote encerado que miraba fuera del encuadre, tiene la cara del inspector. No se parece: es él. La misma edad. En 1854.',
+            ops: [
+              { op: 'discover_clue', clue: 'rostro_inspector' },
+              { op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Reconocer al inspector en una fotografía de 1854' },
+            ],
+          },
+        },
+        {
+          id: 'ocultar',
+          label: 'Ocultar la fotografía',
+          hint: 'Que el inspector no se la lleve.',
+          kind: 'check',
+          skills: ['sigilo', 'disfraz', 'agilidad'],
+          time: 1,
+          outcomes: {
+            exito: {
+              text: '{actor} desliza la fotografía bajo el abrigo sin que el inspector lo note.',
+              ops: [{ op: 'set_flag', key: 'foto_oculta', value: true }],
+            },
+            fallo: {
+              text: 'El inspector ve el gesto. Toma la fotografía, la mira… y se pone pálido. La deja sobre la mesa como si quemara. «Quédensela. No la quiero en mi comisaría».',
+              ops: [{ op: 'set_flag', key: 'hargreaves_vio_foto', value: true }],
+            },
+          },
+        },
+        {
+          id: 'despedir',
+          label: 'Dejar que el inspector se marche',
+          kind: 'free',
+          time: 1,
+          result: {
+            text: 'Hargreaves se toca el ala del sombrero. «Buenas noches. Y olviden este sitio». Sus pasos se pierden escaleras abajo.',
+            ops: [{ op: 'goto_beat', beat: 'tras_inspector' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'tras_inspector',
+      title: 'De nuevo a solas',
+      exploration: true,
+      narration: [
+        'La puerta de la calle se cierra abajo. Vuelve el silencio, el olor amargo de la taza y el golpeteo de la lluvia.',
+        'Si el inspector dice la verdad, estáis registrando el despacho de un hombre que no existe.',
+      ],
+      onEnter: [{ op: 'set_flag', key: 'inspector_se_fue', value: true }],
+    },
+    // ------------------------------------------------------------------ FOTOGRAFÍA
+    {
+      id: 'foto_cambia',
+      title: 'La fotografía',
+      narration: [
+        'Nadie la estaba mirando. Todos estáis seguros de eso después.',
+        'Es {photoB} quien la levanta del escritorio para guardarla… y se queda quieto, con el marco entre las manos. Os acercáis.',
+        'Cada uno mira la fotografía. Cada uno ve algo. Pasaos el móvil: hay una nota privada para cada investigador.',
+      ],
+      onEnter: [
+        { op: 'private_message', to: '$photoA', message: 'msg_foto_a' },
+        { op: 'private_message', to: '$photoB', message: 'msg_foto_b' },
+        { op: 'private_message', to: '$others', message: 'msg_foto_otros' },
+        { op: 'stability_check', target: '$all', intensity: 'leve', reason: 'La fotografía no es la misma para todos' },
+        { op: 'set_flag', key: 'foto_cambio', value: true },
+        { op: 'log', kind: 'evento', text: 'La fotografía ya no es la misma… o no para todos.' },
+      ],
+      actions: [
+        {
+          id: 'seguir',
+          label: 'Comparar lo que habéis visto y seguir',
+          hint: 'Hablad entre vosotros. Contad lo que queráis contar.',
+          kind: 'free',
+          time: 5,
+          result: { text: 'Discutís en voz baja lo que habéis visto, o lo calláis. La fotografía, sobre la mesa, no da explicaciones.', ops: [{ op: 'goto_beat', beat: 'tras_fotografia' }] },
+        },
+      ],
+    },
+    {
+      id: 'tras_fotografia',
+      title: 'Lo que queda por ver',
+      exploration: true,
+      narration: [
+        'La lámpara de gas parpadea. Nadie quiere ser el primero en decir en voz alta lo que está pensando.',
+        'Quedan cosas por examinar en el despacho. O podéis dar la noche por terminada.',
+      ],
+    },
+    // ------------------------------------------------------------------ CIERRE
+    {
+      id: 'telefono_suena',
+      title: 'Bloomsbury 317',
+      sting: 'telefono',
+      narration: [
+        'Estáis recogiendo cuando el teléfono de la pared empieza a sonar.',
+        'El teléfono cuyo cable está cortado y cubierto de polvo. La campanilla vibra con fuerza, una y otra vez, y el sonido llena el despacho.',
+        'Alguien tiene que decidir si contesta.',
+      ],
+      onEnter: [{ op: 'log', kind: 'evento', text: 'Suena el teléfono desconectado.' }],
+      actions: [
+        {
+          id: 'contestar',
+          label: 'Descolgar el auricular',
+          hint: 'Quien descuelgue oirá lo que haya al otro lado.',
+          kind: 'free',
+          time: 1,
+          result: {
+            text: '{actor} descuelga. Al otro lado, un siseo como de lluvia lejana. Luego, una voz pronuncia despacio un nombre: «{noteAuthor}». Una pausa. «Las tres y diecisiete. La habitación os espera». La línea queda muerta. El cable cuelga cortado, como siempre.',
+            ops: [
+              { op: 'stability_check', target: '$actor', intensity: 'moderada', reason: 'Escuchar una voz por un teléfono desconectado' },
+              { op: 'private_message', to: '$noteAuthor', message: 'msg_voz' },
+              { op: 'goto_beat', beat: 'fin' },
+            ],
+          },
+        },
+        {
+          id: 'dejar_sonar',
+          label: 'Dejar que suene',
+          kind: 'free',
+          time: 2,
+          result: {
+            text: 'Nadie se mueve. El teléfono suena diecisiete veces y se calla. En el silencio que deja, desde el auricular colgado, una voz diminuta dice un nombre: «{noteAuthor}».',
+            ops: [
+              { op: 'stability_check', target: '$all', intensity: 'leve', reason: 'El teléfono desconectado suena diecisiete veces' },
+              { op: 'private_message', to: '$noteAuthor', message: 'msg_voz' },
+              { op: 'goto_beat', beat: 'fin' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'fin',
+      title: 'Fin de la escena',
+      ending: true,
+      narration: [
+        'Salís a Hatton Row. La niebla se ha espesado y las farolas son apenas manchas amarillas. Mr. Dobbs cierra el portal a vuestra espalda sin despedirse.',
+        'Lleváis en los bolsillos una fotografía imposible, una nota con una letra conocida y más preguntas que respuestas. En algún lugar de Londres, alguien sabe quiénes son los diecisiete.',
+        'Aquí termina la primera escena de «El expediente de la habitación 17». El Capítulo II, «Los ausentes», continuará la investigación.',
+      ],
+      onEnter: [{ op: 'log', kind: 'evento', text: 'Fin de la escena del despacho de Wren.' }],
+    },
+  ],
+
+  // ======================================================================== ELEMENTOS
+  elements: [
+    {
+      id: 'nota',
+      label: 'La nota',
+      icon: '✉',
+      map: { x: 58, y: 40 },
+      description: 'Una hoja doblada por la mitad, junto a la fotografía. Una sola línea escrita a pluma.',
+      actions: [
+        {
+          id: 'leer',
+          label: 'Leer la nota',
+          kind: 'free',
+          time: 1,
+          result: {
+            text: '«No permitáis que la habitación vuelva a abrirse». No es la letra de Wren: la de la invitación es picuda y anticuada. Esta letra es la de {noteAuthor}.',
+            ops: [
+              { op: 'discover_clue', clue: 'nota' },
+              { op: 'share_clue', clue: 'nota' },
+              { op: 'private_message', to: '$noteAuthor', message: 'msg_letra' },
+            ],
+          },
+        },
+        {
+          id: 'analizar',
+          label: 'Analizar papel y tinta',
+          kind: 'check',
+          skills: ['arte_falsificacion', 'quimica', 'investigacion_documental', 'investigacion_policial'],
+          time: 10,
+          requires: { done: 'nota/leer' },
+          lockedHint: 'Primero hay que leerla.',
+          outcomes: {
+            critico: { text: 'La filigrana, a contraluz, es inconfundible: Hollis & Sons, Holborn. Papel de este año. La tinta, en cambio, es parda y antigua.', ops: [{ op: 'discover_clue', clue: 'nota', detail: 'critico' }] },
+            exito: { text: 'La tinta es ferrogálica y está oxidada: tiene décadas. El papel, sin embargo, es nuevo.', ops: [{ op: 'discover_clue', clue: 'nota', detail: 'detalle' }] },
+            fallo: { text: 'Papel corriente, tinta corriente. O eso parece a la luz del gas.', ops: [{ op: 'advance_time', minutes: 5 }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'fotografia',
+      label: 'La fotografía',
+      icon: '▣',
+      map: { x: 44, y: 40 },
+      description: 'Una fotografía en un marco dorado, gastado, de los que se cuelgan en los salones de campo.',
+      actions: [
+        {
+          id: 'mirar',
+          label: 'Mirar la fotografía',
+          kind: 'free',
+          time: 2,
+          result: {
+            text: 'Diecisiete personas posan ante una casa de campo de ventanas altas. Damas con miriñaque, caballeros con patillas, una criada al fondo. Y en la segunda fila, con ropa de hace cuarenta años, {photoA}. Dos figuras más allá, {photoB}. No se parecen: son ellos.',
+            ops: [
+              { op: 'discover_clue', clue: 'fotografia' },
+              { op: 'share_clue', clue: 'fotografia' },
+              { op: 'stability_check', target: '$photoA', intensity: 'leve', reason: 'Verse en una fotografía de 1854' },
+              { op: 'stability_check', target: '$photoB', intensity: 'leve', reason: 'Verse en una fotografía de 1854' },
+            ],
+          },
+        },
+        {
+          id: 'reverso',
+          label: 'Leer el reverso',
+          kind: 'free',
+          time: 3,
+          requires: { done: 'fotografia/mirar' },
+          lockedHint: 'Primero hay que mirarla.',
+          result: {
+            text: 'Al dar la vuelta al marco aparece una lista de nombres escrita a pluma. Contáis dos veces: dieciocho nombres para diecisiete figuras. El último está tachado con tanta saña que el papel se ha roto.',
+            ops: [
+              { op: 'discover_clue', clue: 'reverso' },
+              { op: 'share_clue', clue: 'reverso' },
+              { op: 'private_message', to: 'shaw', message: 'msg_shaw_nombre' },
+            ],
+          },
+        },
+        {
+          id: 'analizar',
+          label: 'Analizar la copia',
+          hint: '¿Montaje, doble exposición, retoque?',
+          kind: 'check',
+          skills: ['fotografia', 'arte_falsificacion', 'buscar_examinar'],
+          time: 10,
+          requires: { done: 'fotografia/mirar' },
+          lockedHint: 'Primero hay que mirarla.',
+          outcomes: {
+            critico: {
+              text: 'Copia a la albúmina auténtica, sin trampa posible. Y algo más: en la última fila, un hombre de bigote encerado mira fuera del encuadre. Esa cara os resulta familiar, aunque todavía no sabéis de qué.',
+              ops: [{ op: 'discover_clue', clue: 'fotografia', detail: 'critico' }, { op: 'set_flag', key: 'vio_bigote', value: true }],
+            },
+            exito: { text: 'Es una copia a la albúmina de los años cincuenta. Sin doble exposición, sin recortes, sin retoques. Los rostros estaban delante de la cámara.', ops: [{ op: 'discover_clue', clue: 'fotografia', detail: 'detalle' }] },
+            fallo: { text: 'No sabríais decir si es un montaje. Cuanto más la miráis, menos seguros estáis de nada.', ops: [{ op: 'advance_time', minutes: 5 }] },
+          },
+        },
+        {
+          id: 'volver',
+          label: 'Volver a mirar la fotografía',
+          kind: 'free',
+          time: 1,
+          requires: { all: [{ flag: 'inspector_se_fue' }, { notFlag: 'foto_cambio' }] },
+          result: { text: 'Algo en la fotografía no está como lo recordabais.', ops: [{ op: 'goto_beat', beat: 'foto_cambia' }] },
+        },
+      ],
+    },
+    {
+      id: 'marco',
+      label: 'El marco',
+      icon: '⌑',
+      map: { x: 38, y: 50 },
+      description: 'Madera dorada a la hoja, desconchada en las esquinas. Por detrás, un cartón sujeto con clavitos.',
+      visibleIf: { done: 'fotografia/mirar' },
+      actions: [
+        {
+          id: 'examinar',
+          label: 'Examinar el marco',
+          kind: 'check',
+          skills: ['buscar_examinar', 'arte_falsificacion', 'historia'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: 'En la trasera, grabado a punta seca: «Ashcombe, 1854». Al levantar el cartón del fondo cae un billete de tren doblado: «Hollow Halt — 3:17».',
+              ops: [
+                { op: 'discover_clue', clue: 'marco', detail: 'critico' },
+                { op: 'add_item', target: '$actor', item: 'Billete de tren a Hollow Halt' },
+                { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_marco' },
+              ],
+            },
+            exito: {
+              text: 'En la trasera, grabado a punta seca: «Ashcombe, 1854». Es obra de un taller rural y le falta el gancho gemelo: colgó durante años junto a otro marco igual.',
+              ops: [{ op: 'discover_clue', clue: 'marco', detail: 'detalle' }, { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_marco' }],
+            },
+            fallo: {
+              text: 'Os cuesta encontrarla bajo el polvo, pero ahí está, grabada en la madera: «Ashcombe, 1854».',
+              ops: [{ op: 'advance_time', minutes: 5 }, { op: 'discover_clue', clue: 'marco' }, { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_marco' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'taza',
+      label: 'La taza',
+      icon: '☕',
+      map: { x: 62, y: 52 },
+      description: 'Porcelana blanca con un filete dorado. Todavía humea.',
+      actions: [
+        {
+          id: 'tocar',
+          label: 'Tocar la taza',
+          kind: 'free',
+          time: 1,
+          result: {
+            text: 'Está caliente. No tibia: caliente, como recién servida. En una habitación en la que se ve el aliento.',
+            ops: [{ op: 'discover_clue', clue: 'taza' }],
+          },
+        },
+        {
+          id: 'analizar',
+          label: 'Analizar el contenido',
+          kind: 'check',
+          skills: ['medicina', 'quimica', 'ciencias_naturales', 'fotografia'],
+          time: 10,
+          modifierHint: { modifier: 'ventaja', reason: 'Con el frasco de reactivo del Dr. Pembroke' },
+          outcomes: {
+            critico: {
+              text: 'Adormidera y nitrato de plata, en una dosis medida con precisión: no para matar, sino para provocar un trance ligero y recuerdos de una nitidez anormal.',
+              ops: [{ op: 'discover_clue', clue: 'taza', detail: 'critico' }, { op: 'private_message', to: 'pembroke', message: 'msg_pembroke_olor' }],
+            },
+            exito: {
+              text: 'No es té. Es una infusión de adormidera con trazas de nitrato de plata, la sal con que se sensibilizan las placas fotográficas.',
+              ops: [{ op: 'discover_clue', clue: 'taza', detail: 'detalle' }, { op: 'private_message', to: 'pembroke', message: 'msg_pembroke_olor' }],
+            },
+            fallo: { text: 'Amargo, metálico, desagradable. No sabéis qué es, solo que no es té.', ops: [{ op: 'discover_clue', clue: 'taza' }] },
+            pifia: {
+              text: '{actor} lo prueba con la punta de la lengua. Error. Durante unos segundos, el despacho se llena de gente que no está ahí.',
+              ops: [{ op: 'discover_clue', clue: 'taza' }, { op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Probar la infusión de la taza' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'reloj',
+      label: 'El reloj',
+      icon: '◷',
+      map: { x: 8, y: 30 },
+      description: 'Un reloj de pared con caja de caoba y péndulo de latón. Las agujas marcan las tres y diecisiete. No hace tictac.',
+      actions: [
+        {
+          id: 'examinar',
+          label: 'Examinar el mecanismo',
+          kind: 'check',
+          skills: ['buscar_examinar', 'ciencias_naturales', 'investigacion_policial'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: 'El mecanismo está intacto y con cuerda; alguien detuvo el péndulo con la mano. Las agujas tienen limaduras: las giraron hacia atrás hasta las 3:17. En el fondo de la caja, una llave pequeña de latón con un escudo grabado.',
+              ops: [
+                { op: 'discover_clue', clue: 'reloj', detail: 'critico' },
+                { op: 'discover_clue', clue: 'llave_ashcombe' },
+                { op: 'set_flag', key: 'llave_cajon', value: true },
+                { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_llave' },
+              ],
+            },
+            exito: {
+              text: 'Nada está roto: alguien detuvo el péndulo con la mano a las 3:17. En el fondo de la caja hay una llave pequeña de latón con un escudo grabado.',
+              ops: [
+                { op: 'discover_clue', clue: 'reloj', detail: 'detalle' },
+                { op: 'discover_clue', clue: 'llave_ashcombe' },
+                { op: 'set_flag', key: 'llave_cajon', value: true },
+                { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_llave' },
+              ],
+            },
+            fallo: {
+              text: 'Parado a las 3:17; no sabéis por qué. Al cerrar la caja, algo tintinea dentro: una llave pequeña cae al suelo y rueda bajo el escritorio. Tardáis en encontrarla.',
+              ops: [
+                { op: 'advance_time', minutes: 5 },
+                { op: 'discover_clue', clue: 'reloj' },
+                { op: 'discover_clue', clue: 'llave_ashcombe' },
+                { op: 'set_flag', key: 'llave_cajon', value: true },
+                { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_llave' },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'cajon',
+      label: 'El cajón cerrado',
+      icon: '▤',
+      map: { x: 50, y: 58 },
+      description: 'El cajón central del escritorio tiene cerradura. Está cerrado.',
+      actions: [
+        {
+          id: 'abrir',
+          label: 'Abrirlo con la llave del reloj',
+          kind: 'free',
+          time: 1,
+          requires: { flag: 'llave_cajon' },
+          lockedHint: 'Hace falta una llave pequeña.',
+          result: { text: 'La llave del reloj gira con suavidad. El cajón se abre sin un ruido.', ops: [{ op: 'set_flag', key: 'cajon_abierto', value: true }] },
+        },
+        {
+          id: 'forzar',
+          label: 'Forzar el cajón',
+          kind: 'check',
+          skills: ['cerrajeria', 'atletismo', 'fisico'],
+          time: 5,
+          requires: { notFlag: 'cajon_abierto' },
+          outcomes: {
+            exito: { text: 'La cerradura cede con un chasquido seco. El cajón se abre.', ops: [{ op: 'set_flag', key: 'cajon_abierto', value: true }] },
+            fallo: {
+              text: 'La madera se astilla con un crujido que resuena en la escalera. El cajón se abre… y el ruido ha llegado lejos.',
+              ops: [{ op: 'set_flag', key: 'cajon_abierto', value: true }, { op: 'set_flag', key: 'ruido', value: true }, { op: 'advance_time', minutes: 5 }],
+            },
+          },
+        },
+        {
+          id: 'leer_agenda',
+          label: 'Leer la agenda',
+          kind: 'free',
+          time: 10,
+          requires: { flag: 'cajon_abierto' },
+          lockedHint: 'El cajón está cerrado.',
+          result: {
+            text: 'Dentro hay una agenda de tapas negras. En la primera página, con letra picuda: «La casa recuerda a sus huéspedes». Debajo, una lista de nombres y fechas.',
+            ops: [
+              { op: 'discover_clue', clue: 'agenda' },
+              { op: 'share_clue', clue: 'agenda' },
+              { op: 'private_message', to: 'holloway', message: 'msg_holloway_frase' },
+              { op: 'private_message', to: 'vale', message: 'msg_vale_simbolo' },
+            ],
+          },
+        },
+        {
+          id: 'estudiar_agenda',
+          label: 'Estudiar la agenda a fondo',
+          kind: 'check',
+          skills: ['investigacion_documental', 'contabilidad', 'historia', 'investigacion_policial'],
+          time: 15,
+          requires: { done: 'cajon/leer_agenda' },
+          lockedHint: 'Primero hay que leerla.',
+          outcomes: {
+            critico: {
+              text: 'Fechas de nacimiento idénticas, la misma firma médica —«Dr. S. Crowe»—, una parada que no existe… y una anotación a lápiz casi borrada: «Pedirles que vengan. Ellos ya vinieron una vez».',
+              ops: [{ op: 'discover_clue', clue: 'agenda', detail: 'critico' }],
+            },
+            exito: {
+              text: 'Todos los expedientes copiados comparten la misma fecha de nacimiento, el 17 de noviembre, y la misma firma médica: «Dr. S. Crowe». Y Hollow Halt no figura en ninguna guía.',
+              ops: [{ op: 'discover_clue', clue: 'agenda', detail: 'detalle' }],
+            },
+            fallo: { text: 'Demasiados nombres, demasiadas fechas. Necesitaréis más tiempo y mejor luz.', ops: [{ op: 'advance_time', minutes: 10 }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'escritorio',
+      label: 'El escritorio',
+      icon: '✒',
+      map: { x: 50, y: 34 },
+      description: 'Caoba, secante verde, tintero de cristal, una pluma apoyada en el borde. Todo alineado con escuadra.',
+      actions: [
+        {
+          id: 'registrar',
+          label: 'Registrar el escritorio',
+          kind: 'check',
+          skills: ['buscar_examinar', 'investigacion_policial', 'investigacion_documental'],
+          time: 10,
+          outcomes: {
+            critico: {
+              text: 'En el secante, invertida, una anotación: «3:17 — Hollow». Bajo él, un recibo de la Sociedad de San Bartolomé. Y la pluma está húmeda… con tinta negra y fresca, no parda como la de la nota.',
+              ops: [
+                { op: 'discover_clue', clue: 'secante', detail: 'critico' },
+                { op: 'discover_clue', clue: 'recibo_sociedad' },
+                { op: 'private_message', to: 'reed', message: 'msg_reed_recibo' },
+              ],
+            },
+            exito: {
+              text: 'En el secante, invertida, se lee una anotación reciente: «3:17 — Hollow». Bajo el secante, un recibo de cuota de la Sociedad de San Bartolomé.',
+              ops: [
+                { op: 'discover_clue', clue: 'secante' },
+                { op: 'discover_clue', clue: 'recibo_sociedad' },
+                { op: 'private_message', to: 'reed', message: 'msg_reed_recibo' },
+              ],
+            },
+            fallo: {
+              text: 'Papeles, sellos, lacre. Lo único que llama la atención es un recibo de la Sociedad de San Bartolomé, y tardáis en dar con él.',
+              ops: [{ op: 'advance_time', minutes: 5 }, { op: 'discover_clue', clue: 'recibo_sociedad' }, { op: 'private_message', to: 'reed', message: 'msg_reed_recibo' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'archivo',
+      label: 'El archivo',
+      icon: '▥',
+      map: { x: 10, y: 66 },
+      description: 'Una estantería de expedientes atados con cinta roja, ordenados por año. Ocupa toda la pared.',
+      actions: [
+        {
+          id: 'revisar',
+          label: 'Revisar los expedientes',
+          kind: 'check',
+          skills: ['investigacion_documental', 'contabilidad', 'buscar_examinar'],
+          time: 15,
+          outcomes: {
+            critico: {
+              text: 'Encima de todo, un expediente reciente: «Josiah Marlowe. Asunto: herencia de sí mismo». Y al fondo, el primero de todos, de 1854, firmado por Frederick Wren con una firma idéntica a la de la invitación de esta noche.',
+              ops: [{ op: 'discover_clue', clue: 'expediente_marlowe', detail: 'critico' }, { op: 'private_message', to: 'pembroke', message: 'msg_pembroke_marlowe' }],
+            },
+            exito: {
+              text: 'Treinta y siete años de expedientes con la misma letra y la misma firma, sin un temblor. Encima de todo, uno reciente: «Josiah Marlowe. Consulta: 10 de noviembre de 1891. Asunto: herencia de sí mismo».',
+              ops: [{ op: 'discover_clue', clue: 'expediente_marlowe', detail: 'detalle' }, { op: 'private_message', to: 'pembroke', message: 'msg_pembroke_marlowe' }],
+            },
+            fallo: {
+              text: 'Os perdéis entre cintas rojas y escrituras de compraventa. Solo os llama la atención el expediente de encima: «Josiah Marlowe».',
+              ops: [{ op: 'advance_time', minutes: 10 }, { op: 'discover_clue', clue: 'expediente_marlowe' }, { op: 'private_message', to: 'pembroke', message: 'msg_pembroke_marlowe' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'chimenea',
+      label: 'La chimenea',
+      icon: '♨',
+      map: { x: 92, y: 45 },
+      description: 'Una chimenea pequeña de hierro colado. Apagada.',
+      actions: [
+        {
+          id: 'examinar',
+          label: 'Remover las cenizas',
+          kind: 'check',
+          skills: ['buscar_examinar', 'investigacion_policial', 'ciencias_naturales'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: 'Entre las cenizas frías, un trozo de página de un registro de hotel: «…tel Meridian — habitación 17 — huésped: …». La tinta es la misma tinta parda de la nota.',
+              ops: [{ op: 'discover_clue', clue: 'registro_quemado', detail: 'critico' }],
+            },
+            exito: {
+              text: 'Las cenizas llevan días frías. Entre ellas, medio quemado, un trozo de página de un registro de hotel: «…tel Meridian — habitación 17 — huésped: …».',
+              ops: [{ op: 'discover_clue', clue: 'registro_quemado', detail: 'detalle' }],
+            },
+            fallo: { text: 'Ceniza fría y compacta, de hace días. Nadie ha encendido aquí un fuego esta noche… y sin embargo el té está caliente.', ops: [{ op: 'discover_clue', clue: 'registro_quemado' }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'ventana',
+      label: 'La ventana',
+      icon: '⊞',
+      map: { x: 50, y: 6 },
+      description: 'Una ventana de guillotina con el pestillo echado. Da a Hatton Row.',
+      actions: [
+        {
+          id: 'mirar',
+          label: 'Asomarse a la calle',
+          kind: 'free',
+          time: 2,
+          result: {
+            text: 'El pestillo está echado y el polvo del alféizar, intacto: nadie ha salido por aquí. Abajo, bajo una farola, un hombre con bombín mira hacia la ventana. Cuando os ve, se da la vuelta y se aleja sin prisa.',
+            ops: [{ op: 'set_flag', key: 'vigilante', value: true }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'puerta',
+      label: 'La puerta',
+      icon: '⌂',
+      map: { x: 50, y: 84 },
+      description: 'La puerta del despacho. La llave estaba puesta por dentro.',
+      actions: [
+        {
+          id: 'examinar',
+          label: 'Examinar cerradura y llave',
+          hint: '¿Pudo alguien cerrar desde fuera?',
+          kind: 'check',
+          skills: ['investigacion_policial', 'cerrajeria', 'buscar_examinar'],
+          time: 5,
+          outcomes: {
+            critico: {
+              text: 'El paletón de la llave tiene arañazos de tenazas finas, el truco clásico para girar una llave desde fuera… pero están cubiertos de polvo y óxido. Son de hace años. Esta noche nadie cerró desde el pasillo.',
+              ops: [{ op: 'discover_clue', clue: 'habitacion_cerrada', detail: 'critico' }],
+            },
+            exito: {
+              text: 'El paletón de la llave tiene arañazos: marcas de unas tenazas finas, como las que usan los ladrones para girar una llave desde fuera. Alguien pudo cerrar desde el pasillo.',
+              ops: [{ op: 'discover_clue', clue: 'habitacion_cerrada', detail: 'detalle' }],
+            },
+            fallo: { text: 'Llave puesta por dentro, doble vuelta, pestillo de la ventana echado. Una habitación cerrada sin salida.', ops: [{ op: 'discover_clue', clue: 'habitacion_cerrada' }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'telefono',
+      label: 'El teléfono',
+      icon: '☏',
+      map: { x: 88, y: 76 },
+      description: 'Un teléfono de pared de madera con campanillas de latón y un auricular colgado de su gancho.',
+      actions: [
+        {
+          id: 'examinar',
+          label: 'Examinar el teléfono',
+          kind: 'check',
+          skills: ['ciencias_naturales', 'buscar_examinar'],
+          time: 3,
+          outcomes: {
+            exito: {
+              text: 'El cable está cortado, polvoriento, con los contactos verdes de cardenillo: lleva años sin línea. En la placa, el número del abonado: Bloomsbury 317.',
+              ops: [{ op: 'discover_clue', clue: 'telefono', detail: 'detalle' }],
+            },
+            fallo: { text: 'El cable está cortado y cubierto de polvo. Este teléfono no ha funcionado en años.', ops: [{ op: 'discover_clue', clue: 'telefono' }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'dobbs',
+      label: 'Mr. Dobbs',
+      icon: '☺',
+      map: { x: 26, y: 94 },
+      description: 'El portero espera en el rellano, con el quinqué en la mano y cara de querer estar en cualquier otra parte.',
+      actions: [
+        {
+          id: 'interrogar',
+          label: 'Interrogar al portero',
+          kind: 'check',
+          skills: ['psicologia', 'empatia', 'persuasion', 'trato_social', 'investigacion_policial'],
+          modifierHint: { modifier: 'ventaja', reason: 'Si le ofrecéis unas monedas o le tratasteis bien al abrir' },
+          time: 10,
+          outcomes: {
+            critico: {
+              text: '«El señor Wren me pagó para que llevara yo mismo las invitaciones. Y me dijo una cosa rara: “Si no bajo, dígales que no abran la habitación”. Yo pensé que hablaba del despacho…».',
+              ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'critico' }],
+            },
+            exito: {
+              text: '«A eso de las nueve le oí hablar con una señora mayor, muy educada. Pero nadie subió, se lo juro». Baja la voz: «El señor Wren tiene ese despacho desde que yo era un crío. Y siempre ha tenido la misma cara».',
+              ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs', detail: 'detalle' }],
+            },
+            fallo: {
+              text: '«Subió a las ocho y nadie más ha subido. Yo no he visto nada, ¿eh? Nada de nada». No hay manera de sacarle más.',
+              ops: [{ op: 'discover_clue', clue: 'testimonio_dobbs' }],
+            },
+          },
+        },
+      ],
+    },
+  ],
+
+  // ======================================================================== SUCESOS
+  events: [
+    {
+      id: 'llega_inspector',
+      trigger: {
+        any: [
+          { doneCountAtLeast: 7 },
+          { minutesAtLeast: 70 },
+          { all: [{ flag: 'ruido' }, { doneCountAtLeast: 4 }] },
+          { all: [{ flag: 'policia_avisada' }, { doneCountAtLeast: 4 }] },
+        ],
+      },
+      beat: 'inspector',
+    },
+    {
+      id: 'cambia_fotografia',
+      trigger: {
+        all: [
+          { flag: 'inspector_se_fue' },
+          { notFlag: 'foto_cambio' },
+          { clue: 'fotografia' },
+          { any: [{ minutesAtLeast: 110 }, { doneCountAtLeast: 12 }] },
+        ],
+      },
+      beat: 'foto_cambia',
+    },
+  ],
+
+  leave: {
+    label: 'Dar por terminada la inspección del despacho',
+    requires: { flag: 'inspector_se_fue' },
+    beat: 'telefono_suena',
+    essentialRecoveryText: 'Mientras recogéis, {actor} repara en lo que se os había pasado por alto:',
+  },
+};

@@ -1,0 +1,229 @@
+/**
+ * Esquema del contenido de campaña (DATA_MODEL.md §Contenido).
+ *
+ * El contenido es dato declarativo y serializable (sin funciones), validado con
+ * Zod en las pruebas. Así lo puede leer el motor, lo puede documentar la mesa y,
+ * en fases posteriores, se puede entregar a la IA como contexto del máster.
+ *
+ * Los textos admiten marcadores que el motor sustituye al narrar:
+ *   {actor} {noteAuthor} {photoA} {photoB} {hora}
+ */
+import { z } from 'zod';
+import { ATTRIBUTES, SKILL_IDS } from '../rules/skills';
+import { FlagValue, OperationSchema } from '../state/operations';
+
+const SkillIdSchema = z.enum(SKILL_IDS as [string, ...string[]]);
+const AttributeIdSchema = z.enum(ATTRIBUTES);
+export const StatIdSchema = z.union([SkillIdSchema, AttributeIdSchema, z.literal('estabilidad')]);
+
+// ---------------------------------------------------------------------------
+// Investigadores pregenerados
+// ---------------------------------------------------------------------------
+
+export const InvestigatorTemplateSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  age: z.number().int(),
+  pronouns: z.string(),
+  profession: z.string(),
+  personality: z.string(),
+  background: z.string(),
+  appearance: z.string(),
+  /** Para recomendar perfiles complementarios con 3 jugadores. */
+  role: z.enum(['investigacion', 'medicina', 'social_ocultismo']),
+  attributes: z.record(AttributeIdSchema, z.number().int().min(1).max(100)),
+  skills: z.partialRecord(SkillIdSchema, z.number().int().min(1).max(99)),
+  highlighted: z.array(SkillIdSchema).min(1),
+  hp: z.number().int().min(1),
+  stability: z.number().int().min(45).max(70),
+  money: z.number().int().min(0),
+  items: z.array(z.object({ id: z.string(), name: z.string(), note: z.string().optional() })),
+  motivation: z.string(),
+  secret: z.string(),
+  incompleteMemory: z.string(),
+  personalQuestion: z.string(),
+  bonds: z.array(z.object({ with: z.string(), text: z.string() })),
+  portrait: z.object({ color: z.string(), accent: z.string(), emblem: z.string() }),
+});
+export type InvestigatorTemplate = z.infer<typeof InvestigatorTemplateSchema>;
+
+// ---------------------------------------------------------------------------
+// Pistas, documentos y mensajes privados
+// ---------------------------------------------------------------------------
+
+export const ClueDefSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  /** Visible para jugadores. */
+  location: z.string(),
+  /** Texto visible por nivel de detalle alcanzado. */
+  levels: z.object({ base: z.string(), detalle: z.string().optional(), critico: z.string().optional() }),
+  document: z.string().optional(),
+  // --- Solo para el máster (nunca se muestra a los jugadores) ---
+  type: z.enum(['esencial', 'adicional', 'peligrosa', 'senuelo']),
+  proves: z.string(),
+  supports: z.array(z.string()),
+  doesNotProve: z.string(),
+  gmNotes: z.string().optional(),
+});
+export type ClueDef = z.infer<typeof ClueDefSchema>;
+
+export const DocumentDefSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  kind: z.enum(['carta', 'nota', 'fotografia', 'agenda', 'telegrama', 'recorte', 'tarjeta']),
+  /** Párrafos. Admiten marcadores. */
+  body: z.array(z.string()),
+  /** Firma, pie o reverso. */
+  footer: z.string().optional(),
+  /** Lista opcional (p. ej., nombres del reverso de la fotografía). */
+  list: z.array(z.string()).optional(),
+});
+export type DocumentDef = z.infer<typeof DocumentDefSchema>;
+
+export const PrivateMessageDefSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  body: z.string(),
+});
+export type PrivateMessageDef = z.infer<typeof PrivateMessageDefSchema>;
+
+// ---------------------------------------------------------------------------
+// Condiciones, acciones, elementos, momentos (beats) y sucesos
+// ---------------------------------------------------------------------------
+
+export type Condition =
+  | { flag: string; equals?: z.infer<typeof FlagValue> }
+  | { notFlag: string }
+  | { clue: string }
+  | { done: string }
+  | { minutesAtLeast: number }
+  | { doneCountAtLeast: number }
+  | { present: string }
+  | { all: Condition[] }
+  | { any: Condition[] };
+
+export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
+  z.union([
+    z.object({ flag: z.string(), equals: FlagValue.optional() }).strict(),
+    z.object({ notFlag: z.string() }).strict(),
+    z.object({ clue: z.string() }).strict(),
+    z.object({ done: z.string() }).strict(),
+    z.object({ minutesAtLeast: z.number() }).strict(),
+    z.object({ doneCountAtLeast: z.number() }).strict(),
+    z.object({ present: z.string() }).strict(),
+    z.object({ all: z.array(ConditionSchema) }).strict(),
+    z.object({ any: z.array(ConditionSchema) }).strict(),
+  ]),
+);
+
+export const OutcomeSchema = z.object({
+  text: z.string(),
+  ops: z.array(OperationSchema).default([]),
+});
+export type Outcome = z.input<typeof OutcomeSchema>;
+
+export const ActionDefSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  hint: z.string().optional(),
+  kind: z.enum(['check', 'free']),
+  /** Habilidades válidas; la primera es la sugerida. El jugador puede argumentar otra. */
+  skills: z.array(StatIdSchema).optional(),
+  /** Sugerencia de ventaja/penalización con su motivo; la mesa decide. */
+  modifierHint: z.object({ modifier: z.enum(['ventaja', 'penalizacion']), reason: z.string() }).optional(),
+  /** Minutos de juego que consume la acción (además de los que añadan los resultados). */
+  time: z.number().int().min(0).default(5),
+  /** Si es false, la acción puede repetirse. */
+  once: z.boolean().default(true),
+  requires: ConditionSchema.optional(),
+  /** Si no se cumple `requires`, se muestra deshabilitada con este texto (si no, se oculta). */
+  lockedHint: z.string().optional(),
+  /** Para kind = 'check'. Si falta critico se usa exito; si falta pifia se usa fallo. */
+  outcomes: z
+    .object({ critico: OutcomeSchema.optional(), exito: OutcomeSchema, fallo: OutcomeSchema, pifia: OutcomeSchema.optional() })
+    .optional(),
+  /** Para kind = 'free'. */
+  result: OutcomeSchema.optional(),
+});
+export type ActionDef = z.input<typeof ActionDefSchema>;
+
+export const ElementDefSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  /** Descripción visible al acercarse (sin tirada). */
+  description: z.string(),
+  /** Posición en el plano SVG (0–100). */
+  map: z.object({ x: z.number(), y: z.number() }),
+  icon: z.string(),
+  visibleIf: ConditionSchema.optional(),
+  actions: z.array(ActionDefSchema),
+});
+export type ElementDef = z.input<typeof ElementDefSchema>;
+
+export const BeatDefSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  narration: z.array(z.string()).min(1),
+  /** Operaciones al entrar en el momento (una sola vez). */
+  onEnter: z.array(OperationSchema).default([]),
+  /** Acciones propias del momento (además de los elementos si exploration = true). */
+  actions: z.array(ActionDefSchema).default([]),
+  /** Si true, los elementos del escenario están disponibles para examinar. */
+  exploration: z.boolean().default(false),
+  /** Sonido característico puntual al entrar. */
+  sting: z.enum(['telefono', 'golpe', 'campana', 'ninguno']).default('ninguno'),
+  /** Si true, es el cierre de la escena. */
+  ending: z.boolean().default(false),
+});
+export type BeatDef = z.input<typeof BeatDefSchema>;
+
+export const EventDefSchema = z.object({
+  id: z.string(),
+  /** Se comprueba tras cada acción; el primero que se cumpla interrumpe la exploración. */
+  trigger: ConditionSchema,
+  beat: z.string(),
+});
+
+export const SceneDefSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  location: z.string(),
+  ambience: z.array(z.enum(['lluvia', 'reloj', 'dron', 'fuego', 'viento', 'tren'])),
+  startBeat: z.string(),
+  beats: z.array(BeatDefSchema),
+  elements: z.array(ElementDefSchema),
+  events: z.array(EventDefSchema),
+  /** Acción de «dar por terminada la escena»; garantiza las pistas esenciales. */
+  leave: z.object({ label: z.string(), requires: ConditionSchema, beat: z.string(), essentialRecoveryText: z.string() }),
+});
+export type SceneDef = z.input<typeof SceneDefSchema>;
+
+export const CampaignDefSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  startTime: z.string(),
+  introduction: z.array(z.string()),
+  invitationDocument: z.string(),
+  scenes: z.array(SceneDefSchema),
+  clues: z.array(ClueDefSchema),
+  documents: z.array(DocumentDefSchema),
+  privateMessages: z.array(PrivateMessageDefSchema),
+  npcs: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      age: z.number().int().optional(),
+      description: z.string(),
+      voice: z.string(),
+      goal: z.string(),
+      fear: z.string(),
+      knows: z.array(z.string()),
+      lies: z.array(z.string()),
+      ifIgnored: z.string(),
+      canChangeMind: z.string(),
+    }),
+  ),
+});
+export type CampaignDef = z.input<typeof CampaignDefSchema>;
