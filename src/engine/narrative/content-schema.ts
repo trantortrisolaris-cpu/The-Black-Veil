@@ -78,6 +78,8 @@ export const DocumentDefSchema = z.object({
   footer: z.string().optional(),
   /** Lista opcional (p. ej., nombres del reverso de la fotografía). */
   list: z.array(z.string()).optional(),
+  /** Quién lo lee en voz alta (id del reparto); por defecto, el narrador. */
+  reader: z.string().optional(),
 });
 export type DocumentDef = z.infer<typeof DocumentDefSchema>;
 
@@ -161,6 +163,10 @@ export const ElementDefSchema = z.object({
 });
 export type ElementDef = z.input<typeof ElementDefSchema>;
 
+/** Estado de ánimo musical de una escena o momento. */
+export const MoodSchema = z.enum(['calma', 'investigacion', 'tension', 'horror', 'silencio']);
+export type Mood = z.infer<typeof MoodSchema>;
+
 export const BeatDefSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -173,6 +179,8 @@ export const BeatDefSchema = z.object({
   exploration: z.boolean().default(false),
   /** Sonido característico puntual al entrar. */
   sting: z.enum(['telefono', 'golpe', 'campana', 'ninguno']).default('ninguno'),
+  /** Estado de ánimo de la música; si falta, el de la escena. */
+  mood: MoodSchema.optional(),
   /** Si true, es el cierre de la escena. */
   ending: z.boolean().default(false),
 });
@@ -190,6 +198,7 @@ export const SceneDefSchema = z.object({
   title: z.string(),
   location: z.string(),
   ambience: z.array(z.enum(['lluvia', 'reloj', 'dron', 'fuego', 'viento', 'tren'])),
+  mood: MoodSchema.default('investigacion'),
   startBeat: z.string(),
   beats: z.array(BeatDefSchema),
   elements: z.array(ElementDefSchema),
@@ -198,6 +207,20 @@ export const SceneDefSchema = z.object({
   leave: z.object({ label: z.string(), requires: ConditionSchema, beat: z.string(), essentialRecoveryText: z.string() }),
 });
 export type SceneDef = z.input<typeof SceneDefSchema>;
+
+/** Voz de un personaje (o del narrador) para la síntesis de voz del móvil. */
+export const VoiceProfileSchema = z.object({
+  id: z.string().regex(/^[a-z0-9_]+$/),
+  name: z.string(),
+  /** Preferencia de timbre; se usa para elegir entre las voces instaladas. */
+  gender: z.enum(['f', 'm']),
+  /** Tono relativo (1 = normal). */
+  pitch: z.number().min(0.5).max(1.6),
+  /** Velocidad relativa (1 = normal). */
+  rate: z.number().min(0.6).max(1.4),
+  description: z.string(),
+});
+export type VoiceProfile = z.infer<typeof VoiceProfileSchema>;
 
 export const CampaignDefSchema = z.object({
   id: z.string(),
@@ -210,6 +233,8 @@ export const CampaignDefSchema = z.object({
   clues: z.array(ClueDefSchema),
   documents: z.array(DocumentDefSchema),
   privateMessages: z.array(PrivateMessageDefSchema),
+  /** Reparto de voces: el narrador ('narrador') y cada personaje que habla. */
+  cast: z.array(VoiceProfileSchema),
   npcs: z.array(
     z.object({
       id: z.string(),

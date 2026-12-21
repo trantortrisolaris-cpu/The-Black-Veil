@@ -13,7 +13,10 @@ function Router() {
   const { screen, game, toast } = useStore();
 
   useEffect(() => {
-    if (!game || game.phase !== 'juego') audio.setAmbience(['lluvia', 'reloj']);
+    if (!game || game.phase !== 'juego') {
+      audio.setAmbience(['lluvia', 'reloj']);
+      audio.setMood('calma');
+    }
   }, [game?.phase, screen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   let content;

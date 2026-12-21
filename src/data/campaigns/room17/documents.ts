@@ -4,6 +4,7 @@ import type { CampaignDef } from '../../../engine/narrative/content-schema';
 export const DOCUMENTS: CampaignDef['documents'] = [
   {
     id: 'doc_invitacion',
+    reader: 'wren',
     title: 'Invitación de Frederick Wren',
     kind: 'carta',
     body: [
@@ -51,6 +52,7 @@ export const DOCUMENTS: CampaignDef['documents'] = [
   },
   {
     id: 'doc_agenda',
+    reader: 'wren',
     title: 'Agenda de Frederick Wren',
     kind: 'agenda',
     body: [

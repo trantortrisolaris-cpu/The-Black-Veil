@@ -26,7 +26,7 @@ export function PrivateSheetsScreen() {
         return (
           <div key={i.id} className="card clickable" onClick={() => setViewing(i.id)}>
             <div className="row" style={{ flexWrap: 'nowrap' }}>
-              <Portrait name={i.name} {...t.portrait} size={44} />
+              <Portrait name={i.name} {...t.portrait} art={`investigadores/${t.id}`} size={44} />
               <div style={{ flex: 1 }}>
                 <strong>{i.name}</strong>
                 <div className="small muted">{p.name}</div>

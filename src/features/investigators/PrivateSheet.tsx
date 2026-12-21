@@ -25,7 +25,7 @@ export function PrivateSheet({ inv, editable = true }: { inv: InvestigatorState;
   return (
     <div>
       <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-        <Portrait name={inv.name} {...t.portrait} size={64} />
+        <Portrait name={inv.name} {...t.portrait} art={`investigadores/${t.id}`} size={64} />
         <div>
           <h2 style={{ marginBottom: 2 }}>{inv.name}</h2>
           <div className="small muted">{t.profession}</div>

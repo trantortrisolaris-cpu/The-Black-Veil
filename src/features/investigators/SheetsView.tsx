@@ -26,7 +26,7 @@ export function SheetsView() {
         return (
           <div key={inv.id} className="card">
             <div className="row clickable" style={{ flexWrap: 'nowrap', cursor: 'pointer' }} onClick={() => setOpen(expanded ? null : inv.id)}>
-              <Portrait name={inv.name} {...t.portrait} size={50} />
+              <Portrait name={inv.name} {...t.portrait} art={`investigadores/${t.id}`} size={50} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <strong>{inv.name}</strong>
                 <div className="small muted">{player?.name} · {inv.pronouns}</div>

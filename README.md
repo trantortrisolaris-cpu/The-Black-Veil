@@ -19,7 +19,10 @@ Incluye:
 - **Evidencias**: 17 pistas (esenciales, adicionales, peligrosa y un señuelo justo) con niveles de detalle, quién las conoce y opción de compartirlas. Documentos diegéticos en papel de época.
 - **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada (comprobado por pruebas automáticas sobre el contenido).
 - **Notas privadas** que se generan durante la partida según los investigadores presentes.
-- **Atmósfera**: lluvia, reloj, viento y música ambiental **sintetizados en el dispositivo** (sin archivos ni licencias), timbre de teléfono; se silencia al instante. Narración en voz alta opcional con la voz del sistema.
+- **El móvil es el máster y habla**: narra en voz alta la introducción, cada escena, los resultados de las tiradas y los documentos, y anuncia las notas privadas y las pruebas de Estabilidad. Cada personaje tiene su propia voz (tono, ritmo y, si hay varias instaladas, voz distinta), con el motor de voz nativo de Android. Avance automático, velocidad ajustable y pantalla de **reparto de voces**. Los secretos nunca se leen en voz alta, salvo que el jugador lo pida con auriculares.
+- **Música generativa**: el móvil compone en tiempo real música de cámara (piano, cuerdas, violonchelo, pizzicato, caja de música) que cambia con el estado de ánimo de cada momento: calma, investigación, tensión u horror. Baja sola cuando habla el narrador. Más lluvia, viento, fuego y timbre de teléfono, todo **sintetizado en el dispositivo** (sin archivos ni licencias).
+- **Ilustraciones incluidas**: huecos para escenas, momentos, objetos, personajes, investigadores, documentos y portada. Basta con dejar la imagen en `src/assets/art/` con su nombre ([lista de encargos](docs/ART_LIST.md)).
+- **Pantalla siempre encendida** durante la partida en Android.
 - **Guardado automático** en el dispositivo (IndexedDB) tras cada acción, validado al cargar; exportar/importar partida en JSON.
 - **PWA instalable y jugable sin conexión**, y proyecto **Android** (Capacitor) para generar el APK.
 
@@ -58,13 +61,13 @@ src/
 │   ├── narrative/  # esquema del contenido de campaña y utilidades de narración
 │   └── game-master/# contrato de respuesta del máster (para la IA de la Fase 2)
 ├── data/           # contenido: investigadores y campaña «habitación 17»
-└── services/       # IndexedDB, sonido procedural, voz, dados digitales
+└── services/       # IndexedDB, voz del máster, música generativa, ilustraciones, dados
 tests/              # Vitest
 docs/               # diseño, reglas, datos, arquitectura, campaña y red de pistas
 android/            # proyecto nativo (Capacitor)
 ```
 
-Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [hoja de ruta](docs/ROADMAP.md).
+Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [hoja de ruta](docs/ROADMAP.md).
 
 ## Siguiente fase
 

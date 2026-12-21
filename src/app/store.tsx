@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { getCampaign, type Campaign } from '../engine/narrative/campaign';
 import type { GameState } from '../engine/state/schema';
 import { audio } from '../services/audio';
+import { hush, onSpeakingChange } from '../services/voice';
 import { saveGame } from '../services/storage';
 
 export type Screen = 'inicio' | 'nueva' | 'partida' | 'ayuda';
@@ -78,7 +79,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (!game) return;
     audio.setVolume(game.settings.volume);
     audio.setEnabled(game.settings.sound);
-  }, [game?.settings.sound, game?.settings.volume]); // eslint-disable-line react-hooks/exhaustive-deps
+    audio.setMusicEnabled(game.settings.music);
+  }, [game?.settings.sound, game?.settings.volume, game?.settings.music]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // La música baja mientras narra el máster.
+  useEffect(() => onSpeakingChange((on) => audio.duck(on)), []);
+
+  // Al cerrar la partida, el narrador se calla.
+  useEffect(() => {
+    if (!game) hush();
+  }, [game]);
 
   // Los navegadores exigen un gesto del usuario para activar el audio.
   useEffect(() => {

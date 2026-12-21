@@ -235,3 +235,32 @@ label.field > span { display: block; font-size: 0.85rem; color: var(--marfil-3);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Lectura en voz alta de documentos */
+.paper-read {
+  position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #7a6440; background: #efe3c6; color: #3b2c1e; font-size: 1.05rem; cursor: pointer;
+}
+
+.voice-select {
+  width: 100%; margin-top: 8px; padding: 8px; border-radius: 6px; font: inherit; font-size: .9rem;
+  background: var(--carbon-2, #1d1b18); color: var(--marfil, #eee4cf); border: 1px solid #ffffff25;
+}
+
+/* Ilustraciones incluidas */
+.art { margin: 0 0 14px; position: relative; overflow: hidden; border-radius: var(--radio); }
+.art img { display: block; width: 100%; height: auto; animation: art-in 1.2s ease both; }
+.scene-art { margin: 4px -4px 16px; aspect-ratio: 4 / 3; box-shadow: 0 10px 30px #000a; }
+.scene-art img { height: 100%; object-fit: cover; }
+.scene-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, #141311cc 100%), linear-gradient(to bottom, transparent 70%, var(--carbon) 100%);
+}
+.element-art { aspect-ratio: 4 / 3; }
+.element-art img, .document-art img { height: 100%; object-fit: cover; }
+.document-art { margin-bottom: 12px; }
+.cover-art { max-width: 340px; margin: 0 auto 18px; aspect-ratio: 3 / 4; box-shadow: 0 16px 40px #000c; }
+.portrait-img { object-fit: cover; border-radius: 50% / 40%; border: 2px solid var(--laton); background: var(--carbon-3); }
+.narration p.with-speaker { display: flow-root; }
+.speaker-art { float: left; width: 54px; height: 68px; object-fit: cover; margin: 4px 12px 4px 0; border-radius: 50% / 40%; border: 1px solid var(--laton); }
+@keyframes art-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }

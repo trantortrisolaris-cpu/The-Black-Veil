@@ -80,7 +80,14 @@ export const SettingsSchema = z.object({
   hidePrivateInLog: z.boolean().default(true),
   sound: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0.6),
-  voice: z.boolean().default(false),
+  /** El móvil narra en voz alta (narrador y personajes). */
+  voice: z.boolean().default(true),
+  /** Velocidad general de la narración (1 = normal). */
+  voiceSpeed: z.number().min(0.7).max(1.4).default(1),
+  /** Tras narrar un párrafo, pasa solo al siguiente. */
+  autoAdvance: z.boolean().default(true),
+  /** Música generativa (además de los sonidos de ambiente). */
+  music: z.boolean().default(true),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 

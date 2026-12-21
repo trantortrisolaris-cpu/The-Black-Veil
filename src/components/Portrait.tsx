@@ -1,5 +1,9 @@
+import { artUrl } from '../services/art';
+
 /** Retrato de camafeo generado en SVG: silueta, emblema e iniciales. Original y ligero. */
-export function Portrait({ name, color, accent, emblem, size = 64 }: { name: string; color: string; accent: string; emblem: string; size?: number }) {
+export function Portrait({ name, color, accent, emblem, size = 64, art }: { name: string; color: string; accent: string; emblem: string; size?: number; art?: string }) {
+  const url = art ? artUrl(art) : undefined;
+  if (url) return <img className="portrait portrait-img" src={url} alt={`Retrato de ${name}`} width={size} height={size * 1.25} />;
   const initials = name
     .replace(/^(Dr\.|Lord|Lady|Professor|Prof\.|Mrs\.|Mr\.|Miss)\s+/i, '')
     .split(/\s+/)

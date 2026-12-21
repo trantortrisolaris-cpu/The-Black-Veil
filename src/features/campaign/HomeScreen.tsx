@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../../app/store';
 import { VeilLogo } from '../../components/VeilLogo';
+import { Art } from '../../components/Art';
 import { audio } from '../../services/audio';
 import { deleteGame, importGame, listSaves, loadGame, type SaveSummary } from '../../services/storage';
 
@@ -26,7 +27,7 @@ export function HomeScreen() {
 
   return (
     <div className="title-screen">
-      <VeilLogo />
+      <Art id="portada/portada" alt="The Black Veil" className="art cover-art" fallback={<VeilLogo />} />
       <h1>The Black Veil</h1>
       <p className="tagline">Misterio y horror. Inglaterra, 1891.</p>
       <div className="stack" style={{ maxWidth: 380, margin: '0 auto', width: '100%' }}>

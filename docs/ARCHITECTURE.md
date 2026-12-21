@@ -25,7 +25,9 @@ El juego no necesita servidor hasta que entre la IA: todo el estado vive en el d
 | Document Engine | Documentos en el contenido + `components/DocumentView.tsx` |
 | Persistence Layer | `src/services/storage.ts` (IndexedDB, validación Zod, exportar/importar) |
 | UI Layer | `src/features/`, `src/components/`, `src/app/` |
-| Atmósfera | `src/services/audio.ts` (Web Audio procedural), `src/services/speech.ts` |
+| Atmósfera | `src/services/audio.ts` (ambiente procedural), `src/services/music.ts` (música generativa por estado de ánimo) |
+| Voz del máster | `src/engine/narrative/speech-text.ts` (quién dice cada fragmento), `src/services/voice.ts` (TTS nativo o Web Speech, reparto de voces), `src/app/narration.ts` (narración automática) |
+| Ilustraciones | `src/services/art.ts` (descubre `src/assets/art/**`), `src/components/Art.tsx`, huecos en `src/data/art/slots.ts` |
 
 ## Flujo de una acción
 
@@ -75,6 +77,6 @@ El diseño reconoce que no se puede garantizar privacidad física. La app solo g
 |---|---|
 | La IA contradice el estado o inventa pistas | Contrato validado; operaciones verificadas contra el contenido; la mesa confirma cambios |
 | Coste/latencia de la IA en mesa | Modo guionizado sin conexión como base; IA solo donde aporta (PNJ, acciones libres) |
-| Síntesis de voz ausente en algunos WebView | La opción se oculta si no hay voz; se valorará un plugin nativo |
+| Síntesis de voz ausente en el WebView de Android | Plugin nativo `@capacitor-community/text-to-speech` (Google TTS); en el navegador, Web Speech API. Margen de seguridad por si el motor no avisa al terminar |
 | Pérdida de partida al reinstalar | Exportación JSON; en el futuro, copia en la nube opcional |
 | Contenido que rompe la regla de oro | Pruebas de integridad sobre el contenido + recuperación de esenciales al cerrar la escena |

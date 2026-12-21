@@ -1,7 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGame } from '../../app/store';
 import { Sheet } from '../../components/Sheet';
-import { render } from '../../engine/narrative/campaign';
+import { investigatorName, render, speechOf } from '../../engine/narrative/campaign';
+import { NARRATOR, speakerOf } from '../../engine/narrative/speech-text';
+import { Art } from '../../components/Art';
+import { artUrl } from '../../services/art';
+import { useNarrator, useParagraphReveal } from '../../app/narration';
 import {
   actionAvailability,
   canLeaveScene,
@@ -12,7 +16,6 @@ import {
   type ActionRef,
   type ActionResult,
 } from '../../engine/state/engine';
-import { speak, speechAvailable } from '../../services/speech';
 import { OfficeMap } from '../maps/OfficeMap';
 import { PrivateMessagesNotice } from '../private-messages/PrivateMessages';
 import { ActionDialog, FreeActionDialog } from './ActionDialog';
@@ -40,26 +43,53 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
   const { game, campaign, commit, run } = useGame();
   const scene = currentScene(game, campaign);
   const beat = currentBeat(game, campaign);
-  const [reveal, setReveal] = useState<{ beat: string; n: number }>({ beat: beat.id, n: presented.has(`${game.id}:${beat.id}`) ? Number.POSITIVE_INFINITY : 1 });
   const [picked, setPicked] = useState<ActionRef | null>(null);
   const [element, setElement] = useState<string | null>(null);
   const [freeOpen, setFreeOpen] = useState(false);
   const [checkOpen, setCheckOpen] = useState<string | null>(null);
   const [lastOutcome, setLastOutcome] = useState<{ beat: string; text: string } | null>(null);
+  const narrator = useNarrator();
 
-  // Al cambiar de momento, la narración se presenta con pausas.
-  useEffect(() => {
-    if (reveal.beat !== beat.id) setReveal({ beat: beat.id, n: 1 });
-  }, [beat.id, reveal.beat]);
-
+  // La narración se presenta con pausas y, si la voz está activa, el móvil la lee.
+  const presentedKey = `${game.id}:${beat.id}`;
   const paragraphs = beat.narration.map((p) => render(p, game));
-  const shown = reveal.beat === beat.id ? Math.min(reveal.n, paragraphs.length) : paragraphs.length;
-  const allShown = shown >= paragraphs.length;
-  if (allShown) presented.add(`${game.id}:${beat.id}`);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const spoken = useMemo(() => beat.narration.map((p) => speechOf(p, game)), [beat.id, game.campaign.vars]);
+  const { shown, all: allShown, next, repeat } = useParagraphReveal(beat.id, spoken, presented.has(presentedKey) ? Number.POSITIVE_INFINITY : 1);
+  if (allShown) presented.add(presentedKey);
+
+  // El máster anuncia en voz alta las notas privadas y las pruebas de Estabilidad nuevas.
+  const announced = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const keys = [
+      ...game.privateMessages.filter((m) => !m.delivered).map((m) => `m:${m.to}`),
+      ...game.pendingChecks.map((c) => `c:${c.id}:${c.investigatorId}`),
+    ];
+    if (!announced.current) {
+      announced.current = new Set(keys); // lo que ya estaba al abrir no se repite
+      return;
+    }
+    const fresh = [...new Set(keys)].filter((k) => !announced.current!.has(k));
+    fresh.forEach((k) => announced.current!.add(k));
+    const lines = fresh.map((k) => {
+      const [kind, a, b] = k.split(':');
+      return kind === 'm'
+        ? `${investigatorName(game, a!)}: tengo una nota solo para ti. Que te pasen el móvil.`
+        : `${investigatorName(game, b!)}, prueba de Estabilidad.`;
+    });
+    if (lines.length) void narrator.say(lines.map((text) => ({ voice: NARRATOR, text })), true);
+  }, [game, narrator]);
+
   const elements = visibleElements(game, campaign);
   const examined = useMemo(() => new Set(game.campaign.actionsDone.map((k) => k.split('/')[0]!)), [game.campaign.actionsDone]);
   const selectedElement = element ? elements.find((e) => e.id === element) : undefined;
   const canLeave = canLeaveScene(game, campaign);
+
+  const openElement = (id: string) => {
+    setElement(id);
+    const e = elements.find((x) => x.id === id);
+    if (e) void narrator.say(speechOf(e.description, game));
+  };
 
   const onActionClosed = (r?: ActionResult) => {
     setPicked(null);
@@ -94,20 +124,34 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
 
       <div className="row">
         <div className="scene-title" style={{ flex: 1 }}>{beat.title}</div>
-        {game.settings.voice && speechAvailable() && (
-          <button className="icon-btn" aria-label="Leer en voz alta" onClick={() => speak(paragraphs.slice(0, shown).join(' '))}>
+        {narrator.enabled && (
+          <button className="icon-btn" aria-label="Repetir la narración" onClick={repeat}>
             🗣
           </button>
         )}
       </div>
 
+      <Art
+        id={`momentos/${beat.id}`}
+        alt={beat.title}
+        className="art scene-art"
+        fallback={<Art id={`escenas/${scene.id}`} alt={scene.title} className="art scene-art" />}
+      />
+
       <div className="narration">
-        {paragraphs.slice(0, shown).map((p, i) => (
-          <p key={`${beat.id}-${i}`}>{p}</p>
-        ))}
+        {paragraphs.slice(0, shown).map((p, i) => {
+          const who = speakerOf(beat.narration[i]!);
+          const face = who ? artUrl(`personajes/${who}`) : undefined;
+          return (
+            <p key={`${beat.id}-${i}`} className={face ? 'with-speaker' : undefined}>
+              {face && <img className="speaker-art" src={face} alt="" />}
+              {p}
+            </p>
+          );
+        })}
       </div>
       {!allShown && (
-        <button className="btn ghost block" onClick={() => setReveal({ beat: beat.id, n: shown + 1 })}>
+        <button className="btn ghost block" onClick={next}>
           Continuar ›
         </button>
       )}
@@ -130,10 +174,10 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
           {beat.exploration && (
             <>
               <div className="section-label">El despacho · toca un punto para examinarlo</div>
-              <OfficeMap elements={elements} examined={examined} onSelect={setElement} />
+              <OfficeMap elements={elements} examined={examined} onSelect={openElement} />
               <div className="action-list" style={{ marginTop: 10 }}>
                 {elements.map((e) => (
-                  <button key={e.id} className={`action ${examined.has(e.id) ? 'done' : ''}`} onClick={() => setElement(e.id)}>
+                  <button key={e.id} className={`action ${examined.has(e.id) ? 'done' : ''}`} onClick={() => openElement(e.id)}>
                     <span className="ico">{e.icon}</span>
                     <span className="txt">{e.label}</span>
                   </button>
@@ -170,7 +214,8 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
       )}
 
       {selectedElement && !picked && (
-        <Sheet title={selectedElement.label} onClose={() => setElement(null)}>
+        <Sheet title={selectedElement.label} onClose={() => { narrator.hush(); setElement(null); }}>
+          <Art id={`elementos/${selectedElement.id}`} alt={selectedElement.label} className="art element-art" />
           <p>{render(selectedElement.description, game)}</p>
           <div className="action-list">
             {selectedElement.actions.map((a) => (
@@ -181,6 +226,7 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
                 hint={a.hint ?? (a.kind === 'check' ? 'Requiere tirada' : undefined)}
                 icon={a.kind === 'check' ? '⚄' : '›'}
                 onPick={(r) => {
+                  narrator.hush();
                   setPicked(r);
                   setElement(null);
                 }}

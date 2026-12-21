@@ -1,5 +1,6 @@
 /** El expediente de la habitación 17 — campaña inicial (CAMPAIGN_ROOM_17.md). */
 import type { CampaignDef } from '../../../engine/narrative/content-schema';
+import { CAST } from './cast';
 import { CLUES } from './clues';
 import { DOCUMENTS, NPCS, PRIVATE_MESSAGES } from './documents';
 import { WREN_OFFICE } from './scene-wren-office';
@@ -21,5 +22,6 @@ export const ROOM_17: CampaignDef = {
   clues: CLUES,
   documents: DOCUMENTS,
   privateMessages: PRIVATE_MESSAGES,
+  cast: CAST,
   npcs: NPCS,
 };

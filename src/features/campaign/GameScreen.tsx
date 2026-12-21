@@ -3,6 +3,8 @@ import { useGame } from '../../app/store';
 import { formatClock } from '../../engine/narrative/campaign';
 import { currentBeat, currentScene } from '../../engine/state/engine';
 import { audio } from '../../services/audio';
+import { Capacitor } from '@capacitor/core';
+import { KeepAwake } from '@capacitor-community/keep-awake';
 import { EvidenceView } from '../clues/EvidenceView';
 import { SheetsView } from '../investigators/SheetsView';
 import { LogView } from '../journal/LogView';
@@ -23,6 +25,17 @@ export function GameScreen() {
   useEffect(() => {
     audio.setAmbience(scene.ambience);
   }, [scene.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    audio.setMood(beat.mood ?? scene.mood);
+  }, [beat.id, scene.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Durante la partida la pantalla no se apaga (el móvil está sobre la mesa).
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    void KeepAwake.keepAwake().catch(() => undefined);
+    return () => void KeepAwake.allowSleep().catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     if (prevBeat.current !== beat.id) {

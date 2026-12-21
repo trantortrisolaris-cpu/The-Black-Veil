@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNarrator } from '../../app/narration';
+import { NARRATOR } from '../../engine/narrative/speech-text';
 import { useGame } from '../../app/store';
 import { Sheet } from '../../components/Sheet';
 import { findAction, freeAction, performAction, statValue, type ActionRef, type ActionResult } from '../../engine/state/engine';
@@ -26,6 +28,13 @@ function ActorPicker({ value, onChange }: { value: string; onChange: (id: string
 
 export function ResultView({ result, onClose }: { result: ActionResult; onClose: () => void }) {
   const c = result.check;
+  const { say } = useNarrator();
+  // El máster anuncia la tirada y narra lo que ocurre, con la voz de quien hable.
+  useEffect(() => {
+    const intro = c ? [{ voice: NARRATOR, text: `Sale ${formatD100(c.kept)}. ${DEGREE_LABEL[c.degree]}.` }] : [];
+    void say([...intro, ...result.speech]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result]);
   return (
     <div>
       {c && (

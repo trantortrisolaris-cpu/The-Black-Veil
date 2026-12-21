@@ -15,11 +15,13 @@ import {
   getScene,
   investigatorName,
   render,
+  speechOf,
   type Action,
   type Campaign,
   type Element,
 } from '../narrative/campaign';
 import type { Condition } from '../narrative/content-schema';
+import { NARRATOR, type SpeechSegment } from '../narrative/speech-text';
 import { OperationSchema, type Operation, type ParsedOperation } from './operations';
 import {
   SCHEMA_VERSION,
@@ -77,7 +79,7 @@ export function createGame(input: NewGameInput): GameState {
     updatedAt: input.now,
     seq: 0,
     phase: 'seleccion',
-    settings: { diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: false, ...input.settings },
+    settings: { diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
     players,
     investigators: [],
     campaign: {
@@ -474,6 +476,8 @@ export interface RollInput {
 export interface ActionResult {
   state: GameState;
   text: string;
+  /** El mismo texto dividido por voces, para narrarlo. */
+  speech: SpeechSegment[];
   check?: CheckResult & { stat: StatId; statLabel: string };
   /** true si la acción ha provocado un suceso que cambia la escena. */
   sceneChanged: boolean;
@@ -497,6 +501,7 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
   const beatBefore = s.campaign.beatId;
 
   let text: string;
+  let speech: SpeechSegment[];
   let check: ActionResult['check'];
   s.clock.minutes += a.time;
   s.campaign.actionsDone.push(actionKey(ref));
@@ -513,11 +518,13 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
     pushLog(s, 'tirada', `${actor.name} — ${a.label}: ${statLabel(roll.stat)} ${value}, sale ${formatD100(result.kept)} → ${DEGREE_LABEL[result.degree]}.`);
     const outcome = outcomeFor(a, result.degree);
     text = render(outcome.text, s, actorId);
+    speech = speechOf(outcome.text, s, actorId);
     pushLog(s, 'narracion', text);
     applyOps(s, campaign, outcome.ops, actorId);
   } else {
     const outcome = a.result ?? { text: '', ops: [] };
     text = render(outcome.text, s, actorId);
+    speech = speechOf(outcome.text, s, actorId);
     pushLog(s, 'accion', `${actor.name} — ${a.label}.`);
     if (text) pushLog(s, 'narracion', text);
     applyOps(s, campaign, outcome.ops, actorId);
@@ -525,7 +532,7 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
 
   checkEvents(s, campaign, actorId);
   s.updatedAt = new Date().toISOString();
-  return { state: s, text, check, sceneChanged: s.campaign.beatId !== beatBefore };
+  return { state: s, text, speech, check, sceneChanged: s.campaign.beatId !== beatBefore };
 }
 
 /** Tras cada acción, si la escena está en exploración, comprueba los sucesos. */
@@ -556,7 +563,7 @@ export function freeAction(state: GameState, actorId: string, description: strin
   } else {
     pushLog(s, 'accion', `${actor.name} — ${desc}.`);
   }
-  return { state: s, text: '', check, sceneChanged: false };
+  return { state: s, text: '', speech: [], check, sceneChanged: false };
 }
 
 // ===========================================================================
@@ -676,5 +683,5 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
     }
   }
   enterBeat(s, campaign, scene.leave.beat, actorId);
-  return { state: s, text, sceneChanged: true };
+  return { state: s, text, speech: text ? [{ voice: NARRATOR, text }] : [], sceneChanged: true };
 }

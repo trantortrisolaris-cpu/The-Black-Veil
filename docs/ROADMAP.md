@@ -13,7 +13,17 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 - [x] Capítulo I, escena 1: el despacho de Wren (mapa, elementos, inspector, fotografía que cambia, teléfono).
 - [x] Pruebas básicas: descubrimiento, reparto, mensajes privados, regla de oro (recuperación de esenciales).
 - [x] Guardado automático en IndexedDB, reanudar, exportar/importar JSON.
-- [x] Ambiente sonoro procedural y narración por voz opcional.
+- [x] Ambiente sonoro procedural.
+
+## Fase 1.5 — El móvil como máster audiovisual (entregada)
+
+- [x] Narración en voz alta de todo el texto público, con avance automático.
+- [x] Reparto de voces: narrador y personajes con voz, tono y ritmo propios; pantalla para elegir voces.
+- [x] Marcado de hablante en el contenido (`@id`) y división automática de diálogos con raya y comillas.
+- [x] Anuncios del máster: notas privadas y pruebas de Estabilidad.
+- [x] Música generativa por estado de ánimo (calma, investigación, tensión, horror), con atenuación al hablar.
+- [x] Huecos de ilustración (escena, momento, objeto, personaje, investigador, documento, portada) y lista de encargos.
+- [x] Pantalla encendida durante la partida.
 - [x] Contrato de respuesta del futuro máster con IA (`GmResponseSchema`), sin backend todavía.
 
 ## Fase 2 — Investigación (propuesta)
@@ -37,13 +47,14 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 ## Fase 4 — Campaña completa
 
 - [ ] Capítulos II–V con su red de pistas, finales múltiples y consecuencias persistentes.
-- [ ] Ilustraciones originales y música compuesta o licenciada.
+- [ ] Encargar o crear las ilustraciones de `docs/ART_LIST.md` (los huecos ya existen en la app).
 - [ ] APK firmado para distribución (keystore fuera del repositorio) y, si se desea, publicación en Google Play.
 
 ## Mejoras técnicas pendientes
 
-- [ ] Mantener la pantalla encendida durante la partida (plugin `@capacitor-community/keep-awake`).
-- [ ] TTS nativo en Android (plugin) cuando la voz del WebView no esté disponible o suene mal.
+- [x] Mantener la pantalla encendida durante la partida (plugin `@capacitor-community/keep-awake`).
+- [x] TTS nativo en Android (plugin `@capacitor-community/text-to-speech`).
+- [ ] Voces neuronales en la nube como mejora opcional (requiere backend y coste por uso).
 - [ ] Migraciones de estado entre versiones de `SCHEMA_VERSION` (hoy una versión distinta se rechaza con un mensaje claro).
 - [ ] Copia de seguridad en la nube opcional.
 - [ ] Pruebas de interfaz automatizadas en CI (hoy se han verificado con Playwright de forma manual).
