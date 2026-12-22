@@ -3,6 +3,7 @@
  */
 import type { z } from 'zod';
 import { NARRATOR, splitSpeech, stripSpeaker, type SpeechSegment } from './speech-text';
+import { documentLines } from './recording';
 import { ROOM_17 } from '../../data/campaigns/room17';
 import { CampaignDefSchema } from './content-schema';
 import type { GameState } from '../state/schema';
@@ -100,13 +101,7 @@ export function formatClock(start: string, minutes: number): { time: string; day
 export function documentSpeech(c: Campaign, id: string, state: GameState): SpeechSegment[] {
   const doc = getDocument(c, id);
   const voice = doc.reader ?? NARRATOR;
-  const parts = [
-    ...doc.body,
-    ...(doc.list ?? []).map((item) => (item.startsWith('~~') ? 'Un nombre tachado, ilegible.' : item)),
-    ...(doc.kind === 'carta' && doc.footer ? [doc.footer] : []),
-  ];
-  return parts
-    .map((p) => render(p, state).replace(/^—\s*/gm, '').replace(/\.?\n+/g, '. '))
-    .filter(Boolean)
+  return documentLines(doc)
+    .map((p) => render(p, state))
     .map((text) => ({ voice, text }));
 }

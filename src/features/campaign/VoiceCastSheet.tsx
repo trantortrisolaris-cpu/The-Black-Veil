@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../../app/store';
 import { Sheet } from '../../components/Sheet';
-import { assignVoices, openVoiceInstall, previewVoice, setVoiceFor, spanishVoices, type DeviceVoice } from '../../services/voice';
+import { recordingsAvailable } from '../../services/recordings';
+import { assignVoices, openVoiceInstall, previewVoice, recordedVoice, setRecordedVoice, setVoiceFor, spanishVoices, type DeviceVoice } from '../../services/voice';
 import { Capacitor } from '@capacitor/core';
 
 /** Reparto de voces: qué voz instalada usa cada papel en este dispositivo. */
@@ -9,6 +10,7 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
   const { game, campaign } = useGame();
   const [voices, setVoices] = useState<DeviceVoice[] | null>(null);
   const [version, setVersion] = useState(0);
+  const [recorded, setRecorded] = useState(recordedVoice);
 
   useEffect(() => {
     void spanishVoices().then(setVoices);
@@ -20,8 +22,34 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
 
   return (
     <Sheet title="Voces del reparto" onClose={onClose}>
-      {voices === null && <p className="muted">Buscando las voces instaladas…</p>}
-      {voices && voices.length === 0 && (
+      {recordingsAvailable() && (
+        <>
+          <div className="row" style={{ marginBottom: 8 }}>
+            <button className={`chip ${recorded ? 'on' : ''}`} onClick={() => { setRecordedVoice(true); setRecorded(true); }}>Voces grabadas</button>
+            <button className={`chip ${!recorded ? 'on' : ''}`} onClick={() => { setRecordedVoice(false); setRecorded(false); }}>Voz del móvil</button>
+          </div>
+          <p className="small muted">
+            {recorded
+              ? 'La narración viene grabada en la app, con una voz para cada personaje. La voz del móvil solo dice lo que no está grabado, como los nombres que inventéis.'
+              : 'Todo lo lee la voz del sistema.'}
+          </p>
+        </>
+      )}
+      {recorded && (
+        <div className="stack" style={{ marginBottom: 16 }}>
+          {campaign.cast.map((role) => (
+            <div key={role.id} className="row" style={{ flexWrap: 'nowrap' }}>
+              <div style={{ flex: 1 }}>
+                <strong>{role.name}</strong>
+                <div className="small muted">{role.description}</div>
+              </div>
+              <button className="btn small" onClick={() => void previewVoice(role, assigned[role.id], game.settings.voiceSpeed)}>▶ Probar</button>
+            </div>
+          ))}
+        </div>
+      )}
+      {!recorded && voices === null && <p className="muted">Buscando las voces instaladas…</p>}
+      {!recorded && voices && voices.length === 0 && (
         <div className="card">
           <p>Este dispositivo no tiene voces en español instaladas, o no las ofrece a la aplicación.</p>
           {Capacitor.isNativePlatform() ? (
@@ -33,7 +61,7 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
           )}
         </div>
       )}
-      {voices && voices.length > 0 && (
+      {!recorded && voices && voices.length > 0 && (
         <>
           <p className="small muted">
             Hay {voices.length} {voices.length === 1 ? 'voz' : 'voces'} en español. Cada papel tiene además su propio tono, ritmo y emoción. La app elige

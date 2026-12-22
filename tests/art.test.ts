@@ -29,6 +29,15 @@ describe('ilustraciones', () => {
     }
   });
 
+  it('todos los huecos del Capítulo I tienen su ilustración', () => {
+    const present = new Set(walk(ROOT).map((f) => relative(ROOT, f).replace(/\\/g, '/').replace(/\.[a-z]+$/i, '')));
+    expect([...slots].filter((id) => !present.has(id))).toEqual([]);
+  });
+
+  it('en las escenas con panorámica, cada elemento tiene su sitio en ella', () => {
+    for (const s of getCampaign('habitacion17').scenes.filter((x) => x.panorama)) for (const e of s.elements) expect(e.view, e.id).toBeDefined();
+  });
+
   it('ninguna imagen pesa más de 600 KB', () => {
     for (const f of walk(ROOT).filter((x) => !x.endsWith('.gitkeep'))) expect(statSync(f).size, f).toBeLessThan(600 * 1024);
   });

@@ -157,6 +157,8 @@ export const ElementDefSchema = z.object({
   description: z.string(),
   /** Posición en el plano SVG (0–100). */
   map: z.object({ x: z.number(), y: z.number() }),
+  /** Posición (en %) sobre la panorámica de la escena, si la tiene. */
+  view: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
   icon: z.string(),
   visibleIf: ConditionSchema.optional(),
   actions: z.array(ActionDefSchema),
@@ -199,6 +201,8 @@ export const SceneDefSchema = z.object({
   location: z.string(),
   ambience: z.array(z.enum(['lluvia', 'reloj', 'dron', 'fuego', 'viento', 'tren'])),
   mood: MoodSchema.default('investigacion'),
+  /** Ilustración panorámica explorable («escenas/…») y el punto (en %) hacia el que se mira al entrar. */
+  panorama: z.object({ art: z.string(), start: z.number().min(0).max(100) }).optional(),
   startBeat: z.string(),
   beats: z.array(BeatDefSchema),
   elements: z.array(ElementDefSchema),

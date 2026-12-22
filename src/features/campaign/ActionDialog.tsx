@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNarrator } from '../../app/narration';
+import { rollLine } from '../../engine/narrative/recording';
 import { NARRATOR } from '../../engine/narrative/speech-text';
 import { useGame } from '../../app/store';
 import { Sheet } from '../../components/Sheet';
@@ -31,7 +32,7 @@ export function ResultView({ result, onClose }: { result: ActionResult; onClose:
   const { say } = useNarrator();
   // El máster anuncia la tirada y narra lo que ocurre, con la voz de quien hable.
   useEffect(() => {
-    const intro = c ? [{ voice: NARRATOR, text: `Sale ${formatD100(c.kept)}. ${DEGREE_LABEL[c.degree]}.` }] : [];
+    const intro = c ? [rollLine(c.kept), `${DEGREE_LABEL[c.degree]}.`].map((text) => ({ voice: NARRATOR, text })) : [];
     void say([...intro, ...result.speech]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);

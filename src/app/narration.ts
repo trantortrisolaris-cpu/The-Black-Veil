@@ -18,9 +18,10 @@ export function useNarrator() {
     const scene = currentScene(game, campaign);
     mood = currentBeat(game, campaign).mood ?? scene.mood;
   }
+  const names = useMemo(() => game.investigators.map((i) => i.name), [game.investigators]);
   const say = useCallback(
-    (segments: SpeechSegment[], queued = false) => narrate(segments, { cast: campaign.cast, speed: voiceSpeed, enabled, mood }, queued),
-    [campaign.cast, voiceSpeed, enabled, mood],
+    (segments: SpeechSegment[], queued = false) => narrate(segments, { cast: campaign.cast, speed: voiceSpeed, enabled, mood, names }, queued),
+    [campaign.cast, voiceSpeed, enabled, mood, names],
   );
   return useMemo(() => ({ enabled, say, hush }), [enabled, say]);
 }

@@ -3,7 +3,10 @@ import { useGame } from '../../app/store';
 import { Sheet } from '../../components/Sheet';
 import { investigatorName, render, speechOf } from '../../engine/narrative/campaign';
 import { NARRATOR, speakerOf } from '../../engine/narrative/speech-text';
-import { Art } from '../../components/Art';
+import { Hero } from '../../components/Hero';
+import { BeatCurtain } from './BeatCurtain';
+import { Panorama } from './Panorama';
+import { privateNoteLine, stabilityLine } from '../../engine/narrative/recording';
 import { artUrl } from '../../services/art';
 import { useNarrator, useParagraphReveal } from '../../app/narration';
 import {
@@ -74,8 +77,8 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
     const lines = fresh.map((k) => {
       const [kind, a, b] = k.split(':');
       return kind === 'm'
-        ? `${investigatorName(game, a!)}: tengo una nota solo para ti. Que te pasen el móvil.`
-        : `${investigatorName(game, b!)}, prueba de Estabilidad.`;
+        ? privateNoteLine(investigatorName(game, a!))
+        : stabilityLine(investigatorName(game, b!));
     });
     if (lines.length) void narrator.say(lines.map((text) => ({ voice: NARRATOR, text })), true);
   }, [game, narrator]);
@@ -111,6 +114,21 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
 
   return (
     <div className="screen">
+      <BeatCurtain id={beat.id} title={beat.title} />
+      <Hero
+        art={[`momentos/${beat.id}`, `escenas/${scene.id}`]}
+        alt={beat.title}
+        atmosphere={beat.id === 'fin' ? 'lluvia' : 'polvo'}
+        className={(beat.mood ?? scene.mood) === 'horror' ? 'dread' : ''}
+      >
+        <div className="scene-title">{beat.title}</div>
+        {narrator.enabled && (
+          <button className="icon-btn" aria-label="Repetir la narración" onClick={repeat}>
+            🗣
+          </button>
+        )}
+      </Hero>
+
       <PrivateMessagesNotice />
       {game.pendingChecks.map((c) => (
         <div key={c.id} className="notice laton">
@@ -122,28 +140,12 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
         </div>
       ))}
 
-      <div className="row">
-        <div className="scene-title" style={{ flex: 1 }}>{beat.title}</div>
-        {narrator.enabled && (
-          <button className="icon-btn" aria-label="Repetir la narración" onClick={repeat}>
-            🗣
-          </button>
-        )}
-      </div>
-
-      <Art
-        id={`momentos/${beat.id}`}
-        alt={beat.title}
-        className="art scene-art"
-        fallback={<Art id={`escenas/${scene.id}`} alt={scene.title} className="art scene-art" />}
-      />
-
       <div className="narration">
         {paragraphs.slice(0, shown).map((p, i) => {
           const who = speakerOf(beat.narration[i]!);
           const face = who ? artUrl(`personajes/${who}`) : undefined;
           return (
-            <p key={`${beat.id}-${i}`} className={face ? 'with-speaker' : undefined}>
+            <p key={`${beat.id}-${i}`} className={[face && 'with-speaker', !allShown && i < shown - 1 && 'past'].filter(Boolean).join(' ') || undefined}>
               {face && <img className="speaker-art" src={face} alt="" />}
               {p}
             </p>
@@ -173,16 +175,22 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
 
           {beat.exploration && (
             <>
-              <div className="section-label">El despacho · toca un punto para examinarlo</div>
-              <OfficeMap elements={elements} examined={examined} onSelect={openElement} />
-              <div className="action-list" style={{ marginTop: 10 }}>
-                {elements.map((e) => (
-                  <button key={e.id} className={`action ${examined.has(e.id) ? 'done' : ''}`} onClick={() => openElement(e.id)}>
-                    <span className="ico">{e.icon}</span>
-                    <span className="txt">{e.label}</span>
-                  </button>
-                ))}
-              </div>
+              <div className="section-label">Mirad alrededor y tocad los objetos</div>
+              {scene.panorama && artUrl(scene.panorama.art) ? (
+                <Panorama {...scene.panorama} elements={elements} examined={examined} onSelect={openElement} label={scene.title} />
+              ) : (
+                <OfficeMap elements={elements} examined={examined} onSelect={openElement} />
+              )}
+              <details className="plain-list">
+                <summary>Ver la lista de lo que hay</summary>
+                <div className="chips">
+                  {elements.map((e) => (
+                    <button key={e.id} className={`chip ${examined.has(e.id) ? 'on' : ''}`} onClick={() => openElement(e.id)}>
+                      {examined.has(e.id) ? '✓' : e.icon} {e.label}
+                    </button>
+                  ))}
+                </div>
+              </details>
               <div className="section-label">Más opciones</div>
               <div className="stack">
                 <button className="btn ghost block" onClick={() => setFreeOpen(true)}>
@@ -214,8 +222,7 @@ export function SceneView({ onShowTab }: { onShowTab: (t: 'pruebas') => void }) 
       )}
 
       {selectedElement && !picked && (
-        <Sheet title={selectedElement.label} onClose={() => { narrator.hush(); setElement(null); }}>
-          <Art id={`elementos/${selectedElement.id}`} alt={selectedElement.label} className="art element-art" />
+        <Sheet title={selectedElement.label} art={`elementos/${selectedElement.id}`} onClose={() => { narrator.hush(); setElement(null); }}>
           <p>{render(selectedElement.description, game)}</p>
           <div className="action-list">
             {selectedElement.actions.map((a) => (

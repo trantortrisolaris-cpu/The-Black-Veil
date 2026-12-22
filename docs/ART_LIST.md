@@ -1,4 +1,8 @@
-# Ilustraciones: lista de encargos
+# Ilustraciones
+
+Todos los huecos del Capítulo I tienen ya su ilustración, incluida la panorámica de 360° del despacho. Esta lista sirve para saber dónde aparece cada una y para sustituirla si se quiere otra.
+
+**Cómo están hechas**: son escenas 3D propias, modeladas por código e iluminadas con [Blender](https://www.blender.org/), con un acabado pictórico posterior (pinceladas, niebla, halo, grano). Los scripts están en `scripts/art/`. Las figuras humanas parten de la malla base de MakeHuman/MPFB, con licencia CC0; peinados, ropa, mobiliario y decorados son originales. Ningún personaje reproduce a una persona real.
 
 La app muestra ilustraciones **incluidas en el propio paquete**: funcionan sin conexión y no cuestan nada al jugar. Cada imagen tiene un **hueco** con un nombre fijo. Si una imagen falta, la app funciona igual, sin ella.
 
@@ -53,6 +57,8 @@ Si usas un generador de imágenes, añade esto al final de cada encargo (en ingl
 | Archivo | Qué se ve | Encargo (inglés) |
 |---|---|---|
 | `escenas/despacho_wren.webp` | Vista general del despacho: escritorio de caoba con lámpara de gas, archivo, chimenea apagada y ventana con lluvia. Se usa si un momento no tiene imagen propia. | *Small meticulous notary office, mahogany desk with green blotter and gas lamp, wall of files tied with red ribbon, cold iron fireplace, rain on sash window, nobody present* |
+
+| `escenas/panorama_despacho.webp` | Panorámica de 360° × 78° del despacho (3600 × 780). El jugador la recorre con el dedo y toca los objetos; sus posiciones (`view`, en %) están en la escena y las calcula `scripts/art/pano.py`. | — |
 
 ### Momentos
 
@@ -126,10 +132,11 @@ Aparecen encima del texto del documento (el texto lo pone la app).
 
 ## Cómo se ve en la app
 
-- **Escena**: arriba del todo, con viñeta y fundido hacia el texto. Si el momento tiene imagen propia, se usa esa; si no, la de la escena.
-- **Elemento**: en la hoja que se abre al examinarlo.
+- **Escena**: arriba, de borde a borde, con movimiento de cámara lento, luz de gas y lluvia o polvo en el aire, y el título encima. Si el momento tiene imagen propia, se usa esa; si no, la de la escena.
+- **Panorámica**: durante la exploración, en lugar del plano.
+- **Elemento**: cabecera de la hoja que se abre al examinarlo.
 - **Personaje**: pequeño retrato junto a cada párrafo en el que habla.
 - **Investigador**: en lugar del camafeo dibujado.
-- **Portada**: en la pantalla de inicio, en lugar del emblema.
+- **Portada**: fondo de la pantalla de inicio.
 
 `npm test` avisa si un archivo no corresponde a ningún hueco, por ejemplo por una errata en el nombre.

@@ -1,6 +1,10 @@
 /**
- * Voz del máster: el móvil narra en voz alta con el motor de voz del sistema.
+ * Voz del máster: el móvil narra en voz alta.
  *
+ * - Primero busca la grabación de cada frase (public/voice, voces neuronales con
+ *   interpretación y sala propias; ver engine/narrative/recording.ts).
+ * - Si una frase no está grabada (contenido nuevo, nombres inventados, voz grabada
+ *   desactivada), la dice el motor de voz del sistema:
  * - En Android usa el motor nativo (Google TTS u otro instalado) mediante el
  *   plugin de Capacitor; en el navegador, la Web Speech API.
  * - Cada papel del reparto (narrador, inspector, portero…) tiene tono y
@@ -17,7 +21,9 @@
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech, QueueStrategy, type SpeechSynthesisVoice } from '@capacitor-community/text-to-speech';
 import type { Mood, VoiceProfile } from '../engine/narrative/content-schema';
-import { MOOD_EMOTION, phrasesOf, type Phrase } from '../engine/narrative/prosody';
+import { EMOTIONS, MOOD_EMOTION, phrasesOf, type Phrase } from '../engine/narrative/prosody';
+import { findRecording, presentation, unitsOf } from '../engine/narrative/recording';
+import { playRecording, preloadRecording, recordingsAvailable, stopRecording } from './recordings';
 import { NARRATOR, type SpeechSegment } from '../engine/narrative/speech-text';
 
 export interface DeviceVoice {
@@ -85,8 +91,24 @@ export function isSpeaking(): boolean {
   return speaking;
 }
 
-/** ¿Puede hablar este dispositivo? */
+const RECORDED_KEY = 'tbv:voz-grabada';
+
+/** ¿Se usan las grabaciones incluidas? (preferencia del dispositivo; sí por defecto) */
+export function recordedVoice(): boolean {
+  return recordingsAvailable() && localStorage.getItem(RECORDED_KEY) !== 'no';
+}
+
+export function setRecordedVoice(on: boolean): void {
+  localStorage.setItem(RECORDED_KEY, on ? 'si' : 'no');
+}
+
+/** ¿Puede narrar este dispositivo (con grabaciones o con la voz del sistema)? */
 export function voiceAvailable(): boolean {
+  return recordingsAvailable() || deviceVoiceAvailable();
+}
+
+/** ¿Tiene voz de sistema? */
+export function deviceVoiceAvailable(): boolean {
   if (Capacitor.isNativePlatform()) return true;
   return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 }
@@ -94,7 +116,7 @@ export function voiceAvailable(): boolean {
 /** Voces en español instaladas en el dispositivo (las de España primero). */
 export async function spanishVoices(): Promise<DeviceVoice[]> {
   if (voicesCache && voicesCache.length) return voicesCache;
-  if (!voiceAvailable()) return [];
+  if (!deviceVoiceAvailable()) return [];
   let list: SpeechSynthesisVoice[] = [];
   for (let attempt = 0; attempt < 6; attempt++) {
     try {
@@ -182,11 +204,51 @@ export interface NarrateOptions {
   speed?: number;
   /** Ambiente del momento: da el tono al narrador. */
   mood?: Mood;
+  /** Nombres de los investigadores en juego (para usar las tomas genéricas si son inventados). */
+  names?: string[];
   /** Solo se narra si es true (ajuste «narración en voz alta»). */
   enabled?: boolean;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Una frase lista para decirse: grabada (con su clave) o para la voz del sistema. */
+interface Line {
+  seg: SpeechSegment;
+  text: string;
+  key?: string;
+}
+
+function linesOf(segments: SpeechSegment[], opts: NarrateOptions): Line[] {
+  const use = recordedVoice();
+  return segments.flatMap((seg) =>
+    unitsOf(seg).map((u) => ({ seg, text: u.text, key: use ? findRecording(u, recordingsAvailable.has, opts.names) : undefined })),
+  );
+}
+
+/** Respiro entre frases grabadas: más largo al cambiar de voz y según la emoción. */
+function breath(line: Line, next: Line | undefined, opts: NarrateOptions): number {
+  if (!next) return 0;
+  const emotion = line.seg.emotion ?? (line.seg.voice === NARRATOR ? MOOD_EMOTION[opts.mood ?? 'investigacion'] : 'neutra');
+  const base = line.seg.voice !== next.seg.voice ? 260 : /[…]$/.test(line.text) ? 620 : /[?!]$/.test(line.text) ? 420 : 340;
+  return base * (EMOTIONS[emotion]?.pause ?? 1);
+}
+
+async function sayLine(line: Line, opts: NarrateOptions, my: number): Promise<void> {
+  if (line.key) {
+    try {
+      await playRecording(line.key, opts.speed ?? 1);
+      return;
+    } catch {
+      if (my !== token) return; // interrumpida
+      // El archivo no se pudo reproducir: lo dice la voz del sistema.
+    }
+  }
+  if (!deviceVoiceAvailable()) return;
+  const assigned = assignVoices(opts.cast, await spanishVoices());
+  if (my !== token) return;
+  await sayOne({ ...line.seg, text: line.text }, opts, assigned, my);
+}
 
 async function sayOne(seg: SpeechSegment, opts: NarrateOptions, assigned: Record<string, DeviceVoice | undefined>, my: number): Promise<void> {
   const role = opts.cast.find((c) => c.id === seg.voice) ?? opts.cast.find((c) => c.id === NARRATOR);
@@ -230,13 +292,17 @@ function speakNow(ph: Phrase, voiceIndex: number | undefined, lang = 'es-ES'): P
 
 async function run(segments: SpeechSegment[], opts: NarrateOptions): Promise<boolean> {
   const my = ++token;
-  const assigned = assignVoices(opts.cast, await spanishVoices());
-  if (my !== token) return false;
+  stopRecording();
+  const lines = linesOf(segments, opts);
   setSpeaking(true);
   try {
-    for (const seg of segments) {
+    for (const [i, line] of lines.entries()) {
       if (my !== token) return false;
-      await sayOne(seg, opts, assigned, my);
+      const next = lines[i + 1];
+      if (next?.key) preloadRecording(next.key);
+      await sayLine(line, opts, my);
+      const pause = breath(line, next, opts);
+      if (pause && my === token) await sleep(pause);
     }
     return my === token;
   } catch {
@@ -274,7 +340,8 @@ export function hush(): void {
   token++;
   interruptions++;
   setSpeaking(false);
-  if (voiceAvailable()) void TextToSpeech.stop().catch(() => undefined);
+  stopRecording();
+  if (deviceVoiceAvailable()) void TextToSpeech.stop().catch(() => undefined);
 }
 
 /** Prueba una voz concreta (pantalla de reparto). */
@@ -284,7 +351,14 @@ export async function previewVoice(role: VoiceProfile, voice: DeviceVoice | unde
   current = Promise.resolve(true);
   setSpeaking(true);
   try {
-    for (const ph of phrasesOf(`Soy ${role.name}. ${role.description}`, { rate: role.rate * speed, pitch: role.pitch }, 'neutra')) {
+    if (recordedVoice()) {
+      for (const line of linesOf([{ voice: role.id, text: presentation(role) }], { cast: [role] })) {
+        if (my !== token) break;
+        if (line.key) await playRecording(line.key, speed);
+      }
+      return;
+    }
+    for (const ph of phrasesOf(presentation(role), { rate: role.rate * speed, pitch: role.pitch }, 'neutra')) {
       if (my !== token) break;
       await sayPhrase(ph, voice, my);
       if (ph.pauseAfter) await sleep(ph.pauseAfter);

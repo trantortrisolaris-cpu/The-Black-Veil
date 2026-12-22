@@ -27,6 +27,8 @@ Juego de rol presencial (3–6 jugadores) con el móvil como máster. Especifica
 - Acción nueva: en el elemento o momento correspondiente de la escena. Toda acción con tirada necesita resultado de `exito` y `fallo`.
 - Diálogo: el párrafo empieza por `@id ` o `@id:emocion ` (id del reparto `cast.ts`; emociones en `prosody.ts`: susurro, miedo, cansado, frio, urgente, triste, ironia, calma, misterio, tension). Lo que va entre «» o tras raya lo dice ese personaje con su voz. Sin marca, lo dice el narrador (`@narrador:susurro ` para darle emoción). Las notas privadas nunca se narran en voz alta.
 - Estado de ánimo: `mood` en la escena o en el momento (`calma`, `investigacion`, `tension`, `horror`, `silencio`). Elige la música (`public/music/<mood>.mp3`) y el tono del narrador. Si se cambia el compositor (`src/services/music.ts`), regenerar con `npm run music:render`.
+- **Texto narrado nuevo o cambiado**: hay que grabarlo (`npm run voice:lines` y `scripts/voice/render.py`, ver `docs/AUDIO.md`). `npm test` lista lo que falta. Las frases que construye el código para decirlas en voz alta viven en `src/engine/narrative/recording.ts`.
+- Elementos de una escena con `panorama`: necesitan `view: { x, y }` (en %) sobre la imagen; las calcula `scripts/art/pano.py`.
 - Ilustraciones: archivos en `src/assets/art/<carpeta>/<id>.webp` según `docs/ART_LIST.md`; no requieren código.
 - Tras cambiar contenido, ejecuta `npm test`: las pruebas de integridad detectan referencias rotas, flags que nada establece y pistas esenciales bloqueables.
 

@@ -69,7 +69,7 @@ export function SelectionScreen() {
         return (
           <div key={t.id} className={`card clickable ${mine ? 'selected' : ''}`} onClick={() => (!owner || mine) && openDetail(t.id)} style={{ opacity: owner && !mine ? 0.45 : 1 }}>
             <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-              <Portrait name={t.name} {...t.portrait} art={`investigadores/${t.id}`} size={54} />
+              <Portrait name={t.name} {...t.portrait} art={`investigadores/${t.id}`} size={86} />
               <div style={{ flex: 1 }}>
                 <strong>{owner?.name ?? t.name}</strong> {recommended.includes(t.id) && <span title="Recomendado">✦</span>}
                 <div className="small muted">{t.profession}</div>
@@ -93,7 +93,7 @@ export function SelectionScreen() {
       {detail && (
         <Sheet title={getInvestigatorTemplate(detail).name} onClose={() => setDetail(null)}>
           <div className="row" style={{ marginBottom: 10 }}>
-            <Portrait name={getInvestigatorTemplate(detail).name} {...getInvestigatorTemplate(detail).portrait} art={`investigadores/${detail}`} size={70} />
+            <Portrait name={getInvestigatorTemplate(detail).name} {...getInvestigatorTemplate(detail).portrait} art={`investigadores/${detail}`} size={120} />
           </div>
           <PublicInfo t={getInvestigatorTemplate(detail)} />
           <div className="section-label">Personalizar (opcional)</div>
