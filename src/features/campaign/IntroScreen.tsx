@@ -4,7 +4,7 @@ import { documentSpeech } from '../../engine/narrative/campaign';
 import { NARRATOR } from '../../engine/narrative/speech-text';
 import { useGame } from '../../app/store';
 import { DocumentView } from '../../components/DocumentView';
-import { Art } from '../../components/Art';
+import { Hero } from '../../components/Hero';
 import { Portrait } from '../../components/Portrait';
 import { getInvestigatorTemplate } from '../../data/investigators';
 import { startPlay } from '../../engine/state/engine';
@@ -31,15 +31,24 @@ export function IntroScreen() {
 
   return (
     <div className="screen">
-      <div className="ornament">✦ ✦ ✦</div>
-      <h1 className="center">{campaign.title}</h1>
-      <p className="center muted">{campaign.subtitle}</p>
+      {step === 'relato' ? (
+        <Hero art={['portada/introduccion']} alt="Hatton Row bajo la lluvia" atmosphere="lluvia" className="tall">
+          <div className="hero-heading">
+            <h1>{campaign.title}</h1>
+            <p>{campaign.subtitle}</p>
+          </div>
+        </Hero>
+      ) : (
+        <>
+          <div className="ornament">✦ ✦ ✦</div>
+          <h1 className="center">{campaign.title}</h1>
+        </>
+      )}
 
       {step === 'relato' && (
         <>
-          <Art id="portada/introduccion" alt="Hatton Row bajo la lluvia" className="art scene-art" />
           <div className="narration" style={{ marginTop: 20 }}>
-            {paras.slice(0, shown).map((p, i) => <p key={i}>{p}</p>)}
+            {paras.slice(0, shown).map((p, i) => <p key={i} className={!all && i < shown - 1 ? 'past' : undefined}>{p}</p>)}
           </div>
           {enabled && (
             <button className="btn ghost small" onClick={repeat}>🗣 Repetir</button>
@@ -70,7 +79,7 @@ export function IntroScreen() {
             return (
               <div key={i.id} className="card">
                 <div className="row" style={{ flexWrap: 'nowrap' }}>
-                  <Portrait name={i.name} {...t.portrait} art={`investigadores/${t.id}`} size={44} />
+                  <Portrait name={i.name} {...t.portrait} art={`investigadores/${t.id}`} size={72} />
                   <div>
                     <strong>{i.name}</strong>
                     <div className="small muted">{t.profession} · {game.players.find((p) => p.id === i.playerId)?.name}</div>

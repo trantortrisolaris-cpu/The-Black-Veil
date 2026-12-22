@@ -14,7 +14,8 @@
     "android:add": "cap add android",
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
-    "music:render": "node scripts/render-music.mjs"
+    "music:render": "node scripts/render-music.mjs",
+    "voice:lines": "node scripts/voice/export-lines.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",

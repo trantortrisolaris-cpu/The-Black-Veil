@@ -12,6 +12,7 @@ export const WREN_OFFICE: SceneDef = {
   location: 'Hatton Row, n.º 9 — Bloomsbury',
   ambience: ['lluvia'], // sin «reloj»: el reloj del despacho está parado; la música la pone el estado de ánimo
   mood: 'investigacion',
+  panorama: { art: 'escenas/panorama_despacho', start: 36 },
   startBeat: 'llegada',
   beats: [
     // ------------------------------------------------------------------ LLEGADA
@@ -360,6 +361,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La nota',
       icon: '✉',
       map: { x: 58, y: 40 },
+      view: { x: 37.74, y: 75.15 },
       description: 'Una hoja doblada por la mitad, junto a la fotografía. Una sola línea escrita a pluma.',
       actions: [
         {
@@ -397,6 +399,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La fotografía',
       icon: '▣',
       map: { x: 42, y: 40 },
+      view: { x: 34.29, y: 73.78 },
       description: 'Una fotografía en un marco dorado, gastado, de los que se cuelgan en los salones de campo.',
       actions: [
         {
@@ -463,6 +466,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El marco',
       icon: '⌑',
       map: { x: 34, y: 48 },
+      view: { x: 32.71, y: 77.2 },
       description: 'Madera dorada a la hoja, desconchada en las esquinas. Por detrás, un cartón sujeto con clavitos.',
       visibleIf: { done: 'fotografia/mirar' },
       actions: [
@@ -498,6 +502,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La taza',
       icon: '☕',
       map: { x: 66, y: 47 },
+      view: { x: 41.93, y: 72.64 },
       description: 'Porcelana blanca con un filete dorado. Todavía humea.',
       actions: [
         {
@@ -540,6 +545,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El reloj',
       icon: '◷',
       map: { x: 8, y: 30 },
+      view: { x: 22.55, y: 34.44 },
       description: 'Un reloj de pared con caja de caoba y péndulo de latón. Las agujas marcan las tres y diecisiete. No hace tictac.',
       actions: [
         {
@@ -586,6 +592,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El cajón cerrado',
       icon: '▤',
       map: { x: 50, y: 53 },
+      view: { x: 36.11, y: 89.58 },
       description: 'El cajón central del escritorio tiene cerradura. Está cerrado.',
       actions: [
         {
@@ -656,6 +663,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El escritorio',
       icon: '✒',
       map: { x: 50, y: 26 },
+      view: { x: 31.33, y: 58.86 },
       description: 'Caoba, secante verde, tintero de cristal, una pluma apoyada en el borde. Todo alineado con escuadra.',
       actions: [
         {
@@ -694,6 +702,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El archivo',
       icon: '▥',
       map: { x: 10, y: 66 },
+      view: { x: 13.5, y: 45.05 },
       description: 'Una estantería de expedientes atados con cinta roja, ordenados por año. Ocupa toda la pared.',
       actions: [
         {
@@ -724,6 +733,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La chimenea',
       icon: '♨',
       map: { x: 92, y: 45 },
+      view: { x: 51.3, y: 66.38 },
       description: 'Una chimenea pequeña de hierro colado. Apagada.',
       actions: [
         {
@@ -751,6 +761,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La ventana',
       icon: '⊞',
       map: { x: 50, y: 6 },
+      view: { x: 36.11, y: 36.74 },
       description: 'Una ventana de guillotina con el pestillo echado. Da a Hatton Row.',
       actions: [
         {
@@ -770,6 +781,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'La puerta',
       icon: '⌂',
       map: { x: 50, y: 84 },
+      view: { x: 94.94, y: 48.54 },
       description: 'La puerta del despacho. La llave estaba puesta por dentro.',
       actions: [
         {
@@ -798,6 +810,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'El teléfono',
       icon: '☏',
       map: { x: 88, y: 76 },
+      view: { x: 60.83, y: 43.6 },
       description: 'Un teléfono de pared de madera con campanillas de latón y un auricular colgado de su gancho.',
       actions: [
         {
@@ -821,6 +834,7 @@ export const WREN_OFFICE: SceneDef = {
       label: 'Mr. Dobbs',
       icon: '☺',
       map: { x: 26, y: 94 },
+      view: { x: 85.23, y: 51.76 },
       description: 'El portero espera en el rellano, con el quinqué en la mano y cara de querer estar en cualquier otra parte.',
       actions: [
         {

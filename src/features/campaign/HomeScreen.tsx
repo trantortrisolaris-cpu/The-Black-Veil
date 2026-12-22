@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../../app/store';
 import { VeilLogo } from '../../components/VeilLogo';
-import { Art } from '../../components/Art';
+import { Atmosphere } from '../../components/Atmosphere';
+import { artUrl } from '../../services/art';
 import { audio } from '../../services/audio';
 import { deleteGame, importGame, listSaves, loadGame, type SaveSummary } from '../../services/storage';
+
+const cover = artUrl('portada/portada');
 
 const PHASE_LABEL = { seleccion: 'Eligiendo investigadores', fichas: 'Repartiendo fichas', introduccion: 'Introducción', juego: 'En juego' } as const;
 
@@ -26,8 +29,16 @@ export function HomeScreen() {
   };
 
   return (
-    <div className="title-screen">
-      <Art id="portada/portada" alt="The Black Veil" className="art cover-art" fallback={<VeilLogo />} />
+    <div className={`title-screen ${cover ? 'illustrated' : ''}`}>
+      {cover ? (
+        <div className="cover" aria-hidden="true">
+          <img src={cover} alt="" />
+          <span className="gaslight" />
+          <Atmosphere kind="polvo" />
+        </div>
+      ) : (
+        <VeilLogo />
+      )}
       <h1>The Black Veil</h1>
       <p className="tagline">Misterio y horror. Inglaterra, 1891.</p>
       <div className="stack" style={{ maxWidth: 380, margin: '0 auto', width: '100%' }}>

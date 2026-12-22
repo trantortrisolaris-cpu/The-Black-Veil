@@ -30,12 +30,18 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,avif,woff,woff2}'],
-        // La música (varios MB) se guarda en caché la primera vez que suena.
+        maximumFileSizeToCacheInBytes: 3_000_000,
+        // La música y las voces (varios MB) se guardan en caché la primera vez que suenan.
         runtimeCaching: [
           {
             urlPattern: /\/music\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: { cacheName: 'musica', rangeRequests: true, expiration: { maxEntries: 12 } },
+          },
+          {
+            urlPattern: /\/voice\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'voces', rangeRequests: true, expiration: { maxEntries: 900 } },
           },
         ],
       },

@@ -100,8 +100,15 @@ class AudioEngine {
 
   sting(kind: Sting): void {
     if (!this.ctx || !this.master || !this.enabled || kind === 'ninguno') return;
-    if (kind === 'telefono') this.phoneRing();
-    if (kind === 'golpe') this.knock();
+    // El teléfono y los golpes también se sienten en la mesa (si el dispositivo vibra).
+    if (kind === 'telefono') {
+      this.phoneRing();
+      navigator.vibrate?.([700, 250, 700, 1400, 700, 250, 700]);
+    }
+    if (kind === 'golpe') {
+      this.knock();
+      navigator.vibrate?.([120, 260, 120, 260, 160]);
+    }
     if (kind === 'campana') this.bell(196, 4);
   }
 

@@ -1,6 +1,7 @@
 /**
- * Reparto de voces del Capítulo I. El móvil narra con la voz del sistema:
- * a cada papel se le asigna una de las voces instaladas (según el timbre) y
+ * Reparto de voces del Capítulo I. Las frases del contenido están grabadas
+ * (docs/AUDIO.md). Estos perfiles son los de la voz del sistema, que dice lo
+ * que no tenga grabación: a cada papel se le asigna una de las voces instaladas (según el timbre) y
  * un tono y velocidad propios, para que se distingan entre sí. Los tonos se
  * mantienen cerca de 1: forzarlos es lo que más hace sonar a robot.
  * La emoción de cada línea se marca en el contenido (`@id:emocion`).
@@ -9,7 +10,7 @@
 import type { VoiceProfile } from '../../../engine/narrative/content-schema';
 
 export const CAST: VoiceProfile[] = [
-  { id: 'narrador', name: 'Narrador', gender: 'm', pitch: 0.98, rate: 0.95, description: 'El máster. Grave, pausado, sin prisa.' },
+  { id: 'narrador', name: 'Narrador', gender: 'm', pitch: 0.8, rate: 0.9, description: 'El máster. Grave, pausado, sin prisa.' },
   { id: 'hargreaves', name: 'Inspector Hargreaves', gender: 'm', pitch: 0.93, rate: 1.0, description: 'Seco y práctico. Frases cortas.' },
   { id: 'dobbs', name: 'Mr. Dobbs', gender: 'm', pitch: 1.06, rate: 1.06, description: 'Portero nervioso; habla deprisa.' },
   { id: 'voz_telefono', name: 'La voz del teléfono', gender: 'm', pitch: 0.88, rate: 0.82, description: 'Lejana, cansada, demasiado lenta.' },

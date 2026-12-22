@@ -15,13 +15,13 @@ Incluye:
 - **Fichas privadas**: cada jugador lee a solas su motivación, secreto, recuerdo incompleto, pregunta personal y vínculos («Pasa el dispositivo a…» → «Cerrar y devolver»). Diario personal y estado del secreto (oculto, insinuado, compartido, descubierto, resuelto).
 - **Motor d100**: éxito, crítico (01 o ≤ ⅕), pifia (00, o 96–00 con habilidad < 50), ventaja/penalización (dos d100, no acumulables), tiradas enfrentadas. **Dados físicos** por defecto; dados digitales opcionales.
 - **Estabilidad y salud**: pruebas de Estabilidad por intensidad, reacciones temporales que *elige el jugador*, heridas.
-- **Primera escena jugable**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»): llegada, puerta cerrada por dentro, plano interactivo con 13 puntos de interés, visita del inspector Hargreaves, la fotografía que no es la misma para todos y la llamada desde un teléfono desconectado.
+- **Primera escena jugable**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»): llegada, puerta cerrada por dentro, panorámica explorable con 13 puntos de interés, visita del inspector Hargreaves, la fotografía que no es la misma para todos y la llamada desde un teléfono desconectado.
 - **Evidencias**: 17 pistas (esenciales, adicionales, peligrosa y un señuelo justo) con niveles de detalle, quién las conoce y opción de compartirlas. Documentos diegéticos en papel de época.
 - **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada (comprobado por pruebas automáticas sobre el contenido).
 - **Notas privadas** que se generan durante la partida según los investigadores presentes.
-- **El móvil es el máster y habla**: narra en voz alta la introducción, cada escena, los resultados de las tiradas y los documentos, y anuncia las notas privadas y las pruebas de Estabilidad. Cada personaje tiene su propia voz (tono, ritmo y, si hay varias instaladas, voz distinta), con el motor de voz nativo de Android, gratis y sin conexión. Para sonar más humana, la app elige las voces de más calidad del móvil, dice frase a frase con pausas y entonación, y cada línea lleva su emoción (susurro, miedo, cansancio…), además del ambiente del momento. Avance automático, velocidad ajustable y pantalla de **reparto de voces**. Los secretos nunca se leen en voz alta, salvo que el jugador lo pida con auriculares.
+- **El móvil es el máster y habla**: la introducción, cada escena, los resultados y los documentos vienen **narrados y grabados dentro de la app**, con una voz neuronal distinta para cada personaje y un narrador grave y misterioso. Funciona sin conexión y no cuesta nada al jugar. Lo que no está grabado (por ejemplo, los nombres que inventéis) lo dice la voz del móvil; también se puede elegir solo esa voz en el **reparto de voces**. Avance automático y velocidad ajustable. Los secretos nunca se leen en voz alta, salvo que el jugador lo pida con auriculares. Detalles en [docs/AUDIO.md](docs/AUDIO.md).
 - **Música original** de cámara (piano, cuerdas, violonchelo, pizzicato, caja de música) para cada estado de ánimo: calma, investigación, tensión u horror. Se compone por código y se graba en MP3 (`npm run music:render`); en la partida solo se reproduce, en bucle con fundido y sin cortes. Cambia con cada momento y baja sola cuando habla el narrador. Más lluvia, viento, fuego y timbre de teléfono, todo **sintetizado en el dispositivo** (sin archivos ni licencias).
-- **Ilustraciones incluidas**: huecos para escenas, momentos, objetos, personajes, investigadores, documentos y portada. Basta con dejar la imagen en `src/assets/art/` con su nombre ([lista de encargos](docs/ART_LIST.md)).
+- **Ilustraciones incluidas**: escenas, momentos, objetos, personajes, investigadores, documentos y portada, a pantalla completa y con vida (lluvia, niebla, luz de gas, cámara lenta). El despacho es una **panorámica de 360°** que se recorre con el dedo y en la que se tocan los objetos. Se pueden sustituir dejando otra imagen con el mismo nombre ([lista](docs/ART_LIST.md)).
 - **Pantalla siempre encendida** durante la partida en Android.
 - **Guardado automático** en el dispositivo (IndexedDB) tras cada acción, validado al cargar; exportar/importar partida en JSON.
 - **PWA instalable y jugable sin conexión**, y proyecto **Android** (Capacitor) para generar el APK.
@@ -67,7 +67,13 @@ docs/               # diseño, reglas, datos, arquitectura, campaña y red de pi
 android/            # proyecto nativo (Capacitor)
 ```
 
-Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [hoja de ruta](docs/ROADMAP.md).
+Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [audio](docs/AUDIO.md) · [hoja de ruta](docs/ROADMAP.md).
+
+## Créditos
+
+- Narración generada con **Supertonic 2** (© 2026 Supertone Inc., modelo bajo licencia OpenRAIL-M) mediante sherpa-onnx (Apache 2.0). Las voces son sintéticas.
+- Ilustraciones propias hechas con **Blender**; las figuras parten de la malla base de **MakeHuman/MPFB** (CC0).
+- Música, efectos, textos y personajes originales.
 
 ## Siguiente fase
 

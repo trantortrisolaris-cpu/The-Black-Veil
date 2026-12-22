@@ -673,8 +673,11 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
   const scene = currentScene(s, campaign);
   const missing = campaign.clues.filter((c) => c.type === 'esencial' && !(c.id in s.evidence));
   let text = '';
+  let speech: SpeechSegment[] = [];
   if (missing.length) {
-    text = `${render(scene.leave.essentialRecoveryText, s, actorId)} ${missing.map((c) => c.name).join(', ')}.`;
+    const intro = render(scene.leave.essentialRecoveryText, s, actorId);
+    speech = [intro, ...missing.map((c) => `${c.name}.`)].map((t) => ({ voice: NARRATOR, text: t }));
+    text = `${intro} ${missing.map((c) => c.name).join(', ')}.`;
     pushLog(s, 'narracion', text);
     for (const c of missing) {
       discover(s, campaign, c.id, 'base', actorId);
@@ -683,5 +686,5 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
     }
   }
   enterBeat(s, campaign, scene.leave.beat, actorId);
-  return { state: s, text, speech: text ? [{ voice: NARRATOR, text }] : [], sceneChanged: true };
+  return { state: s, text, speech, sceneChanged: true };
 }

@@ -30,7 +30,14 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 
 - [x] Música pregrabada: las piezas se graban en MP3 y el juego solo las reproduce (en bucle con fundido), sin cortes.
 - [x] Voz más humana sin coste: voces de más calidad del dispositivo, frases con pausas y entonación, emoción por línea y por ambiente, lectura de abreviaturas y horas, tonos sin forzar.
-- [ ] Opcional, en el futuro: voces neuronales (de pago) si se quiere un salto mayor de calidad.
+
+## Versión inmersiva (entregada)
+
+- [x] Narración neuronal grabada e incluida en la app, gratis y sin conexión, con narrador grave (`docs/AUDIO.md`). Se dijo que las voces neuronales eran de pago; hay modelos abiertos que no lo son.
+- [x] Ilustraciones de todos los huecos del Capítulo I (`docs/ART_LIST.md`).
+- [x] Panorámica de 360° del despacho en lugar del plano.
+- [x] Ilustraciones a sangre con lluvia, niebla y luz de gas; telón entre momentos; portada animada; vibración con el teléfono y los golpes. Todo se detiene si el sistema pide reducir el movimiento.
+- [ ] Escuchar todas las tomas en un móvil real y repetir las que no convenzan (`render.py --redo`).
 
 ## Fase 2 — Investigación (propuesta)
 
@@ -53,14 +60,13 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 ## Fase 4 — Campaña completa
 
 - [ ] Capítulos II–V con su red de pistas, finales múltiples y consecuencias persistentes.
-- [ ] Encargar o crear las ilustraciones de `docs/ART_LIST.md` (los huecos ya existen en la app).
+- [ ] Ilustraciones y narración grabada de los capítulos II–V.
 - [ ] APK firmado para distribución (keystore fuera del repositorio) y, si se desea, publicación en Google Play.
 
 ## Mejoras técnicas pendientes
 
 - [x] Mantener la pantalla encendida durante la partida (plugin `@capacitor-community/keep-awake`).
 - [x] TTS nativo en Android (plugin `@capacitor-community/text-to-speech`).
-- [ ] Voces neuronales en la nube como mejora opcional (requiere backend y coste por uso).
 - [ ] Migraciones de estado entre versiones de `SCHEMA_VERSION` (hoy una versión distinta se rechaza con un mensaje claro).
 - [ ] Copia de seguridad en la nube opcional.
 - [ ] Pruebas de interfaz automatizadas en CI (hoy se han verificado con Playwright de forma manual).
@@ -76,6 +82,6 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 
 ## Riesgos conocidos
 
-- La síntesis de voz depende del motor TTS del dispositivo; puede no haber voz en español instalada.
+- Lo que no está grabado depende del motor TTS del dispositivo; puede no haber voz en español instalada.
 - El audio web necesita un primer toque del usuario para arrancar (restricción de los navegadores).
 - IndexedDB puede borrarse si el sistema libera espacio; conviene exportar la partida de vez en cuando.
