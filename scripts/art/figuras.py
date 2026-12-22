@@ -10,7 +10,7 @@ def figura(loc=(0,0,0),rz=0,male=True,age=.4,weight=0,coat=('#23211d','#161512')
     np.random.seed(seed); random.seed(seed)
     with rec() as g:
         V=pose(shape(male,age,weight,0,{}),arms,fore,turn,nod,elbow,both); H=Head(V); P=tob(V); zf=P[np.unique(BODY)][:,2].min(); nz=H.neck[2]
-        hd=[f for f in BF['body'] if P[f].mean(0)[2]>nz-.05]; hw=weights([b for b in W if any(b.startswith(k) for k in('wrist','finger','metacarpal'))]); hands=[f for f in BF['body'] if hw[f].mean()>.2]
+        hd=[f for f in BF['body'] if P[f].mean(0)[2]>nz-.05 and (abs(P[f].mean(0)[0]-H.neck[0])<.085 or P[f].mean(0)[2]>nz+.06)]; hw=weights([b for b in W if any(b.startswith(k) for k in('wrist','finger','metacarpal'))]); hands=[f for f in BF['body'] if hw[f].mean()>.2]
         mesh(V,hd,skinmat('sk'+tone,tone,age),'cara',1); eyes(V,H); mesh(V,hands,skinmat('sk'+tone,tone,age) if fine else mat('guante','#191512',.7),'manos',1,offset=.002)
         hm_=mat('pelo'+hairc,hairc,.5); PP=P
         def hk(p):
@@ -23,8 +23,8 @@ def figura(loc=(0,0,0),rz=0,male=True,age=.4,weight=0,coat=('#23211d','#161512')
             if long_: skirt(V,H,m,hip+.16,zf+.42,.205+.03*weight,.30,.74,5,.06,seed)
             else: skirt(V,H,m,hip+.12,hip-.10,.20,.215,.74,4,.08,seed)
         else:
-            d=cl('d'+(dress or coat)[0],*(dress or coat)); garment(V,H,d,.018,.03,'vestido',smooth=50,length=hip+.05); collar(H,d,.05,.058,.02,.003,-.01); skirt(V,H,d,hip+.30,zf+.02,.135,.40,.95,11,0,seed,.04)
-            if long_: garment(V,H,m,.036,-.012,'capa',smooth=60,length=hip+.05); skirt(V,H,m,hip+.28,hip-.32,.165,.36,.95,7,.10,seed,.03)
+            d=cl('d'+(dress or coat)[0],*(dress or coat)); garment(V,H,d,.018,.03,'vestido',smooth=25,length=hip+.05); collar(H,d,.05,.058,.02,.003,-.01); skirt(V,H,d,hip+.30,zf+.02,.135,.40,.95,11,0,seed,.04)
+            if long_: garment(V,H,m,.036,-.012,'capa',smooth=25,length=hip+.05); skirt(V,H,m,hip+.28,hip-.32,.165,.36,.95,7,.10,seed,.03)
             ball(.045,tuple(H.wld((0,.15,.085))),hm_,scale=(1,.8,1))
         if hatk: hat(H,hatk,cl('f'+hatc,hatc,hatc),mat('cinta','#0a0a0a',.35),(-.05,0,0))
         if umb:

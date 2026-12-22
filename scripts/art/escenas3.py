@@ -73,8 +73,8 @@ elif n=='foto_cambia':
     office(P); hs=[]
     def ex(V,H,PP): hs.append((tob(joint(V,'l-hand')),tob(joint(V,'r-hand')),PP[np.unique(BODY)][:,2].min()))
     p=(.35,-.95,0); figura(p,.0,True,.4,0,('#23211d','#161512'),None,'#141311',True,elbow=1.35,fore=.36,both=True,seed=3,extra=ex); l,r,z=hs[0]; c=(l+r)/2; W=abs(l[0]-r[0]); s=(W-.05)/.47
-    frame((p[0]+c[0],p[1]+c[1]-.045,c[2]-z+.02),(math.pi/2-.32,0,0),HERE+'/out/foto54g.png' if os.path.exists(HERE+'/out/foto54g.png') else P,w=.32,h=.25,scale=s)
-    light('AREA',(p[0]-.7,p[1]-.8,1.75),'#ffbd74',9,.2,(p[0],p[1]-.4,1.1)); light('AREA',(p[0]+.9,p[1]-.3,1.6),'#8fb0c4',9,.3,(p[0],p[1]-.3,1.1)); q=(p[0]+c[0],p[1]+c[1]-.05,c[2]-z+.02); shoot(out,(q[0]-.08,q[1]-.78,q[2]+.30),(q[0],q[1],q[2]+.0),46,fstop=3.5,**kw)
+    frame((p[0]+c[0],p[1]+c[1]-.045,c[2]-z+.02),(math.pi/2-.32,0,0),HERE+'/out/foto54t.png' if os.path.exists(HERE+'/out/foto54t.png') else P,w=.32,h=.25,scale=s)
+    light('AREA',(p[0]-.7,p[1]-.8,1.75),'#ffbd74',9,.2,(p[0],p[1]-.4,1.1)); light('AREA',(p[0]+.9,p[1]-.3,1.6),'#8fb0c4',9,.3,(p[0],p[1]-.3,1.1)); q=(p[0]+c[0],p[1]+c[1]-.05,c[2]-z+.02); shoot(out,(q[0]-.08,q[1]-.78,q[2]+.30),(q[0],q[1],q[2]+.0),66,fstop=3.5,**kw)
 elif n=='tras_fotografia':
     from figuras import *
     office(P,lampw=20); o=light('POINT',(1.35,-1.1,1.0),'#ffab55',900,.03)
@@ -100,7 +100,7 @@ elif n=='portada':
         def f(u,v):
             z=2.50-v*2.47; k=1-gather*math.exp(-((z-1.05)/.55)**2); w=(w0+(w1-w0)*v**2)*k; q=u*w; return (s*(.76-q),y0-.035*math.sin(u*31+ph)*(.35+v)-.02*math.sin(u*67+ph+v*3)-.12*v*v,z-.10*u*(1-v)*math.sin(u*3.1))
         grid(f,220,70,m,thick=0)
-    veil(-1,vm,.98,.92,0,.72); veil(1,vm,.40,.50,2,.5); veil(-1,vf,1.25,1.05,1.3,.62,-.21)
+    veil(-1,vm,.60,.66,0,.60); veil(1,vm,.40,.50,2,.5); veil(-1,vf,.92,.95,1.3,.62,-.21)
     tube([(-.85,-.17,2.52),(.85,-.17,2.52)],.012,mat('brass'),smooth=False); tube([(-.80,-.12,1.08),(-.62,-.34,1.02),(-.42,-.30,1.05),(-.45,-.12,1.08)],.014,mat('gilt'))
     gas((-1.18,-1.0,2.1),math.pi/2,60); light('SPOT',(.5,-1.9,2.5),'#ffc27a',95,.05,(.05,0,1.55),26,.9); light('AREA',(-.75,-1.3,2.2),'#ffb060',16,.15,(0,0,1.3)); light('AREA',(0,-6,2.6),'#6f8f8c',26,1.2,(0,0,1)); world((.08,.11,.11),.3)
     shoot(out,(.10,-3.5,1.42),(.0,0,1.38),36,(900,1200),mist=(1.5,9),**kw)
