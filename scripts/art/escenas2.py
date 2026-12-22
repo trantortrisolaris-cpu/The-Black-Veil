@@ -61,13 +61,14 @@ elif n=='fin':
     for i,(x,y,r,mm,h,u,b) in enumerate([(-.75,.6,.05,1,'bombin',1,None),(.0,1.0,-.06,0,None,0,'#7d6440'),(.72,.5,.1,1,'chistera',0,None),(.25,2.3,0,1,'bombin',1,None)]): figura((x,y,0),math.pi+r,bool(mm),.4,0,BK[i],h,umb=bool(u),bag=b,seed=40+i,elbow=1.95 if u else .15)
     world((.13,.17,.20),.5); light('AREA',(0,34,9),'#8fa9b8',2600,9,(0,0,0)); shoot(out,(.1,-6.3,1.35),(0,6,1.75),36,mist=(5,36),**kw)
 elif n in('llegada','dobbs_e'):
-    landing(); door(0,0,0); light('AREA',(0,1.0,1.7),'#ffb45e',90,.9,(0,-2,1.2)); a=(.62,-1.0,0) if n=='llegada' else (.0,-1.3,0); L=dobbs(a,-.35 if n=='llegada' else -.15,turn=.15); quinque((L[0]-.0,L[1],L[2]-.36),15,1.05)
+    landing(); door(0,0,0); light('AREA',(0,1.0,1.7),'#ffb45e',20,.9,(0,-2,1.2)); light('AREA',(-.75,-2.9,2.1),'#ffa04a',26,.35,(.3,-1,1.35)); light('AREA',(1.2,-3.4,2.6),'#7f9db0',14,.6,(-.4,-.5,1.2)); light('POINT',(-2.2,-1.2,2.3),'#ffa855',22,.15); a=(.62,-1.0,0) if n=='llegada' else (.0,-1.3,0); L=dobbs(a,-.35 if n=='llegada' else -.15,turn=.15); quinque((L[0]-.0,L[1],L[2]-.36),24,1.05)
     if n=='llegada':
         figura((-.85,-2.45,0),math.pi-.5,True,.4,0,BK[0],'bombin',seed=51); figura((1.15,-2.75,0),math.pi+.35,False,.3,0,BK[3],None,seed=52)
         world((.09,.10,.11),.25); shoot(out,(-.15,-4.7,1.55),(.1,0,1.28),35,**kw)
     else: world((.09,.10,.11),.3); shoot(out,(-.35,-3.25,1.62),(-.05,-1.2,1.36),42,fstop=4,focus=(a[0],a[1],1.6),**kw)
 elif n in('inspector','tras_inspector'):
     landing(); op=-1.75 if n=='inspector' else -.75
+    box((5,.1,3),(0,-4.6,1.5),mat('pared'),bevel=0); box((5,.12,1),(0,-4.55,.5),mat('mahogv'),bevel=0); gas((-.55,-4.53,1.95),math.pi,16); light('POINT',(1.0,-3.2,2.4),'#ffa855',14,.15)
     # interior: vista desde el despacho hacia la puerta
     office(P,door_open=0,lampw=110) if 0 else None
     for o in list(bpy.context.scene.objects):
@@ -75,12 +76,12 @@ elif n in('inspector','tras_inspector'):
     room_y=.1; wp=mat('paperw')
     for s in(-1,1): box((2.53,.06,3.1),(s*(1.735),.13,1.55),wp,bevel=0); box((2.4,.05,.95),(s*1.75,.17,.475),mat('mahogv'),bevel=0); box((2.4,.08,.06),(s*1.75,.18,.96),mat('mahog'),bevel=.015); [box((.42,.02,.6),(s*(.92+.55*i),.2,.53),mat('mahogv'),bevel=.012) for i in range(3)]
     box((.94,.06,.95),(0,.13,2.6),wp,bevel=0); box((6,4,.05),(0,2.1,-.025),mat('floor'),bevel=0); door(0,.12,-op if 0 else op+math.pi*0)
-    light('AREA',(-1.0,2.6,1.9),'#ffbd74',70 if n=='inspector' else 45,.5,(0,.2,1.2)); light('POINT',(.9,-1.6,2.3),'#8fa9b8',14,.2); world((.09,.10,.11),.22)
+    light('AREA',(-1.0,2.6,1.9),'#ffbd74',95 if n=='inspector' else 120,.5,(0,.2,1.2)); light('POINT',(.9,-1.6,2.3),'#8fa9b8',24,.2); world((.09,.10,.11),.22)
     if n=='inspector':
         def ex(V,H,PP): h=mat('peloh','#3a2a1e',.42); hair(V,H,h,'corto',2500,L=.03); brows(V,H,h,1.3,-.4); beard(V,H,h,'bigote',2200,.013); waxed(H,h,.05,.013); vest(V,H,cl('chal','#3b2f22','#2a2018')); cravat(V,H,mat('corb','#4a141c',.6),'corbata')
         figura((.02,.05,0),math.pi+.12,True,.55,.12,('#2b2a26','#171613'),'bombin','#1c1a18',True,seed=3,fine=True,extra=ex,tone='#c49372',turn=-.12); dr=mat('agua','#cfe0e6',.02,trans=1); rr=random.Random(3)
         for i in range(40): ball(rr.uniform(.003,.006),(rr.uniform(-.5,.5),rr.uniform(.15,.6),.003),dr,scale=(1.6,1.6,.3),n=6)
-        shoot(out,(-.25,2.75,1.5),(.03,0,1.36),42,fstop=5,focus=(0,.05,1.6),**kw)
+        shoot(out,(-.3,2.55,1.6),(.03,0,1.5),50,fstop=5,focus=(0,.05,1.6),**kw)
     else:
         w=mat('huella','#0b0a09',.05,coat=1)
         for i in range(7): x=.02+(-1)**i*.10+.05*math.sin(i); y=1.5-i*.38; ball(.06,(x,y,.0015),w,scale=(.8,1.35,.02)); ball(.04,(x,y+.13,.0015),w,scale=(.85,.9,.02))
