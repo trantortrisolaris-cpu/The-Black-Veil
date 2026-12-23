@@ -61,9 +61,10 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
         <section className="card result">
           <small>{investigatorName(game, outcome.actorId)} · {outcome.title}</small>
           <p>{outcome.text}</p>
+          {outcome.privately && <p className="small waiting">Solo lo oye esa persona, en su móvil. La mesa no sabe nada.</p>}
           <div className="row">
-            <button className="btn small primary" onClick={() => narrate(outcome.speech)}>Narrar</button>
-            <button className="btn small" onClick={() => act((g) => clearOutcome(sendSecret(g, { to: [outcome.actorId], title: outcome.title, body: outcome.text })))}>Que lo sepa solo esa persona</button>
+            <button className={`btn small ${outcome.privately ? 'ghost' : 'primary'}`} onClick={() => narrate(outcome.speech)}>{outcome.privately ? 'Narrarlo a todos' : 'Narrar'}</button>
+            {!outcome.privately && <button className="btn small" onClick={() => act((g) => clearOutcome(sendSecret(g, { to: [outcome.actorId], title: outcome.title, body: outcome.text })))}>Que lo sepa solo esa persona</button>}
             <span className="spacer" />
             <button className="btn small ghost" onClick={() => act(clearOutcome)}>Ya lo he contado</button>
           </div>

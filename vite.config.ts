@@ -13,12 +13,12 @@ export default defineConfig({
       manifest: {
         name: 'The Black Veil',
         short_name: 'Black Veil',
-        description: 'Misterio y horror victoriano. El móvil es el máster.',
+        description: 'Misterio y horror victoriano. Un tablero, un móvil por jugador y un máster con el guion.',
         lang: 'es',
         theme_color: '#141311',
         background_color: '#141311',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         start_url: './',
         scope: './',
         icons: [

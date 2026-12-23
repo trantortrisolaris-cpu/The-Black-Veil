@@ -221,7 +221,7 @@ function finish(state: GameState, res: ActionResult, title: string, actorId: str
     s.table.rolls = s.table.rolls.filter((r) => r.requestId !== requestId);
   }
   addDecoys(s, state.privateMessages.length);
-  s.table.outcome = res.text ? { id: nextId(s, 'O'), actorId, title, text: res.text, speech: res.speech } : null;
+  s.table.outcome = res.text ? { id: nextId(s, 'O'), actorId, title, text: res.text, speech: res.speech, privately: Boolean(res.call) } : null;
   return s;
 }
 

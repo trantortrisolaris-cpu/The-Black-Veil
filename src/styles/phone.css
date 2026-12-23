@@ -132,6 +132,7 @@ input.tiny { width: 82px; min-height: 40px; padding: 6px 10px; }
 .card > small, .request small { color: var(--marfil-3); }
 .card.event h3 { font-size: 1.5rem; margin: 2px 0 6px; }
 .ask { font-size: 1.15rem; line-height: 1.25; }
+.request .row.two { margin-top: 12px; }
 .resolver { margin-top: 12px; display: grid; gap: 10px; }
 .resolver .roll-result { padding: 0; }
 .resolver .roll-result .num { font-size: 2.2rem; }
@@ -147,7 +148,8 @@ input.tiny { width: 82px; min-height: 40px; padding: 6px 10px; }
 .chip-select { width: auto; min-height: 40px; padding: 6px 10px; border-radius: 999px; font-size: 0.95rem; }
 .chip-select.grow { flex: 1; min-width: 130px; }
 .projector { margin: 4px 0 18px; padding: 10px; background: #100f0d; border-radius: 12px; }
-.projector .row { gap: 6px; }
+.projector .row { gap: 5px; flex-wrap: nowrap; }
+.projector .chip { padding: 5px 9px; font-size: 0.88rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .person-head { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: 0 0 10px; cursor: pointer; }
 .person-head span { display: flex; flex-direction: column; line-height: 1.3; }
 .person-head small { color: var(--marfil-3); }

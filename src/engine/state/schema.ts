@@ -147,6 +147,8 @@ export const OutcomeCardSchema = z.object({
   title: z.string(),
   text: z.string(),
   speech: z.array(SpeechSchema),
+  /** Ya lo ha oído, en su móvil, solo quien actuó. */
+  privately: z.boolean().default(false),
 });
 
 export const TableSchema = z.object({
