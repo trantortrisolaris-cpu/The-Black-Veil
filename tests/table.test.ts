@@ -191,14 +191,14 @@ describe('fronteras: nada secreto sale del móvil del máster', () => {
     for (const p of PRIVATE) expect(json).not.toContain(p);
     for (const id of IDS) for (const t of [getInvestigatorTemplate(id).secret, getInvestigatorTemplate(id).motivation]) expect(json).not.toContain(t);
     for (const m of campaign.privateMessages) expect(json).not.toContain(m.body.slice(0, 40));
-    for (const c of campaign.clues) expect(json).not.toContain(c.truth);
+    for (const c of campaign.clues) expect(json).not.toContain(c.proves);
   });
 
   it('un jugador no recibe nada de los demás', () => {
     const json = JSON.stringify(playerView(busy(), campaign, 'd1'));
     for (const p of PRIVATE) expect(json).not.toContain(p);
     expect(JSON.stringify(playerView(busy(), campaign, 'd3'))).toContain('NOTA-A-ASHCOMBE');
-    for (const c of campaign.clues) expect(json).not.toContain(c.truth);
+    for (const c of campaign.clues) expect(json).not.toContain(c.proves);
   });
 
   it('un móvil sin silla solo ve lo público', () => {

@@ -1,40 +1,27 @@
-import type { Campaign } from '../engine/narrative/campaign';
-import { documentSpeech, getDocument, render } from '../engine/narrative/campaign';
-import { useNarrator } from '../app/narration';
 import { Art } from './Art';
-import type { GameState } from '../engine/state/schema';
+import type { DocumentContent } from '../engine/table/table';
 
 /** Documento diegético presentado como papel de 1891. */
-export function DocumentView({ id, campaign, game }: { id: string; campaign: Campaign; game: GameState }) {
-  const doc = getDocument(campaign, id);
-  const { enabled, say } = useNarrator();
+export function DocumentView({ doc, art = true }: { doc: DocumentContent; art?: boolean }) {
   return (
     <>
-    <Art id={`documentos/${id}`} alt={doc.title} className="art document-art" />
-    <article className={`paper ${doc.kind}`}>
-      {enabled && (
-        <button className="paper-read" aria-label="Leer en voz alta" onClick={() => void say(documentSpeech(campaign, id, game))}>
-          🗣
-        </button>
-      )}
-      {doc.kind !== 'nota' && <h3>{doc.title}</h3>}
-      {doc.body.map((p, i) => (
-        <p key={i}>{render(p, game)}</p>
-      ))}
-      {doc.list && (
-        <ol>
-          {doc.list.map((item, i) => {
-            const struck = item.startsWith('~~');
-            return (
-              <li key={i} className={struck ? 'struck' : undefined}>
-                {struck ? '████████████' : render(item, game)}
+      {art && <Art id={`documentos/${doc.id}`} alt={doc.title} className="art document-art" />}
+      <article className={`paper ${doc.kind}`}>
+        {doc.kind !== 'nota' && <h3>{doc.title}</h3>}
+        {doc.body.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+        {doc.list && (
+          <ol>
+            {doc.list.map((item, i) => (
+              <li key={i} className={item.startsWith('~~') ? 'struck' : undefined}>
+                {item.startsWith('~~') ? '████████████' : item}
               </li>
-            );
-          })}
-        </ol>
-      )}
-      {doc.footer && <div className="footer">{render(doc.footer, game)}</div>}
-    </article>
+            ))}
+          </ol>
+        )}
+        {doc.footer && <div className="footer">{doc.footer}</div>}
+      </article>
     </>
   );
 }

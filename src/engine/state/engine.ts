@@ -211,9 +211,12 @@ export function findInv(state: GameState, id: string): InvestigatorState {
 
 /** Valor porcentual de una habilidad, atributo o Estabilidad para un investigador. */
 export function statValue(state: GameState, investigatorId: string, stat: StatId): number {
-  const inv = findInv(state, investigatorId);
+  return investigatorStat(findInv(state, investigatorId), stat);
+}
+
+export function investigatorStat(inv: Pick<InvestigatorState, 'id' | 'stability'>, stat: StatId): number {
   if (stat === 'estabilidad') return inv.stability;
-  const t = getInvestigatorTemplate(investigatorId);
+  const t = getInvestigatorTemplate(inv.id);
   if (isAttributeId(stat)) return t.attributes[stat] ?? 0;
   const own = t.skills[stat];
   if (own !== undefined) return own;
@@ -471,6 +474,8 @@ export function enterBeat(s: GameState, campaign: Campaign, beatId: string, acto
   // El tablero enseña el momento nuevo; el máster vuelve al plano cuando quiera.
   s.table.stage = { kind: 'arte', art: `momentos/${beat.id}`, title: beat.title };
   s.table.mood = null;
+  // Lo que se estuviera narrando pertenece al momento anterior.
+  if (s.table.cue?.speech.length) s.table.cue = { n: s.table.cue.n + 1, speech: [], sting: 'ninguno', caption: true };
   if (s.campaign.beatsEntered.includes(beat.id)) return;
   s.campaign.beatsEntered.push(beat.id);
   s.table.suggestions = s.table.suggestions.filter((b) => b !== beat.id);
