@@ -1,5 +1,5 @@
 /** Salas: cifrado, vistas por dispositivo, reenvíos y reconexión (servidor en memoria). */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GameState } from '../src/engine/state/schema';
 import { applyBoardIntent, applyPlayerIntent } from '../src/engine/table/intents';
 import { boardView, playerView, type AnyView, type BoardView, type PlayerView } from '../src/engine/table/views';
@@ -30,9 +30,13 @@ class Master {
   claims: Claim[] = [];
   host!: Host;
   applied = 0;
+  broken = '';
   async open(b: MemoryBroker, me: Awaited<ReturnType<typeof loadIdentity>>) {
     this.host = await Host.open(CODE, me, b.connect(), {
-      view: (d, role) => (role === 'tablero' ? boardView(this.state, campaign) : playerView(this.state, campaign, d)),
+      view: (d, role) => {
+        if (d === this.broken) throw new Error('vista rota');
+        return role === 'tablero' ? boardView(this.state, campaign) : playerView(this.state, campaign, d);
+      },
       intent: (d, role, i) => {
         this.applied++;
         this.set(role === 'tablero' ? applyBoardIntent(this.state, campaign, i) : applyPlayerIntent(this.state, campaign, d, i));
@@ -71,7 +75,6 @@ describe('cifrado', () => {
     const [a, b, c] = await Promise.all([1, 2, 3].map(async () => loadIdentity(await newIdentity())));
     const room = await openRoom(CODE);
     const box = await seal(await pairKey(a!, b!.pub, room), { hola: 'ñandú', largo: 'x'.repeat(5000) });
-    expect(box.length).toBeLessThan(1000); // comprimido
     expect(await unseal(await pairKey(b!, a!.pub, room), box)).toMatchObject({ hola: 'ñandú' });
     expect(await unseal(await pairKey(c!, a!.pub, room), box)).toBeUndefined();
     expect(await unseal(room.key, box)).toBeUndefined();
@@ -152,6 +155,61 @@ describe('sala', () => {
     ana.net.drop(false);
     expect(await sent).toBeUndefined();
     await until(() => pv(ana).table === 'Otra' && pv(ana).playerName === 'Ana');
+  }, 15_000);
+
+  it('un móvil en segundo plano se pone al día al volver, aunque la partida empezara sin él', async () => {
+    const b = new MemoryBroker();
+    const m = await new Master().open(b, await loadIdentity(await newIdentity()));
+    const [ana, bea] = await Promise.all([phone(b, 'jugador'), phone(b, 'jugador')]);
+    await until(() => Boolean(ana.view && bea.view));
+    // Ana suelta el móvil: aún recibe lo que hacen los demás, pero deja de dar señales.
+    ana.net.mute(true);
+    const now = Date.now;
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now() + 13_500);
+    try {
+      m.set({ ...m.state, tableName: 'Bea elige' });
+      await until(() => pv(ana).table === 'Bea elige');
+      await until(() => m.devices.some((d) => d.id === ana.client.device && !d.online));
+      m.set({ ...m.state, tableName: 'Empieza' });
+      await until(() => pv(bea).table === 'Empieza');
+      ana.net.mute(false);
+      await until(() => pv(ana).table === 'Empieza', 7000);
+    } finally {
+      clock.mockRestore();
+    }
+  }, 25_000);
+
+  it('un navegador sin descompresión también recibe la partida', async () => {
+    vi.stubGlobal('DecompressionStream', undefined);
+    try {
+      const b = new MemoryBroker();
+      const m = await new Master().open(b, await loadIdentity(await newIdentity()));
+      const ana = await phone(b, 'jugador');
+      await until(() => Boolean(ana.view));
+      await ana.client.send({ t: 'sentarse', name: 'Ana' });
+      await ana.client.send({ t: 'elegir', template: 'shaw' });
+      await until(() => pv(ana).me?.id === 'shaw', 3000);
+      expect(JSON.stringify(ana.view).length).toBeGreaterThan(900);
+      expect(m.state.investigators).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  }, 15_000);
+
+  it('si la vista de un móvil falla, los demás reciben la suya', async () => {
+    const b = new MemoryBroker();
+    const m = await new Master().open(b, await loadIdentity(await newIdentity()));
+    const ana = await phone(b, 'jugador');
+    await until(() => Boolean(ana.view));
+    const bea = await phone(b, 'jugador');
+    await until(() => Boolean(bea.view));
+    m.broken = ana.client.device;
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    m.set({ ...m.state, tableName: 'Sigue' });
+    await until(() => pv(bea).table === 'Sigue', 3000);
+    m.broken = '';
+    await until(() => pv(ana).table === 'Sigue', 6000);
+    quiet.mockRestore();
   }, 15_000);
 
   it('otro móvil pide la silla y el máster puede echar a alguien', async () => {

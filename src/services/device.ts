@@ -62,6 +62,19 @@ export function codeFromHash(): { code: string; role: Role } | null {
   return m ? { code: m[1]!.toUpperCase(), role: /tablero/.test(location.hash) ? 'tablero' : 'jugador' } : null;
 }
 
+/** Llama a `fn` cada vez que la app vuelve a primer plano o recupera la red. */
+export function onWake(fn: () => void): () => void {
+  const seen = () => void (document.visibilityState === 'visible' && fn());
+  document.addEventListener('visibilitychange', seen);
+  window.addEventListener('pageshow', seen);
+  window.addEventListener('online', seen);
+  return () => {
+    document.removeEventListener('visibilitychange', seen);
+    window.removeEventListener('pageshow', seen);
+    window.removeEventListener('online', seen);
+  };
+}
+
 /** La pantalla no se apaga durante la partida. */
 export function useAwake(): void {
   useEffect(() => {

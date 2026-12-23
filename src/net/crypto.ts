@@ -83,9 +83,9 @@ export async function pairKey(me: Identity, otherPub: string, room: Room): Promi
   return aes(new Uint8Array(await subtle().deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode(room.channel), info: enc.encode('par/1') }, hk, 256)));
 }
 
-/** iv (12) + texto cifrado. Los mensajes largos se comprimen antes. */
+/** iv (12) + texto cifrado. */
 export async function seal(key: CryptoKey, data: unknown): Promise<Bytes> {
-  const plain = await pack(enc.encode(JSON.stringify(data)));
+  const plain = pack(enc.encode(JSON.stringify(data)));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await subtle().encrypt({ name: 'AES-GCM', iv }, key, plain));
   const out = new Uint8Array(12 + ct.length);
@@ -108,15 +108,14 @@ export async function unseal(key: CryptoKey, data: Uint8Array): Promise<unknown>
 async function through(data: Bytes, t: { readable: ReadableStream; writable: WritableStream }): Promise<Bytes> {
   return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(t as ReadableWritablePair<Uint8Array, Uint8Array>)).arrayBuffer());
 }
-async function pack(data: Bytes): Promise<Bytes> {
-  const zip = data.length > 900 && typeof CompressionStream !== 'undefined';
-  const body = zip ? await through(data, new CompressionStream('gzip')) : data;
-  const out = new Uint8Array(body.length + 1);
-  out[0] = zip ? 1 : 0;
-  out.set(body, 1);
+function pack(data: Bytes): Bytes {
+  // Sin comprimir: son pocos KB y hay navegadores que no saben descomprimir.
+  const out = new Uint8Array(data.length + 1);
+  out.set(data, 1);
   return out;
 }
 async function unpack(data: Bytes): Promise<Bytes> {
+  // Un máster con una versión anterior aún puede enviar mensajes comprimidos (1).
   const body = data.slice(1);
   return data[0] === 1 ? through(body, new DecompressionStream('gzip')) : body;
 }

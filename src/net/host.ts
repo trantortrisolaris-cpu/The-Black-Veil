@@ -128,11 +128,10 @@ export class Host {
       this.notify();
     }
     if (up.t === 'sigo') {
-      if (up.seen !== p.n) {
-        p.last = '';
-        return this.sendView(p);
-      }
-      return this.send(p, { t: 'sigo', n: p.n });
+      // Se compara también con la partida de ahora mismo: pudo cambiar mientras el móvil no respondía.
+      if (up.seen !== p.n) p.last = '';
+      if (!(await this.sendView(p))) await this.send(p, { t: 'sigo', n: p.n });
+      return;
     }
     if (up.t === 'adios') {
       p.online = false;
@@ -161,13 +160,15 @@ export class Host {
     this.net.publish(topics(this.room.channel).down(p.id), await seal(p.key, m));
   }
 
-  private async sendView(p: Peer): Promise<void> {
+  /** Devuelve true si había algo nuevo que enviar. */
+  private async sendView(p: Peer): Promise<boolean> {
     const view = this.hooks.view(p.id, p.role);
     const json = JSON.stringify(view);
-    if (json === p.last) return;
+    if (json === p.last) return false;
     p.last = json;
     p.n += 1;
     await this.send(p, { t: 'vista', n: p.n, view });
+    return true;
   }
 
   /** La partida ha cambiado: cada dispositivo recibe su vista (si le afecta). */
@@ -177,9 +178,25 @@ export class Host {
     setTimeout(() => {
       this.pending = false;
       this.enqueue(async () => {
-        for (const p of this.peers.values()) if (p.online && !this.banned.has(p.id)) await this.sendView(p);
+        // También a los que parecen ausentes: un móvil en segundo plano recibe aunque no conteste.
+        for (const p of this.peers.values()) {
+          if (this.banned.has(p.id)) continue;
+          try {
+            await this.sendView(p);
+          } catch (e) {
+            // El problema de un dispositivo no deja a los demás sin su vista.
+            console.error('[mesa]', p.id, e);
+          }
+        }
       });
     }, 40);
+  }
+
+  /** La app vuelve a estar a la vista: se avisa a todos y se comprueba la conexión. */
+  wake(): void {
+    this.net.check();
+    void this.beacon();
+    this.refresh();
   }
 
   resolveClaim(device: string): void {

@@ -5,7 +5,7 @@ import { boardView, playerView } from '../engine/table/views';
 import { takeSeat } from '../engine/table/table';
 import { brokerFor, connectMqtt, createCode } from '../net/mqtt';
 import { Host, type Claim, type Device } from '../net/host';
-import { myIdentity } from '../services/device';
+import { myIdentity, onWake } from '../services/device';
 import { useGame } from './store';
 
 interface RoomCtx {
@@ -68,7 +68,9 @@ export function RoomProvider({ children }: { children: ReactNode }) {
         if (!dead) setError(e instanceof Error ? e.message : String(e));
       }
     })();
+    const off = onWake(() => host.current?.wake());
     return () => {
+      off();
       dead = true;
       host.current?.close();
       host.current = null;

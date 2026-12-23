@@ -61,7 +61,7 @@ export function connectMqtt(url: string): Transport {
     clientId: `tbv_${Math.random().toString(36).slice(2, 12)}`,
     clean: true,
     keepalive: 20,
-    reconnectPeriod: 2000,
+    reconnectPeriod: 1000,
     connectTimeout: 9000,
     // Lo que se envía sin conexión no se guarda: al volver, cada dispositivo pide su estado.
     queueQoSZero: false,
@@ -82,6 +82,12 @@ export function connectMqtt(url: string): Transport {
     onStatus: (fn) => {
       status = fn;
       if (client.connected) fn(true);
+    },
+    check: () => {
+      // Tras dormir, el móvil puede creer que sigue conectado a un enlace muerto.
+      if (!client.connected) return;
+      const dead = setTimeout(() => client.stream.destroy(), 3000);
+      client.publish(`tbv1/eco/${client.options.clientId}`, '1', { qos: 1 }, () => clearTimeout(dead));
     },
     close: () => void client.end(true),
   };

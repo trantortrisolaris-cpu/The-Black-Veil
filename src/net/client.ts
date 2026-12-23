@@ -146,6 +146,15 @@ export class Client {
     }
   }
 
+  /** El jugador vuelve a mirar el móvil: se pone al día sin esperar al siguiente aviso. */
+  wake(): void {
+    if (this.closed || this.out) return;
+    this.net.check();
+    if (!this.net_) return;
+    if (this.state === 'en_mesa') void this.sendUp({ t: 'sigo', seen: this.n });
+    else void this.hello();
+  }
+
   private async sendUp(m: Up): Promise<void> {
     if (this.key) this.net.publish(topics(this.room.channel).up(this.me.id), await seal(this.key, m));
   }

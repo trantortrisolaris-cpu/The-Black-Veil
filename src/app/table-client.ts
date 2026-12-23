@@ -4,7 +4,7 @@ import type { BoardIntent, PlayerIntent } from '../engine/table/intents';
 import type { AnyView } from '../engine/table/views';
 import { Client, type LinkState } from '../net/client';
 import { brokerFor, connectMqtt } from '../net/mqtt';
-import { myIdentity, pinnedMaster, type Seat } from '../services/device';
+import { myIdentity, onWake, pinnedMaster, type Seat } from '../services/device';
 
 export function useTable(seat: Seat, onError: (msg: string) => void) {
   const [view, setView] = useState<AnyView | null>(null);
@@ -25,7 +25,9 @@ export function useTable(seat: Seat, onError: (msg: string) => void) {
         if (!dead) setLink({ state: 'fuera', reason: e instanceof Error ? e.message : String(e) });
       }
     })();
+    const off = onWake(() => client.current?.wake());
     return () => {
+      off();
       dead = true;
       client.current?.close();
       client.current = null;
