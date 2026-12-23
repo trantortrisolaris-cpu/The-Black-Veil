@@ -7,6 +7,8 @@
 **Duración:** 3–5 horas por sesión  
 **Formato:** Juego de rol presencial asistido por móvil; el teléfono es el máster digital.
 
+> **Nota (edición de mesa):** este es el documento original. Desde el rediseño, dirige una persona con el guion en su móvil, hay un tablero en una tableta y cada jugador usa el suyo. Donde este texto diga que el teléfono es el máster o que se pasa de mano en mano, manda `TABLE_EDITION.md`.
+
 ---
 
 # 1. VISIÓN DEL JUEGO

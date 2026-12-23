@@ -1,37 +1,36 @@
 # THE BLACK VEIL
 
-Juego de rol presencial de misterio y horror victoriano (Inglaterra, 1891) para 3–6 jugadores. **El móvil es el máster**: narra las escenas, presenta documentos, pide tiradas, entrega notas privadas, pone la atmósfera sonora y recuerda todo lo que ocurre. Los jugadores, alrededor de la mesa, deciden qué hacen sus investigadores.
+Juego de rol de mesa de misterio y horror victoriano (Inglaterra, 1891) para **un máster y de 3 a 6 jugadores**. Una tableta en el centro es el tablero; cada jugador lleva en su móvil la ficha, los objetos y los secretos de su personaje; el móvil del máster tiene el guion.
 
-> El móvil conoce el expediente. Los investigadores conocen sus secretos. Nadie conoce toda la verdad.
+> El tablero enseña la habitación. Los móviles guardan los secretos. Nadie en la mesa ve lo mismo.
 
-## Estado: Fase 1 — Prototipo de mesa ✔
+## Cómo se juega
 
-Prueba de aceptación de la Fase 1 (diseño §14): *un grupo puede elegir personajes, recibir la introducción, examinar el despacho, realizar tiradas y guardar la sesión*. Cumplida y verificada en navegador de principio a fin.
+1. Quien dirige abre el juego y pulsa **Dirigir una partida**. Aparecen un QR y un código.
+2. En la tableta: **Unirse a una mesa**, el código y **El tablero**. Se toca **Encender el tablero** para que suene.
+3. Cada jugador escanea el QR y elige investigador.
+4. El máster empieza. Los jugadores mueven sus fichas y piden acciones; el máster decide, pide tiradas, narra y reparte secretos.
 
-Incluye:
+Todos los dispositivos necesitan internet. No hay cuentas ni coste. Detalles y límites en [docs/TABLE_EDITION.md](docs/TABLE_EDITION.md).
 
-- **Sala**: nombre de mesa y 3–6 jugadores.
-- **Selección de investigadores**: los seis pregenerados del canon, personalizables (nombre, pronombres, aspecto), con recomendación de perfiles complementarios para 3 jugadores. Un investigador no puede repetirse.
-- **Fichas privadas**: cada jugador lee a solas su motivación, secreto, recuerdo incompleto, pregunta personal y vínculos («Pasa el dispositivo a…» → «Cerrar y devolver»). Diario personal y estado del secreto (oculto, insinuado, compartido, descubierto, resuelto).
-- **Motor d100**: éxito, crítico (01 o ≤ ⅕), pifia (00, o 96–00 con habilidad < 50), ventaja/penalización (dos d100, no acumulables), tiradas enfrentadas. **Dados físicos** por defecto; dados digitales opcionales.
-- **Estabilidad y salud**: pruebas de Estabilidad por intensidad, reacciones temporales que *elige el jugador*, heridas.
-- **Primera escena jugable**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»): llegada, puerta cerrada por dentro, panorámica explorable con 13 puntos de interés, visita del inspector Hargreaves, la fotografía que no es la misma para todos y la llamada desde un teléfono desconectado.
-- **Evidencias**: 17 pistas (esenciales, adicionales, peligrosa y un señuelo justo) con niveles de detalle, quién las conoce y opción de compartirlas. Documentos diegéticos en papel de época.
-- **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada (comprobado por pruebas automáticas sobre el contenido).
-- **Notas privadas** que se generan durante la partida según los investigadores presentes.
-- **El móvil es el máster y habla**: la introducción, cada escena, los resultados y los documentos vienen **narrados y grabados dentro de la app**, con una voz neuronal distinta para cada personaje y un narrador grave y misterioso. Funciona sin conexión y no cuesta nada al jugar. Lo que no está grabado (por ejemplo, los nombres que inventéis) lo dice la voz del móvil; también se puede elegir solo esa voz en el **reparto de voces**. Avance automático y velocidad ajustable. Los secretos nunca se leen en voz alta, salvo que el jugador lo pida con auriculares. Detalles en [docs/AUDIO.md](docs/AUDIO.md).
-- **Música original** de cámara (piano, cuerdas, violonchelo, pizzicato, caja de música) para cada estado de ánimo: calma, investigación, tensión u horror. Se compone por código y se graba en MP3 (`npm run music:render`); en la partida solo se reproduce, en bucle con fundido y sin cortes. Cambia con cada momento y baja sola cuando habla el narrador. Más lluvia, viento, fuego y timbre de teléfono, todo **sintetizado en el dispositivo** (sin archivos ni licencias).
-- **Ilustraciones incluidas**: escenas, momentos, objetos, personajes, investigadores, documentos y portada, a pantalla completa y con vida (lluvia, niebla, luz de gas, cámara lenta). El despacho es una **panorámica de 360°** que se recorre con el dedo y en la que se tocan los objetos. Se pueden sustituir dejando otra imagen con el mismo nombre ([lista](docs/ART_LIST.md)).
-- **Pantalla siempre encendida** durante la partida en Android.
-- **Guardado automático** en el dispositivo (IndexedDB) tras cada acción, validado al cargar; exportar/importar partida en JSON.
-- **PWA instalable y jugable sin conexión**, y proyecto **Android** (Capacitor) para generar el APK.
+## Qué incluye
+
+- **Tablero**: plano ilustrado con fichas que se arrastran, zonas en penumbra hasta que alguien entra, ilustraciones, panorámica de 360°, documentos y dados a la vista de todos. También es el altavoz: música, ambiente y narración grabada con una voz por personaje.
+- **Móvil del jugador**: ficha, objetos, pistas que conoce su personaje, diario, acciones según dónde esté su ficha, dados y notas en secreto.
+- **Móvil del máster**: narración para leer o proyectar, notas de dirección, peticiones con las consecuencias a la vista antes de aplicarlas, tiradas secretas, estado de cada investigador, la verdad de cada pista y los personajes. Puede cambiar cualquier resultado.
+- **Secretos de verdad**: sobres que solo se leen con el dedo encima, señuelos para los demás, una fotografía que cada móvil enseña distinta y un teléfono que suena solo para una persona.
+- **Primera escena completa**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»), con 13 puntos de interés y 17 pistas.
+- **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada.
+- **Dados** de verdad o digitales, a elegir al crear la partida y en cualquier momento.
+- **Guardado automático** en el móvil del máster. Si un dispositivo se cae, vuelve a su sitio.
+- **PWA instalable** y proyecto **Android** (Capacitor).
 
 ## Cómo instalarlo en Android
 
 Hay tres caminos; el primero no requiere instalar nada en el ordenador.
 
 1. **APK desde GitHub Actions** (recomendado). Cada push a `main` ejecuta el flujo *APK de Android*. En la pestaña **Actions** → la última ejecución → **Artifacts** → `the-black-veil-apk`. Descomprime, copia `app-debug.apk` al móvil y ábrelo (Android pedirá permitir «instalar apps desconocidas»).
-2. **Como app web instalable (PWA)**. Activa *Settings → Pages → Source: GitHub Actions* en el repositorio; el flujo *Publicar PWA* la publicará en `https://<usuario>.github.io/The-Black-Veil/`. Ábrela en Chrome del móvil → menú → **Instalar aplicación**. Funciona sin conexión tras la primera carga.
+2. **Como app web instalable (PWA)**. Activa *Settings → Pages → Source: GitHub Actions* en el repositorio; el flujo *Publicar PWA* la publicará en `https://<usuario>.github.io/The-Black-Veil/`. Ábrela en Chrome → menú → **Instalar aplicación**. Los jugadores no necesitan instalar nada: el QR abre esta web.
 3. **Compilarlo tú**: `npm install`, `npm run android:sync` y `npm run android:open` (abre Android Studio, que compila e instala en un móvil conectado por USB).
 
 ## Desarrollo
@@ -44,6 +43,8 @@ npm run dev        # servidor local (accesible desde el móvil en la misma red)
 npm test           # pruebas: reglas, motor, contenido, persistencia, contrato del máster
 npm run typecheck
 npm run build      # genera dist/ (PWA)
+npm run e2e        # partida completa con cinco dispositivos (requiere Playwright)
+npm run broker     # servidor de salas local, para desarrollar sin internet
 ```
 
 Para generar el APK localmente necesitas además Java 21 y el SDK de Android (Android Studio).
@@ -54,12 +55,14 @@ Para generar el APK localmente necesitas además Java 21 y el SDK de Android (An
 src/
 ├── app/            # arranque, estado de la app y autoguardado
 ├── components/     # piezas comunes: hoja modal, pantalla privada, documentos, retratos
-├── features/       # pantallas: campaña/escena, investigadores, pistas, notas privadas, mapas, registro
+├── features/       # pantallas: inicio, tablero, jugador y máster
 ├── engine/
 │   ├── rules/      # d100, habilidades, estabilidad, salud, dinero (funciones puras)
 │   ├── state/      # esquema del estado, operaciones validadas y motor
+│   ├── table/      # la mesa: peticiones, tiradas, secretos y lo que ve cada dispositivo
 │   ├── narrative/  # esquema del contenido de campaña y utilidades de narración
 │   └── game-master/# contrato de respuesta del máster (para la IA de la Fase 2)
+├── net/            # salas: MQTT, cifrado, máster y clientes
 ├── data/           # contenido: investigadores y campaña «habitación 17»
 └── services/       # IndexedDB, voz del máster, música generativa, ilustraciones, dados
 tests/              # Vitest
@@ -67,7 +70,7 @@ docs/               # diseño, reglas, datos, arquitectura, campaña y red de pi
 android/            # proyecto nativo (Capacitor)
 ```
 
-Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [audio](docs/AUDIO.md) · [hoja de ruta](docs/ROADMAP.md).
+Documentación: [edición de mesa](docs/TABLE_EDITION.md) · [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [audio](docs/AUDIO.md) · [hoja de ruta](docs/ROADMAP.md).
 
 ## Créditos
 
@@ -77,4 +80,4 @@ Documentación: [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/A
 
 ## Siguiente fase
 
-La Fase 2 (investigación: hipótesis del grupo, PNJ conversables con memoria, más localizaciones, tiempo de investigación) y la incorporación del máster con IA mediante un backend propio están descritas en [docs/ROADMAP.md](docs/ROADMAP.md), junto con las decisiones pendientes que conviene validar antes de empezar.
+Ver [docs/ROADMAP.md](docs/ROADMAP.md): primero, probar esta edición en una mesa real; después, más localizaciones del Capítulo I.

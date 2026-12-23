@@ -2,7 +2,7 @@
 
 ## Decisión
 
-**PWA con React + TypeScript (Vite), empaquetada para Android con Capacitor.** Sin servidor en la Fase 1.
+**PWA con React + TypeScript (Vite), empaquetada para Android con Capacitor.** Sin servidor propio: los dispositivos se hablan a través de un servidor MQTT público (ver `TABLE_EDITION.md`).
 
 | Opción | Ventajas | Inconvenientes |
 |---|---|---|
@@ -10,7 +10,7 @@
 | Nativo Kotlin | Integración total con Android | Dos códigos si algún día hay iOS/web; más lento de iterar |
 | React Native | Componentes nativos | El SVG del mapa, el audio procedural y el estilo «papel» son más costosos |
 
-El juego no necesita servidor hasta que entre la IA: todo el estado vive en el dispositivo (IndexedDB) y el contenido va empaquetado.
+El juego no necesita servidor hasta que entre la IA: todo el estado vive en el móvil del máster (IndexedDB) y el contenido va empaquetado.
 
 ## Módulos (diseño §11.2)
 
@@ -18,28 +18,31 @@ El juego no necesita servidor hasta que entre la IA: todo el estado vive en el d
 |---|---|
 | Rules Engine | `src/engine/rules/` — `dice.ts`, `skills.ts`, `stability.ts` (funciones puras) |
 | Campaign Manager + Game Master (guionizado) | `src/engine/state/engine.ts` + `src/engine/narrative/` |
-| Investigator Manager | `src/data/investigators/`, funciones de asignación en el motor, `features/investigators/` |
-| Clue Manager | `evidence` en el estado, `discover`/`shareClue` en el motor, `features/clues/` |
+| Investigator Manager | `src/data/investigators/`, funciones de asignación en el motor, `features/player/` |
+| Clue Manager | `evidence` en el estado, `discover`/`shareClue` en el motor, `features/player/` |
 | NPC Manager | PNJ definidos en el contenido (`npcs`); conversación libre en Fase 2 |
-| Map Engine | Coordenadas en el contenido + `features/maps/OfficeMap.tsx` (SVG) |
+| Map Engine | Zonas y objetos en el contenido (`board`, `zone`, `pin`) + `features/board/MapBoard.tsx` |
+| Mesa | `src/engine/table/` — peticiones, tiradas, secretos, vistas por dispositivo |
+| Red | `src/net/` — `host.ts` (máster), `client.ts` (jugadores y tablero), `crypto.ts`, `mqtt.ts` |
 | Document Engine | Documentos en el contenido + `components/DocumentView.tsx` |
 | Persistence Layer | `src/services/storage.ts` (IndexedDB, validación Zod, exportar/importar) |
 | UI Layer | `src/features/`, `src/components/`, `src/app/` |
 | Atmósfera | `src/services/audio.ts` (ambiente procedural), `src/services/music-player.ts` (reproduce `public/music/*.mp3` en bucle con fundido), `src/services/music.ts` (compositor, solo para `npm run music:render`) |
-| Voz del máster | `src/engine/narrative/speech-text.ts` (quién dice cada fragmento y con qué emoción), `src/engine/narrative/prosody.ts` (frases, pausas, entonación, lectura de abreviaturas y horas), `src/services/voice.ts` (TTS nativo o Web Speech, reparto de voces), `src/app/narration.ts` (narración automática) |
+| Voz del máster | `src/engine/narrative/speech-text.ts` (quién dice cada fragmento y con qué emoción), `src/engine/narrative/prosody.ts` (frases, pausas, entonación, lectura de abreviaturas y horas), `src/services/voice.ts` (TTS nativo o Web Speech, reparto de voces), `src/app/table-sound.ts` (lo que suena en el tablero) |
 | Ilustraciones | `src/services/art.ts` (descubre `src/assets/art/**`), `src/components/Art.tsx`, huecos en `src/data/art/slots.ts` |
 
 ## Flujo de una acción
 
 ```text
-UI (jugador elige acción, investigador, habilidad, introduce el dado)
-  → engine.performAction(estado, campaña, ref, actor, {stat, rolls, modifier})
+Móvil del jugador ──(petición cifrada)──▶ móvil del máster: applyPlayerIntent → cola de peticiones
+El máster la concede, pide tirada (callRoll → submitRoll) o la rechaza
+  → table.resolveAction → engine.performAction(estado, campaña, ref, actor, {stat, rolls, modifier})
       ├─ comprueba disponibilidad (requisitos, una sola vez, pruebas pendientes)
       ├─ resolveCheck(valor de la ficha, dados) → grado          (rules/dice.ts)
       ├─ elige el resultado del contenido para ese grado
       ├─ validateOperations + applyOps (pistas, tiempo, flags, notas privadas, Estabilidad…)
-      └─ comprueba sucesos (p. ej. llega el inspector)
-  → nuevo GameState → React lo muestra → autoguardado en IndexedDB
+      └─ comprueba sucesos (p. ej. llega el inspector) y se los propone al máster
+  → nuevo GameState → autoguardado y, a cada dispositivo, su vista (boardView / playerView)
 ```
 
 El estado es inmutable desde fuera: cada operación del motor trabaja sobre una copia y devuelve un estado nuevo. Eso hace el motor trivial de probar y deja la puerta abierta a «deshacer» en el futuro.
@@ -67,9 +70,9 @@ Móvil ◀──────── GmResponse (JSON validado con GmResponseSchem
 - Al cargar, `GameStateSchema` valida todo; un guardado dañado o de otra versión se rechaza con un mensaje claro y no impide abrir los demás.
 - Exportar/importar en JSON para copias de seguridad o para pasar una partida a otro móvil.
 
-## Privacidad en un único móvil
+## Privacidad
 
-El diseño reconoce que no se puede garantizar privacidad física. La app solo garantiza que el contenido privado **no queda en la pantalla común ni en el registro**: se muestra tras una pantalla «Pasa el dispositivo a X» y desaparece al pulsar «Cerrar y devolver». El jugador puede releer sus notas en su ficha privada.
+Cada móvil recibe solo la vista de su jugador, cifrada con una clave que comparte únicamente con el máster. El tablero no recibe ningún dato privado. Las pruebas (`tests/table.test.ts`) comprueban que las vistas no contienen secretos ajenos ni los campos del máster. Límites en `TABLE_EDITION.md`.
 
 ## Riesgos identificados
 

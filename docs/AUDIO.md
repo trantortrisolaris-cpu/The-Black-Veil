@@ -2,7 +2,7 @@
 
 ## Narración
 
-Todo lo que dice el máster en el Capítulo I viene **grabado dentro de la app**: funciona sin conexión, no cuesta nada al jugar y suena igual en todos los móviles.
+Suena en el tablero, cuando el máster lo pide; las llamadas, solo en el móvil de quien descuelga. Todo lo que se narra en el Capítulo I viene **grabado dentro de la app**: funciona sin conexión, no cuesta nada al jugar y suena igual en todos los móviles.
 
 - Cada fragmento se parte en unidades de una a tres frases (`src/engine/narrative/recording.ts`). Cada unidad es un archivo `public/voice/<clave>.mp3`. La clave sale del papel y del texto.
 - `src/data/voice/manifest.json` lista las grabaciones y su duración.

@@ -12,7 +12,7 @@ export interface ClientHooks {
   onState: (s: LinkState, reason?: string) => void;
 }
 
-const RETRY_MS = 1800;
+const RETRY_MS = 900;
 
 interface Waiting {
   msg: Up & { id: string };
@@ -136,7 +136,7 @@ export class Client {
     }
     for (const w of this.waiting.values()) {
       if (Date.now() - w.sent < RETRY_MS) continue;
-      if (++w.tries > 12) {
+      if (++w.tries > 20) {
         this.waiting.delete(w.msg.id);
         w.resolve('El máster no responde. Inténtalo otra vez.');
       } else {
