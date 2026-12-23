@@ -6,11 +6,9 @@ import {
   canFinishSelection,
   canLeaveScene,
   chooseReaction,
-  finishSelection,
   freeAction,
   GameError,
   leaveScene,
-  markSheetSeen,
   performAction,
   recommendedForThree,
   resolveStabilityCheck,
@@ -20,6 +18,7 @@ import {
   validateOperations,
   type ActionRef,
 } from '../src/engine/state/engine';
+import { launchBeat } from '../src/engine/table/table';
 import type { GameState } from '../src/engine/state/schema';
 import { campaign, newGame, playingGame, seqRng } from './helpers';
 
@@ -60,16 +59,15 @@ describe('selección de investigadores', () => {
     let s = createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B', 'C'], campaign, now: '2026-01-01T00:00:00Z' });
     s = assignInvestigator(assignInvestigator(s, 'J1', 'shaw'), 'J2', 'pembroke');
     expect(canFinishSelection(s).ok).toBe(false);
-    // Y no se puede crear una mesa de menos de 3.
-    expect(() => createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B'], campaign, now: '2026-01-01T00:00:00Z' })).toThrow(/entre 3 y 6/);
+    // Ni empezar con menos de 3, aunque todos hayan elegido.
+    const two = assignInvestigator(assignInvestigator(createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B'], campaign, now: '2026-01-01T00:00:00Z' }), 'J1', 'shaw'), 'J2', 'vale');
+    expect(() => startIntroduction(two, seqRng([0.5]))).toThrow(/al menos 3/);
   });
   it('recomienda perfiles complementarios para 3 jugadores', () => {
     expect(new Set(recommendedForThree()).size).toBe(3);
   });
-  it('todos deben ver su ficha privada antes de empezar', () => {
-    let s = finishSelection(newGame());
-    s = markSheetSeen(s, 'shaw');
-    expect(() => startIntroduction(s, seqRng([0.5]))).toThrow(/ficha privada/);
+  it('no se puede empezar dos veces', () => {
+    expect(() => startIntroduction(startIntroduction(newGame(), seqRng([0.5])), seqRng([0.5]))).toThrow(/ya ha empezado/);
   });
   it('las variables de campaña se adaptan a los investigadores elegidos', () => {
     const s = playingGame(['holloway', 'reed', 'vale']);
@@ -150,17 +148,16 @@ describe('escena del despacho de Wren', () => {
     expect(r.check?.degree).toBe('fallo');
   });
 
-  it('ver la fotografía exige pruebas de Estabilidad a los retratados, que bloquean acciones hasta resolverse', () => {
+  it('ver la fotografía exige pruebas de Estabilidad a los retratados, sin detener al resto de la mesa', () => {
     let s = openDoor(playingGame());
     s = performAction(s, campaign, el('fotografia', 'mirar'), 'shaw').state;
     expect(s.pendingChecks.map((c) => c.investigatorId).sort()).toEqual(['ashcombe', 'pembroke']);
-    expect(actionAvailability(s, campaign, el('reloj', 'examinar')).enabled).toBe(false);
+    expect(actionAvailability(s, campaign, el('reloj', 'examinar')).enabled).toBe(true);
     const res = resolveStabilityCheck(s, s.pendingChecks[0]!.id, [100]);
     expect(res.check.degree).toBe('pifia');
     expect(res.loss).toBe(3);
     expect(res.suggestReaction).toBe(false);
-    s = clearChecks(res.state);
-    expect(actionAvailability(s, campaign, el('reloj', 'examinar')).enabled).toBe(true);
+    expect(clearChecks(res.state).pendingChecks).toEqual([]);
   });
 
   it('una pérdida brusca propone una reacción que elige el jugador', () => {
@@ -174,14 +171,17 @@ describe('escena del despacho de Wren', () => {
     expect(after.investigators.find((i) => i.id === 'shaw')!.conditions).toContain('Temblor');
   });
 
-  it('el inspector llega tras varias acciones y la escena vuelve a la exploración', () => {
+  it('la llegada del inspector se propone tras varias acciones, la lanza el máster y la escena vuelve a la exploración', () => {
     let s = openDoor(playingGame());
     const sequence: ActionRef[] = [el('nota', 'leer'), el('reloj', 'examinar'), el('taza', 'tocar'), el('ventana', 'mirar'), el('chimenea', 'examinar'), el('telefono', 'examinar')];
     for (const ref of sequence) {
-      if (s.campaign.beatId !== 'despacho') break;
+      if (s.table.suggestions.length) break;
       s = clearChecks(performAction(s, campaign, ref, 'shaw', success).state);
     }
-    expect(s.campaign.beatId).toBe('inspector');
+    expect(s.table.suggestions).toEqual(['inspector']);
+    expect(s.campaign.beatId).toBe('despacho');
+    s = launchBeat(s, campaign, 'inspector');
+    expect(s.table.suggestions).toEqual([]);
     expect(s.campaign.eventsFired).toContain('llega_inspector');
     expect(canLeaveScene(s, campaign)).toBe(false);
     s = performAction(s, campaign, bt('inspector', 'hablar'), 'shaw', { stat: 'investigacion_policial', rolls: [40], modifier: 'normal' }).state;
@@ -200,7 +200,9 @@ describe('escena del despacho de Wren', () => {
     expect(r.text).toContain('La fotografía de los diecisiete');
     expect(r.state.campaign.beatId).toBe('telefono_suena');
     const end = performAction(r.state, campaign, bt('telefono_suena', 'contestar'), 'pembroke');
-    expect(end.state.campaign.beatId).toBe('fin');
+    // La voz la oye solo quien descuelga; el cierre lo lanza el máster.
+    expect(end.call).toBe(true);
+    expect(end.state.table.suggestions).toEqual(['fin']);
     expect(end.state.pendingChecks[0]?.intensity).toBe('moderada');
     expect(end.state.privateMessages.some((m) => m.source === 'msg_voz' && m.to === 'shaw')).toBe(true);
   });
@@ -258,6 +260,6 @@ describe('ajustes al crear la partida', () => {
     const base = { id: 'x', tableName: 'Mesa', playerNames: ['A', 'B', 'C'], campaign, now: '2026-01-01T00:00:00Z' };
     expect(createGame(base).settings.diceMode).toBe('fisico');
     expect(createGame({ ...base, settings: { diceMode: 'digital' } }).settings.diceMode).toBe('digital');
-    expect(() => createGame({ ...base, playerNames: ['A', 'B'] })).toThrow();
+    expect(() => createGame({ ...base, playerNames: ['1', '2', '3', '4', '5', '6', '7'] })).toThrow();
   });
 });

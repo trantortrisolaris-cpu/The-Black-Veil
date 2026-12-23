@@ -6,8 +6,10 @@
  */
 import { z } from 'zod';
 import { ClueDetail, FlagValue, IntensitySchema } from './operations';
+import { MoodSchema, StatIdSchema } from '../narrative/content-schema';
 
-export const SCHEMA_VERSION = 1;
+/** 2: edición de mesa (varios dispositivos). La 1 se migra en services/storage.ts. */
+export const SCHEMA_VERSION = 2;
 
 export const SecretStatus = z.enum(['oculto', 'insinuado', 'compartido', 'descubierto', 'resuelto']);
 export type SecretStatus = z.infer<typeof SecretStatus>;
@@ -46,13 +48,26 @@ export const EvidenceEntrySchema = z.object({
 });
 export type EvidenceEntry = z.infer<typeof EvidenceEntrySchema>;
 
+/** Fragmento para decir en voz alta (ver narrative/speech-text.ts). */
+export const SpeechSchema = z.object({ voice: z.string(), text: z.string(), emotion: z.string().optional() });
+
 export const PrivateMessageSchema = z.object({
   id: z.string(),
   source: z.string(),
   to: z.string(),
   title: z.string(),
   body: z.string(),
+  /** El jugador la ha abierto en su móvil. */
   delivered: z.boolean(),
+  /**
+   * nota: del guion o del máster · senuelo: «nada para ti» (para que nadie sepa quién recibe algo)
+   * jugador: de otro investigador · llamada: suena el móvil y la voz se oye solo ahí.
+   */
+  kind: z.enum(['nota', 'senuelo', 'jugador', 'llamada']).default('nota'),
+  /** Ilustración que solo ve quien la recibe. */
+  art: z.string().optional(),
+  /** Voz de la llamada, dividida por papeles. */
+  speech: z.array(SpeechSchema).optional(),
   minute: z.number().int(),
 });
 export type PrivateMessage = z.infer<typeof PrivateMessageSchema>;
@@ -64,6 +79,104 @@ export const PendingCheckSchema = z.object({
   reason: z.string(),
 });
 export type PendingCheck = z.infer<typeof PendingCheckSchema>;
+
+// ---------------------------------------------------------------------------
+// La mesa: lo que comparten el máster, el tablero y los móviles
+// ---------------------------------------------------------------------------
+
+export const ActionRefSchema = z.object({ scope: z.enum(['beat', 'element']), owner: z.string(), action: z.string() });
+
+/** Algo que un jugador pide al máster desde su móvil. */
+export const RequestSchema = z.object({
+  id: z.string(),
+  investigatorId: z.string(),
+  /** accion: del guion · libre: con sus palabras · susurro: mensaje secreto al máster. */
+  kind: z.enum(['accion', 'libre', 'susurro']),
+  ref: ActionRefSchema.optional(),
+  text: z.string().default(''),
+  minute: z.number().int(),
+});
+export type TableRequest = z.infer<typeof RequestSchema>;
+
+/** Tirada pedida por el máster. `result` llega del móvil del jugador (o del máster si es secreta). */
+export const RollRequestSchema = z.object({
+  id: z.string(),
+  investigatorId: z.string(),
+  stats: z.array(StatIdSchema).min(1),
+  modifier: z.enum(['normal', 'ventaja', 'penalizacion']),
+  reason: z.string(),
+  /** El máster tira tras la pantalla: ni el jugador ni el tablero lo saben. */
+  secret: z.boolean(),
+  requestId: z.string().optional(),
+  result: z
+    .object({
+      stat: StatIdSchema,
+      value: z.number().int(),
+      rolls: z.array(z.number().int()),
+      kept: z.number().int(),
+      degree: z.enum(['critico', 'exito', 'fallo', 'pifia']),
+    })
+    .optional(),
+});
+export type RollRequest = z.infer<typeof RollRequestSchema>;
+
+/** Lo que enseña el tablero central. */
+export const StageSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('plano') }),
+  z.object({ kind: z.literal('arte'), art: z.string(), title: z.string().default('') }),
+  z.object({ kind: z.literal('panorama') }),
+  z.object({ kind: z.literal('documento'), id: z.string() }),
+  z.object({ kind: z.literal('pista'), id: z.string() }),
+]);
+export type Stage = z.infer<typeof StageSchema>;
+
+/** Orden de sonido para el tablero. Cada `n` se ejecuta una sola vez. */
+export const CueSchema = z.object({
+  n: z.number().int(),
+  speech: z.array(SpeechSchema).default([]),
+  sting: z.enum(['telefono', 'golpe', 'campana', 'ninguno']).default('ninguno'),
+  /** Muestra el texto en el tablero mientras se narra. */
+  caption: z.boolean().default(true),
+});
+export type Cue = z.infer<typeof CueSchema>;
+
+/** Último resultado aplicado: el máster decide si lo lee, lo proyecta o lo hace oír a uno solo. */
+export const OutcomeCardSchema = z.object({
+  id: z.string(),
+  actorId: z.string(),
+  title: z.string(),
+  text: z.string(),
+  speech: z.array(SpeechSchema),
+});
+
+export const TableSchema = z.object({
+  /** Código de la sala (el mismo aunque el máster cierre y vuelva a abrir). */
+  room: z.string().default(''),
+  /** Silla de cada dispositivo: id del dispositivo → id del jugador. */
+  seats: z.record(z.string(), z.string()).default({}),
+  /** Zona del plano en la que está cada investigador. */
+  zones: z.record(z.string(), z.string()).default({}),
+  /** Zonas ya pisadas: en el tablero se levanta la niebla. */
+  explored: z.array(z.string()).default([]),
+  /** El máster puede bloquear el movimiento libre de las fichas. */
+  frozen: z.boolean().default(false),
+  requests: z.array(RequestSchema).default([]),
+  rolls: z.array(RollRequestSchema).default([]),
+  /** Investigadores que deben elegir una reacción temporal. */
+  reactions: z.array(z.string()).default([]),
+  /** Momentos que el guion propone lanzar; decide el máster. */
+  suggestions: z.array(z.string()).default([]),
+  stage: StageSchema.default({ kind: 'plano' }),
+  cue: CueSchema.nullable().default(null),
+  outcome: OutcomeCardSchema.nullable().default(null),
+  /** Última tirada pública, para enseñarla en el tablero. */
+  lastRoll: z.object({ n: z.number().int(), investigatorId: z.string(), label: z.string(), kept: z.number().int(), degree: z.enum(['critico', 'exito', 'fallo', 'pifia']) }).nullable().default(null),
+  /** Música elegida a mano por el máster (si no, la del momento). */
+  mood: MoodSchema.nullable().default(null),
+  /** Con cada secreto, los demás reciben un señuelo. */
+  decoys: z.boolean().default(true),
+});
+export type TableState = z.infer<typeof TableSchema>;
 
 export const LogEntrySchema = z.object({
   id: z.string(),
@@ -99,9 +212,9 @@ export const GameStateSchema = z.object({
   updatedAt: z.string(),
   /** Contador para generar identificadores estables. */
   seq: z.number().int().min(0),
-  phase: z.enum(['seleccion', 'fichas', 'introduccion', 'juego']),
+  phase: z.enum(['seleccion', 'introduccion', 'juego']),
   settings: SettingsSchema,
-  players: z.array(PlayerSchema).min(1).max(6),
+  players: z.array(PlayerSchema).max(6),
   investigators: z.array(InvestigatorStateSchema),
   campaign: z.object({
     id: z.string(),
@@ -125,5 +238,6 @@ export const GameStateSchema = z.object({
   privateMessages: z.array(PrivateMessageSchema),
   pendingChecks: z.array(PendingCheckSchema),
   log: z.array(LogEntrySchema),
+  table: TableSchema,
 });
 export type GameState = z.infer<typeof GameStateSchema>;

@@ -9,12 +9,12 @@
  *   {actor} {noteAuthor} {photoA} {photoB} {hora}
  */
 import { z } from 'zod';
-import { ATTRIBUTES, SKILL_IDS } from '../rules/skills';
+import { ATTRIBUTES, SKILL_IDS, type StatId } from '../rules/skills';
 import { FlagValue, OperationSchema } from '../state/operations';
 
 const SkillIdSchema = z.enum(SKILL_IDS as [string, ...string[]]);
 const AttributeIdSchema = z.enum(ATTRIBUTES);
-export const StatIdSchema = z.union([SkillIdSchema, AttributeIdSchema, z.literal('estabilidad')]);
+export const StatIdSchema = z.union([SkillIdSchema, AttributeIdSchema, z.literal('estabilidad')]) as unknown as z.ZodType<StatId, StatId>;
 
 // ---------------------------------------------------------------------------
 // Investigadores pregenerados
@@ -87,6 +87,8 @@ export const PrivateMessageDefSchema = z.object({
   id: z.string(),
   title: z.string(),
   body: z.string(),
+  /** Ilustración que solo ve quien recibe la nota («privadas/…»). */
+  art: z.string().optional(),
 });
 export type PrivateMessageDef = z.infer<typeof PrivateMessageDefSchema>;
 
@@ -122,6 +124,8 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
 export const OutcomeSchema = z.object({
   text: z.string(),
   ops: z.array(OperationSchema).default([]),
+  /** Suena el móvil de quien actúa y solo esa persona oye la voz. El momento siguiente lo lanza el máster. */
+  call: z.boolean().optional(),
 });
 export type Outcome = z.input<typeof OutcomeSchema>;
 
@@ -160,6 +164,10 @@ export const ElementDefSchema = z.object({
   /** Posición (en %) sobre la panorámica de la escena, si la tiene. */
   view: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
   icon: z.string(),
+  /** Zona del tablero desde la que se puede examinar. */
+  zone: z.string().optional(),
+  /** Posición (en %) sobre el plano ilustrado del tablero. */
+  pin: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
   visibleIf: ConditionSchema.optional(),
   actions: z.array(ActionDefSchema),
 });
@@ -173,6 +181,8 @@ export const BeatDefSchema = z.object({
   id: z.string(),
   title: z.string(),
   narration: z.array(z.string()).min(1),
+  /** Consejos de dirección, solo para el máster. */
+  gm: z.array(z.string()).default([]),
   /** Operaciones al entrar en el momento (una sola vez). */
   onEnter: z.array(OperationSchema).default([]),
   /** Acciones propias del momento (además de los elementos si exploration = true). */
@@ -203,6 +213,27 @@ export const SceneDefSchema = z.object({
   mood: MoodSchema.default('investigacion'),
   /** Ilustración panorámica explorable («escenas/…») y el punto (en %) hacia el que se mira al entrar. */
   panorama: z.object({ art: z.string(), start: z.number().min(0).max(100) }).optional(),
+  /** Tablero: plano ilustrado y zonas por las que se mueven las fichas. */
+  board: z
+    .object({
+      art: z.string(),
+      /** Zona en la que empiezan las fichas. */
+      start: z.string(),
+      zones: z.array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          x: z.number().min(0).max(100),
+          y: z.number().min(0).max(100),
+          /** Radios (en %) de la zona iluminada. */
+          rx: z.number(),
+          ry: z.number(),
+          requires: ConditionSchema.optional(),
+          lockedHint: z.string().optional(),
+        }),
+      ),
+    })
+    .optional(),
   startBeat: z.string(),
   beats: z.array(BeatDefSchema),
   elements: z.array(ElementDefSchema),

@@ -2,8 +2,6 @@ import { getCampaign } from '../src/engine/narrative/campaign';
 import {
   assignInvestigator,
   createGame,
-  finishSelection,
-  markSheetSeen,
   startIntroduction,
   startPlay,
 } from '../src/engine/state/engine';
@@ -25,8 +23,6 @@ export function newGame(ids = ['shaw', 'pembroke', 'ashcombe']): GameState {
 
 /** Partida lista para jugar: rng que deja el orden sin barajar (noteAuthor = ids[0]). */
 export function playingGame(ids = ['shaw', 'pembroke', 'ashcombe']): GameState {
-  let s = finishSelection(newGame(ids));
-  for (const id of ids) s = markSheetSeen(s, id);
-  s = startIntroduction(s, seqRng([0.999]));
+  const s = startIntroduction(newGame(ids), seqRng([0.999]));
   return startPlay(s, campaign);
 }
