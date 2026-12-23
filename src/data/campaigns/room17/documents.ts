@@ -123,18 +123,21 @@ export const PRIVATE_MESSAGES: CampaignDef['privateMessages'] = [
   },
   {
     id: 'msg_foto_a',
+    art: 'privadas/foto_a',
     title: 'Lo que ves en la fotografía',
     body:
       'Lo ves con total claridad: la figura con tu rostro ya no está en la segunda fila. Ahora está en primer término, mirando directamente a la cámara. Mirándote a ti.',
   },
   {
     id: 'msg_foto_b',
+    art: 'privadas/foto_b',
     title: 'Lo que ves en la fotografía',
     body:
       'Tu figura sigue donde estaba. Pero la de {photoA} ya no está: en su lugar hay un hueco entre dos personas, como si alguien se hubiera apartado un instante antes del disparo.',
   },
   {
     id: 'msg_foto_otros',
+    art: 'privadas/foto_otros',
     title: 'Lo que ves en la fotografía',
     body:
       'Para ti, la fotografía es exactamente la misma de antes. Diecisiete figuras, en el mismo orden. Nada ha cambiado. Y sin embargo, por la cara de los demás, ellos están viendo otra cosa.',

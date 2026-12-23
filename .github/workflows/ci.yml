@@ -18,3 +18,25 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Partida completa con cinco dispositivos (máster, tablero y tres jugadores).
+  mesa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          CAPTURAS: capturas
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas

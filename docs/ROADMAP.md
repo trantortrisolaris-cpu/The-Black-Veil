@@ -39,6 +39,20 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 - [x] Ilustraciones a sangre con lluvia, niebla y luz de gas; telón entre momentos; portada animada; vibración con el teléfono y los golpes. Todo se detiene si el sistema pide reducir el movimiento.
 - [ ] Escuchar todas las tomas en un móvil real y repetir las que no convenzan (`render.py --redo`).
 
+## Edición de mesa (entregada, pendiente de validar en una mesa real)
+
+Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el máster humano. Ver `docs/TABLE_EDITION.md`.
+
+- [x] Salas con código y QR sobre MQTT, cifradas, con reconexión y cambio de móvil.
+- [x] Vistas separadas: cada dispositivo recibe solo lo que puede saber.
+- [x] Tablero con plano ilustrado, fichas, niebla, proyecciones, dados y sonido.
+- [x] Móvil del jugador: ficha, acciones por zona, pistas, notas, secretos.
+- [x] Móvil del máster: guion, peticiones, tiradas públicas y secretas, secretos a medida, sucesos propuestos.
+- [x] Partida completa automática con cinco dispositivos en CI.
+- [ ] Probarla con dispositivos reales: sonido de la tableta, vibración, bloqueo de pantalla y wifi doméstica.
+- [ ] Ajustar el ritmo de la dirección con lo que cuente el máster.
+- [ ] Un servidor de salas propio, si los públicos fallan a menudo.
+
 ## Fase 2 — Investigación (propuesta)
 
 - [ ] **Tablero de hipótesis**: el grupo vincula pruebas y formula teorías; el motor no las valida como verdaderas, solo registra.
@@ -67,9 +81,9 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 
 - [x] Mantener la pantalla encendida durante la partida (plugin `@capacitor-community/keep-awake`).
 - [x] TTS nativo en Android (plugin `@capacitor-community/text-to-speech`).
-- [ ] Migraciones de estado entre versiones de `SCHEMA_VERSION` (hoy una versión distinta se rechaza con un mensaje claro).
+- [x] Migraciones de estado entre versiones de `SCHEMA_VERSION` (de la 1 a la 2).
 - [ ] Copia de seguridad en la nube opcional.
-- [ ] Pruebas de interfaz automatizadas en CI (hoy se han verificado con Playwright de forma manual).
+- [x] Pruebas de interfaz automatizadas en CI (`npm run e2e`).
 
 ## Decisiones validadas
 

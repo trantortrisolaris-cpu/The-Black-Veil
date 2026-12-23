@@ -13,11 +13,27 @@ export const WREN_OFFICE: SceneDef = {
   ambience: ['lluvia'], // sin «reloj»: el reloj del despacho está parado; la música la pone el estado de ánimo
   mood: 'investigacion',
   panorama: { art: 'escenas/panorama_despacho', start: 36 },
+  board: {
+    art: 'escenas/plano_despacho',
+    start: 'rellano',
+    zones: [
+      { id: 'rellano', label: 'El rellano', x: 24, y: 52.6, rx: 15, ry: 38 },
+      { id: 'escritorio', label: 'El escritorio', x: 47, y: 50, rx: 24, ry: 27, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'archivo', label: 'El archivo', x: 55, y: 24.5, rx: 25, ry: 20, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'chimenea', label: 'La chimenea', x: 57, y: 74, rx: 25, ry: 19, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'ventana', label: 'La ventana', x: 77, y: 50, rx: 14, ry: 36, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+    ],
+  },
   startBeat: 'llegada',
   beats: [
     // ------------------------------------------------------------------ LLEGADA
     {
       id: 'llegada',
+      gm: [
+        'Lee o pulsa «Narrar en el tablero» y pregunta: «¿Qué hacéis?». Deja que cada uno se presente mientras Dobbs abre.',
+        'Mr. Dobbs: sesenta años, servil, muerto de frío. Dice la verdad, pero le da miedo perder el empleo. Habla bajito.',
+        'Ningún intento de abrir fracasa del todo: un fallo cuesta tiempo, ruido o salud, nunca el paso.',
+      ],
       mood: 'calma',
       title: 'Una puerta cerrada',
       narration: [
@@ -128,6 +144,11 @@ export const WREN_OFFICE: SceneDef = {
     // ------------------------------------------------------------------ DESPACHO
     {
       id: 'despacho',
+      gm: [
+        'Enseña el plano. Cada jugador mueve su ficha a una zona y examina lo que tiene cerca.',
+        'Si se atascan, señala la fotografía y la nota del escritorio: son el corazón de la escena.',
+        'Lo que descubre alguien aparece solo en su móvil. Pregúntale en voz alta: «¿Lo cuentas?»',
+      ],
       title: 'El despacho',
       exploration: true,
       narration: [
@@ -141,6 +162,11 @@ export const WREN_OFFICE: SceneDef = {
     // ------------------------------------------------------------------ INSPECTOR
     {
       id: 'inspector',
+      gm: [
+        'Hargreaves: cincuenta años, voz seca, frases cortas. No es hostil: tiene miedo y le han ordenado mentir.',
+        'Si alguien le enseña la fotografía, que tarde en apartar la mirada. No explica por qué.',
+        'Llegar aquí corta el ritmo a propósito: que recojan, escondan o mientan.',
+      ],
       mood: 'tension',
       title: 'Un inspector en la puerta',
       narration: [
@@ -249,6 +275,10 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'tras_inspector',
+      gm: [
+        'Respira un poco. Pregunta qué hacen con lo que ha dicho el inspector.',
+        'Buen momento para mandar un secreto a quien lleve rato callado.',
+      ],
       title: 'De nuevo a solas',
       exploration: true,
       narration: [
@@ -260,12 +290,17 @@ export const WREN_OFFICE: SceneDef = {
     // ------------------------------------------------------------------ FOTOGRAFÍA
     {
       id: 'foto_cambia',
+      gm: [
+        'Cada móvil enseña una fotografía DISTINTA. Dales diez segundos de silencio antes de dejarles hablar.',
+        'Nadie miente y nadie tiene razón: no confirmes cuál es la verdadera.',
+        'Después, resuelve las pruebas de Estabilidad que han salido en sus móviles.',
+      ],
       mood: 'horror',
       title: 'La fotografía',
       narration: [
         'Nadie la estaba mirando. Todos estáis seguros de eso después.',
         'Es {photoB} quien la levanta del escritorio para guardarla… y se queda quieto, con el marco entre las manos. Os acercáis.',
-        'Cada uno mira la fotografía. Cada uno ve algo. Pasaos el móvil: hay una nota privada para cada investigador.',
+        'Cada uno mira la fotografía. Cada uno ve algo. Mirad vuestro móvil… y no digáis todavía lo que habéis visto.',
       ],
       onEnter: [
         { op: 'private_message', to: '$photoA', message: 'msg_foto_a' },
@@ -288,6 +323,9 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'tras_fotografia',
+      gm: [
+        'Última vuelta por el despacho. Si no queda nada que les tiente, cierra la escena: las pistas esenciales que falten aparecerán solas.',
+      ],
       mood: 'tension',
       title: 'Lo que queda por ver',
       exploration: true,
@@ -299,6 +337,11 @@ export const WREN_OFFICE: SceneDef = {
     // ------------------------------------------------------------------ CIERRE
     {
       id: 'telefono_suena',
+      gm: [
+        'Pulsa «Narrar en el tablero» y deja sonar el timbre. No ayudes: que decidan quién contesta.',
+        'A quien descuelgue le sonará el móvil de verdad y solo esa persona oirá la voz. Pídele que se lo acerque al oído.',
+        'No desveles de quién es la voz: ya lo sabrá quien tiene que saberlo.',
+      ],
       mood: 'horror',
       title: 'Bloomsbury 317',
       sting: 'telefono',
@@ -316,6 +359,7 @@ export const WREN_OFFICE: SceneDef = {
           kind: 'free',
           time: 1,
           result: {
+            call: true,
             text: '@voz_telefono:susurro {actor} descuelga. Al otro lado, un siseo como de lluvia lejana. Luego, una voz pronuncia despacio un nombre: «{noteAuthor}». Una pausa. «Las tres y diecisiete. La habitación os espera». La línea queda muerta. El cable cuelga cortado, como siempre.',
             ops: [
               { op: 'stability_check', target: '$actor', intensity: 'moderada', reason: 'Escuchar una voz por un teléfono desconectado' },
@@ -342,6 +386,10 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'fin',
+      gm: [
+        'Lee el cierre y deja un silencio.',
+        'Pregunta a cada uno: ¿qué no has contado a los demás?',
+      ],
       mood: 'calma',
       title: 'Fin de la escena',
       ending: true,
@@ -358,6 +406,8 @@ export const WREN_OFFICE: SceneDef = {
   elements: [
     {
       id: 'nota',
+      zone: 'escritorio',
+      pin: { x: 62.8, y: 52.3 },
       label: 'La nota',
       icon: '✉',
       map: { x: 58, y: 40 },
@@ -396,6 +446,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'fotografia',
+      zone: 'escritorio',
+      pin: { x: 63.6, y: 47.3 },
       label: 'La fotografía',
       icon: '▣',
       map: { x: 42, y: 40 },
@@ -463,6 +515,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'marco',
+      zone: 'escritorio',
+      pin: { x: 61.4, y: 45.6 },
       label: 'El marco',
       icon: '⌑',
       map: { x: 34, y: 48 },
@@ -499,6 +553,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'taza',
+      zone: 'escritorio',
+      pin: { x: 62.4, y: 58.3 },
       label: 'La taza',
       icon: '☕',
       map: { x: 66, y: 47 },
@@ -542,6 +598,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'reloj',
+      zone: 'archivo',
+      pin: { x: 71.3, y: 11.5 },
       label: 'El reloj',
       icon: '◷',
       map: { x: 8, y: 30 },
@@ -589,6 +647,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'cajon',
+      zone: 'escritorio',
+      pin: { x: 58.2, y: 50.0 },
       label: 'El cajón cerrado',
       icon: '▤',
       map: { x: 50, y: 53 },
@@ -660,6 +720,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'escritorio',
+      zone: 'escritorio',
+      pin: { x: 66.4, y: 41.6 },
       label: 'El escritorio',
       icon: '✒',
       map: { x: 50, y: 26 },
@@ -699,6 +761,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'archivo',
+      zone: 'archivo',
+      pin: { x: 50.2, y: 12.9 },
       label: 'El archivo',
       icon: '▥',
       map: { x: 10, y: 66 },
@@ -730,6 +794,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'chimenea',
+      zone: 'chimenea',
+      pin: { x: 63.3, y: 82.8 },
       label: 'La chimenea',
       icon: '♨',
       map: { x: 92, y: 45 },
@@ -758,6 +824,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'ventana',
+      zone: 'ventana',
+      pin: { x: 85.8, y: 50.0 },
       label: 'La ventana',
       icon: '⊞',
       map: { x: 50, y: 6 },
@@ -778,6 +846,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'puerta',
+      zone: 'rellano',
+      pin: { x: 35.4, y: 54.1 },
       label: 'La puerta',
       icon: '⌂',
       map: { x: 50, y: 84 },
@@ -807,6 +877,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'telefono',
+      zone: 'chimenea',
+      pin: { x: 46.6, y: 88.3 },
       label: 'El teléfono',
       icon: '☏',
       map: { x: 88, y: 76 },
@@ -831,6 +903,8 @@ export const WREN_OFFICE: SceneDef = {
     },
     {
       id: 'dobbs',
+      zone: 'rellano',
+      pin: { x: 18.9, y: 37.2 },
       label: 'Mr. Dobbs',
       icon: '☺',
       map: { x: 26, y: 94 },

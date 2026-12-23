@@ -1,15 +1,16 @@
 /**
- * Estado de la aplicación: la partida activa, la pantalla y el autoguardado.
+ * Estado de la aplicación: la pantalla y, en el móvil del máster, la partida activa y su autoguardado.
  * La lógica vive en el motor; aquí solo se conectan motor, persistencia y UI.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { getCampaign, type Campaign } from '../engine/narrative/campaign';
 import type { GameState } from '../engine/state/schema';
 import { audio } from '../services/audio';
-import { hush, onSpeakingChange } from '../services/voice';
+import { onSpeakingChange } from '../services/voice';
+import { rememberSeat, type Seat } from '../services/device';
 import { saveGame } from '../services/storage';
 
-export type Screen = 'inicio' | 'nueva' | 'partida' | 'ayuda';
+export type Screen = 'inicio' | 'nueva' | 'unirse' | 'partida' | 'mesa' | 'ayuda';
 
 interface Store {
   screen: Screen;
@@ -20,11 +21,18 @@ interface Store {
   commit: (next: GameState | ((prev: GameState) => GameState)) => void;
   /** Ejecuta una operación del motor; si falla, muestra el error y devuelve undefined. */
   run: <T>(fn: () => T) => T | undefined;
+  /** Aplica una operación del motor sobre el estado más reciente; si falla, avisa y devuelve false. */
+  act: (fn: (g: GameState) => GameState) => boolean;
+  /** Estado más reciente, fuera del pintado. */
+  peek: () => GameState | null;
   openGame: (g: GameState) => void;
   closeGame: () => void;
   toast: string | null;
   showToast: (msg: string) => void;
   lastSaved: string | null;
+  /** Silla de este dispositivo como jugador o tablero. */
+  seat: Seat | null;
+  sit: (s: Seat | null) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -34,6 +42,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [game, setGame] = useState<GameState | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
+  const [seat, setSeat] = useState<Seat | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const showToast = useCallback((msg: string) => {
@@ -42,14 +51,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
     toastTimer.current = setTimeout(() => setToast(null), 3800);
   }, []);
 
-  const commit = useCallback(
-    (next: GameState | ((prev: GameState) => GameState)) =>
-      setGame((prev) => {
-        const n = typeof next === 'function' ? (prev ? next(prev) : prev) : next;
-        return n ? { ...n, updatedAt: new Date().toISOString() } : n;
-      }),
-    [],
-  );
+  // El estado vigente, siempre al día: las intenciones de los móviles llegan entre dos pintados.
+  const latest = useRef<GameState | null>(null);
+  const commit = useCallback((next: GameState | ((prev: GameState) => GameState)) => {
+    const n = typeof next === 'function' ? latest.current && next(latest.current) : next;
+    if (!n) return;
+    latest.current = { ...n, updatedAt: new Date().toISOString() };
+    setGame(latest.current);
+  }, []);
+  const peek = useCallback(() => latest.current, []);
 
   const run = useCallback(
     <T,>(fn: () => T): T | undefined => {
@@ -63,6 +73,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [showToast],
   );
 
+  const act = useCallback((fn: (g: GameState) => GameState): boolean => run(() => (commit(fn), true)) ?? false, [commit, run]);
+
   // Autoguardado tras cada cambio de estado.
   useEffect(() => {
     if (!game) return;
@@ -74,21 +86,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(t);
   }, [game, showToast]);
 
-  // Ajustes de sonido.
-  useEffect(() => {
-    if (!game) return;
-    audio.setVolume(game.settings.volume);
-    audio.setEnabled(game.settings.sound);
-    audio.setMusicEnabled(game.settings.music);
-  }, [game?.settings.sound, game?.settings.volume, game?.settings.music]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // La música baja mientras narra el máster.
   useEffect(() => onSpeakingChange((on) => audio.duck(on)), []);
-
-  // Al cerrar la partida, el narrador se calla.
-  useEffect(() => {
-    if (!game) hush();
-  }, [game]);
 
   // Los navegadores exigen un gesto del usuario para activar el audio.
   useEffect(() => {
@@ -105,19 +104,29 @@ export function GameProvider({ children }: { children: ReactNode }) {
       campaign: game ? getCampaign(game.campaign.id) : null,
       commit,
       run,
+      act,
+      peek,
       openGame: (g) => {
+        latest.current = g;
         setGame(g);
         setScreen('partida');
       },
       closeGame: () => {
+        latest.current = null;
         setGame(null);
         setScreen('inicio');
       },
       toast,
       showToast,
       lastSaved,
+      seat,
+      sit: (next) => {
+        setSeat(next);
+        if (next) rememberSeat(next);
+        setScreen(next ? 'mesa' : 'inicio');
+      },
     }),
-    [screen, game, commit, run, toast, showToast, lastSaved],
+    [seat, screen, game, commit, act, peek, run, toast, showToast, lastSaved],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

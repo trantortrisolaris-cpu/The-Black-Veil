@@ -60,6 +60,13 @@ Si usas un generador de imágenes, añade esto al final de cada encargo (en ingl
 
 | `escenas/panorama_despacho.webp` | Panorámica de 360° × 78° del despacho (3600 × 780). El jugador la recorre con el dedo y toca los objetos; sus posiciones (`view`, en %) están en la escena y las calcula `scripts/art/pano.py`. | — |
 
+### Tablero y secretos
+
+| Archivo | Contenido |
+|---|---|
+| `escenas/plano_despacho.webp` | Plano cenital del despacho y el rellano (1600 × 1200). Las zonas de la escena están en % sobre esta imagen (`scripts/art/plano.py`) |
+| `privadas/foto_a.webp`, `foto_b.webp`, `foto_otros.webp` | Las tres versiones de la fotografía que ve cada móvil (`scripts/art/fotos.py`) |
+
 ### Momentos
 
 | Archivo | Qué se ve | Encargo (inglés) |

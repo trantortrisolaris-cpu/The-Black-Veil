@@ -5,6 +5,8 @@ import '@fontsource/eb-garamond/400-italic.css';
 import '@fontsource/eb-garamond/600.css';
 import '@fontsource/im-fell-english/400.css';
 import '../styles/global.css';
+import '../styles/board.css';
+import '../styles/phone.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

@@ -25,6 +25,7 @@ import { NARRATOR, type SpeechSegment } from '../narrative/speech-text';
 import { OperationSchema, type Operation, type ParsedOperation } from './operations';
 import {
   SCHEMA_VERSION,
+  TableSchema,
   type EvidenceEntry,
   type GameState,
   type InvestigatorState,
@@ -40,16 +41,16 @@ const DETAIL_RANK = { base: 0, detalle: 1, critico: 2 } as const;
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 6;
 
-function draft(state: GameState): GameState {
+export function draft(state: GameState): GameState {
   return structuredClone(state);
 }
 
-function nextId(s: GameState, prefix: string): string {
+export function nextId(s: GameState, prefix: string): string {
   s.seq += 1;
   return `${prefix}${s.seq}`;
 }
 
-function pushLog(s: GameState, kind: LogEntry['kind'], text: string, isPrivate = false): void {
+export function pushLog(s: GameState, kind: LogEntry['kind'], text: string, isPrivate = false): void {
   s.log.push({ id: nextId(s, 'L'), minute: s.clock.minutes, kind, text, private: isPrivate });
 }
 
@@ -60,15 +61,16 @@ function pushLog(s: GameState, kind: LogEntry['kind'], text: string, isPrivate =
 export interface NewGameInput {
   id: string;
   tableName: string;
-  playerNames: string[];
+  /** Jugadores ya sentados (en la edición de mesa se unen después desde su móvil). */
+  playerNames?: string[];
   campaign: Campaign;
   now: string;
   settings?: Partial<Settings>;
 }
 
 export function createGame(input: NewGameInput): GameState {
-  const names = input.playerNames.map((n) => n.trim()).filter(Boolean);
-  if (names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) throw new GameError(`Hacen falta entre ${MIN_PLAYERS} y ${MAX_PLAYERS} jugadores.`);
+  const names = (input.playerNames ?? []).map((n) => n.trim()).filter(Boolean);
+  if (names.length > MAX_PLAYERS) throw new GameError(`Caben ${MAX_PLAYERS} jugadores como máximo.`);
   const scene = input.campaign.scenes[0]!;
   const players: Player[] = names.map((name, i) => ({ id: `J${i + 1}`, name }));
   return {
@@ -98,6 +100,7 @@ export function createGame(input: NewGameInput): GameState {
     privateMessages: [],
     pendingChecks: [],
     log: [],
+    table: TableSchema.parse({}),
   };
 }
 
@@ -153,14 +156,6 @@ export function canFinishSelection(state: GameState): { ok: boolean; reason?: st
   return { ok: true };
 }
 
-export function finishSelection(state: GameState): GameState {
-  const check = canFinishSelection(state);
-  if (!check.ok) throw new GameError(check.reason);
-  const s = draft(state);
-  s.phase = 'fichas';
-  return s;
-}
-
 export function markSheetSeen(state: GameState, investigatorId: string): GameState {
   const s = draft(state);
   const inv = findInv(s, investigatorId);
@@ -173,8 +168,9 @@ export function markSheetSeen(state: GameState, investigatorId: string): GameSta
  * investigadores elegidos: autor de la nota y los dos rostros de la fotografía.
  */
 export function startIntroduction(state: GameState, rng: () => number): GameState {
-  if (state.phase !== 'fichas') throw new GameError('Primero hay que repartir las fichas privadas.');
-  if (state.investigators.some((i) => !i.privateSheetSeen)) throw new GameError('Todos los jugadores deben ver su ficha privada antes de empezar.');
+  if (state.phase !== 'seleccion') throw new GameError('La partida ya ha empezado.');
+  const check = canFinishSelection(state);
+  if (!check.ok) throw new GameError(check.reason);
   const s = draft(state);
   const ids = s.investigators.map((i) => i.id);
   const shuffled = [...ids];
@@ -185,6 +181,7 @@ export function startIntroduction(state: GameState, rng: () => number): GameStat
   const pick = (n: number) => shuffled[n % shuffled.length]!;
   s.campaign.vars = { noteAuthor: pick(0), photoA: pick(1), photoB: pick(2) };
   s.phase = 'introduccion';
+  s.table.stage = { kind: 'arte', art: 'portada/introduccion', title: '' };
   pushLog(s, 'sistema', `Comienza «${s.tableName}». Investigadores: ${s.investigators.map((i) => i.name).join(', ')}.`);
   return s;
 }
@@ -193,6 +190,11 @@ export function startPlay(state: GameState, campaign: Campaign): GameState {
   if (state.phase !== 'introduccion') throw new GameError('La partida no está en la introducción.');
   const s = draft(state);
   s.phase = 'juego';
+  const board = getScene(campaign, s.campaign.sceneId).board;
+  if (board) {
+    for (const i of s.investigators) s.table.zones[i.id] = board.start;
+    s.table.explored = [board.start];
+  }
   enterBeat(s, campaign, s.campaign.beatId, s.investigators[0]!.id);
   return s;
 }
@@ -209,9 +211,12 @@ export function findInv(state: GameState, id: string): InvestigatorState {
 
 /** Valor porcentual de una habilidad, atributo o Estabilidad para un investigador. */
 export function statValue(state: GameState, investigatorId: string, stat: StatId): number {
-  const inv = findInv(state, investigatorId);
+  return investigatorStat(findInv(state, investigatorId), stat);
+}
+
+export function investigatorStat(inv: Pick<InvestigatorState, 'id' | 'stability'>, stat: StatId): number {
   if (stat === 'estabilidad') return inv.stability;
-  const t = getInvestigatorTemplate(investigatorId);
+  const t = getInvestigatorTemplate(inv.id);
   if (isAttributeId(stat)) return t.attributes[stat] ?? 0;
   const own = t.skills[stat];
   if (own !== undefined) return own;
@@ -273,14 +278,16 @@ export interface Availability {
   enabled: boolean;
   done: boolean;
   reason?: string;
+  /** La acción existe, pero el investigador está en otra zona del tablero. */
+  far?: boolean;
 }
 
-export function actionAvailability(state: GameState, campaign: Campaign, ref: ActionRef): Availability {
+/** Con `actorId`, comprueba además que su ficha esté en la zona del elemento (el máster no lo necesita). */
+export function actionAvailability(state: GameState, campaign: Campaign, ref: ActionRef, actorId?: string): Availability {
   const a = findAction(state, campaign, ref);
   const beat = currentBeat(state, campaign);
   const done = state.campaign.actionsDone.includes(actionKey(ref));
   if (state.phase !== 'juego') return { visible: false, enabled: false, done };
-  if (state.pendingChecks.length) return { visible: true, enabled: false, done, reason: 'Primero hay que resolver las pruebas de Estabilidad pendientes.' };
   if (ref.scope === 'beat' && ref.owner !== beat.id) return { visible: false, enabled: false, done };
   if (ref.scope === 'element') {
     if (!beat.exploration) return { visible: false, enabled: false, done };
@@ -290,6 +297,10 @@ export function actionAvailability(state: GameState, campaign: Campaign, ref: Ac
   if (a.once && done) return { visible: true, enabled: false, done, reason: 'Ya realizada.' };
   if (!evalCondition(a.requires, state)) {
     return a.lockedHint ? { visible: true, enabled: false, done, reason: a.lockedHint } : { visible: false, enabled: false, done };
+  }
+  if (actorId && ref.scope === 'element') {
+    const zone = findElement(currentScene(state, campaign).elements, ref.owner).zone;
+    if (zone && state.table.zones[actorId] !== zone) return { visible: true, enabled: false, done, far: true, reason: 'Estás en otra zona. Mueve tu ficha.' };
   }
   return { visible: true, enabled: true, done };
 }
@@ -353,7 +364,7 @@ export function validateOperations(state: GameState, campaign: Campaign, ops: un
 }
 
 /** Valida y aplica operaciones sobre un borrador (mutable). */
-function applyOps(s: GameState, campaign: Campaign, ops: Operation[], actorId: string): void {
+export function applyOps(s: GameState, campaign: Campaign, ops: Operation[], actorId: string): void {
   const errors = validateOperations(s, campaign, ops);
   if (errors.length) throw new GameError(`Operaciones inválidas: ${errors.join(' | ')}`);
   for (const raw of ops) applyOne(s, campaign, OperationSchema.parse(raw), actorId);
@@ -396,6 +407,8 @@ function applyOne(s: GameState, campaign: Campaign, op: ParsedOperation, actorId
           title: render(def.title, s, to),
           body: render(def.body, s, to),
           delivered: false,
+          kind: 'nota',
+          ...(def.art ? { art: def.art } : {}),
           minute: s.clock.minutes,
         });
         pushLog(s, 'privado', `Hay una nota privada para ${investigatorName(s, to)}.`, true);
@@ -432,7 +445,7 @@ function applyOne(s: GameState, campaign: Campaign, op: ParsedOperation, actorId
   }
 }
 
-function discover(s: GameState, campaign: Campaign, clueId: string, detail: keyof typeof DETAIL_RANK, by: string): void {
+export function discover(s: GameState, campaign: Campaign, clueId: string, detail: keyof typeof DETAIL_RANK, by: string): void {
   const clue = getClue(campaign, clueId);
   const existing = s.evidence[clueId];
   if (!existing) {
@@ -455,11 +468,17 @@ function discover(s: GameState, campaign: Campaign, clueId: string, detail: keyo
   }
 }
 
-function enterBeat(s: GameState, campaign: Campaign, beatId: string, actorId: string): void {
+export function enterBeat(s: GameState, campaign: Campaign, beatId: string, actorId: string): void {
   const beat = getBeat(currentScene(s, campaign), beatId);
   s.campaign.beatId = beat.id;
+  // El tablero enseña el momento nuevo; el máster vuelve al plano cuando quiera.
+  s.table.stage = { kind: 'arte', art: `momentos/${beat.id}`, title: beat.title };
+  s.table.mood = null;
+  // Lo que se estuviera narrando pertenece al momento anterior.
+  if (s.table.cue?.speech.length) s.table.cue = { n: s.table.cue.n + 1, speech: [], sting: 'ninguno', caption: true };
   if (s.campaign.beatsEntered.includes(beat.id)) return;
   s.campaign.beatsEntered.push(beat.id);
+  s.table.suggestions = s.table.suggestions.filter((b) => b !== beat.id);
   applyOps(s, campaign, beat.onEnter, actorId);
 }
 
@@ -481,6 +500,8 @@ export interface ActionResult {
   check?: CheckResult & { stat: StatId; statLabel: string };
   /** true si la acción ha provocado un suceso que cambia la escena. */
   sceneChanged: boolean;
+  /** El resultado se oye solo en el móvil de quien actuó. */
+  call?: boolean;
 }
 
 /** Elige el resultado del contenido para un grado (crítico→éxito, pifia→fallo si faltan). */
@@ -491,7 +512,19 @@ function outcomeFor(a: Action, degree: Degree) {
   return degree === 'exito' ? o.exito : o.fallo;
 }
 
-export function performAction(state: GameState, campaign: Campaign, ref: ActionRef, actorId: string, roll?: RollInput): ActionResult {
+export interface MasterChoice {
+  /** Grado que decide el máster (cambia el de la tirada o la sustituye). */
+  degree?: Degree;
+  /** Consecuencias del guion que el máster descarta (índices de `ops`). */
+  skip?: number[];
+}
+
+/** Resultado que corresponde a una acción (y a un grado, si lleva tirada). */
+export function plannedOutcome(a: Action, degree?: Degree) {
+  return a.kind === 'check' ? outcomeFor(a, degree ?? 'exito') : (a.result ?? { text: '', ops: [] });
+}
+
+export function performAction(state: GameState, campaign: Campaign, ref: ActionRef, actorId: string, roll?: RollInput, choice: MasterChoice = {}): ActionResult {
   const av = actionAvailability(state, campaign, ref);
   if (!av.enabled) throw new GameError(av.reason ?? 'Esa acción no está disponible ahora.');
   const a = findAction(state, campaign, ref);
@@ -499,50 +532,62 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
   const actor = findInv(s, actorId);
   if (actor.hp <= 0) throw new GameError(`${actor.name} está incapacitado y necesita ayuda.`);
   const beatBefore = s.campaign.beatId;
+  const kept = <T,>(ops: T[]) => ops.filter((_, i) => !choice.skip?.includes(i));
 
-  let text: string;
-  let speech: SpeechSegment[];
+  let text = '';
+  let speech: SpeechSegment[] = [];
   let check: ActionResult['check'];
+  let call = false;
+  /** Aplica un resultado; si es una llamada, la oye solo el actor y el momento siguiente queda propuesto. */
+  const resolve = (outcome: { text: string; ops: ParsedOperation[]; call?: boolean }) => {
+    text = render(outcome.text, s, actorId);
+    speech = speechOf(outcome.text, s, actorId);
+    call = Boolean(outcome.call);
+    let ops = kept(outcome.ops);
+    if (call) {
+      pushLog(s, 'privado', `Solo ${actor.name} lo oye: ${text}`, true);
+      s.privateMessages.push({ id: nextId(s, 'P'), source: `llamada:${actionKey(ref)}`, to: actorId, title: 'Una llamada', body: text, speech, kind: 'llamada', delivered: false, minute: s.clock.minutes });
+      for (const o of ops) if (o.op === 'goto_beat' && !s.table.suggestions.includes(o.beat)) s.table.suggestions.push(o.beat);
+      ops = ops.filter((o) => o.op !== 'goto_beat');
+    } else if (text) pushLog(s, 'narracion', text);
+    applyOps(s, campaign, ops, actorId);
+  };
   s.clock.minutes += a.time;
   s.campaign.actionsDone.push(actionKey(ref));
 
   if (a.kind === 'check') {
-    if (!roll) throw new GameError('Esta acción necesita una tirada.');
-    if (a.skills && !a.skills.includes(roll.stat)) {
+    if (!roll && !choice.degree) throw new GameError('Esta acción necesita una tirada.');
+    if (roll && a.skills && !a.skills.includes(roll.stat)) {
       // El jugador puede argumentar un enfoque alternativo: se acepta, pero queda registrado.
       pushLog(s, 'sistema', `Enfoque alternativo aceptado por la mesa: ${statLabel(roll.stat)}.`);
     }
-    const value = statValue(s, actorId, roll.stat);
-    const result = resolveCheck(value, roll.rolls, roll.modifier);
-    check = { ...result, stat: roll.stat, statLabel: statLabel(roll.stat) };
-    pushLog(s, 'tirada', `${actor.name} — ${a.label}: ${statLabel(roll.stat)} ${value}, sale ${formatD100(result.kept)} → ${DEGREE_LABEL[result.degree]}.`);
-    const outcome = outcomeFor(a, result.degree);
-    text = render(outcome.text, s, actorId);
-    speech = speechOf(outcome.text, s, actorId);
-    pushLog(s, 'narracion', text);
-    applyOps(s, campaign, outcome.ops, actorId);
+    if (roll) {
+      const value = statValue(s, actorId, roll.stat);
+      const result = resolveCheck(value, roll.rolls, roll.modifier);
+      check = { ...result, stat: roll.stat, statLabel: statLabel(roll.stat) };
+      pushLog(s, 'tirada', `${actor.name} — ${a.label}: ${statLabel(roll.stat)} ${value}, sale ${formatD100(result.kept)} → ${DEGREE_LABEL[result.degree]}.`);
+    } else pushLog(s, 'accion', `${actor.name} — ${a.label}.`);
+    const degree = choice.degree ?? check!.degree;
+    if (check && degree !== check.degree) pushLog(s, 'sistema', `El máster lo resuelve como ${DEGREE_LABEL[degree].toLowerCase()}.`, true);
+    resolve(outcomeFor(a, degree));
   } else {
-    const outcome = a.result ?? { text: '', ops: [] };
-    text = render(outcome.text, s, actorId);
-    speech = speechOf(outcome.text, s, actorId);
     pushLog(s, 'accion', `${actor.name} — ${a.label}.`);
-    if (text) pushLog(s, 'narracion', text);
-    applyOps(s, campaign, outcome.ops, actorId);
+    resolve(a.result ?? { text: '', ops: [] });
   }
 
-  checkEvents(s, campaign, actorId);
+  checkEvents(s, campaign);
   s.updatedAt = new Date().toISOString();
-  return { state: s, text, speech, check, sceneChanged: s.campaign.beatId !== beatBefore };
+  return { state: s, text, speech, check, sceneChanged: s.campaign.beatId !== beatBefore, call };
 }
 
-/** Tras cada acción, si la escena está en exploración, comprueba los sucesos. */
-function checkEvents(s: GameState, campaign: Campaign, actorId: string): void {
+/** Tras cada acción en exploración, los sucesos que tocan se proponen al máster, que los lanza cuando quiera. */
+function checkEvents(s: GameState, campaign: Campaign): void {
   if (!currentBeat(s, campaign).exploration) return;
   for (const ev of currentScene(s, campaign).events) {
     if (s.campaign.eventsFired.includes(ev.id)) continue;
     if (!evalCondition(ev.trigger, s)) continue;
     s.campaign.eventsFired.push(ev.id);
-    enterBeat(s, campaign, ev.beat, actorId);
+    s.table.suggestions.push(ev.beat);
     return; // un suceso por acción
   }
 }
@@ -591,13 +636,16 @@ export function resolveStabilityCheck(state: GameState, checkId: string, rolls: 
     'tirada',
     `${inv.name} — Estabilidad (${INTENSITY_LABEL[pending.intensity].toLowerCase()}): sale ${formatD100(check.kept)} → ${DEGREE_LABEL[check.degree]}. ${loss ? `Pierde ${loss} de Estabilidad.` : 'No pierde Estabilidad.'}`,
   );
-  return { state: s, check, loss, suggestReaction: loss >= SUDDEN_LOSS_THRESHOLD };
+  const suggestReaction = loss >= SUDDEN_LOSS_THRESHOLD;
+  if (suggestReaction && !s.table.reactions.includes(inv.id)) s.table.reactions.push(inv.id);
+  return { state: s, check, loss, suggestReaction };
 }
 
 /** El jugador elige (o rechaza) una reacción temporal propuesta. */
 export function chooseReaction(state: GameState, investigatorId: string, reactionId: string | null): GameState {
   const s = draft(state);
   const inv = findInv(s, investigatorId);
+  s.table.reactions = s.table.reactions.filter((id) => id !== investigatorId);
   if (reactionId) {
     const r = TEMPORARY_REACTIONS.find((x) => x.id === reactionId);
     if (!r) throw new GameError('Reacción desconocida.');
@@ -618,10 +666,19 @@ export function clearCondition(state: GameState, investigatorId: string, label: 
 // Pistas, secretos, notas privadas y diario
 // ===========================================================================
 
-export function shareClue(state: GameState, clueId: string): GameState {
+/** Enseña una pista a todo el grupo o, con `to`, solo a algunas personas. */
+export function shareClue(state: GameState, clueId: string, to?: string[]): GameState {
   const e = state.evidence[clueId];
   if (!e) throw new GameError('Esa pista no se ha descubierto.');
   const s = draft(state);
+  if (to) {
+    const known = s.evidence[clueId]!.knownBy;
+    for (const id of to) if (!known.includes(findInv(s, id).id)) known.push(id);
+    if (known.length < s.investigators.length) {
+      pushLog(s, 'pista', `Una pista pasa de mano en mano: ${to.map((id) => investigatorName(s, id)).join(', ')}.`, true);
+      return s;
+    }
+  }
   s.evidence[clueId]!.knownBy = s.investigators.map((i) => i.id);
   s.evidence[clueId]!.status = 'compartida';
   pushLog(s, 'pista', 'Se comparte una pista con todo el grupo.');

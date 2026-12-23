@@ -83,9 +83,6 @@ export function spokenNumber(n: number): string {
   return u ? `${tens} y ${u === 1 ? 'uno' : numberWords(u)}` : tens;
 }
 
-export const privateNoteLine = (name: string): string => `${name}: tengo una nota solo para ti. Que te pasen el móvil.`;
-export const stabilityLine = (name: string): string => `${name}, prueba de Estabilidad.`;
-
 /** Todas las unidades que el máster puede llegar a decir en una campaña. */
 export function allUnits(c: Campaign, investigators: string[], degrees: string[]): (VoiceUnit & { key: string })[] {
   const found = new Map<string, VoiceUnit & { key: string }>();
@@ -127,8 +124,6 @@ export function allUnits(c: Campaign, investigators: string[], degrees: string[]
   for (const m of c.privateMessages) [m.title, m.body].forEach((t) => add(t, 'horror', say(NARRATOR, 'misterio')));
   for (let n = 1; n <= 100; n++) add(rollLine(n), 'investigacion');
   degrees.forEach((d) => add(`${d}.`, 'investigacion'));
-  add(privateNoteLine('{actor}'), 'horror');
-  add(stabilityLine('{actor}'), 'investigacion');
   for (const v of c.cast) add(presentation(v), 'calma', say(v.id));
   return [...found.values()];
 }

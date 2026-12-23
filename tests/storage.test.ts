@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { deleteGame, exportGame, importGame, listSaves, loadGame, saveGame, StorageError } from '../src/services/storage';
+import { deleteGame, exportGame, importGame, listSaves, loadGame, parseGame, saveGame, StorageError } from '../src/services/storage';
 import { performAction } from '../src/engine/state/engine';
 import { campaign, playingGame } from './helpers';
 
@@ -33,5 +33,15 @@ describe('persistencia', () => {
     await saveGame(s);
     await deleteGame('borrar');
     await expect(loadGame('borrar')).rejects.toThrow(StorageError);
+  });
+});
+
+describe('partidas de la versión de un solo móvil', () => {
+  it('se abren y ganan una mesa vacía', () => {
+    const { table: _t, ...old } = { ...playingGame(), schemaVersion: 1 };
+    const s = parseGame(JSON.parse(JSON.stringify(old)));
+    expect(s.schemaVersion).toBe(2);
+    expect(s.table.stage).toEqual({ kind: 'plano' });
+    expect(s.table.requests).toEqual([]);
   });
 });

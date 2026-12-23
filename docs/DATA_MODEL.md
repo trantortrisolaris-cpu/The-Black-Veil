@@ -7,7 +7,9 @@ Todos los esquemas están definidos con Zod; los tipos de TypeScript se derivan 
 ```text
 GameState
 ├── schemaVersion, id, tableName, createdAt, updatedAt, seq
-├── phase: seleccion → fichas → introduccion → juego
+├── phase: seleccion → introduccion → juego
+├── table: sala, sillas (dispositivo → jugador), zonas de las fichas, peticiones,
+│     tiradas, sucesos propuestos, lo que enseña y dice el tablero (ver TABLE_EDITION.md)
 ├── settings: diceMode (fisico|digital), hidePrivateInLog, sound, volume, voice
 ├── players[]: { id, name }
 ├── investigators[]: InvestigatorState

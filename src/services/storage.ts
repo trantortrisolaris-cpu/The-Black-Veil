@@ -26,7 +26,15 @@ export interface SaveSummary {
 
 export class StorageError extends Error {}
 
-export function parseGame(data: unknown): GameState {
+/** Partidas de la versión 1 (un solo móvil): se les añade la mesa. */
+function migrate(data: unknown): unknown {
+  if (typeof data !== 'object' || data === null || (data as { schemaVersion?: unknown }).schemaVersion !== 1) return data;
+  const old = data as Record<string, unknown> & { phase?: string };
+  return { ...old, schemaVersion: 2, phase: old.phase === 'fichas' ? 'seleccion' : old.phase, table: {} };
+}
+
+export function parseGame(raw: unknown): GameState {
+  const data = migrate(raw);
   if (typeof data === 'object' && data !== null && 'schemaVersion' in data && (data as { schemaVersion: unknown }).schemaVersion !== SCHEMA_VERSION) {
     throw new StorageError(`Partida guardada con una versión incompatible (${String((data as { schemaVersion: unknown }).schemaVersion)}).`);
   }
