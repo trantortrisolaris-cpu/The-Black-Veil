@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../../app/store';
 import { useRoom } from '../../app/room';
 import { useTableSound } from '../../app/table-sound';
@@ -31,6 +31,20 @@ export function MasterApp() {
   useAwake();
   // Sin tablero encendido, el móvil del máster puede hacer de altavoz.
   useTableSound(speaker ? boardView(game, campaign) : null, speaker);
+
+  // Una petición nueva vibra, y se avisa si el máster está leyendo más abajo.
+  const asked = game.table.requests.length;
+  const before = useRef(asked);
+  useEffect(() => {
+    if (asked > before.current) navigator.vibrate?.(120);
+    before.current = asked;
+  }, [asked]);
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    const look = () => setBelow(window.scrollY > 260);
+    window.addEventListener('scroll', look, { passive: true });
+    return () => window.removeEventListener('scroll', look);
+  }, []);
 
   const claims = room.claims.length > 0 && (
     <div className="claims">
@@ -86,8 +100,8 @@ export function MasterApp() {
           </button>
         ))}
       </nav>
-      {tab !== 'guion' && game.table.requests.length > 0 && (
-        <button className="nudge" onClick={() => setTab('guion')}>{investigatorName(game, game.table.requests[0]!.investigatorId)} pide algo</button>
+      {(tab !== 'guion' || below) && asked > 0 && (
+        <button className="nudge" onClick={() => { setTab('guion'); window.scrollTo({ top: 0 }); }}>{investigatorName(game, game.table.requests[0]!.investigatorId)} pide algo</button>
       )}
     </div>
   );

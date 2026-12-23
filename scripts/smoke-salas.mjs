@@ -39,11 +39,15 @@ async function check({ letter, url }) {
     const [player, board] = await Promise.all([join('jugador'), join('tablero')]);
     await until(() => player.view && board.view, 'entrar en la sala');
     const joined = Date.now() - t0;
-    const t1 = Date.now();
-    await player.client.send({ t: 'hola' });
-    if (got.length !== 1) throw new Error('la petición no llegó una sola vez');
+    const trips = [];
+    for (let i = 0; i < 8; i++) {
+      const t1 = Date.now();
+      await player.client.send({ t: 'hola', i });
+      trips.push(Date.now() - t1);
+    }
+    if (got.length !== 8) throw new Error('las peticiones no llegaron una sola vez');
     if (player.view.secret?.length !== 4000 || board.view.secret !== null) throw new Error('las vistas no llegaron bien');
-    console.log(`✓ ${url}: entrar ${joined} ms, ida y vuelta ${Date.now() - t1} ms`);
+    console.log(`✓ ${url}: entrar ${joined} ms, ida y vuelta ${trips.join(', ')} ms`);
     return true;
   } catch (e) {
     console.log(`✗ ${url}: ${e.message}`);
