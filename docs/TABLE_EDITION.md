@@ -73,4 +73,4 @@ El motor sigue garantizando la regla de oro: ninguna pista esencial depende de u
 | Pantallas | `src/features/{board,player,master,home}/` |
 | Partida completa automática | `tests/e2e/mesa.mjs` (`npm run e2e`) |
 
-La versión anterior, con un solo móvil, se conserva en la etiqueta `v1-un-solo-movil`.
+La versión anterior, con un solo móvil, se conserva en el historial, en el commit `518d4be`.
