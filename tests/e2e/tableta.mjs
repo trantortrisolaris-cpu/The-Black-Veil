@@ -298,7 +298,7 @@ try {
         log('Leo ha vuelto');
       }
     }
-    if (t === 'Fin de la escena') break;
+    if (t === 'Hatton Row, a medianoche') break;
   }
   for (const p of phones) await attend(p);
   await pause(2500);

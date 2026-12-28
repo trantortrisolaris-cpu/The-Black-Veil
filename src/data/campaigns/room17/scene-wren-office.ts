@@ -403,7 +403,7 @@ export const WREN_OFFICE: SceneDef = {
         'Pregunta a cada uno: ¿qué no has contado a los demás?',
       ],
       mood: 'calma',
-      title: 'Fin de la escena',
+      title: 'Hatton Row, a medianoche',
       ending: true,
       narration: [
         'Salís a Hatton Row. La niebla se ha espesado y las farolas son apenas manchas amarillas. Mr. Dobbs cierra el portal a vuestra espalda sin despedirse.',
