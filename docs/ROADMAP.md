@@ -53,6 +53,14 @@ Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el 
 - [ ] Ajustar el ritmo de la dirección con lo que cuente el máster.
 - [ ] Un servidor de salas propio, si los públicos fallan a menudo.
 
+## Máster automático (entregado, pendiente de validar en una mesa real)
+
+- [x] La tableta abre la sala, narra, atiende peticiones, pide tiradas, lanza sucesos y lleva las votaciones sin nadie que dirija.
+- [x] Se conserva el máster humano, a elegir al montar la mesa y cambiable después.
+- [x] Partida completa del Capítulo I probada sin máster, en el motor y con cuatro dispositivos.
+- [ ] Grabar las frases fijas del director (`src/engine/narrative/director-lines.ts`).
+- [ ] Ajustar los tiempos de espera (`WAIT`) tras jugar en una mesa de verdad.
+
 ## Fase 2 — Investigación (propuesta)
 
 - [ ] **Tablero de hipótesis**: el grupo vincula pruebas y formula teorías; el motor no las valida como verdaderas, solo registra.

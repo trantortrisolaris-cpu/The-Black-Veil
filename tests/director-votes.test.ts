@@ -124,6 +124,7 @@ describe('elegir camino', () => {
     expect(() => t.send('shaw', { t: 'votar', choice: 'cerrada' })).toThrow('No hay vuelta.');
     expect(() => t.send('shaw', { t: 'votar', choice: 'nada' })).toThrow();
     expect(() => t.send('shaw', { t: 'votar', choice: LEAVE_VOTE })).toThrow();
+    expect(boardView(t.state, campaign).auto?.deciding).toBe(true);
     t.run(300);
     expect(t.beat).toBe('b1fin'); // sin votos no decide nadie por ellos
   });

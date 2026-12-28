@@ -10,7 +10,7 @@
 | Nativo Kotlin | Integración total con Android | Dos códigos si algún día hay iOS/web; más lento de iterar |
 | React Native | Componentes nativos | El SVG del mapa, el audio procedural y el estilo «papel» son más costosos |
 
-El juego no necesita servidor hasta que entre la IA: todo el estado vive en el móvil del máster (IndexedDB) y el contenido va empaquetado.
+El juego no necesita servidor hasta que entre la IA: todo el estado vive en el dispositivo que dirige: la tableta o el móvil del máster (IndexedDB) y el contenido va empaquetado.
 
 ## Módulos (diseño §11.2)
 
@@ -23,7 +23,8 @@ El juego no necesita servidor hasta que entre la IA: todo el estado vive en el m
 | NPC Manager | PNJ definidos en el contenido (`npcs`); conversación libre en Fase 2 |
 | Map Engine | Zonas y objetos en el contenido (`board`, `zone`, `pin`) + `features/board/MapBoard.tsx` |
 | Mesa | `src/engine/table/` — peticiones, tiradas, secretos, vistas por dispositivo |
-| Red | `src/net/` — `host.ts` (máster), `client.ts` (jugadores y tablero), `crypto.ts`, `mqtt.ts` |
+| Director automático | `src/engine/director/` — `step.ts` (qué toca ahora), `speaker.ts` (cola del altavoz), `votes.ts`, `utterance.ts` (frases habladas); `src/app/director.ts` lo pone en marcha |
+| Red | `src/net/` — `host.ts` (quien dirige), `client.ts` (jugadores y tablero), `crypto.ts`, `mqtt.ts` |
 | Document Engine | Documentos en el contenido + `components/DocumentView.tsx` |
 | Persistence Layer | `src/services/storage.ts` (IndexedDB, validación Zod, exportar/importar) |
 | UI Layer | `src/features/`, `src/components/`, `src/app/` |
@@ -44,6 +45,23 @@ El máster la concede, pide tirada (callRoll → submitRoll) o la rechaza
       └─ comprueba sucesos (p. ej. llega el inspector) y se los propone al máster
   → nuevo GameState → autoguardado y, a cada dispositivo, su vista (boardView / playerView)
 ```
+
+## Director automático
+
+Con `settings.director: 'app'` nadie resuelve la cola a mano: lo hace `src/engine/director/`, que es motor puro, sin React, sin temporizadores y sin azar propio.
+
+```text
+step(estado, campaña, { now, spoken, present, rng }) → estado siguiente | null
+settle(…) repite step hasta que no quede nada que hacer
+```
+
+- **Contexto**: la hora, el número de la última orden de sonido que ha terminado, los investigadores conectados y el generador de azar. Todo lo demás está en el estado, así que la partida se puede cerrar en cualquier punto.
+- **Un solo altavoz**: lo que hay que decir o enseñar son `Line` en `table.director.queue`. Se emite una cada vez como `table.cue`; la siguiente espera a que el reproductor avise (`useTableSound(…, onSpoken)`), a la pausa de lectura si no hay voz, o a un tope calculado por la longitud si el aviso no llega.
+- **Orden de prioridades** en cada paso: altavoz → pedir tiradas → esperas agotadas → narrar el momento → resolver una petición → sucesos → decisiones del grupo → volver al plano → silencio en la mesa. Pedir tiradas no espera al altavoz: por eso varias personas pueden tirar a la vez.
+- **Sin adelantar acontecimientos**: un `goto_beat` se guarda en `director.next` y ocurre cuando se ha terminado de contar lo que lo provoca.
+- **En marcha**: `useDirector` llama a `settle` con cada cambio de la partida y cada medio segundo. Si la tableta ha estado dormida, `resume` pone las esperas a cero y repite el párrafo a medias.
+- **La tableta solo pinta `boardView`**, igual que un tablero de la red, aunque tenga la partida entera: así no puede enseñar nada que no deba ver toda la mesa. Las esperas y las ideas salen en `boardView.auto`.
+- **Frases habladas**: `understand` (`src/engine/understand/`) dice qué ha querido hacer el jugador; `utterance.ts` lo comprueba y lo aplica. La respuesta (`table.replies[id]`) solo la recibe esa persona. Si `speech` está vacío, el texto es privado y no debe leerse en voz alta.
 
 El estado es inmutable desde fuera: cada operación del motor trabaja sobre una copia y devuelve un estado nuevo. Eso hace el motor trivial de probar y deja la puerta abierta a «deshacer» en el futuro.
 

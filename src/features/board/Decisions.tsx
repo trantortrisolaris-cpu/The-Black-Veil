@@ -39,7 +39,8 @@ export function DecisionPanel({ view }: { view: BoardView }) {
         <Voters view={view} choice={LEAVE_VOTE} />
       </div>
     );
-  if (view.exits.filter((e) => e.enabled).length < 2) return null;
+  // El director pregunta cuando ha terminado de contar; hasta entonces, la ilustración.
+  if (view.exits.filter((e) => e.enabled).length < 2 || (view.auto && !view.auto.deciding)) return null;
   return (
     <div className="decision" role="status">
       <h2>¿Qué camino tomáis?</h2>
