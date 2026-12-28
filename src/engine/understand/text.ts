@@ -107,6 +107,13 @@ for (const [family, sense, list] of VERBS)
     conjugate(inf, change);
   }
 
+/** Un infinitivo que solo usa el contenido («desdoblar», «desmontar») se conjuga como los regulares. */
+export function learnVerb(inf: string): void {
+  if (!/^[a-zñ]{2,}(ar|er|ir)$/.test(inf) || SENSE.has(inf) || FORMS.has(inf) || isNoun(nounKey(inf))) return;
+  SENSE.set(inf, { sense: inf, family: '' });
+  conjugate(inf);
+}
+
 const CLITIC = /(me|te|se|nos|os|lo|la|le|los|las|les)$/;
 /** Palabras que parecen un verbo y no lo son. */
 const NOT_VERBS = new Set('para vale sala vela escuela tela suela ala hola pero sobre entre como llama casa cara nada vino era sale media tabla vela cuenta copa traje puesto lado vista pista cama saco meta mesa modo solo parte medico calle uno una cable falta noche muestra pena lima corte cera'.split(' '));

@@ -5,7 +5,7 @@ import { LEAVE_VOTE, type GameState } from '../state/schema';
 import { zoneState } from '../table/table';
 import { parseContent, type Clause, type Verb } from './parse';
 import { TITLES, VAGUE_SENSES } from './synonyms';
-import { nameSim, nounKey, nounSim, plain, senseOf, verbSim } from './text';
+import { learnVerb, nameSim, nounKey, nounSim, plain, senseOf, verbSim } from './text';
 import type { Candidate } from './types';
 
 /** Una forma de pedir algo: «forzar la cerradura» → [forzar] + [cerradura]. */
@@ -99,11 +99,24 @@ const DOWN = 'Las fuerzas no te responden. Necesitas que alguien te ayude.';
 const FROZEN = 'Ahora mismo nadie se mueve de donde está.';
 const NOT_NOW = 'Ahora no. Lo que tienes delante no espera.';
 
+const LEARNT = new WeakSet<Campaign>();
+/** Los verbos que el contenido usa y el vocabulario general no conoce. */
+function learn(campaign: Campaign): void {
+  if (LEARNT.has(campaign)) return;
+  LEARNT.add(campaign);
+  for (const s of campaign.scenes) {
+    const actions = [...s.beats.flatMap((b) => b.actions), ...s.elements.flatMap((e) => e.actions)];
+    const texts = [...actions, ...s.exits].flatMap((a) => [a.label, ...a.keywords]).concat(s.leave.label, s.board?.zones.flatMap((z) => z.keywords) ?? []);
+    for (const t of texts) learnVerb(plain(t).replace(/^no /, '').split(' ')[0]!);
+  }
+}
+
 /** Todo lo que se puede pedir de palabra, se pueda hacer ahora o no. Lo que el jugador no puede saber no está. */
 export function targetsOf(state: GameState, campaign: Campaign, who: string): Target[] {
   if (state.phase !== 'juego' || state.campaign.interlude || state.campaign.ended) return [];
   const me = state.investigators.find((i) => i.id === who);
   if (!me) return [];
+  learn(campaign);
   const scene = currentScene(state, campaign);
   const beat = currentBeat(state, campaign);
   const zones = zoneState(state, campaign);
@@ -211,7 +224,7 @@ export function scoreOf(c: Clause, t: Target): number {
   if (isMove) {
     const going = Math.max(0, ...verbs.filter((v) => !v.neg).map((v) => (senseOf(v.lemma)?.family === 'ir' ? v.weight : 0)));
     const phrase = Math.max(0, ...t.phrases.map((p) => phraseScore(c, verbs, p, 0, t)));
-    if (!name) return phrase;
+    if (!name) return phrase * (c.nouns.some((n) => n.thing && n.role >= 0.75 && best(n, t.phrases.flatMap((p) => p.nouns)) < 0.6) ? 0.55 : 1);
     if (going) return Math.max(phrase, 0.5 * name + 0.5 * going);
     return Math.max(phrase, verbs.length ? 0.12 : 0.55 * name);
   }
@@ -254,7 +267,7 @@ function phraseScore(c: Clause, verbs: Verb[], p: Phrase, name: number, t: Targe
   // «Examinar el mecanismo» se pide también «examino el reloj»; pero si la frase ya
   // nombra la cosa («mirar detrás del marco»), lo que falta es lo que la distingue.
   const complete = p.nouns.some((x) => t.label.some((y) => x.key === y.key || nounSim(x.key, y.key) > 0.8));
-  const noun = p.nouns.length ? (complete ? cover : Math.max(cover, 0.72 * name + 0.28 * cover)) : c.nouns.length ? name : 0;
+  const noun = p.nouns.length ? (complete ? cover : Math.max(cover, 0.6 * name + 0.4 * cover)) : c.nouns.length ? name : 0;
   if (!p.verbs.length) return verbs.length ? (cover > 0.8 && c.verbs.length > verbs.length ? 0.85 * cover : 0.5 * cover) : (c.verbs.length ? 0.82 : 0.66) * cover;
   let sum = 0;
   let all = 0;

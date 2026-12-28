@@ -304,6 +304,14 @@ export const IDIOMS: [RegExp, string][] = [
   [/\b(a ver|veamos|miro a ver|miro|quiero ver|quiero saber|leo) (que|lo que) (pone|dice|hay escrito)\b( en)?/g, ' leer '],
   [/\b(a ver|veamos|quiero ver|quiero saber) (que|lo que) hay\b/g, ' mirar '],
   [/\blo que hay\b/g, ' '],
+  [/\b((voy|vamos) a|quiero|queria|intento|a|para) (ver|saber) si (puedo|podemos|consigo|conseguimos|logro)\b/g, ' '],
+  [/\b((voy|vamos) a|quiero|queria|intento) (ver|saber|averiguar) si\b/g, ' comprobar que '],
+  [/(?<=[a-zñ] )(a|para|por) ver si .*$/g, ' '],
+  [/^ ?a ver si\b/g, ' comprobar que '],
+  [/\bleer (que|lo que) (pone|dice|hay escrito)\b( en)?/g, ' leer '],
+  [/^ ?(y )?(por que|como) no\b/g, ' '],
+  [/\bpor mi\b/g, ' '],
+  [/\bsin que .*$/g, ' '],
   [/\ba ver\b/g, ' '],
   [/\b(ech\w+|d(oy|ar|a|amos|ando|ale|arle)|peg\w+)(le|les)? (un|una|otro|otra) (\w+ )?(vistazo|ojeada|mirada|repaso|mirado)\b/g, ' mirar '],
   [/\b(poner|pongo|pega|pego|pegar|pegamos|ponemos|pegando|acerco|acercar|arrimo|apoyo) (la|el|mi) (oreja|oido)\b/g, ' escuchar '],
@@ -313,6 +321,9 @@ export const IDIOMS: [RegExp, string][] = [
   [/\bde (un|una) (buen |buena )?(patada|empujon)\b/g, ' '],
   [/\b(d(oy|ar|a|amos|ando|ale|arle|emos)|peg\w+|met\w+|solt\w+|suelt\w+|le) (un|una|unos|unas) (buen |buena )?(puñetazos?|bofetadas?|bofeton|tortas?|tiros?|puñaladas?|paliza|cabezazo)\b/g, ' atacar '],
   [/\b(d(oy|ar|a|amos|ando|ale|arle|emos|ado)|peg\w+) (un|una|unos|unas) (golpes?|golpecitos?|toques?|toquecitos?) (a|en) la puerta\b/g, ' llamar a la puerta '],
+  [/\b(d(oy|ar|a|amos|ando|ale|arle|emos|ado)|peg\w+) (un|una|unos|unas) (golpes?|golpecitos?|toques?|toquecitos?)\b/g, ' golpear '],
+  [/\b(lanz\w+|abalanz\w+|tir\w+|ech\w+|arroj\w+) contra\b/g, ' derribar '],
+  [/\b(prueb\w+|probar|probamos) (con )?(la|una|mi) (llave\w*)/g, ' usar la $4 '],
   [/\b(tocar|toco|tocamos|pico|picar|picamos) (a|en) la puerta\b/g, ' llamar a la puerta '],
   [/\b(d(oy|ar|a|amos|ando|ale|arle|emos|arla)|dandole)(le)? (la|una) vuelta (a|al)\b/g, ' girar a '],
   [/\b(d(oy|ar|amos|ando|ale|arle|arla)) la vuelta\b/g, ' girar '],
@@ -340,7 +351,7 @@ export const IDIOMS: [RegExp, string][] = [
 
 /** Muletillas y arranques que no dicen nada de lo que se quiere hacer. */
 export const FILLERS =
-  /\b(o sea|por favor|porfa(vor)?|mi (personaje|investigador|investigadora|pj)|es que|en plan|digamos( que)?|yo creo que|creo que|la verdad( es que)?|me parece que|lo que (quiero|hago|haria) es|pues|bueno|vale|venga|eh+|em+|mm+|hum+|ah+|oye|mira tu|nada mas|master|maestro|narrador|tio|tia|jo|joder|ostras|hala|un (poco|poquito|momento|rato|segundo)|ahora( mismo)?|primero|tambien|rapidamente|rapido|despacio|despacito|lentamente|directamente|simplemente|solo|otra vez|de nuevo|claro|okay|ok|si si|yo|la partida|si puede ser|si puedo|si se puede|si es posible|a lo loco)\b/g;
+  /\b(o sea|por favor|porfa(vor)?|mi (personaje|investigador|investigadora|pj)|es que|en plan|digamos( que)?|yo creo que|creo que|la verdad( es que)?|me parece que|lo que (quiero|hago|haria) es|pues|bueno|vale|venga|eh+|em+|mm+|hum+|ah+|oye|mira tu|nada mas|master|maestro|narrador|tio|tia|jo|joder|ostras|hala|un (poco|poquito|momento|rato|segundo)|ahora( mismo)?|primero|tambien|rapidamente|rapido|despacio|despacito|lentamente|directamente|simplemente|solo|otra vez|de nuevo|claro|okay|ok|si si|yo|la partida|si puede ser|si es posible|a lo loco)\b/g;
 
 /** Palabras que nunca son «el objeto» de la frase. */
 export const STOP = new Set(
@@ -352,6 +363,7 @@ export const STOP = new Set(
     'aqui ahi alli alla cerca lejos encima delante arriba abajo alrededor junto lado asi bien mal mejor peor quiza quizas ' +
     'uno dos tres cuatro cinco otro otra otros otras mismo misma mismos cada varios varias algun alguna algunos algunas ningun ninguna cualquier ' +
     'vez veces cosa cosas parte forma manera caso favor cuidado momento rato segundo minuto manos mano ojos dedos dedo nudillo vista atencion ganas prisa curiosidad miedo ' +
+    'sorbo sorbito trago trozo pedazo gota monton par media medio hora horas minutos tiempo principio final ' +
     'bolsillo rapido lento despacio luego despues antes entonces ademas tambien tampoco hoy noche ahora'
   ).split(' '),
 );

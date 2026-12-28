@@ -16,6 +16,8 @@ export interface Noun {
   key: string;
   /** 1 = objeto principal; menos cuanto más de pasada se nombra. */
   role: number;
+  /** «en el cajón», «entre los papeles»: es donde pasa. */
+  place?: boolean;
   /** Se nombró con artículo, preposición o tras un verbo: es una cosa, no un adverbio suelto. */
   thing: boolean;
 }
@@ -42,6 +44,7 @@ const NEG = new Set(['no', 'ni', 'nunca', 'jamas', 'tampoco']);
 const STRONG_DET = new Set('el un una unos unas al del mi mis su sus tu tus nuestro nuestra este esta estos estas ese esa esos esas aquel aquella cada otro otra algun alguna'.split(' '));
 const WEAK_DET = new Set(['la', 'los', 'las']);
 const PREP = new Set('a al de del con en por sobre bajo contra desde hacia hasta para entre tras dentro fuera detras debajo junto encima delante'.split(' '));
+const PLACE = new Set(['en', 'entre', 'dentro', 'por', 'sobre', 'bajo', 'detras', 'debajo']);
 const NOUN_FIRST = new Set('nota marco copia sello cuadro vela carta llamada firma marca'.split(' '));
 
 /** Matizan a otro nombre («detrás del marco», «dentro del cajón»): solos no son nada. */
@@ -68,6 +71,13 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
   let hints: string[] = [];
   /** Los matices van detrás de los nombres. */
   const close = () => {
+    // «Busco su nombre en los expedientes»: lo que cuenta es dónde se busca.
+    const where = c?.nouns.findIndex((n) => n.place) ?? -1;
+    if (where > 0 && c.verbs.some((v) => v.weight === 1 && senseOf(v.lemma)?.sense === 'registrar')) {
+      const [n] = c.nouns.splice(where, 1);
+      for (const x of c.nouns) Object.assign(x, { role: Math.min(x.role, 0.45), thing: false });
+      c.nouns.unshift({ ...n!, role: 1 });
+    }
     for (const w of hints) c.nouns.push({ w, key: w.startsWith('~') ? w : nounKey(w), role: 0.5, thing: false });
     hints = [];
   };
@@ -103,7 +113,8 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
       if (w === 'pero' || w === 'sino') neg = false;
       continue;
     }
-    if (NEG.has(w)) {
+    // «Que nadie toque nada».
+    if (NEG.has(w) || (w === 'nadie' && !main())) {
       neg = sinceNeg = true;
       continue;
     }
@@ -161,7 +172,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
       continue;
     }
 
-    const asNoun = !v || det === 'strong' || (det === 'weak' && nounish(w)) || (nounish(w) && ((prep !== '' && prep !== 'a') || NOUN_FIRST.has(w)));
+    const asNoun = !v || (det === 'strong' && (nounish(w) || v.type !== 'i')) || (nounish(w) && main() && v.type === 'f' && !c.pronoun) || (det === 'weak' && nounish(w)) || (nounish(w) && ((prep !== '' && prep !== 'a') || NOUN_FIRST.has(w)));
     if (v && !asNoun) {
       const s = senseOf(v.lemma)!;
       if (v.clitic) c.pronoun = true;
@@ -171,7 +182,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
         continue;
       }
       if (s.sense === 'ser') {
-        if (v.lemma === 'haber' && next && verbOf(next)?.type === 'p' && !/decidido|pensado/.test(next)) c.inert ??= 'pasado';
+        if (v.lemma === 'haber' && !main() && next && verbOf(next)?.type === 'p' && !/decidido|pensado/.test(next)) c.inert ??= 'pasado';
         if (/^(estaba|habia|era)/.test(w) && !main()) c.inert ??= 'pasado';
         prep = det = '';
         continue;
@@ -186,6 +197,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
         continue;
       }
       if (aux) {
+        if (main() && !sub && v.type === 'f' && s.sense === '@modal') open();
         modal = true;
         prep = det = '';
         continue;
@@ -221,7 +233,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
     let role = n === 0 ? 1 : conj ? c.nouns[n - 1]!.role : prep === 'de' || prep === 'del' ? 0.85 : prep === 'a' || prep === 'al' ? 0.9 : prep === '' ? 0.75 : 0.6;
     if (n === 0 && prep === 'con' && !main()) role = 0.9;
     if (sub) role *= n === 0 ? 0.8 : 0.6;
-    c.nouns.push({ w: base, key: nounKey(base), role, thing: det !== '' || prep !== '' || nounish(base) || (main() && n === 0) });
+    c.nouns.push({ w: base, key: nounKey(base), role, ...(PLACE.has(prep) ? { place: true } : {}), thing: det !== '' || prep !== '' || nounish(base) || (main() && n === 0) });
     prep = det = '';
   }
   close();

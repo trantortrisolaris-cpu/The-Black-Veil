@@ -10,7 +10,7 @@ const FIXED: Record<string, number> = {
 };
 /** Palabras que acompañan a una tirada sin decir nada más. */
 const AROUND = new Set(
-  'he me ha han salido sacado saco sale sacar tirado tiro toca un una unos el la los y de en con a dado dados resultado resultados tirada numero numeros es son era pues bueno creo que suerte mala buena justo ay uf bien mal toma vaya otro otra primero segundo mi mis tengo total exactamente porciento por cierto eh ah oh madre mia dios solo ya ahora ni mas menos ventaja penalizacion uno dos'.split(' '),
+  'he me ha han salido sacado saco sale sacar tirado tiro toca un una unos el la los y de en con a dado dados resultado resultados tirada numero numeros es son era pues bueno creo que suerte mala buena justo ay uf bien mal toma vaya otro otra primero segundo mi mis tengo total exactamente porciento por cierto eh ah oh madre mia dios solo ya ahora ni mas menos no perdona perdon digo espera ventaja penalizacion uno dos'.split(' '),
 );
 const CUE = /\b(he sacado|me ha salido|ha salido|saco un|sale un|he tirado|en (el|los) dados?|la tirada|mi tirada|el resultado|el dado)\b/;
 

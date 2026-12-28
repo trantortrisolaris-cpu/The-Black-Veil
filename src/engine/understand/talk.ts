@@ -113,7 +113,9 @@ export function readShow(state: GameState, campaign: Campaign, people: Person[],
     break;
   }
   const mine = known(state, who);
-  const nouns = parse(prepare(rest)).flatMap((c) => c.nouns);
+  const nouns = parse(prepare(rest))
+    .flatMap((c) => c.nouns)
+    .filter((n) => !/^(pista|prueb|indici|secret)/.test(n.key));
   const ranked = mine
     .map((id) => {
       const words = parseContent(getClue(campaign, id).name).flatMap((c) => c.nouns);
