@@ -99,7 +99,7 @@ La cifra honesta es la de la primera pasada. La columna «ahora» solo dice que 
 
 ## Compatibilidad
 
-**Comprobado aquí**: la barra completa en Chromium a 360 × 640 y 412 × 892, con un reconocimiento de voz simulado; el campo de texto en un navegador sin reconocimiento; `listen.ts` con el navegador y el plugin simulados.
+**Comprobado aquí**: la barra completa en Chromium a 360 × 640 y 412 × 892, con un reconocimiento de voz simulado; el campo de texto en un navegador sin reconocimiento; `listen.ts` con el navegador y el plugin simulados. El APK de depuración compila con el plugin, y su manifiesto final lleva el permiso y el `<queries>`.
 
 **No comprobado**: ningún micrófono ni teléfono real, ni la calidad de la transcripción. Lo que sigue es lo que se sabe de cada plataforma.
 
