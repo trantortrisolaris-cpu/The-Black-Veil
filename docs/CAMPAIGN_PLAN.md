@@ -32,7 +32,7 @@ flowchart TD
   C & S & B -->|vistos los tres| J[caseta_bell]
   J --> T[Acto III · tren_nocturno] --> H[ashcombe_hollow]
   H --> R[Acto IV · habitacion_17] --> V[despacho_vispera]
-  V --> D[Acto V · huesped_dieciocho] --> F{seis desenlaces}
+  V --> D[Acto V · huesped_dieciocho] -->|votación| E[tren_de_vuelta] --> F{seis desenlaces}
 ```
 
 | Acto | Id | Título | Escenas |
@@ -40,7 +40,7 @@ flowchart TD
 | II | `acto2` | Los ausentes | `casos_especiales`, `sanatorio_larkfield`, `san_bartolome` (orden libre), `caseta_bell` |
 | III | `acto3` | La casa que no está | `tren_nocturno`, `ashcombe_hollow` |
 | IV | `acto4` | La habitación 17 | `habitacion_17`, `despacho_vispera` |
-| V | `acto5` | El huésped número dieciocho | `huesped_dieciocho` |
+| V | `acto5` | El huésped número dieciocho | `huesped_dieciocho`, `tren_de_vuelta` |
 
 ### Portadas de acto (`actos/<id>`, 4:3)
 
@@ -344,11 +344,12 @@ Bermondsey, una vía muerta. **Sinopsis:** Bell es la persona viva de la fotogra
 | `dobbs_sube` | Sombra de Dobbs con quinqué tras el cristal esmerilado |
 | `tras_dobbs` | La sombra bajando la escalera |
 | `pasos_escalera` | Varias sombras tras el cristal; en primer plano, una puerta que se cierra |
+| `huida_archivo` | La puerta del 17 cerrándose sobre el despacho; en primer plano, hierba con escarcha |
 
 ## 6. Acto V
 
 ### `huesped_dieciocho` — La última fotografía
-**Sinopsis:** el césped de Ashcombe Hollow, casi las 3:17. Dieciséis personas posan muy quietas, con dos huecos y una silla vacía. Una cámara sin paño. Una puerta sola en mitad de la hierba. Un tren que espera poco. El paño negro lo lleváis vosotros.
+**Sinopsis:** el césped de Ashcombe Hollow, casi las 3:17. Los huéspedes posan muy quietas, con dos huecos y una silla vacía. Una cámara sin paño. Una puerta sola en mitad de la hierba. Un tren que espera poco. El paño negro lo lleváis vosotros.
 
 **Plano:** exterior nocturno. Fachada y escalinata arriba; césped escarchado; cámara en el centro; carro-laboratorio del fotógrafo a la izquierda; una puerta en pie, sin pared, a la derecha; andén y vía abajo.
 
@@ -379,8 +380,37 @@ Bermondsey, una vía muerta. **Sinopsis:** Bell es la persona viva de la fotogra
 | `tras_fogonazo` | Humo de magnesio, una figura menos |
 | `las_tres_diecisiete` | Todos mirando a la cámara, el paño negro en una mano |
 | `bajo_el_velo` | Paño negro extendido, la nuca de alguien a punto de meterse debajo |
-| `pasar_lista` | Una figura de la fila que parpadea y da un paso |
+| `sitio_ocupado` | La cámara vista de frente con el paño hasta el suelo y la forma de alguien debajo; Wren, descubierto, a un lado |
+
+### `tren_de_vuelta` — El tren de vuelta
+**Sinopsis:** se cumple lo votado en el césped y sale el sol. Epílogo: cada elemento cuenta qué fue de alguien, según lo hecho en los cinco actos. Después se cierra el expediente y llega el desenlace.
+
+**Plano:** exterior al alba. Prado arriba, con el rectángulo de hierba seca de una puerta; andén de madera a la izquierda; furgón de correos abierto a la derecha; coche salón abajo, a lo largo, visto sin techo.
+
+| Zona | Etiqueta | x | y | rx | ry |
+|---|---|---|---|---|---|
+| `prado` (inicio) | El prado | 50 | 22 | 30 | 14 |
+| `anden_alba` | El andén | 27 | 58 | 20 | 12 |
+| `furgon_correo` | El furgón de correos | 73 | 58 | 20 | 12 |
+| `coche_alba` | El coche salón | 50 | 86 | 34 | 9 |
+
+| Elemento | Zona | pin | Qué se ve |
+|---|---|---|---|
+| `huella_puerta` | prado | 38, 20 | Rectángulo de hierba seca del tamaño de una puerta, una vaca al fondo |
+| `finch_alba` | prado | 63, 24 | Bandeja con tazas y una tarjeta posada en la hierba |
+| `bell_alba` | anden_alba | 19, 57 | Bell a los 37 años apagando un farol de un soplo |
+| `hargreaves_alba` | anden_alba | 35, 60 | Hargreaves en el andén, manos en los bolsillos, pelos de perro en la manga |
+| `saca_correo` | furgon_correo | 66, 56 | Saca de lona abierta con cartas, un telegrama y una postal de Margate |
+| `periodico_alba` | furgon_correo | 80, 60 | Paquete de diarios atados con cordel |
+| `marlowe_alba` | coche_alba | 38, 86 | Marlowe en su asiento, con el ojal vacío, junto a la ventanilla |
+| `bolsillos` | coche_alba | 62, 86 | La fotografía de 1854 con los bordes vencidos, sobre una mesa del coche salón |
+
+| Momento | Imagen |
+|---|---|
+| `tres_dieciocho` | Manos con frío alrededor de un reloj de bolsillo que marca las 3:18, la escalinata al fondo |
+| `pasar_lista` | Una figura de la fila que parpadea y da un paso (solo en el desenlace «Pasar lista») |
 | `amanecer` | Alba sobre un prado, sin casa |
+| `cerrar_expediente` | Una carpeta cerrada sobre la mesa del coche salón, Londres por la ventanilla |
 | `final_velada` | Placa de cristal negra sobre la hierba al sol |
 | `final_olvido` | Un prado con el rectángulo de hierba seca de una puerta |
 | `final_trueque` | Tren al alba, varios asientos con expresiones de haber olvidado algo |
@@ -397,7 +427,7 @@ Bermondsey, una vía muerta. **Sinopsis:** Bell es la persona viva de la fotogra
 | `trueque` | Un recuerdo a cambio | Aceptar el trato de Mrs. Finch. Siempre posible |
 | `huesped` | Bajo el velo negro | Alguien decide, por sí mismo y con confirmación, quedarse |
 | `lista` | Pasar lista | Cuatro o más «verdades» de los huéspedes reunidas en los actos II–IV |
-| `notario` | El notario firma | Haber convencido a Wren en el Acto IV de que se equivoca |
+| `notario` | El notario firma | Haber convencido a Wren, en el Acto IV o en el césped, de que se equivoca |
 
 **Verdades** (recuerdos propios de los huéspedes; con cuatro se puede pasar lista): Eliza Thorne (`casos_especiales`), Capt. Gale (`san_bartolome`), Josiah Marlowe (`tren_nocturno`), Miles Hargreaves (`casos_especiales`), Daniel Shaw, Lily Holloway y los tres criados (`ashcombe_hollow`).
 

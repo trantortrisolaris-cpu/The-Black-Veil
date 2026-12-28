@@ -16,14 +16,14 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
     art: 'tablero/ashcombe_hollow',
     start: 'verja',
     zones: [
-      { id: 'verja', label: 'La verja', x: 50, y: 92, rx: 16, ry: 6, keywords: ['volver a la verja', 'salir fuera', 'ir al buzón'] },
-      { id: 'vestibulo_casa', label: 'El vestíbulo', x: 50, y: 70, rx: 11, ry: 13, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir al vestíbulo', 'la entrada de la casa', 'donde Mrs. Finch'] },
-      { id: 'salon_musica', label: 'El salón de música', x: 20, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir al salón de música', 'donde el piano', 'donde el gramófono'] },
-      { id: 'biblioteca_casa', label: 'La biblioteca', x: 81, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir a la biblioteca', 'donde los libros', 'ver los manuscritos'] },
-      { id: 'galeria', label: 'La galería de fotografías', x: 50, y: 42, rx: 12, ry: 11, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['subir a la galería', 'ver las fotografías', 'ir al piso de arriba'] },
-      { id: 'dormitorios', label: 'Los dormitorios', x: 18, y: 38, rx: 14, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['ir a los dormitorios', 'donde las camas', 'ver las habitaciones'] },
-      { id: 'sotano', label: 'El sótano tapiado', x: 83, y: 38, rx: 13, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'llave_finch' }, { doneCountAtLeast: 8 }] }] }, lockedHint: 'Cerrado con llave. La lleva Mrs. Finch.', keywords: ['bajar al sótano', 'ir a la bodega', 'el muro de ladrillo'] },
-      { id: 'pasillo_oculto', label: 'El pasillo que no figura', x: 50, y: 13, rx: 34, ry: 10, requires: { flag: 'pasillo_visible' }, lockedHint: 'Ahí solo hay pared.', keywords: ['entrar en el pasillo', 'el pasillo burdeos', 'ir al pasillo nuevo'] },
+      { id: 'verja', label: 'La verja', x: 50, y: 92, rx: 16, ry: 6, keywords: ['sendero', 'exterior', 'verja de hierro'] },
+      { id: 'vestibulo_casa', label: 'El vestíbulo', x: 50, y: 70, rx: 11, ry: 13, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['la entrada', 'recibidor', 'chimenea'] },
+      { id: 'salon_musica', label: 'El salón de música', x: 20, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['música', 'salón', 'sala de música'] },
+      { id: 'biblioteca_casa', label: 'La biblioteca', x: 81, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['libros', 'biblioteca', 'estanterías'] },
+      { id: 'galeria', label: 'La galería de fotografías', x: 50, y: 42, rx: 12, ry: 11, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['galería', 'fotografías', 'el piso de arriba'] },
+      { id: 'dormitorios', label: 'Los dormitorios', x: 18, y: 38, rx: 14, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['habitaciones', 'camas', 'alcobas'] },
+      { id: 'sotano', label: 'El sótano tapiado', x: 83, y: 38, rx: 13, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'llave_finch' }, { doneCountAtLeast: 8 }] }] }, lockedHint: 'Cerrado con llave. La lleva Mrs. Finch.', keywords: ['sótano', 'bodega', 'subterráneo'] },
+      { id: 'pasillo_oculto', label: 'El pasillo que no figura', x: 50, y: 13, rx: 34, ry: 10, requires: { flag: 'pasillo_visible' }, lockedHint: 'Ahí solo hay pared.', keywords: ['pasillo', 'corredor', 'pasillo nuevo'] },
     ],
   },
   startBeat: 'ante_la_verja',
@@ -40,7 +40,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'llave_familia',
           label: 'Usar la llave de los Ashcombe',
-          keywords: ['abrir con mi llave', 'la llave de la familia', 'la llave rural'],
+          keywords: ['abrir con mi llave', 'sacar la llave de la familia', 'abrir la verja con la llave rural'],
           kind: 'free',
           time: 2,
           requires: { present: 'ashcombe' },
@@ -53,7 +53,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           id: 'llave_wren',
           label: 'Probar la llave que había en el reloj de Wren',
           hint: 'Llevaba el mismo escudo.',
-          keywords: ['la llave de latón', 'la llave del reloj', 'la llave del ciervo'],
+          keywords: ['sacar la llave de latón', 'abrir con la llave del reloj', 'probar la llave del ciervo'],
           kind: 'free',
           time: 2,
           requires: { clue: 'llave_ashcombe' },
@@ -153,7 +153,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'silla_vacia',
           label: 'Preguntar por la silla vacía',
-          keywords: ['quién se sienta ahí', 'la silla dieciocho', 'preguntar quién falta'],
+          keywords: ['preguntar quién se sienta ahí', 'preguntar por la silla dieciocho', 'preguntar quién falta'],
           kind: 'free',
           time: 10,
           result: {
@@ -221,7 +221,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'cada_uno',
           label: 'Que cada uno mantenga su recuerdo',
-          keywords: ['no ponerse de acuerdo', 'cada uno la suya', 'describirla distinta'],
+          keywords: ['no ponerse de acuerdo', 'contarla cada uno a su manera', 'describirla distinta'],
           kind: 'free',
           time: 5,
           result: {
@@ -233,7 +233,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           id: 'puerta_verde',
           label: 'Acordar que es verde',
           hint: 'Quien la recordaba burdeos tendrá que olvidarla así.',
-          keywords: ['la puerta es verde', 'verde con pomo de latón', 'ceder al verde'],
+          keywords: ['la puerta es verde', 'decir que la puerta es verde', 'describirla verde con pomo de latón', 'ceder al verde'],
           kind: 'free',
           time: 5,
           result: {
@@ -251,7 +251,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           id: 'puerta_burdeos',
           label: 'Acordar que es burdeos',
           hint: 'Quien la recordaba verde tendrá que olvidarla así.',
-          keywords: ['la puerta es burdeos', 'burdeos con pomo de porcelana', 'ceder al burdeos'],
+          keywords: ['la puerta es burdeos', 'decir que la puerta es burdeos', 'describirla burdeos con pomo de porcelana', 'ceder al burdeos'],
           kind: 'free',
           time: 5,
           result: {
@@ -288,7 +288,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 59, y: 92 },
       icon: '✉',
       label: 'El buzón',
-      keywords: ['las cartas', 'el correo', 'el buzón de hierro'],
+      keywords: ['cartas', 'correo', 'sobres'],
       description: 'Un buzón de hierro a rebosar. La casa recibe mucho correo para estar demolida, y también lo envía.',
       actions: [
         {
@@ -311,13 +311,13 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 45, y: 66 },
       icon: '✎',
       label: 'El registro de huéspedes',
-      keywords: ['el libro de huéspedes', 'el registro', 'el libro del atril'],
+      keywords: ['libro de huéspedes', 'registro', 'atril'],
       description: 'Un libro abierto en un atril, con dos columnas: «Entra» y «Sale». La tinta es parda.',
       actions: [
         {
           id: 'leer_registro',
           label: 'Leer las dos columnas',
-          keywords: ['leer el registro', 'quién entró y quién salió', 'buscar los nombres'],
+          keywords: ['leer el registro', 'ver quién entró y quién salió', 'buscar los nombres'],
           kind: 'free',
           time: 10,
           result: {
@@ -368,7 +368,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 56, y: 75 },
       icon: '◧',
       label: 'Los retratos tapados',
-      keywords: ['las sábanas', 'el marco dorado', 'los cuadros tapados'],
+      keywords: ['sábanas', 'marco dorado', 'cuadros'],
       description: 'Cuadros bajo sábanas. Asoma la esquina de un marco dorado, gemelo del de la fotografía de Wren.',
       actions: [
         {
@@ -391,13 +391,13 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 50, y: 60 },
       icon: '☺',
       label: 'Mrs. Finch',
-      keywords: ['Ada Finch', 'el ama de llaves', 'la señora de gris'],
+      keywords: ['Ada Finch', 'ama de llaves', 'señora de gris'],
       description: 'Vestido gris, llavero, ni una arruga. Habla a todos como quien los ha visto en zapatillas.',
       actions: [
         {
           id: 'otra_vez',
           label: 'Preguntarle cuándo estuvisteis aquí',
-          keywords: ['ya estuvimos aquí', 'cuándo vinimos', 'preguntarle si nos conoce'],
+          keywords: ['preguntarle cuándo vinimos', 'preguntarle si ya estuvimos aquí', 'preguntarle si nos conoce'],
           kind: 'free',
           time: 10,
           result: {
@@ -408,7 +408,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'por_ella',
           label: 'Preguntarle por ella',
-          keywords: ['cómo está usted', 'por qué sigue aquí', 'preguntarle qué quiere'],
+          keywords: ['preguntarle cómo está', 'preguntarle por qué sigue aquí', 'preguntarle qué quiere'],
           kind: 'check',
           skills: ['empatia', 'psicologia', 'trato_social'],
           time: 10,
@@ -432,7 +432,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 14, y: 66 },
       icon: '♫',
       label: 'El gramófono',
-      keywords: ['el aparato de música', 'el disco', 'la bocina'],
+      keywords: ['disco', 'bocina', 'manivela'],
       description: 'Una bocina de latón sobre un velador. El disco ya está puesto y no lleva título.',
       actions: [
         {
@@ -476,7 +476,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 25, y: 78 },
       icon: '♩',
       label: 'El piano',
-      keywords: ['el piano', 'la partitura', 'tocar algo'],
+      keywords: ['partitura', 'teclas', 'música'],
       description: 'Un piano vertical con una partitura escrita a mano. Las teclas centrales están gastadas.',
       actions: [
         {
@@ -499,7 +499,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 77, y: 66 },
       icon: '❧',
       label: 'El manuscrito del círculo',
-      keywords: ['el manuscrito', 'el libro del símbolo', 'el círculo abierto'],
+      keywords: ['manuscrito', 'círculo abierto', 'libro del símbolo'],
       description: 'El segundo ejemplar. En la cubierta, un círculo que no llega a cerrarse, cruzado por diecisiete trazos.',
       actions: [
         {
@@ -516,7 +516,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'interpretar',
           label: 'Interpretar el símbolo',
-          keywords: ['qué significa el círculo', 'estudiar los diecisiete trazos', 'traducir las notas'],
+          keywords: ['averiguar qué significa el círculo', 'estudiar los diecisiete trazos', 'traducir las notas'],
           kind: 'check',
           skills: ['ocultismo', 'idiomas', 'historia', 'antropologia'],
           time: 15,
@@ -539,13 +539,13 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 87, y: 79 },
       icon: '£',
       label: 'El libro de salarios',
-      keywords: ['las cuentas de la casa', 'los sueldos', 'el servicio de 1854'],
+      keywords: ['salarios', 'sueldos', 'cuentas de la casa'],
       description: 'Las cuentas del servicio, de 1850 a 1854. Nadie lo ha abierto en mucho tiempo: aquí no salen lores.',
       actions: [
         {
           id: 'servicio_1854',
           label: 'Buscar quién servía en 1854',
-          keywords: ['buscar a los criados', 'leer noviembre de 1854', 'quiénes eran el servicio'],
+          keywords: ['buscar a los criados', 'leer noviembre de 1854', 'averiguar quiénes eran el servicio', 'examinar el libro de salarios'],
           kind: 'free',
           time: 10,
           result: {
@@ -562,7 +562,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 46, y: 39 },
       icon: '▦',
       label: 'La caja negra',
-      keywords: ['la placa', 'el negativo', 'la placa de cristal'],
+      keywords: ['caja de madera', 'farol rojo', 'advertencia'],
       description: 'Una caja de madera forrada de paño negro. Al lado, un farol de cristal rojo y una advertencia: «No abrir con luz».',
       actions: [
         {
@@ -583,7 +583,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
         {
           id: 'estudiar_placa',
           label: 'Averiguar por qué se mueven',
-          keywords: ['analizar la placa', 'examinar la emulsión', 'por qué se mueven'],
+          keywords: ['analizar la placa', 'examinar la emulsión', 'averiguar por qué se mueven las figuras'],
           kind: 'check',
           skills: ['fotografia', 'quimica', 'arte_falsificacion'],
           time: 10,
@@ -606,13 +606,13 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 56, y: 45 },
       icon: '▤',
       label: 'Las fotografías de la pared',
-      keywords: ['las fotos de familia', 'la pared de retratos', 'las bodas'],
+      keywords: ['fotos de familia', 'retratos', 'bodas'],
       description: 'Bodas, cacerías, una niña con aro. En casi todas hay alguien que mira hacia el piso de arriba.',
       actions: [
         {
           id: 'repasar_fotos',
           label: 'Repasarlas una por una',
-          keywords: ['mirar las fotografías', 'buscar a Catherine', 'buscar caras conocidas'],
+          keywords: ['mirar las fotografías', 'buscar caras conocidas', 'comparar las fotos'],
           kind: 'check',
           skills: ['fotografia', 'percepcion', 'investigacion_policial', 'historia'],
           time: 10,
@@ -633,7 +633,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 18, y: 36 },
       icon: '▭',
       label: 'Las camas hechas',
-      keywords: ['las camas', 'las tarjetas', 'los dormitorios preparados'],
+      keywords: ['camas', 'tarjetas', 'almohadas'],
       description: 'Una fila de camas con la sábana doblada. En cada almohada hay una tarjeta con un nombre.',
       actions: [
         {
@@ -651,7 +651,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           id: 'cama_lily',
           label: 'Examinar la cama del fondo',
           hint: 'Alguien ha rayado la pared junto a la almohada.',
-          keywords: ['la cama de Lily', 'leer la pared', 'los arañazos de la pared'],
+          keywords: ['leer la pared', 'mirar los arañazos de la pared', 'acercarse a la cama rayada'],
           kind: 'free',
           time: 5,
           result: {
@@ -668,13 +668,13 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 83, y: 36 },
       icon: '▥',
       label: 'El muro nuevo',
-      keywords: ['el muro', 'los ladrillos', 'la pared del sótano'],
+      keywords: ['muro', 'ladrillos', 'pared del sótano'],
       description: 'Ladrillo de este año en un sótano de otro siglo. Detrás suena hueco.',
       actions: [
         {
           id: 'abrir_muro',
           label: 'Abrir un hueco',
-          keywords: ['tirar el muro', 'quitar ladrillos', 'picar la pared'],
+          keywords: ['tirar el muro', 'quitar ladrillos', 'picar la pared', 'examinar los ladrillos'],
           kind: 'check',
           skills: ['fisico', 'atletismo', 'armas_cuerpo'],
           time: 15,
@@ -704,7 +704,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
       map: { x: 66, y: 12 },
       icon: '▯',
       label: 'El rectángulo de la pared',
-      keywords: ['la pared que duda', 'la puerta borrosa', 'el papel burdeos'],
+      keywords: ['rectángulo', 'papel burdeos', 'pared'],
       description: 'El papel de la pared es liso, pero la vista tropieza siempre en el mismo sitio.',
       actions: [
         {
@@ -714,7 +714,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           kind: 'free',
           time: 2,
           result: {
-            text: 'La pared está tibia. Al otro lado alguien arrastra una silla, se sienta y suspira como quien lleva esperando desde esta mañana.',
+            text: 'La pared está tibia. Al otro lado alguien arrastra una silla, se sienta y suspira con mucha paciencia.',
             ops: [{ op: 'set_flag', key: 'toco_pared', value: true }],
           },
         },

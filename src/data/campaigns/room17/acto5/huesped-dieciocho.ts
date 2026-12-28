@@ -25,11 +25,11 @@ export const HUESPED_DIECIOCHO: SceneDef = {
     art: 'tablero/huesped_dieciocho',
     start: 'cesped_camara',
     zones: [
-      { id: 'cesped_camara', label: 'La cámara', x: 50, y: 53, rx: 12, ry: 13, keywords: ['ir a la cámara', 'al centro del césped', 'acercarse al trípode'] },
-      { id: 'escalinata', label: 'La escalinata', x: 50, y: 20, rx: 27, ry: 13, keywords: ['ir a la escalinata', 'donde posan', 'acercarse a la gente'] },
-      { id: 'carro', label: 'El carro del fotógrafo', x: 17, y: 52, rx: 13, ry: 16, keywords: ['ir al carro', 'donde las cubetas', 'el laboratorio del fotógrafo'] },
-      { id: 'puerta_sola', label: 'La puerta sola', x: 83, y: 50, rx: 12, ry: 16, keywords: ['ir a la puerta', 'la puerta en la hierba', 'donde Mrs. Finch'] },
-      { id: 'apeadero', label: 'El apeadero', x: 50, y: 87, rx: 36, ry: 8, keywords: ['ir al tren', 'al andén', 'donde Jonah Bell'] },
+      { id: 'cesped_camara', label: 'La cámara', x: 50, y: 53, rx: 12, ry: 13, keywords: ['centro del césped', 'trípode', 'cámara'] },
+      { id: 'escalinata', label: 'La escalinata', x: 50, y: 20, rx: 27, ry: 13, keywords: ['escalones', 'fachada', 'escalinata'] },
+      { id: 'carro', label: 'El carro del fotógrafo', x: 17, y: 52, rx: 13, ry: 16, keywords: ['laboratorio', 'carreta', 'carro'] },
+      { id: 'puerta_sola', label: 'La puerta sola', x: 83, y: 50, rx: 12, ry: 16, keywords: ['puerta', 'puerta en la hierba', 'marco'] },
+      { id: 'apeadero', label: 'El apeadero', x: 50, y: 87, rx: 36, ry: 8, keywords: ['andén', 'tren', 'vía'] },
     ],
   },
   startBeat: 'cesped',
@@ -61,7 +61,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
         {
           id: 'falta_uno',
           label: 'Decir: «Falta uno»',
-          keywords: ['falta uno', 'decir la frase del disco', 'contestar a Wren'],
+          keywords: ['falta uno', 'decir la frase del disco', 'contestar que falta uno'],
           kind: 'free',
           time: 0,
           result: {
@@ -72,11 +72,11 @@ export const HUESPED_DIECIOCHO: SceneDef = {
         {
           id: 'no_falta_nadie',
           label: 'Decir: «No falta nadie»',
-          keywords: ['estamos todos', 'no falta nadie', 'decir otra cosa'],
+          keywords: ['estamos todos', 'decir que estamos todos', 'contestar que no falta nadie', 'cambiar la frase'],
           kind: 'free',
           time: 0,
           result: {
-            text: '@wren:triste «No falta nadie», decís. En alguna parte, un disco se raya. Wren se detiene. «Eso no lo había oído nunca», reconoce. Mrs. Finch avisa de que el té se enfría, de todos modos.',
+            text: '@wren:triste Decís que no falta nadie. En alguna parte, un disco se raya. Wren se detiene. «Eso no lo había oído nunca», reconoce. Mrs. Finch avisa de que el té se enfría, de todos modos.',
             ops: [{ op: 'set_flag', key: 'rayo_disco', value: true }, { op: 'goto_beat', beat: 'tras_fogonazo' }],
           },
         },
@@ -116,7 +116,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
           id: 'quedarse_mirando',
           label: 'Quedarme mirando',
           hint: 'Tu personaje no volverá en el tren. Decide solo quien actúa.',
-          keywords: ['me quedo', 'ser el huésped dieciocho', 'quedarme bajo el velo'],
+          keywords: ['me quedo', 'quedarme aquí para siempre', 'ser el huésped dieciocho', 'quedarme bajo el velo'],
           kind: 'free',
           time: 0,
           result: {
@@ -133,7 +133,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       ending: true,
       narration: [
         '@wren:calma —Dieciocho —cuenta Wren, y se quita el sombrero.',
-        'En la escalinata, diez personas parpadean. Es la primera vez en treinta y siete años que alguien las mira. El revisor hace sonar el silbato.',
+        'En la escalinata, diez personas parpadean. Por fin las mira alguien. El revisor hace sonar el silbato.',
       ],
     },
     {
@@ -156,7 +156,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
           id: 'pedir_el_pano',
           label: 'Pedir el paño y meterme debajo',
           hint: 'Podrás echarte atrás.',
-          keywords: ['me pongo el paño', 'quiero quedarme yo', 'mirar por la cámara'],
+          keywords: ['ponerme el paño', 'meterme bajo el paño', 'mirar por la cámara'],
           kind: 'free',
           time: 0,
           once: false,
@@ -175,7 +175,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 50, y: 51 },
       icon: '◉',
       label: 'La cámara sin paño',
-      keywords: ['la cámara', 'el objetivo', 'el paño negro'],
+      keywords: ['cámara', 'objetivo', 'paño negro', 'fuelle'],
       description: 'Fuelle de cuero, latón, la tapa puesta. En la madera de atrás hay un hueco gastado para una frente.',
       actions: [
         {
@@ -210,13 +210,13 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 44, y: 18 },
       icon: '⁂',
       label: 'Los huéspedes',
-      keywords: ['las tres filas', 'la gente que posa', 'los de la fotografía'],
+      keywords: ['filas', 'gente que posa', 'huéspedes', 'figuras'],
       description: 'Damas, un marino, un cura, una cocinera con las manos rojas. Llevan treinta y siete años sin poder rascarse la nariz.',
       actions: [
         {
           id: 'recorrer_filas',
           label: 'Recorrer las filas',
-          keywords: ['mirarlos de cerca', 'buscar caras conocidas', 'buscar a Daniel y a Lily'],
+          keywords: ['mirarlos de cerca', 'buscar caras conocidas', 'pasar entre las filas'],
           kind: 'free',
           time: 2,
           result: {
@@ -247,7 +247,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 58, y: 23 },
       icon: '⋮',
       label: 'Los dos huecos',
-      keywords: ['los sitios vacíos', 'la segunda fila', 'ponerse en la foto'],
+      keywords: ['huecos', 'sitios vacíos', 'segunda fila'],
       description: 'En la segunda fila, dos huecos. En la escarcha hay marcas de zapatos que ya conocéis.',
       actions: [
         {
@@ -270,14 +270,14 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 70, y: 20 },
       icon: '☺',
       label: 'Frederick Wren',
-      keywords: ['Wren', 'el notario', 'la silla vacía'],
+      keywords: ['Wren', 'notario', 'silla'],
       description: 'Con el mismo abrigo de siempre y una mano en el respaldo de la única silla. Os esperaba.',
       actions: [
         {
           id: 'insistir_wren',
           label: 'Volver a hablarle de la cuenta',
           hint: 'Ya le hicisteis dudar.',
-          keywords: ['insistir a Wren', 'convencer a Wren', 'repetirle que se equivoca'],
+          keywords: ['insistir a Wren', 'convencer a Wren', 'decirle otra vez que se equivoca'],
           kind: 'free',
           time: 2,
           requires: { all: [{ notFlag: 'wren_convencido' }, { any: [{ flag: 'wren_duda' }, { flag: 'wren_avisado' }] }] },
@@ -296,7 +296,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
           requires: { all: [{ notFlag: 'wren_convencido' }, { notFlag: 'wren_duda' }, { notFlag: 'wren_avisado' }] },
           outcomes: {
             exito: {
-              text: '@wren:triste Suelta el respaldo de la silla. Le ha dejado marca en los dedos. «No sale nadie», repite, como quien suma por última vez. «Dios mío. ¿Dónde hay que firmar?».',
+              text: '@wren:triste Suelta el respaldo de la silla. Le ha dejado marca en los dedos. «No sale nadie», repite, y se le ve sumar. «Dios mío. ¿Dónde hay que firmar?».',
               ops: [{ op: 'set_flag', key: 'wren_convencido', value: true }, { op: 'discover_clue', clue: 'wren_convencido' }, { op: 'share_clue', clue: 'wren_convencido' }],
             },
             fallo: {
@@ -307,9 +307,9 @@ export const HUESPED_DIECIOCHO: SceneDef = {
         },
         {
           id: 'dejar_nota_silla',
-          label: 'Dejar una nota en la silla',
+          label: 'Poner la nota en la silla',
           hint: 'Alguien la dejó aquella noche. Wren la calcó.',
-          keywords: ['escribirle a Wren', 'poner la nota en la silla', 'dejarle un mensaje'],
+          keywords: ['poner la hoja en la silla', 'dejar el papel en la silla', 'dejar la frase escrita para Wren'],
           kind: 'free',
           time: 1,
           result: {
@@ -326,7 +326,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 14, y: 47 },
       icon: '▦',
       label: 'La placa',
-      keywords: ['la placa de cristal', 'las cubetas', 'la caja negra'],
+      keywords: ['placa de cristal', 'cubetas', 'fijador', 'caja'],
       description: 'Cubetas, un farol rojo, la caja de la placa. El frasco del fijador está lleno y precintado: nadie lo abrió.',
       actions: [
         {
@@ -349,13 +349,13 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 21, y: 58 },
       icon: '✎',
       label: 'La lista de la fotografía',
-      keywords: ['la libreta', 'los nombres', 'el último nombre'],
+      keywords: ['libreta', 'nombres', 'lista'],
       description: 'La lista que alguien copiará en el reverso. Dieciocho nombres. El último no está tachado.',
       actions: [
         {
           id: 'leer_ultimo',
           label: 'Leer el último nombre',
-          keywords: ['mirar la lista', 'quién es el dieciocho', 'leer la libreta'],
+          keywords: ['mirar la lista', 'averiguar quién es el dieciocho', 'leer la libreta'],
           kind: 'free',
           time: 1,
           result: {
@@ -372,13 +372,13 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 83, y: 48 },
       icon: '▯',
       label: 'La puerta en la hierba',
-      keywords: ['la puerta', 'el diecisiete', 'el pomo'],
+      keywords: ['puerta', 'pomo', 'rendija'],
       description: 'Un marco, una hoja, un 17. Por detrás solo hay césped. Por delante, la rendija tiene luz.',
       actions: [
         {
           id: 'recordarla_mal',
           label: 'Probar a recordarla mal',
-          keywords: ['describirla distinta', 'decir que era azul', 'contarla a mi manera'],
+          keywords: ['describirla distinta', 'decir que era azul', 'contarla a mi manera', 'examinar la puerta en la hierba'],
           kind: 'check',
           skills: ['voluntad', 'elocuencia', 'arte_falsificacion', 'intelecto'],
           time: 2,
@@ -402,13 +402,13 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 77, y: 58 },
       icon: '♨',
       label: 'Mrs. Finch y la bandeja',
-      keywords: ['Mrs. Finch', 'Ada Finch', 'el té', 'la bandeja'],
+      keywords: ['Mrs. Finch', 'Ada Finch', 'bandeja', 'té', 'frascos'],
       description: 'Sostiene una bandeja con tazas y varios frascos vacíos, con la etiqueta por escribir.',
       actions: [
         {
           id: 'oir_trato',
           label: 'Preguntarle qué pide',
-          keywords: ['qué quiere a cambio', 'preguntar por el trato', 'para qué son los frascos'],
+          keywords: ['preguntarle qué quiere a cambio', 'preguntar por el trato', 'preguntarle para qué son los frascos'],
           kind: 'free',
           time: 2,
           result: {
@@ -420,7 +420,7 @@ export const HUESPED_DIECIOCHO: SceneDef = {
           id: 'invitarla',
           label: 'Decirle que se venga',
           hint: 'Nadie se lo ha propuesto nunca.',
-          keywords: ['invitar a Mrs. Finch', 'que suba al tren', 'que no se quede sola'],
+          keywords: ['invitar a Mrs. Finch', 'pedirle que suba al tren', 'decirle que no se quede sola'],
           kind: 'free',
           time: 2,
           requires: { any: [{ clue: 'miedo_finch' }, { clue: 'retrato_gemelo' }] },
@@ -438,17 +438,17 @@ export const HUESPED_DIECIOCHO: SceneDef = {
       map: { x: 40, y: 87 },
       icon: '✦',
       label: 'El hombre del farol',
-      keywords: ['Bell', 'Jonah Bell', 'el ferroviario joven'],
+      keywords: ['Bell', 'Jonah Bell', 'ferroviario', 'farol'],
       description: 'Jonah Bell con treinta y siete años, la espalda ancha y un farol. Mira la vela como quien mira un reloj.',
       actions: [
         {
           id: 'pedir_que_espere',
           label: 'Pedirle que retenga el tren',
-          keywords: ['que espere el tren', 'hablar con Bell', 'pedirle tiempo'],
+          keywords: ['pedir que espere el tren', 'hablar con Bell', 'pedirle tiempo'],
           kind: 'free',
           time: 1,
           result: {
-            text: '@bell «Por la compañía, no», dice, y mira a los de la escalinata. «Por ellos, sí. Dura lo que dure la vela. La he puesto nueva». Os mira las botas, y se queda con ellas.',
+            text: '@bell «Por la compañía, no», dice, y mira a los de la escalinata. «Por ellos, sí. Dura lo que dure la vela. La he puesto nueva». Os mira las botas un buen rato.',
             ops: [{ op: 'set_flag', key: 'bell_espera', value: true }, { op: 'adjust', target: '$actor', stat: 'stability', delta: 1, reason: 'Una vela nueva' }],
           },
         },

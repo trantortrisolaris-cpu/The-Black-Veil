@@ -14,11 +14,11 @@ export const CASETA_BELL: SceneDef = {
     art: 'tablero/caseta_bell',
     start: 'via_muerta',
     zones: [
-      { id: 'via_muerta', label: 'La vía muerta', x: 50, y: 86, rx: 40, ry: 9, keywords: ['salir a la vía', 'ir a los raíles', 'fuera'] },
-      { id: 'palancas', label: 'Las palancas', x: 26, y: 50, rx: 18, ry: 17, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['ir a las palancas', 'las señales', 'los mandos'] },
-      { id: 'estufa', label: 'La estufa', x: 63, y: 52, rx: 14, ry: 16, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['sentarse junto a la estufa', 'con Bell', 'al calor'] },
-      { id: 'consigna', label: 'La consigna', x: 28, y: 16, rx: 20, ry: 13, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['ir a la consigna', 'donde los bultos', 'los estantes'] },
-      { id: 'rincon_bell', label: 'El rincón de Bell', x: 76, y: 18, rx: 18, ry: 14, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['ir al catre', 'donde duerme Bell', 'el rincón'] },
+      { id: 'via_muerta', label: 'La vía muerta', x: 50, y: 86, rx: 40, ry: 9, keywords: ['vía', 'raíles', 'exterior'] },
+      { id: 'palancas', label: 'Las palancas', x: 26, y: 50, rx: 18, ry: 17, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['señales', 'mandos', 'palancas'] },
+      { id: 'estufa', label: 'La estufa', x: 63, y: 52, rx: 14, ry: 16, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['calor', 'fuego', 'estufa'] },
+      { id: 'consigna', label: 'La consigna', x: 28, y: 16, rx: 20, ry: 13, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['bultos', 'estantes', 'equipajes'] },
+      { id: 'rincon_bell', label: 'El rincón de Bell', x: 76, y: 18, rx: 18, ry: 14, requires: { flag: 'dentro_bell' }, lockedHint: 'Bell espera a que os presentéis.', keywords: ['catre', 'rincón', 'cama de Bell'] },
     ],
   },
   startBeat: 'llegada_bell',
@@ -128,7 +128,7 @@ export const CASETA_BELL: SceneDef = {
         {
           id: 'preguntar_bell',
           label: 'Preguntar qué dijisteis entonces',
-          keywords: ['qué le dijimos', 'preguntar por aquella noche', 'qué instrucciones dejamos'],
+          keywords: ['preguntarle qué le dijimos', 'preguntar por aquella noche', 'preguntar qué instrucciones dejamos'],
           kind: 'free',
           time: 5,
           result: {
@@ -176,7 +176,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 60, y: 48 },
       icon: '☺',
       label: 'Jonah Bell',
-      keywords: ['Bell', 'el ferroviario', 'el viejo', 'Jonah'],
+      keywords: ['Bell', 'ferroviario', 'viejo', 'Jonah'],
       description: 'Setenta y cuatro años y manos de herramienta. Cuenta las cosas en orden y no le gusta que le empujen.',
       actions: [
         {
@@ -193,7 +193,7 @@ export const CASETA_BELL: SceneDef = {
         {
           id: 'paciencia',
           label: 'Preguntarle por los que bajaron del tren',
-          keywords: ['quién bajó del tren', 'preguntar por los pasajeros', 'qué vio después'],
+          keywords: ['preguntar quién bajó del tren', 'preguntar por los pasajeros', 'preguntarle qué vio después'],
           kind: 'check',
           skills: ['empatia', 'trato_social', 'psicologia'],
           modifierHint: { modifier: 'ventaja', reason: 'Si nadie le ha interrumpido hasta ahora' },
@@ -214,7 +214,7 @@ export const CASETA_BELL: SceneDef = {
         {
           id: 'ver_foto',
           label: 'Enseñarle la fotografía',
-          keywords: ['que Bell mire la foto', 'preguntarle quiénes son', 'mostrarle la imagen'],
+          keywords: ['pedirle que mire la foto', 'preguntarle quiénes son', 'mostrarle la imagen'],
           kind: 'free',
           time: 5,
           result: {
@@ -231,7 +231,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 68, y: 58 },
       icon: '♨',
       label: 'La tetera',
-      keywords: ['el té de Bell', 'las tazas', 'tomar algo caliente'],
+      keywords: ['té', 'tazas', 'tetera abollada'],
       description: 'Una tetera abollada y siete tazas, todas distintas. Bell las llena todas, beba quien beba.',
       actions: [
         {
@@ -254,13 +254,13 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 21, y: 46 },
       icon: '⎇',
       label: 'La palanca de la cinta negra',
-      keywords: ['las palancas', 'la última palanca', 'la cinta negra'],
+      keywords: ['palanca', 'última palanca', 'cinta negra'],
       description: 'Diecisiete palancas rojas. La última lleva atada una cinta negra.',
       actions: [
         {
           id: 'mover',
           label: 'Moverla',
-          keywords: ['tirar de la palanca', 'accionar la señal', 'bajar la palanca'],
+          keywords: ['tirar de la palanca', 'accionar la señal', 'bajar la palanca', 'examinar la palanca'],
           kind: 'check',
           skills: ['fisico', 'atletismo', 'ciencias_naturales'],
           time: 5,
@@ -281,13 +281,13 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 34, y: 55 },
       icon: '♪',
       label: 'La caja de campanas',
-      keywords: ['las campanas', 'el telégrafo', 'el aparato de señales'],
+      keywords: ['campanas', 'telégrafo', 'aparato de señales'],
       description: 'Sirve para que una caseta avise a la siguiente de que va un tren. No hay siguiente.',
       actions: [
         {
           id: 'estudiar',
           label: 'Preguntar cuándo ha sonado',
-          keywords: ['mirar las fechas', 'cuántas veces ha sonado', 'examinar la caja'],
+          keywords: ['cuántas veces ha sonado', 'preguntar cuántas veces ha sonado', 'mirar las fechas', 'examinar la caja'],
           kind: 'check',
           skills: ['intelecto', 'investigacion_documental', 'ciencias_naturales'],
           time: 5,
@@ -311,7 +311,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 28, y: 14 },
       icon: '▣',
       label: 'Los bultos de la consigna',
-      keywords: ['las maletas', 'la consigna', 'los paquetes', 'la jaula'],
+      keywords: ['maletas', 'bultos', 'paraguas', 'jaula'],
       description: 'Maletas, un paraguas, una jaula sin pájaro. Cada bulto lleva su resguardo. Bell no tira nada que tenga dueño.',
       actions: [
         {
@@ -338,7 +338,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 70, y: 16 },
       icon: '✎',
       label: 'El cuaderno de servicio',
-      keywords: ['el cuaderno de Bell', 'el libro de 1854', 'los apuntes'],
+      keywords: ['cuaderno de Bell', 'cuaderno', 'apuntes'],
       description: 'Un cuaderno de la compañía, manchado de grasa. En el lomo, 1854.',
       actions: [
         {
@@ -361,7 +361,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 82, y: 21 },
       icon: '⌗',
       label: 'El plano de la línea',
-      keywords: ['el mapa', 'el plano del ferrocarril', 'el ramal borrado'],
+      keywords: ['mapa', 'plano del ferrocarril', 'plano'],
       description: 'Un plano de la línea clavado sobre el catre. Han raspado un ramal con una cuchilla.',
       actions: [
         {
@@ -388,7 +388,7 @@ export const CASETA_BELL: SceneDef = {
       map: { x: 64, y: 86 },
       icon: '═',
       label: 'Los raíles',
-      keywords: ['la vía', 'el tramo que brilla', 'los raíles oxidados'],
+      keywords: ['vía', 'tramo que brilla', 'hierbajos'],
       description: 'Óxido y hierbajos, salvo un tramo de diez pasos que brilla como recién usado.',
       actions: [
         {

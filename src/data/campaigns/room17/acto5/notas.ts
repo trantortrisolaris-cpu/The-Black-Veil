@@ -36,12 +36,12 @@ export const PRIVATE_MESSAGES_ACTO5: CampaignDef['privateMessages'] = [
   {
     id: 'msg_shaw_vuelve',
     title: 'El compás doce',
-    body: 'Daniel huele a cerrado y tiene veintidós años. Tú tienes once más que la última vez. Te mira un buen rato, no dice nada y se pone a tararear. Cuando llega al doce, os reís los dos. Lo que te dijo al despedirse era que volvería tarde.',
+    body: 'Daniel huele a cerrado y tiene veintidós años. Tú tienes once más que la última vez. Te mira un buen rato, no dice nada y se pone a tararear. Cuando llega al doce, os reís los dos. «Perdona», dice. «Ya te avisé de que a lo mejor tardaba».',
   },
   {
     id: 'msg_shaw_adios',
     title: 'El compás doce',
-    body: 'Desde la fila, Daniel ha tarareado once compases, se ha saltado el doce y te ha hecho un gesto con la barbilla, el de siempre: vete tú delante. Por fin recuerdas lo que te dijo al despedirse. Te guardas la melodía. Esa no te la puede quitar nadie.',
+    body: 'Desde la fila, Daniel ha tarareado once compases, se ha saltado el doce y te ha hecho un gesto con la barbilla, el de siempre: vete tú delante. Te queda la melodía. La tocarás tú, y te saltarás el doce, por si alguna noche alguien la oye.',
   },
   {
     id: 'msg_holloway_vuelve',
@@ -70,7 +70,7 @@ export const PRIVATE_MESSAGES_ACTO5: CampaignDef['privateMessages'] = [
   },
   {
     id: 'msg_ashcombe_final',
-    title: 'La última carta',
-    body: 'Queda la última carta de Catherine. La abres por fin, si no lo hiciste ya. No habla de la casa ni de tu tía. Dice que en el jardín del sanatorio hay un rosal que florece en noviembre, y que vayas a verlo. Va contigo una llave que ya no abre nada.',
+    title: 'Un rosal',
+    body: 'Quill te ha escrito aparte. En el jardín hay un rosal que florece en noviembre, contra toda lógica; lo plantó Catherine. Te pregunta si quieres un esqueje. En el bolsillo llevas la llave de una casa que ya no existe. Pesa menos que ayer.',
   },
 ];

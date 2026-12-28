@@ -15,11 +15,11 @@ export const DESPACHO_VISPERA: SceneDef = {
     art: 'tablero/despacho_vispera',
     start: 'archivo',
     zones: [
-      { id: 'archivo', label: 'El archivo', x: 55, y: 24.5, rx: 25, ry: 20, keywords: ['ir al archivo', 'donde el reloj', 'los archivadores'] },
-      { id: 'escritorio', label: 'El escritorio', x: 47, y: 50, rx: 24, ry: 27, keywords: ['ir al escritorio', 'a la mesa de Wren', 'donde la taza'] },
-      { id: 'chimenea', label: 'La chimenea', x: 57, y: 74, rx: 25, ry: 19, keywords: ['ir a la chimenea', 'donde las cenizas', 'donde el teléfono'] },
-      { id: 'ventana', label: 'La ventana', x: 77, y: 50, rx: 14, ry: 36, keywords: ['ir a la ventana', 'mirar a la calle', 'asomarse fuera'] },
-      { id: 'rellano', label: 'La puerta', x: 24, y: 52.6, rx: 15, ry: 38, keywords: ['ir a la puerta', 'donde la cerradura', 'la puerta del rellano'] },
+      { id: 'archivo', label: 'El archivo', x: 55, y: 24.5, rx: 25, ry: 20, keywords: ['archivadores', 'pared del reloj', 'archivo'] },
+      { id: 'escritorio', label: 'El escritorio', x: 47, y: 50, rx: 24, ry: 27, keywords: ['mesa', 'secante', 'mesa de Wren'] },
+      { id: 'chimenea', label: 'La chimenea', x: 57, y: 74, rx: 25, ry: 19, keywords: ['hogar', 'chimenea', 'pared del teléfono'] },
+      { id: 'ventana', label: 'La ventana', x: 77, y: 50, rx: 14, ry: 36, keywords: ['marco de la ventana', 'ventana', 'cortina'] },
+      { id: 'rellano', label: 'La puerta', x: 24, y: 52.6, rx: 15, ry: 38, keywords: ['la entrada', 'puerta', 'cristal esmerilado'] },
     ],
   },
   startBeat: 'relevo',
@@ -36,11 +36,11 @@ export const DESPACHO_VISPERA: SceneDef = {
         {
           id: 'dejarle_pasar',
           label: 'Dejarle pasar',
-          keywords: ['no decir nada', 'que entre en la habitación', 'apartarse'],
+          keywords: ['no decir nada', 'dejar que entre en la habitación', 'apartarse'],
           kind: 'free',
           time: 1,
           result: {
-            text: '@wren «La lámpara gotea», advierte, y cruza la puerta como quien sale a comer. La puerta se cierra. El despacho es vuestro.',
+            text: '@wren «La lámpara gotea», advierte, y cruza la puerta con el sombrero ya puesto. La hoja se cierra sola. El despacho es vuestro.',
             ops: [{ op: 'goto_beat', beat: 'despacho_vacio' }],
           },
         },
@@ -58,7 +58,7 @@ export const DESPACHO_VISPERA: SceneDef = {
         {
           id: 'pedirle_llave',
           label: 'Pedirle la llave del despacho',
-          keywords: ['la llave', 'que nos deje la llave', 'cómo cerramos'],
+          keywords: ['pedirle la llave', 'pedir que nos deje la llave', 'preguntarle cómo cerramos'],
           kind: 'free',
           time: 1,
           result: {
@@ -97,7 +97,7 @@ export const DESPACHO_VISPERA: SceneDef = {
           id: 'encargo_dobbs',
           label: 'Darle el recado que él mismo os contó',
           hint: '«Si no bajo, dígales que no abran la habitación».',
-          keywords: ['darle el recado', 'decirle lo de la habitación', 'repetir lo que nos dijo'],
+          keywords: ['darle el recado', 'decirle lo de la habitación', 'decirle la frase de Wren'],
           kind: 'free',
           time: 1,
           requires: { clue: 'testimonio_dobbs' },
@@ -115,7 +115,7 @@ export const DESPACHO_VISPERA: SceneDef = {
           time: 1,
           outcomes: {
             exito: {
-              text: '@dobbs «Estoy dictando, Dobbs», dice alguien, muy en notario. «Ah. Perdone», contesta el portero. «Y abríguese, que aquí arriba hace un frío de sótano».',
+              text: '@dobbs Alguien contesta, muy en notario, que está dictando. «Ah. Perdone», dice el portero. «Y abríguese, que aquí arriba hace un frío de sótano».',
               ops: [{ op: 'goto_beat', beat: 'tras_dobbs' }],
             },
             fallo: {
@@ -212,7 +212,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 71.3, y: 11.5 },
       icon: '◷',
       label: 'El reloj',
-      keywords: ['el reloj de pared', 'el péndulo', 'las agujas'],
+      keywords: ['péndulo', 'agujas', 'reloj de pared'],
       description: 'En marcha. Su tictac llena la habitación.',
       actions: [
         {
@@ -246,13 +246,13 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 62.8, y: 52.3 },
       icon: '✉',
       label: 'El sitio de la nota',
-      keywords: ['la nota', 'la cuartilla', 'el papel en blanco'],
+      keywords: ['nota', 'cuartilla', 'papel', 'hueco'],
       description: 'En el secante hay un hueco del tamaño de una hoja doblada.',
       actions: [
         {
           id: 'escribir_nota',
           label: 'Escribir la nota',
-          keywords: ['escribir la frase', 'dejar la nota', 'no permitáis que la habitación'],
+          keywords: ['escribir la frase', 'dejar la nota', 'escribir que no permitáis que se abra'],
           kind: 'free',
           time: 2,
           requires: { notFlag: 'nota_escrita' },
@@ -286,7 +286,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 63.6, y: 47.3 },
       icon: '▣',
       label: 'La fotografía',
-      keywords: ['la foto', 'el marco dorado', 'los dos huecos'],
+      keywords: ['foto', 'marco dorado', 'huecos'],
       description: 'El marco dorado, boca abajo. En la segunda fila hay dos huecos.',
       actions: [
         {
@@ -321,13 +321,13 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 62.4, y: 58.3 },
       icon: '♨',
       label: 'La taza',
-      keywords: ['la taza de té', 'la infusión', 'el té'],
+      keywords: ['té', 'infusión', 'taza de té'],
       description: 'Humea.',
       actions: [
         {
           id: 'quien_la_sirvio',
           label: 'Preguntar quién la ha servido',
-          keywords: ['quién ha puesto la taza', 'tocar la taza', 'de dónde sale el té'],
+          keywords: ['tocar la taza', 'preguntar quién ha puesto la taza', 'preguntar de dónde sale el té'],
           kind: 'free',
           time: 1,
           result: { text: 'Nadie. Lo habláis en serio, uno por uno. Ninguno la ha traído, ninguno la ha calentado y Wren no la ha tocado. Decidís no pensar más en la taza.', ops: [{ op: 'set_flag', key: 'taza_comentada', value: true }] },
@@ -341,7 +341,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 58.2, y: 50.0 },
       icon: '▭',
       label: 'El cajón',
-      keywords: ['la agenda', 'el cajón del escritorio', 'el lápiz'],
+      keywords: ['agenda', 'cajón del escritorio', 'lápiz'],
       description: 'Abierto. Dentro, la agenda negra de Wren y un lápiz corto.',
       actions: [
         {
@@ -364,7 +364,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 63.3, y: 82.8 },
       icon: '♨',
       label: 'La chimenea',
-      keywords: ['las cenizas', 'la página del registro', 'el hogar'],
+      keywords: ['cenizas', 'página', 'trozo de papel'],
       description: 'Fría desde hace días. En el suelo hay un trozo de página de un registro de hotel, ya quemado por los bordes.',
       actions: [
         {
@@ -387,7 +387,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 46.6, y: 88.3 },
       icon: '☏',
       label: 'El teléfono',
-      keywords: ['el auricular', 'el cable cortado', 'llamar'],
+      keywords: ['auricular', 'cable cortado', 'aparato'],
       description: 'El cable cuelga cortado, con su polvo de años.',
       actions: [
         {
@@ -412,7 +412,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 85.8, y: 50.0 },
       icon: '▥',
       label: 'La ventana',
-      keywords: ['la calle', 'la farola', 'el hombre del bombín'],
+      keywords: ['calle', 'farola', 'pestillo'],
       description: 'El pestillo echado, polvo en el alféizar. Abajo, una farola.',
       actions: [
         {
@@ -435,7 +435,7 @@ export const DESPACHO_VISPERA: SceneDef = {
       map: { x: 35.4, y: 54.1 },
       icon: '⚿',
       label: 'La puerta',
-      keywords: ['la cerradura', 'la llave del despacho', 'el cerrojo'],
+      keywords: ['cerradura', 'llave', 'cerrojo'],
       description: 'Cristal esmerilado con el nombre de Wren del revés. La llave está puesta por dentro.',
       actions: [
         {
