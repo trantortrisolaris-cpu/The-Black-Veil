@@ -422,7 +422,7 @@ export const DESPACHO_VISPERA: SceneDef = {
           kind: 'free',
           time: 1,
           result: {
-            text: 'Bajo la farola, Gideon Pike se cala el bombín y os mira. Por la acera llega gente que no se conoce, cada cual con un sobre en la mano. Qué jóvenes parecen. Fue la semana pasada.',
+            text: 'Bajo la farola, Gideon Pike se cala el bombín y os mira. Por la acera llega gente que no se conoce, cada cual con un sobre en la mano. Qué jóvenes parecen. Fue hace unos días.',
             ops: [{ op: 'discover_clue', clue: 'desde_la_ventana' }, { op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Verse llegar' }],
           },
         },
