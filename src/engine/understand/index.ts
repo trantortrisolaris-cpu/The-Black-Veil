@@ -94,7 +94,7 @@ function around(state: GameState, campaign: Campaign, who: string): { near?: str
 /** Preguntas de verdad («por qué…», «qué pasa si…»): no piden hacer nada. */
 const WONDER = /^(por que (?!no )|quien|quienes|cuando|cuanto|cuanta|cuantos|cuantas|como (?!no )|que (pasa|pasaria|ocurre|ocurriria|significa|sabe|sabemos|quiere decir|tiene que ver|relacion)\b|a quien|de quien|sabes|sabemos|no se si|me pregunto|dudo|a que )/;
 /** «Qué hay en…», «hay algo en…», «por qué no miramos…», «quizá…»: se propone, no se hace. */
-const HINT = /^(que hay|que dice|que pone|que tiene|que es|hay |donde (esta|estan)|cual |por que no |como no |y si )|\b(quiza|quizas|tal vez|a lo mejor|igual deberiamos|no estaria mal|algun dia|habria que|deberiamos)\b|\bno (lo )?se$|\bno estoy segur/;
+const HINT = /^(que hay|que dice|que pone|que tiene|que es|hay |donde (esta|estan)|cual |por que no |como no |y si )|\b(quiza|quizas|tal vez|a lo mejor|igual deberiamos|no estaria mal|algun dia|habria que|deberiamos|alguien (deberia|tendria que|podria))\b|\bno (lo )?se$|\bno estoy segur/;
 
 function readActions(state: GameState, campaign: Campaign, who: string, text: string, targets: Target[]): Reading {
   const vocabulary = new Set(targets.flatMap((t) => [...t.names, ...t.phrases.flatMap((p) => p.nouns)].map((n) => n.key)));

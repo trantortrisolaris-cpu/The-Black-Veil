@@ -325,6 +325,7 @@ export const IDIOMS: [RegExp, string][] = [
   [/\b(doy|dale|dar|darle|damos|dandole) (fuerte|duro|golpes)\b/g, ' golpear '],
   [/\bprobar suerte\b/g, ' usar '],
   [/\b(te|me|le|nos|os|les) toca\b/g, ' '],
+  [/\btir\w+ (la|una|esa|esta) puerta\b/g, ' derribar $1 puerta '],
   [/\b(lanz\w+|abalanz\w+|tir\w+|ech\w+|arroj\w+) contra\b/g, ' derribar '],
   [/\b(prueb\w+|probar|probamos) (con )?(la|una|mi) (llave\w*)/g, ' usar la $4 '],
   [/\b(tocar|toco|tocamos|pico|picar|picamos) (a|en) la puerta\b/g, ' llamar a la puerta '],

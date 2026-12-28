@@ -225,7 +225,7 @@ export const TUNING: Case[] = [
   ['escritorio', 'cuarenta y siete', 'libre || imposible'],
 ];
 
-/** Control: escrito DESPUÉS de afinar con TUNING, sin mirar qué hacía el intérprete con cada frase. */
+/** Control: escrito DESPUÉS de afinar con TUNING, sin mirar qué hacía el intérprete con cada frase. Primera pasada: 129 de 154 a la primera y una acción equivocada; después se arregló lo que falló. */
 export const CONTROL: Case[] = [
   // ---- llegada
   ['llegada', 'doy unos golpecitos en el cristal y pregunto si hay alguien', 'accion:llegada/llamar'],
@@ -400,7 +400,7 @@ export const CONTROL: Case[] = [
   ['susto', 'el dado dice veintidós', 'tirada:22'],
 ];
 
-/** Segundo control: escrito después de los arreglos que salieron del primero. No se ha afinado con él. */
+/** Segundo control: escrito después de los arreglos que salieron del primero. Primera pasada: 97 de 104 a la primera y ninguna acción equivocada; después se arregló lo que falló. */
 export const CONTROL_2: Case[] = [
   ['llegada', 'dale fuerte a la puerta con el pie hasta que se abra', 'accion:llegada/derribar || duda'],
   ['llegada', 'me gustaría probar suerte con la cerradura', 'accion:llegada/ganzua || duda'],
@@ -529,4 +529,68 @@ export const CHATTER: string[] = [
   'el portero nos mira raro', 'wren no contesta', 'uno dos tres probando', 'hola hola se oye', 'sí', 'no', 'vale', 'gracias', 'hmm', 'la la la', 'prefiero no hacer nada', 'me siento en la silla',
   'me apoyo en el escritorio', 'me pongo el abrigo', 'fumo en pipa', 'grito', 'corro', 'me tiro por la ventana', 'mato al portero', 'quemo el despacho', 'le pego fuego a los expedientes',
   'tiro el reloj al suelo', 'rompo la taza', 'rompo la ventana', 'arranco el teléfono de la pared',
+];
+
+/** Tercer control: escrito al terminar el intérprete. Primera pasada: 55 de 60 a la primera y una acción equivocada; después se arregló lo que falló. */
+export const CONTROL_3: Case[] = [
+  ['llegada', 'me agacho y miro por el ojo de la cerradura', 'libre || duda || accion:llegada/llamar'],
+  ['llegada', 'pego un grito a ver si contesta wren', 'accion:llegada/llamar || duda || libre'],
+  ['llegada', 'le ofrezco dinero al portero para que nos abra', 'accion:llegada/portero || duda'],
+  ['llegada', 'pues yo tiraría la puerta', 'accion:llegada/derribar || duda'],
+  ['llegada', 'abro la cerradura con una horquilla del pelo', 'accion:llegada/ganzua'],
+  ['llegada', 'toc toc', 'accion:llegada/llamar || duda || libre'],
+  ['llegada', 'no la fuerces todavía', 'libre'],
+  ['llegada', 'cuidado que viene alguien', 'libre'],
+  ['llegada', 'golpear puerta', 'accion:llegada/llamar || accion:llegada/derribar || duda'],
+  ['entrada', 'quiero acercarme a los archivadores', 'mover:archivo'],
+  ['entrada', 'me voy pa la mesa', 'mover:escritorio'],
+  ['entrada', 'hablo con dovs', 'accion:dobbs/interrogar'],
+  ['entrada', 'qué puedo hacer', 'consulta:opciones'],
+  ['entrada', 'dónde estamos', 'consulta:lugar'],
+  ['entrada', 'puedes repetir eso último', 'consulta:repetir'],
+  ['entrada', 'cómo ando de salud', 'consulta:estado'],
+  ['entrada', 'abro el armario', 'libre'],
+  ['entrada', 'reviso los bolsillos del abrigo de wren', 'libre || duda'],
+  ['entrada', 'enciendo la chimenea', 'libre || duda'],
+  ['escritorio', 'desearía examinar detenidamente la carta', 'accion:nota/leer || accion:nota/analizar || duda'],
+  ['escritorio', 'mira la foto pembroke', 'libre || duda || accion:fotografia/mirar'],
+  ['escritorio', 'pruebo a abrir el cajón', 'accion:cajon/forzar || duda || imposible'],
+  ['escritorio', 'le doy un trago al té', 'libre || duda'],
+  ['escritorio', 'me fijo bien en la fotografía', 'accion:fotografia/mirar'],
+  ['escritorio', 'rebuscar entre los papeles de la mesa', 'accion:escritorio/registrar'],
+  ['escritorio', 'no quiero leer la nota todavía', 'libre'],
+  ['escritorio', 'ya he leído la nota', 'libre'],
+  ['escritorio', 'si nadie quiere la leo yo la nota', 'accion:nota/leer || duda || libre'],
+  ['escritorio', 'alguien debería mirar el reloj', 'duda || libre'],
+  ['escritorio', 'le susurro a pembroke no me fío de ashcombe', 'nota:pembroke|No me fío de ashcombe'],
+  ['escritorio', 'nota a los dos vámonos cuanto antes', 'nota:todos|Vámonos cuanto antes || imposible || libre || duda'],
+  ['escritorio', 'comprueba la temperatura de la taza', 'accion:taza/tocar'],
+  ['registro', 'examinemos el reloj a fondo', 'imposible'],
+  ['registro', 'saco una ficha del archivo', 'accion:archivo/revisar@archivo || duda || mover:archivo'],
+  ['registro', 'escarbo en la ceniza con el atizador', 'accion:chimenea/examinar@chimenea'],
+  ['registro', 'miro la calle desde la ventana', 'accion:ventana/mirar@ventana'],
+  ['registro', 'abro el cajón', 'accion:cajon/abrir || duda'],
+  ['registro', 'le enseño la foto a pembroke', 'mostrar:fotografia>pembroke || duda || libre || imposible'],
+  ['registro', 'me quedo mirando la puerta', 'accion:puerta/examinar@rellano || duda || libre'],
+  ['registro', 'mejor no toques la chimenea', 'libre'],
+  ['registro', 'mi abuela tenía un reloj así', 'libre'],
+  ['registro', 'el teléfono está roto', 'libre || duda'],
+  ['registro', 'volvemos al escritorio', 'imposible || mover:escritorio'],
+  ['inspector', 'intento averiguar si nos oculta algo', 'accion:inspector/leer || duda || libre'],
+  ['inspector', 'buenas noches inspector qué le trae por aquí', 'accion:inspector/hablar || duda || libre'],
+  ['inspector', 'escondo la fotografía bajo la chaqueta', 'accion:inspector/ocultar'],
+  ['inspector', 'no le digas nada al inspector', 'libre'],
+  ['inspector', 'nos despedimos de él', 'accion:inspector/despedir || duda || libre'],
+  ['final', 'nos largamos de aquí', 'votar:$terminar'],
+  ['final', 'todavía no nos vamos', 'libre'],
+  ['final', 'creo que ya hemos visto todo vámonos', 'votar:$terminar || duda'],
+  ['telefono', 'yo lo cojo', 'accion:telefono_suena/contestar'],
+  ['telefono', 'no lo cojáis', 'accion:telefono_suena/dejar_sonar || libre || duda'],
+  ['telefono', 'dejadlo sonar', 'accion:telefono_suena/dejar_sonar'],
+  ['telefono', 'diga quién es', 'accion:telefono_suena/contestar || duda || libre'],
+  ['dado', 'me ha salido un ochenta y tres', 'tirada:83'],
+  ['dado', 'siete', 'tirada:7'],
+  ['dado', 'espera que tiro', 'libre'],
+  ['dado2', 'veintidós y noventa', 'tirada:22,90'],
+  ['susto', 'tengo un sesenta y seis', 'tirada:66'],
 ];

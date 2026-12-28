@@ -5,7 +5,7 @@ import { candidates, understand } from '../src/engine/understand';
 import { sound, verbOf } from '../src/engine/understand/text';
 import { applyPlayerIntent } from '../src/engine/table/intents';
 import { campaign, playingGame } from './helpers';
-import { CHATTER, CONTROL, CONTROL_2, TUNING, type Situation } from './understand.corpus';
+import { CHATTER, CONTROL, CONTROL_2, CONTROL_3, TUNING, type Situation } from './understand.corpus';
 import { describeResult, lint, report, show, situation } from './understand.helpers';
 
 const say = (s: GameState | Situation, text: string, alternatives: string[] = [], who = 'shaw') => understand(typeof s === 'string' ? situation(s) : s, campaign, who, text, alternatives);
@@ -16,7 +16,7 @@ const did = (s: GameState | Situation, text: string, alternatives?: string[]) =>
 const ALL: Situation[] = ['llegada', 'entrada', 'escritorio', 'registro', 'inspector', 'final', 'telefono', 'dado', 'dado2', 'susto'];
 
 describe('corpus', () => {
-  for (const [name, cases, atLeast] of [['Afinado', TUNING, 0.95], ['Control 1', CONTROL, 0.95], ['Control 2', CONTROL_2, 0.93]] as const)
+  for (const [name, cases, atLeast] of [['Afinado', TUNING, 0.95], ['Control 1', CONTROL, 0.95], ['Control 2', CONTROL_2, 0.93], ['Control 3', CONTROL_3, 0.8]] as const)
     it(name, () => {
       const r = report(name, cases);
       console.info(r.text);

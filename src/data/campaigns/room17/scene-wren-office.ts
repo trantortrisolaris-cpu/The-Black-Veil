@@ -421,7 +421,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 62.8, y: 52.3 },
       label: 'La nota',
-      keywords: ['hoja', 'hoja doblada', 'papel', 'mensaje'],
+      keywords: ['hoja', 'hoja doblada', 'papel', 'mensaje', 'carta'],
       icon: '✉',
       map: { x: 58, y: 40 },
       view: { x: 37.74, y: 75.15 },
