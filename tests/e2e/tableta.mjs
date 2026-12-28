@@ -322,8 +322,12 @@ try {
   await ana.getByLabel('Escribe qué haces').fill('vamos al club');
   await ana.keyboard.press('Enter');
   await until('el voto de Ana', async () => (await tab.locator('.path', { hasText: 'San Bartolomé' }).locator('.voters > *').count()) === 1);
-  for (const p of [bea, leo]) await btn(p, /Sociedad de San Bartolomé/).first().click();
-  await until('la portada del Capítulo II', () => visible(tab.locator('.act-cover')));
+  await until('la portada del Capítulo II', () => visible(tab.locator('.act-cover')), async () => {
+    for (const p of [bea, leo]) {
+      const b = p.locator('.action[aria-pressed=false]', { hasText: 'San Bartolomé' });
+      if (await visible(b)) await b.click({ timeout: 2500 }).catch(() => 0);
+    }
+  });
   await pause(1500);
   await shot(tab, '23_capitulo_II');
   await until('el club', async () => (await title()) === 'Una puerta sin placa');
