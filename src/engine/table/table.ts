@@ -33,7 +33,7 @@ export function sitDown(state: GameState, device: string, name: string): GameSta
     mine.name = label;
     return s;
   }
-  if (s.phase !== 'seleccion') throw new GameError('La partida ya ha empezado: pide al máster una silla libre.');
+  if (s.phase !== 'seleccion') throw new GameError('La partida ya ha empezado: pide una silla que esté libre.');
   if (s.players.length >= MAX_PLAYERS) throw new GameError('La mesa está completa.');
   let n = 1;
   while (s.players.some((p) => p.id === `J${n}`)) n++;
@@ -130,7 +130,7 @@ export function dismissSuggestion(state: GameState, beatId: string): GameState {
 
 function pushRequest(state: GameState, r: Omit<TableRequest, 'id' | 'minute'>): GameState {
   const mine = state.table.requests.filter((q) => q.investigatorId === r.investigatorId);
-  if (mine.length >= 5) throw new GameError('Espera a que el máster atienda lo que ya has pedido.');
+  if (mine.length >= 5) throw new GameError('Espera a que se atienda lo que ya has pedido.');
   const s = draft(state);
   s.table.requests.push({ ...r, id: nextId(s, 'R'), minute: s.clock.minutes });
   return s;
@@ -140,7 +140,7 @@ export function requestAction(state: GameState, campaign: Campaign, investigator
   if (findInv(state, investigatorId).hp <= 0) throw new GameError('Estás incapacitado: necesitas ayuda.');
   const av = actionAvailability(state, campaign, ref, investigatorId);
   if (!av.enabled) throw new GameError(av.reason ?? 'Ahora no se puede hacer eso.');
-  if (state.table.requests.some((q) => q.investigatorId === investigatorId && q.ref?.owner === ref.owner && q.ref.action === ref.action)) throw new GameError('Ya se lo has pedido al máster.');
+  if (state.table.requests.some((q) => q.investigatorId === investigatorId && q.ref?.owner === ref.owner && q.ref.action === ref.action)) throw new GameError('Ya lo has pedido.');
   return pushRequest(state, { investigatorId, kind: 'accion', ref, text: '' });
 }
 
@@ -148,6 +148,12 @@ export function requestFree(state: GameState, investigatorId: string, text: stri
   if (!clean(text)) throw new GameError('Escribe qué quieres hacer.');
   findInv(state, investigatorId);
   return pushRequest(state, { investigatorId, kind, text: clean(text) });
+}
+
+/** Acción del guion pedida de palabra a un máster humano: él decide aunque el personaje esté lejos. */
+export function requestHeard(state: GameState, investigatorId: string, ref: ActionRef, text: string): GameState {
+  findInv(state, investigatorId);
+  return pushRequest(state, { investigatorId, kind: 'accion', ref, text: clean(text) });
 }
 
 export function dropRequest(state: GameState, requestId: string): GameState {
@@ -164,6 +170,8 @@ export interface RollCall {
   stats: StatId[];
   modifier?: Modifier;
   reason: string;
+  /** Por qué hay ventaja o penalización. */
+  note?: string;
   /** El máster tira tras la pantalla y nadie se entera. */
   secret?: boolean;
   requestId?: string;
@@ -180,6 +188,7 @@ export function callRoll(state: GameState, call: RollCall): GameState {
     stats: call.stats,
     modifier: call.modifier ?? 'normal',
     reason: call.reason,
+    ...(call.note ? { note: call.note } : {}),
     secret: Boolean(call.secret),
     ...(call.requestId ? { requestId: call.requestId } : {}),
   });
@@ -191,7 +200,7 @@ export function submitRoll(state: GameState, rollId: string, stat: StatId, rolls
   const r = s.table.rolls.find((x) => x.id === rollId);
   if (!r) throw new GameError('Esa tirada ya no hace falta.');
   if (r.result) throw new GameError('Esa tirada ya está hecha.');
-  if (!r.stats.includes(stat)) throw new GameError('El máster no ha pedido esa habilidad.');
+  if (!r.stats.includes(stat)) throw new GameError('Esa tirada no admite esa habilidad.');
   const value = statValue(s, r.investigatorId, stat);
   const c = resolveCheck(value, rolls, r.modifier);
   r.result = { stat, value, rolls, kept: c.kept, degree: c.degree };

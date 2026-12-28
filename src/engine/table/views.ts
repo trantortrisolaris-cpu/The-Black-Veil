@@ -10,6 +10,7 @@ import type { Campaign } from '../narrative/campaign';
 import { actOf, formatClock } from '../narrative/campaign';
 import type { Mood } from '../narrative/content-schema';
 import { actionAvailability, actionKey, canLeaveScene, currentBeat, currentScene, sceneExits, visibleElements, type ActionRef, type ExitOption } from '../state/engine';
+import { publicOptions } from '../director/step';
 import type { Cue, GameState, InvestigatorState, Reply, RollRequest, TableRequest } from '../state/schema';
 import { clueText, documentContent, freeInvestigators, investigatorOf, zoneState, type DocumentContent } from './table';
 
@@ -77,6 +78,8 @@ export interface BoardView extends Common {
   lastRoll: GameState['table']['lastRoll'];
   sound: Pick<GameState['settings'], 'sound' | 'volume' | 'music' | 'voice' | 'voiceSpeed'>;
   ambience: string[];
+  /** Con director automático: a quién se espera y qué se puede hacer. Solo lo que todos pueden saber. */
+  auto: { paused: boolean; waiting: { id: string; name: string; for: 'tirada' | 'estabilidad' | 'reaccion' }[]; reading: boolean; hint: string[] } | null;
 }
 
 export interface PlayerActionView {
@@ -151,6 +154,31 @@ function common(state: GameState, campaign: Campaign): Common {
   };
 }
 
+/** Lo que el tablero cuenta del director automático: nunca sus planes ni qué ha pedido cada uno. */
+function autoView(state: GameState, campaign: Campaign): BoardView['auto'] {
+  if (state.settings.director !== 'app') return null;
+  const d = state.table.director;
+  const who = (id: string, what: 'tirada' | 'estabilidad' | 'reaccion') => ({ id, name: state.investigators.find((i) => i.id === id)?.name ?? '', for: what });
+  return {
+    paused: d.paused,
+    waiting: [
+      ...state.table.rolls.filter((r) => !r.result && !r.secret).map((r) => who(r.investigatorId, 'tirada')),
+      ...state.pendingChecks.map((c) => who(c.investigatorId, 'estabilidad')),
+      ...state.table.reactions.map((id) => who(id, 'reaccion')),
+    ],
+    reading: state.privateMessages.some((m) => !m.delivered),
+    hint: d.hints ? publicOptions(state, campaign) : [],
+  };
+}
+
+/** El tablero anuncia un momento cuando empieza a contarlo, no antes. */
+function announced(state: GameState, campaign: Campaign): { beatId: string; beatTitle: string } | null {
+  const id = state.table.director.beat;
+  if (state.settings.director !== 'app' || state.phase !== 'juego' || !id) return null;
+  const beat = currentScene(state, campaign).beats.find((b) => b.id === id);
+  return beat ? { beatId: beat.id, beatTitle: beat.title } : null;
+}
+
 function stageView(state: GameState, campaign: Campaign): StageView {
   const st = state.table.stage;
   if (st.kind === 'documento') return { kind: 'documento', doc: documentContent(state, campaign, st.id) };
@@ -169,6 +197,8 @@ export function boardView(state: GameState, campaign: Campaign): BoardView {
   const { sound, volume, music, voice, voiceSpeed } = state.settings;
   return {
     ...base,
+    ...announced(state, campaign),
+    auto: autoView(state, campaign),
     role: 'tablero',
     players: state.players.map((p) => ({ id: p.id, name: p.name, investigator: investigatorOf(state, p.id)?.id })),
     boardArt: scene.board?.art,
