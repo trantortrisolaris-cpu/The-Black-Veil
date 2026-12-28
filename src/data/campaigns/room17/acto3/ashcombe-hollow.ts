@@ -1,0 +1,737 @@
+/**
+ * Capítulo III — La casa que no está. Escena: Ashcombe Hollow.
+ * Ocho zonas que se abren poco a poco, una cena para dieciocho y una puerta que solo existe si dos la recuerdan igual.
+ */
+import type { SceneDef } from '../../../../engine/narrative/content-schema';
+
+const DENTRO = 'La verja sigue cerrada.';
+
+export const ASHCOMBE_HOLLOW: SceneDef = {
+  id: 'ashcombe_hollow',
+  title: 'Ashcombe Hollow',
+  location: 'Una casa demolida en 1860',
+  ambience: ['fuego', 'viento'],
+  mood: 'investigacion',
+  board: {
+    art: 'tablero/ashcombe_hollow',
+    start: 'verja',
+    zones: [
+      { id: 'verja', label: 'La verja', x: 50, y: 92, rx: 16, ry: 6, keywords: ['volver a la verja', 'salir fuera', 'ir al buzón'] },
+      { id: 'vestibulo_casa', label: 'El vestíbulo', x: 50, y: 70, rx: 11, ry: 13, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir al vestíbulo', 'la entrada de la casa', 'donde Mrs. Finch'] },
+      { id: 'salon_musica', label: 'El salón de música', x: 20, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir al salón de música', 'donde el piano', 'donde el gramófono'] },
+      { id: 'biblioteca_casa', label: 'La biblioteca', x: 81, y: 72, rx: 16, ry: 15, requires: { flag: 'dentro_casa' }, lockedHint: DENTRO, keywords: ['ir a la biblioteca', 'donde los libros', 'ver los manuscritos'] },
+      { id: 'galeria', label: 'La galería de fotografías', x: 50, y: 42, rx: 12, ry: 11, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['subir a la galería', 'ver las fotografías', 'ir al piso de arriba'] },
+      { id: 'dormitorios', label: 'Los dormitorios', x: 18, y: 38, rx: 14, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'cena_hecha' }, { doneCountAtLeast: 5 }] }] }, lockedHint: 'Arriba aún no han encendido las lámparas.', keywords: ['ir a los dormitorios', 'donde las camas', 'ver las habitaciones'] },
+      { id: 'sotano', label: 'El sótano tapiado', x: 83, y: 38, rx: 13, ry: 13, requires: { all: [{ flag: 'dentro_casa' }, { any: [{ flag: 'llave_finch' }, { doneCountAtLeast: 8 }] }] }, lockedHint: 'Cerrado con llave. La lleva Mrs. Finch.', keywords: ['bajar al sótano', 'ir a la bodega', 'el muro de ladrillo'] },
+      { id: 'pasillo_oculto', label: 'El pasillo que no figura', x: 50, y: 13, rx: 34, ry: 10, requires: { flag: 'pasillo_visible' }, lockedHint: 'Ahí solo hay pared.', keywords: ['entrar en el pasillo', 'el pasillo burdeos', 'ir al pasillo nuevo'] },
+    ],
+  },
+  startBeat: 'ante_la_verja',
+  beats: [
+    {
+      id: 'ante_la_verja',
+      title: 'La casa demolida',
+      gm: ['La casa se derribó en 1860 y está entera. No lo discutas: deja que lo discutan ellos.'],
+      narration: [
+        'El sendero acaba en una verja de hierro con un ciervo bajo un arco. Detrás, una fachada de ventanas altas. Es la casa de la fotografía.',
+        'Oficialmente no queda de ella ni una piedra desde 1860. Hay humo en todas las chimeneas y alguien pasa con una vela de una ventana a otra.',
+      ],
+      actions: [
+        {
+          id: 'llave_familia',
+          label: 'Usar la llave de los Ashcombe',
+          keywords: ['abrir con mi llave', 'la llave de la familia', 'la llave rural'],
+          kind: 'free',
+          time: 2,
+          requires: { present: 'ashcombe' },
+          result: {
+            text: 'La llave que lleváis entra sin ruido. Alguien ha engrasado la cerradura esta misma semana. En el arco de la entrada, el ciervo mira a otro lado.',
+            ops: [{ op: 'set_flag', key: 'dentro_casa', value: true }, { op: 'goto_beat', beat: 'casa_despierta' }],
+          },
+        },
+        {
+          id: 'llave_wren',
+          label: 'Probar la llave que había en el reloj de Wren',
+          hint: 'Llevaba el mismo escudo.',
+          keywords: ['la llave de latón', 'la llave del reloj', 'la llave del ciervo'],
+          kind: 'free',
+          time: 2,
+          requires: { clue: 'llave_ashcombe' },
+          result: {
+            text: 'La llave del cajón de Wren abre también la verja. Al girarla recordáis lo nueva que estaba. Os la llevasteis hace días y ya tiene arañazos de muchos años.',
+            ops: [{ op: 'set_flag', key: 'dentro_casa', value: true }, { op: 'goto_beat', beat: 'casa_despierta' }],
+          },
+        },
+        {
+          id: 'llamar_campanilla',
+          label: 'Tirar de la campanilla',
+          keywords: ['llamar a la puerta', 'tocar la campana', 'esperar a que abran'],
+          kind: 'free',
+          time: 3,
+          result: {
+            text: '@finch «Ya van, ya van», dice una mujer de gris, y baja la escalinata con un llavero y una vela. «Les esperaba anoche. No importa. La sopa mejora de un día para otro».',
+            ops: [{ op: 'set_flag', key: 'dentro_casa', value: true }, { op: 'goto_beat', beat: 'casa_despierta' }],
+          },
+        },
+        {
+          id: 'rodear',
+          label: 'Rodear la casa y entrar por detrás',
+          keywords: ['colarse', 'saltar la verja', 'buscar otra entrada'],
+          kind: 'check',
+          skills: ['sigilo', 'supervivencia', 'atletismo', 'cerrajeria'],
+          time: 10,
+          outcomes: {
+            exito: {
+              text: 'Por detrás la casa no tiene fondo: es una fachada, y luego niebla. Entráis por una ventana a un vestíbulo que, desde fuera, no cabía ahí.',
+              ops: [{ op: 'set_flag', key: 'vio_fachada', value: true }, { op: 'set_flag', key: 'dentro_casa', value: true }, { op: 'goto_beat', beat: 'casa_despierta' }],
+            },
+            fallo: {
+              text: 'Dais la vuelta entera y volvéis a la verja. Ahora está abierta, y en el barro hay huellas recientes que entran. Son las vuestras.',
+              ops: [{ op: 'advance_time', minutes: 15 }, { op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Huellas propias que ya han entrado' }, { op: 'set_flag', key: 'dentro_casa', value: true }, { op: 'goto_beat', beat: 'casa_despierta' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'casa_despierta',
+      title: 'La casa despierta',
+      exploration: true,
+      gm: ['Mrs. Finch no es una villana: teme quedarse sola en la casa. Usa siempre los nombres de pila.', 'Arriba se abre tras la cena o cuando lleven un rato. El sótano, con la llave de Finch o más tarde.'],
+      narration: [
+        'Chimenea encendida, suelo recién fregado, retratos tapados con sábanas. En una percha hay abrigos vuestros. Los que lleváis puestos siguen puestos.',
+        '@finch —Sus habitaciones están como las dejaron. —Mrs. Finch os llama a cada uno por el nombre de pila y acierta siempre—. Se cena a la hora de siempre. Miren lo que quieran; no hay nada nuevo.',
+      ],
+    },
+    {
+      id: 'mesa_dieciocho',
+      title: 'Dieciocho cubiertos',
+      mood: 'tension',
+      sting: 'campana',
+      gm: ['Cenar tiene un precio pequeño y secreto: quien cena olvida algo. También reconforta de verdad.', 'La llave del sótano está en el llavero de Finch, a la vista de todos.'],
+      narration: [
+        'Un gong. En el comedor hay dieciocho cubiertos y una sopa que huele a la cocina de cuando erais niños. A cada uno, a la suya.',
+        '@finch —Siéntense donde siempre. —Mrs. Finch deja el llavero junto a la sopera para servir—. Esa silla no, por favor. Esa es para quien mire.',
+      ],
+      onEnter: [{ op: 'set_flag', key: 'cena_hecha', value: true }, { op: 'log', kind: 'evento', text: 'Mrs. Finch sirve la cena.' }],
+      actions: [
+        {
+          id: 'cenar',
+          label: 'Cenar',
+          hint: 'Lady Margaret aconsejaba no hacerlo.',
+          keywords: ['comer la sopa', 'sentarse a la mesa', 'probar la cena'],
+          kind: 'free',
+          time: 20,
+          result: {
+            text: 'Es la mejor sopa de vuestra vida. Se os pasa el frío, y luego el miedo. Alguien de la mesa deja la cuchara a medias, como si acabara de perder el hilo.',
+            ops: [
+              { op: 'set_flag', key: 'ceno_en_casa', value: true },
+              { op: 'adjust', target: '$actor', stat: 'stability', delta: 3, reason: 'La sopa de Mrs. Finch' },
+              { op: 'private_message', to: '$actor', message: 'msg_cena' },
+              { op: 'goto_beat', beat: 'tras_cena' },
+            ],
+          },
+        },
+        {
+          id: 'llavero',
+          label: 'Fingir que cenáis y coger la llave del sótano',
+          keywords: ['robar la llave', 'coger el llavero', 'distraer a Mrs. Finch'],
+          kind: 'check',
+          skills: ['sigilo', 'agilidad', 'trato_social', 'disfraz'],
+          time: 15,
+          outcomes: {
+            exito: {
+              text: 'Entre un elogio a la sopa y una pregunta por la receta, la llave cambia de bolsillo. Mrs. Finch cuenta las cucharas al recoger. No cuenta las llaves.',
+              ops: [{ op: 'set_flag', key: 'llave_finch', value: true }, { op: 'goto_beat', beat: 'tras_cena' }],
+            },
+            fallo: {
+              text: '@finch «Si quería bajar al sótano, bastaba con pedirlo», dice Mrs. Finch, y separa ella misma la llave del aro. «Abríguese. Hay corriente de otros años».',
+              ops: [{ op: 'set_flag', key: 'llave_finch', value: true }, { op: 'set_flag', key: 'finch_ofendida', value: true }, { op: 'goto_beat', beat: 'tras_cena' }],
+            },
+          },
+        },
+        {
+          id: 'silla_vacia',
+          label: 'Preguntar por la silla vacía',
+          keywords: ['quién se sienta ahí', 'la silla dieciocho', 'preguntar quién falta'],
+          kind: 'free',
+          time: 10,
+          result: {
+            text: '@finch:triste «El señor Wren dice que, cuando se ocupe, podrán irse todos», contesta en voz baja. «Yo creo que será al revés: que ya no cerraremos nunca. Y es mucha casa para mí sola».',
+            ops: [{ op: 'discover_clue', clue: 'silla_dieciocho' }, { op: 'share_clue', clue: 'silla_dieciocho' }, { op: 'goto_beat', beat: 'tras_cena' }],
+          },
+        },
+        {
+          id: 'no_cenar',
+          label: 'Disculparse y no cenar',
+          keywords: ['rechazar la cena', 'no comer nada', 'levantarse de la mesa'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: '@finch «Se la guardo caliente», dice ella sin enfadarse, y tapa los platos uno por uno. Dieciocho tapas. Tarda bastante.',
+            ops: [{ op: 'set_flag', key: 'rehuso_cena', value: true }, { op: 'goto_beat', beat: 'tras_cena' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'tras_cena',
+      title: 'Lámparas arriba',
+      exploration: true,
+      mood: 'investigacion',
+      narration: ['En el piso de arriba se han encendido las lámparas. La escalera cruje de abajo arriba, peldaño a peldaño, como si subiera alguien delante de vosotros.', 'Están abiertos los dormitorios y una galería larga llena de fotografías.'],
+    },
+    {
+      id: 'pasillo_nuevo',
+      title: 'El pasillo que no figura',
+      exploration: true,
+      mood: 'tension',
+      sting: 'golpe',
+      gm: ['Alguien ha recordado en voz alta la habitación y la casa ha tomado nota.', 'Pueden seguir explorando. La puerta se busca con el botón de cierre de escena.'],
+      narration: [
+        'Se oye un golpe arriba, largo, como cuando se arrastra un mueble por toda una casa. Donde la galería terminaba en pared, ahora sigue.',
+        'Es un pasillo de papel burdeos, más largo que la fachada. Al fondo hay una luz de color sepia y, delante de ella, un trozo de pared que parece dudar.',
+      ],
+      onEnter: [
+        { op: 'set_flag', key: 'pasillo_visible', value: true },
+        { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_numero' },
+        { op: 'log', kind: 'evento', text: 'En la casa aparece un pasillo que no estaba.' },
+      ],
+    },
+    {
+      id: 'la_puerta',
+      title: 'Una puerta, dos recuerdos',
+      mood: 'horror',
+      gm: [
+        'Las dos personas de la fotografía acaban de recibir en su móvil un recuerdo distinto de la misma puerta. Que lo cuenten de viva voz, sin enseñar la pantalla.',
+        'La puerta solo se forma si las dos la describen igual: una tiene que ceder. Quien cede pierde de verdad su recuerdo.',
+        'Si prueban a que cada cual mantenga el suyo, verán cómo se borra. Es la lección del Acto V.',
+      ],
+      narration: [
+        'En el papel burdeos se marca un rectángulo. A veces parece verde, a veces no. No hay pomo donde agarrarse.',
+        'Mrs. Finch os alumbra desde lejos. Dice que la puerta es tímida, y que solo se está quieta si dos personas la recuerdan igual.',
+        '{photoA} la recuerda.',
+        '{photoB}, también. De otra manera.',
+      ],
+      onEnter: [
+        { op: 'private_message', to: '$photoA', message: 'msg_puerta_verde' },
+        { op: 'private_message', to: '$photoB', message: 'msg_puerta_burdeos' },
+      ],
+      actions: [
+        {
+          id: 'cada_uno',
+          label: 'Que cada uno mantenga su recuerdo',
+          keywords: ['no ponerse de acuerdo', 'cada uno la suya', 'describirla distinta'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'La describís los dos a la vez y no coincidís en nada. El rectángulo tiembla, se aclara y se borra. Durante un minuto entero solo hay pared. Luego vuelve, despacio.',
+            ops: [{ op: 'discover_clue', clue: 'puerta_se_borra' }, { op: 'share_clue', clue: 'puerta_se_borra' }, { op: 'set_flag', key: 'puerta_borrada', value: true }],
+          },
+        },
+        {
+          id: 'puerta_verde',
+          label: 'Acordar que es verde',
+          hint: 'Quien la recordaba burdeos tendrá que olvidarla así.',
+          keywords: ['la puerta es verde', 'verde con pomo de latón', 'ceder al verde'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Verde botella. Un diecisiete pintado a mano. Un pomo de latón, frío, que se deja coger. Uno de los dos ha empezado a decirlo despacio y ha acabado diciéndolo convencido.',
+            ops: [
+              { op: 'set_flag', key: 'puerta_color', value: 'verde' },
+              { op: 'discover_clue', clue: 'puerta_recordada' },
+              { op: 'share_clue', clue: 'puerta_recordada' },
+              { op: 'private_message', to: '$photoB', message: 'msg_cede_b' },
+              { op: 'goto_beat', beat: 'umbral_abierto' },
+            ],
+          },
+        },
+        {
+          id: 'puerta_burdeos',
+          label: 'Acordar que es burdeos',
+          hint: 'Quien la recordaba verde tendrá que olvidarla así.',
+          keywords: ['la puerta es burdeos', 'burdeos con pomo de porcelana', 'ceder al burdeos'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Burdeos, casi del color del papel. Un diecisiete de latón. Un pomo de porcelana con una grieta fina. Ahora los dos señalan la grieta a la vez.',
+            ops: [
+              { op: 'set_flag', key: 'puerta_color', value: 'burdeos' },
+              { op: 'discover_clue', clue: 'puerta_recordada' },
+              { op: 'share_clue', clue: 'puerta_recordada' },
+              { op: 'private_message', to: '$photoA', message: 'msg_cede_a' },
+              { op: 'goto_beat', beat: 'umbral_abierto' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'umbral_abierto',
+      title: 'Diecisiete',
+      mood: 'tension',
+      ending: true,
+      gm: ['Buen sitio para acabar la sesión.'],
+      narration: [
+        'La puerta se abre hacia dentro. Sale un olor a colodión y a cama recién hecha.',
+        '@finch:calma —Limpien los zapatos, por favor. —Mrs. Finch no pasa del pasillo—. Y si ven al señor Wren, díganle que su cuenta sigue abierta.',
+      ],
+    },
+  ],
+
+  elements: [
+    {
+      id: 'buzon_casa',
+      zone: 'verja',
+      pin: { x: 59, y: 92 },
+      map: { x: 59, y: 92 },
+      icon: '✉',
+      label: 'El buzón',
+      keywords: ['las cartas', 'el correo', 'el buzón de hierro'],
+      description: 'Un buzón de hierro a rebosar. La casa recibe mucho correo para estar demolida, y también lo envía.',
+      actions: [
+        {
+          id: 'mirar_cartas',
+          label: 'Revisar las cartas',
+          keywords: ['abrir el buzón', 'leer los sobres', 'mirar los sellos'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Hay sellos de la reina joven, de la reina vieja y de un rey con barba que ninguno conoce. Encima de todo, un sobre sin cerrar dirigido a una tal Nellie Shaw.',
+            ops: [{ op: 'discover_clue', clue: 'correo_casa' }, { op: 'private_message', to: 'shaw', message: 'msg_shaw_buzon' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'registro_huespedes',
+      zone: 'vestibulo_casa',
+      pin: { x: 45, y: 66 },
+      map: { x: 45, y: 66 },
+      icon: '✎',
+      label: 'El registro de huéspedes',
+      keywords: ['el libro de huéspedes', 'el registro', 'el libro del atril'],
+      description: 'Un libro abierto en un atril, con dos columnas: «Entra» y «Sale». La tinta es parda.',
+      actions: [
+        {
+          id: 'leer_registro',
+          label: 'Leer las dos columnas',
+          keywords: ['leer el registro', 'quién entró y quién salió', 'buscar los nombres'],
+          kind: 'free',
+          time: 10,
+          result: {
+            text: 'Las dos columnas van parejas, línea por línea. Nadie sale sin que entre otro o sin dejar algo: una edad, un nombre, el nombre de una esposa. La última línea está a medias.',
+            ops: [{ op: 'discover_clue', clue: 'registro_huespedes' }, { op: 'share_clue', clue: 'registro_huespedes' }],
+          },
+        },
+        {
+          id: 'firmar',
+          label: 'Firmar en el registro',
+          hint: 'Lady Margaret aconsejaba no hacerlo.',
+          keywords: ['apuntar mi nombre', 'escribir en el libro', 'coger la pluma'],
+          kind: 'free',
+          time: 2,
+          requires: { all: [{ done: 'registro_huespedes/leer_registro' }, { notFlag: 'borro_registro' }] },
+          lockedHint: 'Conviene leerlo antes de tocar la pluma.',
+          result: {
+            text: 'La pluma escribe sola el final del apellido. Al secarse, la firma parece llevar ahí mucho tiempo. En la columna de la derecha se ha abierto un hueco.',
+            ops: [{ op: 'set_flag', key: 'firmo_registro', value: true }, { op: 'private_message', to: '$actor', message: 'msg_firma' }],
+          },
+        },
+        {
+          id: 'tachar',
+          label: 'Tachar vuestros nombres',
+          keywords: ['borrar nuestros nombres', 'arrancar la página', 'emborronar el libro'],
+          kind: 'check',
+          skills: ['voluntad', 'arte_falsificacion', 'agilidad'],
+          time: 5,
+          requires: { all: [{ done: 'registro_huespedes/leer_registro' }, { notFlag: 'firmo_registro' }] },
+          lockedHint: 'Conviene leerlo antes.',
+          outcomes: {
+            exito: {
+              text: 'Hay que apretar mucho. Cuando la pluma rasga el papel, en algún piso de arriba se cierra de golpe una puerta. La línea queda en blanco.',
+              ops: [{ op: 'set_flag', key: 'borro_registro', value: true }],
+            },
+            fallo: {
+              text: 'La tinta vuelve a salir por debajo de la raya, tranquila, con mejor letra. Os queda la mano manchada de pardo.',
+              ops: [{ op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Un nombre que no se deja tachar' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'retratos_cubiertos',
+      zone: 'vestibulo_casa',
+      pin: { x: 56, y: 75 },
+      map: { x: 56, y: 75 },
+      icon: '◧',
+      label: 'Los retratos tapados',
+      keywords: ['las sábanas', 'el marco dorado', 'los cuadros tapados'],
+      description: 'Cuadros bajo sábanas. Asoma la esquina de un marco dorado, gemelo del de la fotografía de Wren.',
+      actions: [
+        {
+          id: 'destapar',
+          label: 'Destapar el marco gemelo',
+          keywords: ['quitar la sábana', 'ver el retrato', 'mirar el cuadro'],
+          kind: 'free',
+          time: 3,
+          result: {
+            text: 'Es una mujer joven, vestida de gris, con un llavero. «Ada Finch, 1854». Es la misma que os ha recibido, sin un día de más. Detrás, alguien escribió: «No la dejéis sola».',
+            ops: [{ op: 'discover_clue', clue: 'retrato_gemelo' }, { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_retrato' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'mrs_finch',
+      zone: 'vestibulo_casa',
+      pin: { x: 50, y: 60 },
+      map: { x: 50, y: 60 },
+      icon: '☺',
+      label: 'Mrs. Finch',
+      keywords: ['Ada Finch', 'el ama de llaves', 'la señora de gris'],
+      description: 'Vestido gris, llavero, ni una arruga. Habla a todos como quien los ha visto en zapatillas.',
+      actions: [
+        {
+          id: 'otra_vez',
+          label: 'Preguntarle cuándo estuvisteis aquí',
+          keywords: ['ya estuvimos aquí', 'cuándo vinimos', 'preguntarle si nos conoce'],
+          kind: 'free',
+          time: 10,
+          result: {
+            text: '@finch «La noche de la fotografía, claro», dice, extrañada. «Dos posaron y los demás ayudaron con las lámparas. Se fueron con prisa. Aún no lo han hecho, ¿verdad? Siempre me lío».',
+            ops: [{ op: 'discover_clue', clue: 'visita_previa' }, { op: 'share_clue', clue: 'visita_previa' }],
+          },
+        },
+        {
+          id: 'por_ella',
+          label: 'Preguntarle por ella',
+          keywords: ['cómo está usted', 'por qué sigue aquí', 'preguntarle qué quiere'],
+          kind: 'check',
+          skills: ['empatia', 'psicologia', 'trato_social'],
+          time: 10,
+          outcomes: {
+            exito: {
+              text: '@finch:triste Tarda en contestar. «Nadie me lo había preguntado. Vine por un mes, a servir. Me gusta oír pasos. Si se van todos, ¿quién va a pisar?».',
+              ops: [{ op: 'discover_clue', clue: 'miedo_finch' }, { op: 'set_flag', key: 'finch_escuchada', value: true }],
+            },
+            fallo: {
+              text: '@finch «Yo estoy bien, gracias. Con las camas hechas», contesta, y os endereza el cuello del abrigo. La conversación se ha terminado con mucha dulzura.',
+              ops: [{ op: 'discover_clue', clue: 'miedo_finch' }],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'gramofono',
+      zone: 'salon_musica',
+      pin: { x: 14, y: 66 },
+      map: { x: 14, y: 66 },
+      icon: '♫',
+      label: 'El gramófono',
+      keywords: ['el aparato de música', 'el disco', 'la bocina'],
+      description: 'Una bocina de latón sobre un velador. El disco ya está puesto y no lleva título.',
+      actions: [
+        {
+          id: 'escuchar_disco',
+          label: 'Poner el disco',
+          keywords: ['escuchar el gramófono', 'darle a la manivela', 'bajar la aguja'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'No es música. Es viento, y la voz de Wren: «Pasen lista. Despacio. Uno por uno». Tres golpes en una puerta. Después habláis vosotros: «Falta uno». Nunca habéis dicho eso.',
+            ops: [
+              { op: 'discover_clue', clue: 'grabacion' },
+              { op: 'share_clue', clue: 'grabacion' },
+              { op: 'stability_check', target: '$all', intensity: 'leve', reason: 'Oíros decir algo que no habéis dicho' },
+            ],
+          },
+        },
+        {
+          id: 'examinar_disco',
+          label: 'Examinar el disco',
+          keywords: ['mirar la etiqueta', 'ver la fecha del disco', 'escuchar la otra cara'],
+          kind: 'check',
+          skills: ['percepcion', 'buscar_examinar', 'fotografia', 'intelecto'],
+          time: 5,
+          requires: { done: 'gramofono/escuchar_disco' },
+          lockedHint: 'Primero habría que escucharlo.',
+          outcomes: {
+            exito: {
+              text: 'Lo grabaron al aire libre, cerca de un tren parado. Al final, muy bajo, Mrs. Finch avisa de que el té se enfría, y vosotros os reís. Os reís de verdad.',
+              ops: [{ op: 'discover_clue', clue: 'grabacion', detail: 'detalle' }],
+            },
+            fallo: { text: 'La segunda vez que se pone, el disco solo tiene viento. Se gasta al oírlo, como los recuerdos.', ops: [{ op: 'advance_time', minutes: 5 }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'piano_casa',
+      zone: 'salon_musica',
+      pin: { x: 25, y: 78 },
+      map: { x: 25, y: 78 },
+      icon: '♩',
+      label: 'El piano',
+      keywords: ['el piano', 'la partitura', 'tocar algo'],
+      description: 'Un piano vertical con una partitura escrita a mano. Las teclas centrales están gastadas.',
+      actions: [
+        {
+          id: 'partitura',
+          label: 'Leer la partitura',
+          keywords: ['mirar la partitura', 'tocar la melodía', 'leer lo escrito'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'La firma D. Shaw. Al margen: «Por si alguien pregunta quién soy. Daniel. Nací en junio, en una cocina, con tormenta. Me salto siempre el compás doce y mi hermana se ríe».',
+            ops: [{ op: 'discover_clue', clue: 'verdad_daniel' }, { op: 'share_clue', clue: 'verdad_daniel' }, { op: 'private_message', to: 'shaw', message: 'msg_shaw_melodia' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'libro_procedimiento',
+      zone: 'biblioteca_casa',
+      pin: { x: 77, y: 66 },
+      map: { x: 77, y: 66 },
+      icon: '❧',
+      label: 'El manuscrito del círculo',
+      keywords: ['el manuscrito', 'el libro del símbolo', 'el círculo abierto'],
+      description: 'El segundo ejemplar. En la cubierta, un círculo que no llega a cerrarse, cruzado por diecisiete trazos.',
+      actions: [
+        {
+          id: 'leer_manuscrito',
+          label: 'Leer el procedimiento',
+          keywords: ['abrir el manuscrito', 'leer cómo se cierra', 'leer el libro'],
+          kind: 'free',
+          time: 15,
+          result: {
+            text: 'Es corto y muy claro, como una receta. La habitación está donde dos la recuerdan igual. Para cerrarla, que cada cual la cuente distinta, y que nadie corrija a nadie.',
+            ops: [{ op: 'discover_clue', clue: 'procedimiento' }, { op: 'share_clue', clue: 'procedimiento' }, { op: 'private_message', to: 'vale', message: 'msg_vale_gemelo' }],
+          },
+        },
+        {
+          id: 'interpretar',
+          label: 'Interpretar el símbolo',
+          keywords: ['qué significa el círculo', 'estudiar los diecisiete trazos', 'traducir las notas'],
+          kind: 'check',
+          skills: ['ocultismo', 'idiomas', 'historia', 'antropologia'],
+          time: 15,
+          requires: { done: 'libro_procedimiento/leer_manuscrito' },
+          lockedHint: 'Primero hay que leerlo.',
+          outcomes: {
+            exito: {
+              text: 'Los trazos son los huéspedes. El hueco del círculo es por donde salen. Quien se ponga en el hueco para mirar lo cierra, y la habitación se queda abierta para siempre.',
+              ops: [{ op: 'discover_clue', clue: 'procedimiento', detail: 'detalle' }],
+            },
+            fallo: { text: 'Después de un cuarto de hora, los trazos parecen dieciséis. Luego dieciocho. Lo cerráis antes de que os convenza.', ops: [{ op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Un dibujo que no se deja contar' }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'libro_salarios',
+      zone: 'biblioteca_casa',
+      pin: { x: 87, y: 79 },
+      map: { x: 87, y: 79 },
+      icon: '£',
+      label: 'El libro de salarios',
+      keywords: ['las cuentas de la casa', 'los sueldos', 'el servicio de 1854'],
+      description: 'Las cuentas del servicio, de 1850 a 1854. Nadie lo ha abierto en mucho tiempo: aquí no salen lores.',
+      actions: [
+        {
+          id: 'servicio_1854',
+          label: 'Buscar quién servía en 1854',
+          keywords: ['buscar a los criados', 'leer noviembre de 1854', 'quiénes eran el servicio'],
+          kind: 'free',
+          time: 10,
+          result: {
+            text: 'Hannah Crisp, cocinera, cobraba de más por la sopa. Toby Marsh, mozo, dormía con los caballos. Nell Farrow, doncella, debía dos platos rotos. Los tres libraban el día 18.',
+            ops: [{ op: 'discover_clue', clue: 'verdad_servicio' }, { op: 'share_clue', clue: 'verdad_servicio' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'placa_cristal',
+      zone: 'galeria',
+      pin: { x: 46, y: 39 },
+      map: { x: 46, y: 39 },
+      icon: '▦',
+      label: 'La caja negra',
+      keywords: ['la placa', 'el negativo', 'la placa de cristal'],
+      description: 'Una caja de madera forrada de paño negro. Al lado, un farol de cristal rojo y una advertencia: «No abrir con luz».',
+      actions: [
+        {
+          id: 'mirar_placa',
+          label: 'Mirar la placa a la luz roja',
+          keywords: ['abrir la caja con el farol', 'encender el farol rojo', 'ver el negativo'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Es la placa de 1854. A la luz roja se ven las tres filas, muy quietas. Y entonces, en la última, alguien cambia el peso de un pie al otro.',
+            ops: [
+              { op: 'discover_clue', clue: 'placa_sin_fijar' },
+              { op: 'share_clue', clue: 'placa_sin_fijar' },
+              { op: 'stability_check', target: '$actor', intensity: 'moderada', reason: 'Una fotografía que se cansa de estar de pie' },
+            ],
+          },
+        },
+        {
+          id: 'estudiar_placa',
+          label: 'Averiguar por qué se mueven',
+          keywords: ['analizar la placa', 'examinar la emulsión', 'por qué se mueven'],
+          kind: 'check',
+          skills: ['fotografia', 'quimica', 'arte_falsificacion'],
+          time: 10,
+          requires: { done: 'placa_cristal/mirar_placa' },
+          lockedHint: 'Primero hay que mirarla.',
+          outcomes: {
+            exito: {
+              text: 'Nunca la fijaron, así que sigue impresionándose: la fotografía de 1854 no ha terminado. Un minuto al sol y todo se volvería negro. Ellos también quedarían a oscuras, y libres.',
+              ops: [{ op: 'discover_clue', clue: 'placa_sin_fijar', detail: 'detalle' }],
+            },
+            fallo: { text: 'Se os empaña el cristal con el aliento. Al limpiarlo, una figura de la segunda fila se pasa la mano por la cara.', ops: [{ op: 'advance_time', minutes: 5 }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'fotos_familia',
+      zone: 'galeria',
+      pin: { x: 56, y: 45 },
+      map: { x: 56, y: 45 },
+      icon: '▤',
+      label: 'Las fotografías de la pared',
+      keywords: ['las fotos de familia', 'la pared de retratos', 'las bodas'],
+      description: 'Bodas, cacerías, una niña con aro. En casi todas hay alguien que mira hacia el piso de arriba.',
+      actions: [
+        {
+          id: 'repasar_fotos',
+          label: 'Repasarlas una por una',
+          keywords: ['mirar las fotografías', 'buscar a Catherine', 'buscar caras conocidas'],
+          kind: 'check',
+          skills: ['fotografia', 'percepcion', 'investigacion_policial', 'historia'],
+          time: 10,
+          outcomes: {
+            exito: {
+              text: 'La casa tiene dos pisos en todas menos en una. En esa hay un tercero, y en la ventana central una cámara apunta a quien hizo la fotografía.',
+              ops: [{ op: 'discover_clue', clue: 'segundo_piso' }],
+            },
+            fallo: { text: 'Al cabo de un rato todas las caras son la misma cara. Lo dejáis cuando la niña del aro empieza a pareceros conocida.', ops: [{ op: 'advance_time', minutes: 10 }] },
+          },
+        },
+      ],
+    },
+    {
+      id: 'camas_preparadas',
+      zone: 'dormitorios',
+      pin: { x: 18, y: 36 },
+      map: { x: 18, y: 36 },
+      icon: '▭',
+      label: 'Las camas hechas',
+      keywords: ['las camas', 'las tarjetas', 'los dormitorios preparados'],
+      description: 'Una fila de camas con la sábana doblada. En cada almohada hay una tarjeta con un nombre.',
+      actions: [
+        {
+          id: 'leer_tarjetas',
+          label: 'Leer las tarjetas',
+          keywords: ['buscar mi cama', 'mirar los nombres', 'ver de quién son'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Hay una para cada uno de vosotros. Dentro de las sábanas alguien ha puesto una botella de agua caliente. Una de las camas está deshecha.',
+            ops: [{ op: 'set_flag', key: 'vio_camas', value: true }, { op: 'private_message', to: '$noteAuthor', message: 'msg_habitacion_preparada' }],
+          },
+        },
+        {
+          id: 'cama_lily',
+          label: 'Examinar la cama del fondo',
+          hint: 'Alguien ha rayado la pared junto a la almohada.',
+          keywords: ['la cama de Lily', 'leer la pared', 'los arañazos de la pared'],
+          kind: 'free',
+          time: 5,
+          result: {
+            text: 'Con una horquilla, muchas veces, cada vez más hondo: «Soy Lily. Nací en febrero. Me dan miedo los gansos. Canto mal. Tengo una hermana. Soy Lily. Nací en febrero».',
+            ops: [{ op: 'discover_clue', clue: 'verdad_lily' }, { op: 'share_clue', clue: 'verdad_lily' }, { op: 'private_message', to: 'holloway', message: 'msg_holloway_lily' }],
+          },
+        },
+      ],
+    },
+    {
+      id: 'muro_tapiado',
+      zone: 'sotano',
+      pin: { x: 83, y: 36 },
+      map: { x: 83, y: 36 },
+      icon: '▥',
+      label: 'El muro nuevo',
+      keywords: ['el muro', 'los ladrillos', 'la pared del sótano'],
+      description: 'Ladrillo de este año en un sótano de otro siglo. Detrás suena hueco.',
+      actions: [
+        {
+          id: 'abrir_muro',
+          label: 'Abrir un hueco',
+          keywords: ['tirar el muro', 'quitar ladrillos', 'picar la pared'],
+          kind: 'check',
+          skills: ['fisico', 'atletismo', 'armas_cuerpo'],
+          time: 15,
+          outcomes: {
+            exito: {
+              text: 'Detrás hay una escalera de caracol que no sube a ningún piso, y estantes con frascos rotulados: «Una edad». «Un nombre». «El nombre de una esposa: Clara».',
+              ops: [{ op: 'discover_clue', clue: 'pagos_sotano' }, { op: 'share_clue', clue: 'pagos_sotano' }, { op: 'set_flag', key: 'nombre_clara', value: true }, { op: 'private_message', to: 'reed', message: 'msg_reed_escalera' }],
+            },
+            fallo: {
+              text: 'Un ladrillo cae sobre un pie y el resto cae después, solo. Hay una escalera de caracol y estantes con frascos rotulados: «Una edad». «Un nombre». «El de una esposa: Clara».',
+              ops: [
+                { op: 'adjust', target: '$actor', stat: 'hp', delta: -1, reason: 'Un ladrillo' },
+                { op: 'advance_time', minutes: 10 },
+                { op: 'discover_clue', clue: 'pagos_sotano' },
+                { op: 'set_flag', key: 'nombre_clara', value: true },
+                { op: 'private_message', to: 'reed', message: 'msg_reed_escalera' },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    {
+      id: 'puerta_ausente',
+      zone: 'pasillo_oculto',
+      pin: { x: 66, y: 12 },
+      map: { x: 66, y: 12 },
+      icon: '▯',
+      label: 'El rectángulo de la pared',
+      keywords: ['la pared que duda', 'la puerta borrosa', 'el papel burdeos'],
+      description: 'El papel de la pared es liso, pero la vista tropieza siempre en el mismo sitio.',
+      actions: [
+        {
+          id: 'tocar_pared',
+          label: 'Apoyar la mano',
+          keywords: ['tocar la pared', 'buscar el pomo', 'escuchar detrás'],
+          kind: 'free',
+          time: 2,
+          result: {
+            text: 'La pared está tibia. Al otro lado alguien arrastra una silla, se sienta y suspira como quien lleva esperando desde esta mañana.',
+            ops: [{ op: 'set_flag', key: 'toco_pared', value: true }],
+          },
+        },
+      ],
+    },
+  ],
+
+  events: [
+    { id: 'ev_cena', trigger: { any: [{ doneCountAtLeast: 6 }, { minutesAtLeast: 55 }] }, beat: 'mesa_dieciocho' },
+    { id: 'ev_pasillo', trigger: { all: [{ flag: 'cena_hecha' }, { any: [{ doneCountAtLeast: 13 }, { minutesAtLeast: 150 }] }] }, beat: 'pasillo_nuevo' },
+  ],
+
+  leave: {
+    label: 'Buscar la puerta',
+    requires: { flag: 'pasillo_visible' },
+    beat: 'la_puerta',
+    essentialRecoveryText: 'Mrs. Finch os alcanza en el pasillo con una bandeja. En ella está todo lo que no habíais mirado:',
+  },
+  exits: [{ id: 'casa_a_17', label: 'Entrar en la habitación 17', hint: 'La puerta no va a esperar siempre.', scene: 'habitacion_17', keywords: ['cruzar la puerta', 'entrar', 'pasar dentro', 'la habitación 17'] }],
+};
