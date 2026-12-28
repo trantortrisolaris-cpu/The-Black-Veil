@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Atmosphere } from '../../components/Atmosphere';
 import { BeatCurtain } from '../../components/BeatCurtain';
@@ -13,7 +14,8 @@ import { ActCover, DecisionPanel } from './Decisions';
 import { MapBoard } from './MapBoard';
 import { StageLayer } from './StageLayer';
 
-export const fullscreen = () => void document.documentElement.requestFullscreen?.().catch(() => undefined);
+/** En la app de Android ya lo hace la propia aplicación (`MainActivity`). */
+export const fullscreen = () => void (!Capacitor.isNativePlatform() && document.documentElement.requestFullscreen?.().catch(() => undefined));
 
 /** Lo que se ve en el centro de la mesa, venga de la red o de la propia tableta. `lobby`: lo que se añade a la sala de espera. */
 export function BoardScreen({ view, line, onMove, lobby, children }: { view: BoardView; line: SpeechSegment | null; onMove: (investigator: string, zone: string) => void; lobby?: ReactNode; children?: ReactNode }) {
