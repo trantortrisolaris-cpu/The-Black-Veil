@@ -190,7 +190,7 @@ function surroundings(state: GameState, campaign: Campaign, said: Said, least = 
       const thing = best(said, d.keywords);
       if (d.keywords.length ? !thing || thing < least : !verb || least) return { d, s: 0 };
       // La cosa está, pero se hace con ella algo inesperado: se cuenta si nada encaja mejor.
-      if (d.on.length && !verb) return { d, s: d.scenes ? 1.5 : 0 };
+      if (d.on.length && !verb) return { d, s: d.scenes ? (thing >= 2 ? thing * 4 : 1.5) : 0 };
       // Mirar, tocar o coger algo que nadie ha descrito: mejor «no lo ves» que cambiar de tema.
       if (!d.keywords.length && objects && ['percibir', 'tocar', 'quitar'].some((f) => senses.has(f))) return { d, s: 0 };
       return { d, s: thing * 4 + (verb ? 2 : 0) + (d.scenes ? 1 : 0) + (d.company === undefined ? 0 : 0.5) };
