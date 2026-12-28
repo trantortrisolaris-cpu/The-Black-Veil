@@ -18,7 +18,7 @@ const node = (args, env) => spawn(process.execPath, args, { stdio: 'ignore', env
 const servers = [node(['scripts/broker.mjs'], { PORT: String(MQTT) }), node(['node_modules/vite/bin/vite.js', 'preview', '--port', String(WEB), '--strictPort'])];
 const URL = `http://localhost:${WEB}/?servidor=ws://localhost:${MQTT}`;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-for (let i = 0; i < 60; i++) {
+for (let i = 0; i < 150; i++) {
   if (await fetch(`http://localhost:${WEB}/`).then((r) => r.ok, () => false)) break;
   await pause(200);
 }
@@ -240,6 +240,17 @@ try {
   await shot(tab, '15_pista');
   await btn(ana, /Aquí/).last().click();
   log('pista en el tablero');
+
+  // Fuera del guion: contesta el tablero, en voz alta, y a quien habló se lo deja escrito.
+  await hush();
+  for (const p of phones) await attend(p);
+  await btn(bea, 'Escribirlo en vez de hablar').click();
+  await bea.getByLabel('Escribe qué haces').fill('bailo un vals');
+  await bea.keyboard.press('Enter');
+  await tab.locator('.caption p', { hasText: 'Unos pasos de baile' }).waitFor({ timeout: 40000 });
+  await bea.getByText('Unos pasos de baile').first().waitFor();
+  await shot(tab, '15_improvisado');
+  log('responde a lo improvisado');
 
   // Alguien se va: la mesa no se para, y puede volver
   await leo.goto('about:blank');
