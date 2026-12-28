@@ -33,6 +33,8 @@ export interface Plan {
   roll?: string;
   /** Cómo queda la relación con el personaje. */
   mood?: 'ofendido' | 'cordial';
+  /** Para su móvil: lo que sí puede hacer aquí. */
+  hint?: string;
 }
 
 // ------------------------------------------------------------- quién está aquí
@@ -96,7 +98,7 @@ const INSULT = /\b(idiota|imbecil|estupido|estupida|mentiroso|mentirosa|inutil|p
 const HELLO = /\b(hola|buenas|buenos dias|buenas tardes|buenas noches|saludo|saludos|encantado|encantada|me presento|mucho gusto)\b/;
 const THANKS = /\b(gracias|agradezco|agradecemos|muy amable)\b/;
 const BYE = /\b(adios|hasta luego|hasta pronto|me despido|nos despedimos|hasta la vista)\b/;
-const ADDRESS = /\b(usted|ustedes|digame|diganos|cuenteme|cuentenos|expliqueme|oiga|escucheme|sabe|conoce|señor|señora|sargento|inspector|doctor|enfermera|milady)\b/;
+const ADDRESS = /\b(no (me |le |les |os )?(lo )?(creo|cree|creemos)|usted|ustedes|digame|diganos|cuenteme|cuentenos|expliqueme|oiga|escucheme|sabe|conoce|señor|señora|sargento|inspector|doctor|enfermera|milady)\b/;
 
 const variant = (state: GameState, key: string, lines: string[]): string => lines[(state.table.director.said[key] ?? 0) % lines.length]!;
 
@@ -109,7 +111,8 @@ function converse(state: GameState, campaign: Campaign, me: string, said: Said, 
   const first = (t: Talk) => { const i = said.words.findIndex((w) => best(one(w), t.keywords) > 0); return i < 0 ? Infinity : i; };
   const named = here.map((t) => ({ t, s: best(said, t.keywords), i: first(t) })).sort((a, b) => Number(b.s > 0) - Number(a.s > 0) || (a.i === b.i ? b.s - a.s : a.i - b.i))[0]!;
   const speaking = ['hablar', 'mentir'].some((f) => said.senses.has(f));
-  const hostile = said.senses.has('atacar') || said.senses.has('amenazar') || INSULT.test(said.raw);
+  // «¿Nos va a arrestar?» no es una amenaza: es una pregunta.
+  const hostile = (!said.question && (said.senses.has('atacar') || said.senses.has('amenazar'))) || INSULT.test(said.raw);
   const manners = SORRY.test(said.raw) || HELLO.test(said.raw) || THANKS.test(said.raw) || BYE.test(said.raw);
   const toOther = !named.s && peopleOf(state).some((p) => p.id !== me && p.names.some((n) => said.words.includes(n)));
   if (toOther) return null;
@@ -146,7 +149,8 @@ function converse(state: GameState, campaign: Campaign, me: string, said: Said, 
     if (topic.keywords.some((k) => plain(k).split(' ').some((w) => !STOP.has(w) && covered.includes(nounKey(w)) && said.keys.has(nounKey(w))))) return null;
     if (m.do === 'accion' && u.candidate.score >= 0.95) return null;
   }
-  if (u.kind === 'duda' && !topic && !hostile) return null;
+  const giving = !!named.s && (said.senses.has('dar') || /\b(ofrezco|ofrecemos|ofrecerle|invito|invitamos)\b/.test(said.raw));
+  if (u.kind === 'duda' && !topic && !hostile && !giving && !(named.s && said.question)) return null;
   if (u.kind === 'imposible' && !spoken) return null;
 
   if (SORRY.test(said.raw) && offended(state, npc.id)) return speak('calma', npc.calm, { mood: 'cordial' });
@@ -158,7 +162,7 @@ function converse(state: GameState, campaign: Campaign, me: string, said: Said, 
     const n = state.table.director.said[key(topic.id)] ?? 0;
     return n >= topic.say.length ? { ...speak('repite', npc.again), key: key('repite') } : { key: key(topic.id), text: topic.say[n]!, minutes: 2, ops: n ? [] : topic.ops, npc: npc.id };
   }
-  if (THANKS.test(said.raw)) return speak('gracias', npc.thanks);
+  if (giving || THANKS.test(said.raw)) return speak('gracias', npc.thanks);
   if (BYE.test(said.raw)) return speak('adios', npc.bye);
   // «Hablo con el sargento», sin decir de qué: saluda.
   const about = said.words.filter((w) => !STOP.has(w) && !verbOf(w) && !best(one(w), npc.keywords));
@@ -171,15 +175,17 @@ function converse(state: GameState, campaign: Campaign, me: string, said: Said, 
 /** «¿Qué hay en el techo?», «¿se oye algo?»: se contesta mirando. */
 const LOOK = /^ ((y|pues|a ver|oye) )*(que (hay|se ve|veo|vemos)|hay (algo|alguien)|como (es|esta))\b/;
 
-function surroundings(state: GameState, campaign: Campaign, said: Said, least = 0): Plan | null {
+function surroundings(state: GameState, campaign: Campaign, said: Said, least = 0, does = false): Plan | null {
   const looking = LOOK.test(said.raw);
-  if (!said.act && !looking) return null;
+  if (!said.act && !looking && !does) return null;
   const senses = looking ? new Set([...said.senses, 'percibir', 'mirar']) : said.senses;
   const crowd = company(state, campaign).length > 0;
   const objects = said.act?.nouns.filter((n) => n.thing).length ?? 0;
   const ranked = campaign.improv
     .filter((d) => (!d.scenes || d.scenes.includes(state.campaign.sceneId)) && (d.company === undefined || d.company === crowd))
     .map((d) => {
+      // Sin verbo reconocido («estornudo») solo valen las que van por palabras.
+      if (!said.act && !looking && d.on.length) return { d, s: 0 };
       const verb = d.on.some((x) => senses.has(x));
       const thing = best(said, d.keywords);
       if (d.keywords.length ? !thing || thing < least : !verb || least) return { d, s: 0 };
@@ -206,7 +212,17 @@ export function plan(state: GameState, campaign: Campaign, me: string, text: str
   const talk = converse(state, campaign, me, said, u);
   if (talk) return talk;
   if (u.kind === 'duda') return surroundings(state, campaign, said, 2);
-  return u.kind === 'libre' ? surroundings(state, campaign, said) : null;
+  if (u.kind !== 'libre') return null;
+  return surroundings(state, campaign, said, 0, u.hint !== undefined && !said.question && !/ (no|nunca|ni|sin) /.test(said.raw)) ?? anything(state, campaign, said, u.hint);
+}
+
+/** Último recurso: nadie previó esto, pero la mesa no se queda en silencio. */
+function anything(state: GameState, campaign: Campaign, said: Said, hint: string | undefined): Plan | null {
+  if (hint === undefined) return null;
+  const seeking = said.act?.nouns.some((n) => n.thing) && ['percibir', 'quitar', 'abrir', 'coger', 'escuchar', 'girar'].some((f) => said.senses.has(f));
+  const id = !said.act ? (said.question ? 'sin_respuesta' : '') : seeking ? 'no_esta' : 'cualquiera';
+  const d = campaign.improv.find((x) => x.id === id)?.result;
+  return d ? { ...effect(state, id, d), hint } : null;
 }
 
 /** Resultado de una acción improvisada una vez tirado el dado. */

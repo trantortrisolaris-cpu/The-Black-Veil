@@ -38,5 +38,5 @@ export type Understanding =
   | { kind: 'duda'; options: Candidate[]; reply: string }
   /** Se ha entendido, pero ahora no se puede: `reply` explica por qué, dentro de la ficción. */
   | { kind: 'imposible'; reply: string }
-  /** No encaja en nada del guion: respuesta breve del narrador, sin inventar hechos ni pistas. */
-  | { kind: 'libre'; reply: string };
+  /** No encaja en nada del guion: respuesta breve del narrador, sin inventar hechos ni pistas. `hint`: lo que sí puede hacer; solo si pidió algo de verdad. */
+  | { kind: 'libre'; reply: string; hint?: string };

@@ -71,7 +71,7 @@ export function handleUtterance(state: GameState, campaign: Campaign, investigat
   const u = interpret(state, campaign, investigatorId, heard, alternatives);
   // Lo que no está en el guion también tiene respuesta, en voz alta y con consecuencias.
   const p = plan(state, campaign, investigatorId, heard, u);
-  if (p) return answer(carryOut(state, campaign, investigatorId, heard, p), investigatorId, p.roll ? { heard, text: 'Puede salir bien o mal. Tendrás que tirar.' } : { heard, text: stripSpeaker(p.text), silent: true });
+  if (p) return answer(carryOut(state, campaign, investigatorId, heard, p), investigatorId, p.roll ? { heard, text: 'Puede salir bien o mal. Tendrás que tirar.' } : { heard, text: `${stripSpeaker(p.text)} ${p.hint ?? ''}`.trim(), silent: true });
   if (u.kind === 'duda') return answer(state, investigatorId, { heard, text: u.reply, options: u.options });
   if (u.kind !== 'hacer') return answer(state, investigatorId, { heard, text: u.reply });
   return doMove(state, campaign, investigatorId, u.candidate.move, heard, u.candidate.label);

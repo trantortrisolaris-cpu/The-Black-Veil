@@ -41,6 +41,14 @@ describe('lo que dicen los jugadores', () => {
     ['despacho_wren', 'despacho', '¿qué hay debajo de la alfombra?', 'despacho_wren/suelo'],
     ['despacho_wren', 'despacho', 'me siento en la silla', 'despacho_wren/silla'],
     ['despacho_wren', 'despacho', 'canto una canción', 'cantar'],
+    ['despacho_wren', 'despacho', 'bailo un vals', 'bailar'],
+    ['despacho_wren', 'despacho', 'me como el pastel', 'comer'],
+    ['despacho_wren', 'despacho', 'abro el armario', 'no_esta'],
+    ['despacho_wren', 'despacho', 'tiro la taza por la ventana', 'lanzar'],
+    ['despacho_wren', 'inspector', '¿nos va a arrestar?', 'hargreaves/detener'],
+    ['despacho_wren', 'inspector', 'le ofrezco un té al inspector', 'hargreaves/gracias'],
+    ['tren_nocturno', 'en_marcha', 'intento parar el tren', 'cualquiera'],
+    ['casos_especiales', 'archivo_yard', 'estornudo', 'estornudar'],
     ['despacho_wren', 'despacho', 'rezo un padrenuestro', 'rezar'],
     ['despacho_wren', 'despacho', 'espero un rato', 'esperar'],
     ['despacho_wren', 'despacho', 'le pregunto a Dobbs por su bufanda', 'dobbs/quien'],
@@ -72,7 +80,7 @@ describe('lo que dicen los jugadores', () => {
     expect(topic(s)).toBe('');
   });
   it('lo negado y lo dirigido a otro jugador no provoca nada', () => {
-    for (const t of ['no canto', 'le digo a Pembroke que se calle', 'si canto, me oirán']) expect(topic(say(at('despacho_wren', 'despacho'), t)), t).toBe('');
+    for (const t of ['no canto', 'no estornudo', 'no abro el armario', 'si estornudo, me oirán', 'le digo a Pembroke que se calle', 'si canto, me oirán']) expect(topic(say(at('despacho_wren', 'despacho'), t)), t).toBe('');
   });
 });
 

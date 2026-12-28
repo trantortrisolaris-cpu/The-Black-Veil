@@ -94,7 +94,7 @@ const PLACES: ImprovDef[] = [
       ['ventanilla', ['fuera', 'paisaje', 'campo', 'árbol'], 'Un campo blanco y un árbol. Al rato, un campo blanco y un árbol.'],
       ['asientos', ['asiento', 'terciopelo', 'butaca'], 'El terciopelo está hundido y tibio. Al levantar la mano, tarda en volver a su sitio, como si alguien se resistiera a irse.'],
       ['techo', ['techo', 'lámpara', 'rejilla', 'redecilla'], 'En la redecilla hay un paraguas, un guante y una hogaza de pan. El pan está recién hecho.'],
-      ['freno', ['freno', 'cordón', 'alarma', 'palanca'], 'Al tirar del cordón de alarma se oye una campanilla, lejos, muy delante. Nadie acude. El tren, si acaso, acelera un poco.'],
+      ['freno', ['tiro del freno', 'tirar del freno', 'tiro del cordón', 'freno', 'cordón', 'alarma', 'palanca'], 'Al tirar del cordón de alarma se oye una campanilla, lejos, muy delante. Nadie acude. El tren, si acaso, acelera un poco.'],
       ['suelo', ['suelo', 'moqueta', 'alfombra'], 'Hay barro reciente en la moqueta. Son huellas de botas. De vuestras botas, y van en la otra dirección.'],
     ],
   }),
@@ -218,6 +218,19 @@ const ANYWHERE: ImprovDef[] = [
   { id: 'girar', on: ['girar', 'activar'], result: { minutes: 1, say: ['Se resiste, cede un poco y vuelve a su sitio. Nada se abre. Nada se ilumina. Alguien parece un poco decepcionado.'] } },
   { id: 'arrastrar', on: ['arrastrar'], result: { minutes: 3, say: ['Se arrastra con un gemido largo de madera. Detrás hay una marca en el suelo, polvo, y la sensación de haber molestado.'] } },
   { id: 'tocar', on: ['tocar'], keywords: ['pared', 'paredes', 'suelo', 'puerta', 'mesa', 'cristal', 'silla'], result: { minutes: 1, say: ['Está frío. Más de lo que el tacto esperaba. La mano se retira sola, antes de que nadie se lo pida.'] } },
+  { id: 'comer', keywords: ['me como', 'nos comemos', 'comer', 'comerme', 'merendar', 'cenar', 'desayunar'], result: { minutes: 3, say: ['Se mastica despacio. Sabe a lo que tiene que saber, y eso, a estas alturas, ya es una buena noticia.'] } },
+  { id: 'bailar', on: ['cantar'], keywords: ['bailar', 'bailo', 'baile', 'vals'], result: { minutes: 2, say: ['Unos pasos de baile, sin música. Durante un compás entero, juraríais que la había.'], ops: [calm] } },
+  { id: 'reir', on: ['cantar'], keywords: ['reír', 'río', 'reírme', 'risa', 'carcajada'], result: { minutes: 1, say: ['La risa sale sola, un poco demasiado alta. Se corta de golpe, y todos fingen que ha terminado sola.'] } },
+  { id: 'llorar', on: ['cantar'], keywords: ['llorar', 'lloro', 'lágrimas'], result: { minutes: 2, say: ['Nadie dice nada. Alguien ofrece un pañuelo, y es lo más sensato que se ha hecho en toda la noche.'], ops: [calm] } },
+  { id: 'gesto', keywords: ['guiño', 'guiñar', 'sonrío', 'sonreír', 'encojo', 'cruzo de brazos', 'ceño', 'asiento con la cabeza', 'niego con la cabeza', 'suspiro', 'reverencia', 'mueca'], result: { minutes: 1, say: ['El gesto queda en el aire. Alguien lo ha visto. No siempre es fácil saber quién.', 'Un gesto pequeño. En una noche así, los gestos pequeños se notan mucho.'] } },
+  { id: 'estornudar', keywords: ['estornudo', 'estornudar', 'toso', 'toser', 'bostezo', 'bostezar', 'carraspeo'], result: { minutes: 1, say: ['El sonido rebota más de lo que debería. Desde algún sitio, muy bajito, alguien dice «salud».'] } },
+  { id: 'probarse', keywords: ['me pruebo', 'me pongo el', 'me pongo la', 'me pongo los', 'me pongo las', 'probarme', 'ponerme'], result: { minutes: 2, say: ['Queda casi bien. Un poco estrecho de hombros, como si la última persona que lo llevó no se hubiera ido del todo.'] } },
+  { id: 'lanzar', keywords: ['lanzo', 'lanzar', 'tiro el', 'tiro la', 'tiro un', 'tiro una', 'arrojo', 'arrojar'], result: { minutes: 1, say: ['Vuela, cae y hace mucho más ruido del que prometía. Al ir a buscarlo, está un palmo más allá de donde cayó.'] } },
+  { id: 'musica', keywords: ['piano', 'violín', 'órgano', 'guitarra'], result: { minutes: 3, say: ['Unas notas sueltas. La última sigue sonando un poco después de que nadie la toque.'] } },
+  // Último recurso, por id: ver `anything` en engine/improv.
+  { id: 'no_esta', result: { minutes: 1, say: ['Se busca con la mirada y no aparece. Aquí no hay nada así. O todavía no.', 'No está. Quizá estuvo. Hay sitios que se vacían justo antes de que uno pregunte.', 'Nada parecido a la vista. Convendría fijarse en lo que sí está.'] } },
+  { id: 'sin_respuesta', company: false, result: { minutes: 1, say: ['La pregunta se queda flotando. Nadie la recoge.', 'Buena pregunta. La noche toma nota y no contesta.'] } },
+  { id: 'cualquiera', result: { minutes: 2, say: ['Se intenta, con toda la convicción posible. No cambia nada que se pueda señalar con el dedo.', 'Hecho. Durante un momento parece que va a servir de algo. Luego todo sigue exactamente igual, y eso también es una respuesta.', 'No sale como se esperaba. Tampoco sale mal. Simplemente, esta noche no estaba esperando eso.', 'Los demás miran, sin decir nada. Alguien asiente despacio, como si tuviera sentido.'] } },
 ];
 
 export const IMPROV: ImprovDef[] = [...PLACES, ...ANYWHERE];

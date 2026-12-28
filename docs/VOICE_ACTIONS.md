@@ -96,7 +96,8 @@ Lo que no es una acción del guion también tiene respuesta: la dice el tablero 
 1. **Conversación** (`conversaciones.ts`). Si hay un personaje delante y se le habla (se le nombra, se le pregunta, se le saluda…), contesta según el tema. Sin nombrar a nadie, contesta quien sepa del tema, con quien se estaba hablando o el más cercano. La segunda vez puede añadir algo; después hace notar que ya lo ha dicho. Lo que no conoce lo esquiva a su manera.
 2. **Trato.** Si se le insulta o se le amenaza, deja de contestar a toda la mesa hasta que alguien se disculpe (`trato_<id>` en los flags). Las acciones del guion con él siguen disponibles, para no cerrar la historia.
 3. **Entorno** (`improvisacion.ts`). Qué se oye, a qué huele y qué cosas de decorado hay en cada escena; y para cualquier sitio, verbos: cantar, rezar, esperar, encender…
-4. **Lo arriesgado pide tirada**: romper, trepar, esconderse, robar, quemar, curar. Puede costar Salud y siempre lleva su tiempo.
+4. **Último recurso.** Si nadie previó esa frase, el tablero también contesta (`no_esta`, `sin_respuesta`, `cualquiera`) y el móvil recuerda qué hay a mano.
+5. **Lo arriesgado pide tirada**: romper, trepar, esconderse, robar, quemar, curar. Puede costar Salud y siempre lleva su tiempo.
 
 Con máster humano no se responde solo: la petición le llega con la respuesta propuesta ya escrita. Si la deja igual, la dice el personaje.
 
