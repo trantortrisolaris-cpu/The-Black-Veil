@@ -20,7 +20,7 @@ function body(raw: string): string {
 
 const GIVE = /\b(pas|mand|envi|escrib|entreg|d(?:oy|ar|ale|arle|amos|e)\b|dej|hag|hac|haz|redact|desliz)\w*/;
 const PAPER = /\b(una |un |otra |otro |la |esta |este |el )?(notitas?|notas?|mensajitos?|mensajes?|papelitos?|recados?)\b/;
-const WHISPER = /\b(susurr\w+|cuchiche\w+|(?:dig|dec|dic|di|cuent|coment)\w*(?= .*\b(?:en secreto|al oido|en privado|en voz baja|a escondidas|bajito)\b)|dile|diles|escribele|mandale|enviale|avisa|avisale|adviertele|advierte)\b/;
+const WHISPER = /\b(susurr\w+|cuchiche\w+|(?:dig|dec|dic|di|cuent|coment)\w*(?= .*\b(?:en secreto|al oido|en privado|en voz baja|a escondidas|bajito)\b)|dile|diles|escrib(?:o|ir|imos|irle|ele)|mandale|enviale|avisa|avisale|adviertele|advierte)\b/;
 const SAY = /\b(digo|decir|decirle|decimos|cuento|contarle|comento|comentarle|pido|pedirle|aviso|advierto|recuerdo|propongo|ordeno|sugiero)\b/;
 
 export const noteCandidate = (state: GameState, to: string, text: string): Candidate => ({

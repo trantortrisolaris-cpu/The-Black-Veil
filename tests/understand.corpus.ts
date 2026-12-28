@@ -515,3 +515,18 @@ export const CONTROL_2: Case[] = [
   ['dado', 'cien', 'tirada:100'],
   ['dado2', 'el primero cuarenta el segundo sesenta y uno', 'tirada:40,61'],
 ];
+
+/** Charla de mesa que se cuela por el micrófono: nunca debe ejecutar nada, esté la partida donde esté. */
+export const CHATTER: string[] = [
+  'quién quiere otra cerveza', 'pásame el mando de la tele', 'han llamado a la puerta es la pizza', 'voy al baño un momento', 'voy a por hielo', 'me toca a mí o a ti',
+  'espera que me llaman por teléfono', 'apaga la luz', 'baja la música', 'sube el volumen', 'qué miedo da esto', 'me encanta esta historia', 'cuánto dura la partida',
+  'quién es el malo', 'seguro que ha sido el portero', 'el inspector miente fijo', 'la foto es falsa', 'yo creo que la nota la ha escrito arthur', 'esto me recuerda a una película',
+  'cómo se juega', 'me he quedado sin batería', 'se me ha caído el dado debajo de la mesa', 'dónde está el cargador', 'cierra la ventana que hace frío',
+  'vamos a pedir algo de cenar', 'hacemos una pausa', 'me duele la cabeza', 'nos vamos en media hora', 'mañana madrugo', 'feliz cumpleaños', 'la chimenea está apagada',
+  'el reloj está parado', 'hay una taza en la mesa', 'la puerta estaba cerrada por dentro', 'y si miramos la foto', 'podríamos mirar la foto pero no sé', 'habría que hablar con el portero',
+  'qué pasa si forzamos el cajón', 'yo no tocaría esa taza', 'no me atrevo a tocar la taza', 'ni hablar con el inspector ni nada', 'para qué quieres la llave', 'de quién es la letra de la nota',
+  'te he dicho que no abras el cajón', 'deja de mirar la foto', 'paso de leer la nota', 'arthur está leyendo la nota', 'arthur lee la nota', 'lord ashcombe examina el reloj',
+  'el portero nos mira raro', 'wren no contesta', 'uno dos tres probando', 'hola hola se oye', 'sí', 'no', 'vale', 'gracias', 'hmm', 'la la la', 'prefiero no hacer nada', 'me siento en la silla',
+  'me apoyo en el escritorio', 'me pongo el abrigo', 'fumo en pipa', 'grito', 'corro', 'me tiro por la ventana', 'mato al portero', 'quemo el despacho', 'le pego fuego a los expedientes',
+  'tiro el reloj al suelo', 'rompo la taza', 'rompo la ventana', 'arranco el teléfono de la pared',
+];

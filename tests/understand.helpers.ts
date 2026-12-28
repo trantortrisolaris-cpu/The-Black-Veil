@@ -2,7 +2,9 @@
 import { draft, enterBeat, discover, leaveScene } from '../src/engine/state/engine';
 import type { GameState } from '../src/engine/state/schema';
 import { callRoll } from '../src/engine/table/table';
+import type { Campaign } from '../src/engine/narrative/campaign';
 import { understand } from '../src/engine/understand';
+import { enabled, targetsOf } from '../src/engine/understand/match';
 import type { Candidate, Understanding } from '../src/engine/understand/types';
 import { campaign, playingGame } from './helpers';
 import type { Case, Situation } from './understand.corpus';
@@ -120,4 +122,39 @@ export function report(name: string, cases: Case[]) {
   const pct = (v: Verdict) => `${count(v)} (${((100 * count(v)) / all.length).toFixed(1)} %)`;
   const text = `${name}: ${all.length} frases · aciertos a la primera ${pct('acierto')} · dudas ${pct('duda')} · no entendidas ${pct('nada')} · acciones equivocadas ${pct('grave')}`;
   return { all, count, text };
+}
+
+/**
+ * Repaso de las `keywords` del contenido: cada etiqueta y cada palabra clave,
+ * dicha tal cual con todo a la vista, debe llevar a su acción o a una duda que la incluya.
+ */
+export function lint(c: Campaign, only: (sceneId: string) => boolean = () => true) {
+  const lines: string[] = [];
+  const n = { total: 0, bien: 0, duda: 0, mal: 0, otra: 0 };
+  for (const scene of c.scenes.filter((s) => only(s.id)))
+    for (const beat of scene.beats) {
+      const s = draft(playingGame());
+      Object.assign(s.campaign, { sceneId: scene.id, beatId: beat.id, beatsEntered: scene.beats.map((b) => b.id) });
+      s.table.explored = scene.board?.zones.map((z) => z.id) ?? [];
+      s.table.zones = { shaw: scene.board?.start ?? '' };
+      const every: { id: string; texts: string[]; zone?: string }[] = [
+        ...beat.actions.map((a) => ({ id: `accion:${beat.id}/${a.id}`, texts: [a.label, ...a.keywords] })),
+        ...(beat.exploration ? scene.elements.flatMap((e) => e.actions.map((a) => ({ id: `accion:${e.id}/${a.id}`, zone: e.zone, texts: [a.label, ...a.keywords] }))) : []),
+      ];
+      for (const { id, texts, zone } of every) {
+        if (zone) s.table.zones.shaw = zone;
+        if (![...targetsOf(s, c, 'shaw')].some((t) => t.candidate.id === id && enabled(t))) continue;
+        for (const text of texts) {
+          const u = understand(s, c, 'shaw', text);
+          n.total++;
+          if (u.kind === 'hacer' && u.candidate.id === id) n.bien++;
+          else if (u.kind === 'duda' && u.options.some((o) => o.id === id)) n.duda++;
+          else {
+            n[u.kind === 'hacer' ? 'otra' : 'mal']++;
+            lines.push(`${u.kind === 'hacer' ? 'OTRA' : 'NO'} · ${scene.id} · ${id} · «${text}» → ${describeResult(u)}`);
+          }
+        }
+      }
+    }
+  return { lines, n, text: `${n.total} formas de pedirlo: ${n.bien} claras, ${n.duda} con duda, ${n.mal} sin entender, ${n.otra} llevan a otra cosa` };
 }

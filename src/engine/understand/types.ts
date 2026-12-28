@@ -16,7 +16,7 @@ export type Move =
   | { do: 'nota'; to: string; text: string }
   /** `to: null` = a todo el grupo. */
   | { do: 'mostrar'; clue: string; to: string | null }
-  /** Dado físico dictado («he sacado un cuarenta y siete»). */
+  /** Dado físico dictado («he sacado un cuarenta y siete»). `roll`: id de la tirada pedida o de la prueba de Estabilidad pendiente. */
   | { do: 'tirada'; roll: string; rolls: number[]; stat?: string }
   /** Preguntas a las que se contesta sin que pase nada en la partida. */
   | { do: 'consulta'; about: 'opciones' | 'lugar' | 'pistas' | 'estado' | 'repetir' | 'hora' };
@@ -34,7 +34,7 @@ export interface Candidate {
 export type Understanding =
   /** Está claro: se hace. */
   | { kind: 'hacer'; candidate: Candidate }
-  /** Hay que preguntar «¿quieres decir…?» (2 o 3 opciones). */
+  /** Hay que preguntar «¿quieres decir…?» (2 o 3 opciones; con una sola se pide confirmación). */
   | { kind: 'duda'; options: Candidate[]; reply: string }
   /** Se ha entendido, pero ahora no se puede: `reply` explica por qué, dentro de la ficción. */
   | { kind: 'imposible'; reply: string }

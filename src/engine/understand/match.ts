@@ -27,6 +27,8 @@ export interface Target {
   /** Su nombre propio en el guion (la etiqueta del elemento). */
   label: Word[];
   phrases: Phrase[];
+  /** Las frases del guion tal cual. */
+  texts: string[];
   /** Palabras de la descripción visible: ayudan, pero no bastan. */
   loose: Word[];
   /** Si no se puede ahora, qué se contesta. */
@@ -142,6 +144,7 @@ export function targetsOf(state: GameState, campaign: Campaign, who: string): Ta
       },
       label: el ? wordsOf(el.label) : [],
       names: [...(el ? [el.label, ...el.keywords] : []), ...a.keywords].flatMap((k) => phrasesOf(k).filter((p) => !p.verbs.length && p.nouns.length === 1).flatMap((p) => p.nouns)),
+      texts: [a.label, ...a.keywords],
       phrases: [a.label, ...a.keywords, ...(el?.keywords ?? []).filter((k) => phrasesOf(k).some((p) => p.nouns.length > 1))].flatMap(phrasesOf),
       loose: [a.hint ?? '', el && (!el.zone || state.table.explored.includes(el.zone)) ? el.description : ''].filter(Boolean).flatMap(wordsOf),
       far: Boolean(zone),
@@ -168,6 +171,7 @@ export function targetsOf(state: GameState, campaign: Campaign, who: string): Ta
       candidate: { id: `mover:${z.id}`, label: `Ir ${toThe(z.label)}`, move: { do: 'mover', zone: z.id }, score: 0 },
       label: wordsOf(z.label),
       names: [z.label, ...z.keywords, ...known.filter((e) => e.zone === z.id).map((e) => e.label)].flatMap(wordsOf),
+      texts: [],
       phrases: z.keywords.flatMap(phrasesOf).filter((p) => p.verbs.length),
       loose: [],
       far: false,
@@ -179,8 +183,10 @@ export function targetsOf(state: GameState, campaign: Campaign, who: string): Ta
     const def = scene.exits.find((x) => x.id === e.id)!;
     out.push({
       candidate: { id: `votar:${e.id}`, label: e.label, move: { do: 'votar', choice: e.id }, score: 0 },
-      names: [],
+      // Adónde lleva: «ir», «volver», «visitar» y lo nombrado sin verbo.
+      names: [e.label, ...def.keywords].flatMap(phrasesOf).filter((p) => !p.verbs.length || p.verbs.some((v) => goes(v))).flatMap((p) => p.nouns),
       label: [],
+      texts: [e.label, ...def.keywords],
       phrases: [e.label, ...def.keywords].flatMap(phrasesOf),
       loose: e.hint ? wordsOf(e.hint) : [],
       far: false,
@@ -193,7 +199,8 @@ export function targetsOf(state: GameState, campaign: Campaign, who: string): Ta
       candidate: { id: `votar:${LEAVE_VOTE}`, label: scene.leave.label, move: { do: 'votar', choice: LEAVE_VOTE }, score: 0 },
       names: [],
       label: [],
-      phrases: [scene.leave.label, 'marchar', 'terminar', 'acabar aquí', 'terminar la escena', 'terminar la investigación', 'salir de aquí', 'abandonar'].flatMap(phrasesOf),
+      texts: [scene.leave.label],
+      phrases: [scene.leave.label, 'marchar', 'terminar', 'acabar aquí', 'terminar la escena', 'terminar la investigación', 'abandonar'].flatMap(phrasesOf),
       loose: [],
       far: false,
       ...(can ? {} : { blocked: state.pendingChecks.length ? 'Todavía no: antes tenéis que recuperar el aliento.' : 'Todavía no. Algo os dice que no es momento de marcharse.' }),
@@ -202,7 +209,18 @@ export function targetsOf(state: GameState, campaign: Campaign, who: string): Ta
   return out;
 }
 
+/** ¿La frase es, palabra por palabra, una de las del guion (con poco más alrededor)? */
+export function literal(said: string, t: Target): boolean {
+  return t.texts.some((x) => {
+    const k = plain(x).replace(/[^a-zñ0-9]+/g, ' ').trim();
+    const at = ` ${said} `.indexOf(` ${k} `);
+    return at >= 0 && k.includes(' ') && k.length >= said.length * 0.7 && !/\b(no|ni|nunca|sin|si|que)\b/.test(said.replace(k, ' '));
+  });
+}
+
 export const enabled = (t: Target): boolean => !t.blocked;
+
+const goes = (v: Verb): boolean => senseOf(v.lemma)?.family === 'ir' || v.lemma === 'visitar';
 
 /** Mejor parecido de una palabra oída con una lista. */
 const best = (n: { w: string; key: string }, list: Word[]): number => {
@@ -212,7 +230,9 @@ const best = (n: { w: string; key: string }, list: Word[]): number => {
 };
 
 /** 0–1: cuánto se parece una cláusula a una cosa que se puede hacer. */
-export function scoreOf(c: Clause, t: Target): number {
+export function scoreOf(clause: Clause, t: Target): number {
+  // «La foto, a ver quién sale»: sin verbo principal solo cuenta lo nombrado.
+  const c = clause.verbs.some((v) => v.weight === 1) ? clause : { ...clause, verbs: [] };
   const isMove = t.candidate.move.do === 'mover';
   const verbs = c.verbs.filter((v) => senseOf(v.lemma)?.sense !== 'usar');
   // ¿De qué se habla? El objeto principal pesa más que lo nombrado de pasada.
@@ -222,16 +242,18 @@ export function scoreOf(c: Clause, t: Target): number {
   for (const n of c.nouns) loose = Math.max(loose, best(n, t.loose) * n.role * 0.6);
 
   if (isMove) {
-    const going = Math.max(0, ...verbs.filter((v) => !v.neg).map((v) => (senseOf(v.lemma)?.family === 'ir' ? v.weight : 0)));
+    const going = Math.max(0, ...verbs.filter((v) => !v.neg && v.weight === 1).map((v) => (senseOf(v.lemma)?.family === 'ir' ? v.weight : 0)));
     const phrase = Math.max(0, ...t.phrases.map((p) => phraseScore(c, verbs, p, 0, t)));
     if (!name) return phrase * (c.nouns.some((n) => n.thing && n.role >= 0.75 && best(n, t.phrases.flatMap((p) => p.nouns)) < 0.6) ? 0.55 : 1);
     if (going) return Math.max(phrase, 0.5 * name + 0.5 * going);
-    return Math.max(phrase, verbs.length ? 0.12 : 0.55 * name);
+    return Math.max(phrase, verbs.length || t.blocked === '$aqui' ? 0.12 : 0.55 * name);
   }
 
   let s = 0;
   for (const p of t.phrases) s = Math.max(s, phraseScore(c, verbs, p, Math.max(name, loose), t));
   if (!verbs.length && name) s = Math.max(s, 0.6 * name);
+  // Una salida: «vamos al sanatorio».
+  if (t.candidate.move.do === 'votar' && name && verbs.some((v) => !v.neg && v.weight === 1 && goes(v))) s = Math.max(s, 0.5 * name + 0.5);
   if (verbs.length && s < 0.45 && name) s = Math.max(s, 0.15 * name);
 
   // Si lo primero que se nombra no tiene que ver con esto, seguramente se habla de otra cosa.
@@ -269,6 +291,9 @@ function phraseScore(c: Clause, verbs: Verb[], p: Phrase, name: number, t: Targe
   const complete = p.nouns.some((x) => t.label.some((y) => x.key === y.key || nounSim(x.key, y.key) > 0.8));
   const noun = p.nouns.length ? (complete ? cover : Math.max(cover, 0.6 * name + 0.4 * cover)) : c.nouns.length ? name : 0;
   if (!p.verbs.length) return verbs.length ? (cover > 0.8 && c.verbs.length > verbs.length ? 0.85 * cover : 0.5 * cover) : (c.verbs.length ? 0.82 : 0.66) * cover;
+  // Solo se nombra la cosa («la cerradura»): orienta, no decide.
+  const light = (v: Verb) => senseOf(v.lemma)?.sense === 'usar';
+  if (c.verbs.every(light) && !(c.verbs.length && p.verbs.some(light))) return Math.max(0.55 * cover, 0.2 * noun);
   let sum = 0;
   let all = 0;
   for (const x of p.verbs) {
@@ -290,7 +315,7 @@ function phraseScore(c: Clause, verbs: Verb[], p: Phrase, name: number, t: Targe
 /** Un solo candidato posible aquí con ese verbo («contesto», «escucho») se da por entendido. */
 export function onlyOne(c: Clause, list: Target[]): Target | undefined {
   const v = c.verbs.find((x) => x.weight === 1);
-  if (!v || c.nouns.length || c.verbs.length > 1 || VAGUE_SENSES.has(senseOf(v.lemma)?.sense ?? '')) return undefined;
+  if (!v || v.type === 'g' || c.nouns.length || c.verbs.length > 1 || VAGUE_SENSES.has(senseOf(v.lemma)?.sense ?? '')) return undefined;
   const hits = list.filter((t) => enabled(t) && !t.far && t.phrases.some((p) => p.verbs.length === 1 && p.verbs[0]!.neg === v.neg && verbSim(p.verbs[0]!.lemma, v.lemma) > 0.9));
   return hits.length === 1 ? hits[0] : undefined;
 }

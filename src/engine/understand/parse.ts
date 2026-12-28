@@ -3,11 +3,12 @@
  * realidad es una negación, una condición, algo ya pasado o cosa de otra persona.
  */
 import { FILLERS, IDIOMS, STOP, TITLES } from './synonyms';
-import { isNoun, nameSim, nounKey, plain, senseOf, undiminish, verbOf } from './text';
+import { isNoun, nameSim, nounKey, plain, senseOf, undiminish, verbOf, type VerbForm } from './text';
 
 export interface Verb {
   lemma: string;
   neg: boolean;
+  type: VerbForm['type'];
   /** Peso: 1 el principal; menos los que dependen de otro («convencer… de que abra»). */
   weight: number;
 }
@@ -55,6 +56,8 @@ export function prepare(text: string): string {
   let s = ` ${plain(text.replace(/(^|[^\p{L}])sí(?=$|[^\p{L}])/giu, '$1 '))} `.replace(/[^\p{L}\p{N}\s]+/gu, ' , ').replace(/\s+/g, ' ');
   s = s.replace(FILLERS, ' ').replace(/\s+/g, ' ');
   for (const [re, to] of IDIOMS) s = s.replace(re, to).replace(/\s+/g, ' ');
+  // «té» sin tilde es un pronombre.
+  s = s.replace(/\b(el|del|al|un|su|mi|este|ese|de) te\b/g, '$1 infusion');
   return s.replace(/\bbajo (?=(a|al|por|hasta|las) )/g, 'bajar ').trim();
 }
 
@@ -129,7 +132,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
       else c.inert ??= 'condicion';
       continue;
     }
-    if (w === 'porque') {
+    if (w === 'porque' || w === 'quien' || w === 'quienes') {
       sub = true;
       continue;
     }
@@ -192,7 +195,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
         s.sense === '@modal' ||
         (['ir', 'volver', 'probar', 'poner', 'pasar', 'atrever'].includes(v.lemma) && next === 'a' && after?.type === 'i') ||
         (['seguir', 'continuar', 'ir', 'andar'].includes(v.lemma) && verbOf(next)?.type === 'g');
-      if (['dejar', 'evitar', 'parar', 'acabar', 'terminar'].includes(v.lemma) && next === 'de' && after?.type === 'i') {
+      if (['dejar', 'evitar', 'parar', 'pasar', 'acabar', 'terminar'].includes(v.lemma) && next === 'de' && after?.type === 'i') {
         neg = sinceNeg = v.lemma !== 'acabar' && v.lemma !== 'terminar' ? !neg : true;
         continue;
       }
@@ -206,7 +209,7 @@ export function parse(prepared: string, known: (key: string) => boolean = () => 
       const going = c.verbs.some((x) => senseOf(x.lemma)?.family === 'ir');
       // Dos verbos conjugados seguidos sin nexo: el dictado se come las comas.
       if (main() && !sub && !light && (v.type === 'f' ? !modal : going && v.type === 'i' && (prep === 'a' || prep === 'para'))) open();
-      c.verbs.push({ lemma: v.lemma, neg, weight: main() ? 0.6 : 1 });
+      c.verbs.push({ lemma: v.lemma, type: v.type, neg, weight: main() ? 0.6 : 1 });
       if (sub) c.verbs[c.verbs.length - 1]!.weight = 0.5;
       sinceNeg = false;
       modal = false;

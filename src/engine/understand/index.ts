@@ -10,11 +10,11 @@ import type { GameState } from '../state/schema';
 import { diceNeeded } from '../rules/dice';
 import type { StatId } from '../rules/skills';
 import { readDice } from './dice';
-import { enabled, lower, onlyOne, scoreOf, targetsOf, type Target } from './match';
+import { enabled, literal, lower, onlyOne, scoreOf, targetsOf, type Target } from './match';
 import { parse, prepare, type Clause } from './parse';
 import { peopleOf } from './people';
 import { ASK_MANY, ASK_ONE, DONE, free, HERE, pick, type Mood } from './replies';
-import { askCandidate, known, noteCandidate, QUESTIONS, readAsk, readNote, readShow, showCandidate } from './talk';
+import { askCandidate, known, QUESTIONS, readAsk, readNote, readShow, showCandidate } from './talk';
 import { nounKey, plain } from './text';
 import type { Candidate, Understanding } from './types';
 
@@ -44,26 +44,6 @@ export function candidates(state: GameState, campaign: Campaign, investigatorId:
     .filter((id) => state.evidence[id]!.knownBy.length < state.investigators.length)
     .map((id) => showCandidate(state, campaign, id, null, 0.5));
   return [...list, ...clues, ...(Object.keys(QUESTIONS) as (keyof typeof QUESTIONS)[]).map((q) => ({ ...askCandidate(q), score: 0.1 }))];
-}
-
-/**
- * Recupera una opción por su id (la que el jugador ha tocado tras una duda), si
- * todavía se puede hacer. Sirve para todas: también notas, pistas y dados.
- */
-export function candidateById(state: GameState, campaign: Campaign, investigatorId: string, id: string): Candidate | null {
-  const [kind, a = '', ...rest] = id.split(':');
-  const tail = rest.join(':');
-  if (kind === 'consulta') return a in QUESTIONS ? askCandidate(a as keyof typeof QUESTIONS) : null;
-  if (kind === 'nota') return state.investigators.some((i) => i.id === a && i.id !== investigatorId) && tail ? noteCandidate(state, a, tail) : null;
-  if (kind === 'mostrar') return state.evidence[a]?.knownBy.includes(investigatorId) && (tail === '*' || state.investigators.some((i) => i.id === tail)) ? showCandidate(state, campaign, a, tail === '*' ? null : tail) : null;
-  if (kind === 'tirada') {
-    const p = pendingRoll(state, investigatorId);
-    const [numbers = '', stat] = tail.split(':');
-    const rolls = numbers.split(',').map(Number);
-    return p && p.id === a && rolls.every((n) => n >= 1 && n <= 100) ? rollCandidate(a, rolls, stat as StatId | undefined) : null;
-  }
-  const t = targetsOf(state, campaign, investigatorId).find((x) => x.candidate.id === id);
-  return t && enabled(t) ? { ...t.candidate, score: 1 } : null;
 }
 
 // ---------------------------------------------------------------------- dados
@@ -114,10 +94,12 @@ function around(state: GameState, campaign: Campaign, who: string): { near?: str
 /** Preguntas de verdad («por qué…», «qué pasa si…»): no piden hacer nada. */
 const WONDER = /^(por que (?!no )|quien|quienes|cuando|cuanto|cuanta|cuantos|cuantas|como (?!no )|que (pasa|pasaria|ocurre|ocurriria|significa|sabe|sabemos|quiere decir|tiene que ver|relacion)\b|a quien|de quien|sabes|sabemos|no se si|me pregunto|dudo|a que )/;
 /** «Qué hay en…», «hay algo en…», «por qué no miramos…», «quizá…»: se propone, no se hace. */
-const HINT = /^(que hay|que dice|que pone|que tiene|que es|hay |donde (esta|estan)|cual |por que no |como no |y si )|\b(quiza|quizas|tal vez|a lo mejor|igual deberiamos|no estaria mal|algun dia)\b/;
+const HINT = /^(que hay|que dice|que pone|que tiene|que es|hay |donde (esta|estan)|cual |por que no |como no |y si )|\b(quiza|quizas|tal vez|a lo mejor|igual deberiamos|no estaria mal|algun dia|habria que|deberiamos)\b|\bno (lo )?se$|\bno estoy segur/;
 
 function readActions(state: GameState, campaign: Campaign, who: string, text: string, targets: Target[]): Reading {
   const vocabulary = new Set(targets.flatMap((t) => [...t.names, ...t.phrases.flatMap((p) => p.nouns)].map((n) => n.key)));
+  /** Las cosas que tiene a la vista, por su nombre. */
+  const things = new Set(targets.flatMap((t) => t.names.map((n) => n.key)));
   const others = peopleOf(state).filter((p) => p.id !== who);
   const me = others.length === state.investigators.length ? [] : peopleOf(state).filter((p) => p.id === who);
   const raw = plain(text).replace(/[^a-zñ0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -131,6 +113,9 @@ function readActions(state: GameState, campaign: Campaign, who: string, text: st
   const clauses = parse(prepared, (k) => vocabulary.has(k), together ? [] : others);
 
   const say = (mood: Mood, other?: string): Reading => ({ result: { kind: 'libre', reply: free(state, mood, { ...around(state, campaign, who), other }) }, score: 0 });
+  // Dicho casi como lo escribió quien hizo el guion: no hay nada que interpretar.
+  const exact = targets.filter((t) => literal(bare, t));
+  if (exact.length === 1) return settle(state, exact.map((t) => ({ t, s: 0.96 })))!;
   if (WONDER.test(bare)) return say('pregunta');
   const hint = HINT.test(bare);
 
@@ -154,7 +139,7 @@ function readActions(state: GameState, campaign: Campaign, who: string, text: st
     else if (!readings.length) {
       const neg = c.verbs.length > 0 && c.verbs.every((v) => v.neg);
       if (neg) mood = 'negado';
-      else if (c.nouns.some((n) => n.thing && n.role >= 0.75 && !vocabulary.has(n.key))) mood = 'busca';
+      else if (c.nouns.some((n) => n.thing && n.role >= 0.75 && !things.has(n.key))) mood = 'busca';
     }
   }
   if (!readings.length) return say(targets.length ? mood : 'fuera', other);
@@ -191,6 +176,11 @@ function decide(state: GameState, c: Clause, targets: Target[]): Reading | null 
     else ranked.unshift({ t: only, s: 0.85 });
     ranked.sort((a, b) => b.s - a.s);
   }
+  return settle(state, ranked);
+}
+
+/** De una lista ordenada a hacerlo, preguntar o explicar por qué no. */
+function settle(state: GameState, ranked: { t: Target; s: number }[]): Reading | null {
   const top = ranked[0];
   if (!top) return null;
   const as = (x: { t: Target; s: number }): Candidate => ({ ...x.t.candidate, score: Math.min(1, x.s) });
