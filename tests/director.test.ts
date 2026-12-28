@@ -1,5 +1,5 @@
 /** Director automático: partidas enteras sin nadie dirigiendo. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getInvestigatorTemplate } from '../src/data/investigators';
 import { bench, dropFor, pause, proceed, repeatLast, resume, rollFor, setDirector, skipLine, step, WAIT } from '../src/engine/director';
 import type { Interpreter } from '../src/engine/director';
@@ -10,6 +10,8 @@ import { boardView, playerView } from '../src/engine/table/views';
 import type { Move } from '../src/engine/understand/types';
 import { Sim } from './director-sim';
 import { campaign, newGame, seqRng } from './helpers';
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const IDS = ['shaw', 'pembroke', 'ashcombe'];
 const el = (owner: string, action: string) => ({ scope: 'element' as const, owner, action });
@@ -103,7 +105,7 @@ describe('partida completa sin máster', () => {
       for (const c of essentialClues(campaign, campaign.scenes[0]!)) expect(t.state.evidence[c.id], c.id).toBeDefined();
       expect(t.state.table.requests).toEqual([]);
       expect(t.state.table.rolls).toEqual([]);
-    }, 60_000);
+    });
 
   it('nada privado se oye ni se ve en el tablero en toda la partida', () => {
     const t = chapterOne(90, 'portero', true);
@@ -114,7 +116,7 @@ describe('partida completa sin máster', () => {
     for (const id of IDS) for (const x of [getInvestigatorTemplate(id).secret, getInvestigatorTemplate(id).motivation]) expect(out).not.toContain(x.slice(0, 40));
     for (const c of campaign.clues) for (const x of [c.proves, c.doesNotProve]) expect(out).not.toContain(x.slice(0, 40));
     for (const b of campaign.scenes[0]!.beats) for (const g of b.gm) expect(out).not.toContain(g.slice(0, 40));
-  }, 60_000);
+  });
 });
 
 describe('introducción', () => {

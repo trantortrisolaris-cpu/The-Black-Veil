@@ -111,3 +111,6 @@ export function documentSpeech(c: Campaign, id: string, state: GameState): Speec
     .map((p) => render(p, state))
     .map((text) => ({ voice, text }));
 }
+
+/** «Capítulo II». */
+export const chapterLabel = (n: number): string => `Capítulo ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n - 1] ?? n}`;

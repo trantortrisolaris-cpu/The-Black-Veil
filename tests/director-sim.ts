@@ -19,6 +19,9 @@ export class Sim {
   /** Si es false, nadie contesta a tiradas ni sobres. */
   answering = true;
   interpret?: Interpreter;
+  private answered: GameState | null = null;
+  private asked: string[] = [];
+  private seen: GameState | null = null;
   private cueAt = 0;
   private cue = 0;
 
@@ -49,6 +52,8 @@ export class Sim {
 
   private settle(): void {
     this.state = settle(this.state, this.campaign, this.ctx());
+    if (this.state === this.seen) return;
+    this.seen = this.state;
     const c = this.state.table.cue;
     if (c && c.n !== this.cue) {
       this.cue = c.n;
@@ -65,7 +70,12 @@ export class Sim {
     // Hablar cuesta tiempo: el reproductor avisa al terminar.
     const c = this.state.table.cue;
     if (c && this.now - this.cueAt >= 500 + c.speech.reduce((n, x) => n + x.text.length, 0) * 60) this.spoken = c.n;
-    if (this.answering) for (const id of this.present) this.answer(id);
+    // Si nada ha cambiado desde el segundo anterior, no hay nada nuevo que contestar ni que mirar.
+    if (this.answering && (this.state !== this.answered || this.present !== this.asked)) {
+      for (const id of this.present) this.answer(id);
+      this.answered = this.state;
+      this.asked = this.present;
+    }
     this.settle();
   }
   /** Lo que hace cualquiera cuando su móvil se lo pide. */

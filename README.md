@@ -1,15 +1,16 @@
 # THE BLACK VEIL
 
-Juego de rol de mesa de misterio y horror victoriano (Inglaterra, 1891) para **un máster y de 3 a 6 jugadores**. Una tableta en el centro es el tablero; cada jugador lleva en su móvil la ficha, los objetos y los secretos de su personaje; el móvil del máster tiene el guion.
+Juego de rol de mesa de misterio y horror victoriano (Inglaterra, 1891) para **3 a 6 jugadores**. Una tableta en el centro es el tablero, narra en voz alta y dirige la partida sola; cada jugador lleva en su móvil la ficha, los objetos y los secretos de su personaje. Si lo preferís, puede dirigir una persona con el guion en su móvil.
 
 > El tablero enseña la habitación. Los móviles guardan los secretos. Nadie en la mesa ve lo mismo.
 
 ## Cómo se juega
 
-1. Quien dirige abre el juego y pulsa **Dirigir una partida**. Aparecen un QR y un código.
-2. En la tableta: **Unirse a una mesa**, el código y **El tablero**. Se toca **Encender el tablero** para que suene.
-3. Cada jugador escanea el QR y elige investigador.
-4. El máster empieza. Los jugadores mueven sus fichas y piden acciones; el máster decide, pide tiradas, narra y reparte secretos.
+1. En la tableta: **Montar una mesa** y **Abrir la sala**. Aparecen un QR y un código.
+2. Cada jugador escanea el QR y elige investigador.
+3. Se toca **Empezar la partida** y se sube el volumen. La tableta narra, atiende lo que pide cada móvil, reclama tiradas y reparte secretos.
+
+Con un máster humano, se elige **Una persona** al montar la mesa: ese móvil tendrá el guion, y la tableta entra después con **Unirse a una mesa → El tablero**.
 
 Todos los dispositivos necesitan internet. No hay cuentas ni coste. Detalles y límites en [docs/TABLE_EDITION.md](docs/TABLE_EDITION.md).
 
@@ -17,12 +18,13 @@ Todos los dispositivos necesitan internet. No hay cuentas ni coste. Detalles y l
 
 - **Tablero**: plano ilustrado con fichas que se arrastran, zonas en penumbra hasta que alguien entra, ilustraciones, panorámica de 360°, documentos y dados a la vista de todos. También es el altavoz: música, ambiente y narración grabada con una voz por personaje.
 - **Móvil del jugador**: ficha, objetos, pistas que conoce su personaje, diario, acciones según dónde esté su ficha, dados y notas en secreto.
-- **Móvil del máster**: narración para leer o proyectar, notas de dirección, peticiones con las consecuencias a la vista antes de aplicarlas, tiradas secretas, estado de cada investigador, la verdad de cada pista y los personajes. Puede cambiar cualquier resultado.
+- **Máster automático**: la tableta lleva la partida sola con lo escrito en el guion, sin IA ni servicios de pago. Hay pausa, repetir y saltar, y nadie bloquea la mesa si se desconecta.
+- **Móvil del máster** (si dirige una persona): narración para leer o proyectar, notas de dirección, peticiones con las consecuencias a la vista antes de aplicarlas, tiradas secretas, estado de cada investigador, la verdad de cada pista y los personajes. Puede cambiar cualquier resultado.
 - **Secretos de verdad**: sobres que solo se leen con el dedo encima, señuelos para los demás, una fotografía que cada móvil enseña distinta y un teléfono que suena solo para una persona.
 - **Primera escena completa**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»), con 13 puntos de interés y 17 pistas.
 - **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada.
 - **Dados** de verdad o digitales, a elegir al crear la partida y en cualquier momento.
-- **Guardado automático** en el móvil del máster. Si un dispositivo se cae, vuelve a su sitio.
+- **Guardado automático** en el dispositivo que dirige. Si un dispositivo se cae, vuelve a su sitio.
 - **PWA instalable** y proyecto **Android** (Capacitor).
 
 ## Cómo instalarlo en Android
@@ -44,6 +46,7 @@ npm test           # pruebas: reglas, motor, contenido, persistencia, contrato d
 npm run typecheck
 npm run build      # genera dist/ (PWA)
 npm run e2e        # partida completa con cinco dispositivos (requiere Playwright)
+npm run e2e:tableta # partida completa sin máster, dirigida por la tableta
 npm run broker     # servidor de salas local, para desarrollar sin internet
 ```
 

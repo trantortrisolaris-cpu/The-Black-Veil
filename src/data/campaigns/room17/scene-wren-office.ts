@@ -408,7 +408,7 @@ export const WREN_OFFICE: SceneDef = {
       narration: [
         'Salís a Hatton Row. La niebla se ha espesado y las farolas son apenas manchas amarillas. Mr. Dobbs cierra el portal a vuestra espalda sin despedirse.',
         'Lleváis en los bolsillos una fotografía imposible, una nota con una letra conocida y más preguntas que respuestas. En algún lugar de Londres, alguien sabe quiénes son los diecisiete.',
-        'Aquí termina la primera escena de «El expediente de la habitación 17». El Capítulo II, «Los ausentes», continuará la investigación.',
+        'Mañana habrá que elegir por dónde se empieza a buscar a un ausente.',
       ],
       onEnter: [{ op: 'log', kind: 'evento', text: 'Fin de la escena del despacho de Wren.' }],
     },

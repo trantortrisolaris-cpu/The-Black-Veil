@@ -1,6 +1,6 @@
 # CLAUDE.md — THE BLACK VEIL
 
-Juego de rol de mesa para un máster y 3–6 jugadores, cada uno con su móvil, y una tableta como tablero. Diseño vigente de la mesa: `docs/TABLE_EDITION.md`. Canon e historia: `docs/GAME_DESIGN.md`. Todo el texto de la interfaz, el contenido y la documentación está en **español**.
+Juego de rol de mesa para 3–6 jugadores, cada uno con su móvil, y una tableta que hace de tablero y dirige sola (o un máster humano, a elegir). Diseño vigente de la mesa: `docs/TABLE_EDITION.md`. Canon e historia: `docs/GAME_DESIGN.md`. Todo el texto de la interfaz, el contenido y la documentación está en **español**.
 
 ## Comandos
 
@@ -8,6 +8,7 @@ Juego de rol de mesa para un máster y 3–6 jugadores, cada uno con su móvil, 
 - `npm run typecheck` — TypeScript estricto.
 - `npm run build` — PWA en `dist/`.
 - `npm run e2e` — partida completa con cinco dispositivos (tras `npm run build`; necesita Playwright).
+- `npm run e2e:tableta` — partida completa sin máster: la tableta dirige y juegan tres móviles.
 - `npm run android:sync` — build + copia al proyecto Android.
 
 ## Principios que el código debe respetar
@@ -16,6 +17,7 @@ Juego de rol de mesa para un máster y 3–6 jugadores, cada uno con su móvil, 
 2. **El motor calcula las tiradas.** La UI solo entrega los números del dado (físico o digital); `resolveCheck` decide el grado con el valor de la ficha.
 3. **Regla de oro**: una pista esencial nunca depende de una tirada. `tests/content.test.ts` lo comprueba; `leaveScene` además recupera las esenciales que falten.
    El máster humano puede cambiar cualquier resultado o descartar consecuencias, pero siempre a través del motor (`src/engine/table/table.ts`).
+   El director automático (`src/engine/director/`) es parte del motor: puro, sin temporizadores ni React, y todo lo que recuerda está en `table.director`.
 4. **Los jugadores controlan a sus investigadores.** Las reacciones a pérdidas de Estabilidad son propuestas que el jugador elige o rechaza. Nada obliga a traicionar al grupo.
 5. **Secretos privados**: el contenido de las notas privadas nunca va al registro común (solo un aviso marcado `private`). Cada dispositivo recibe solo su vista (`src/engine/table/views.ts`): nada privado, ni los campos del máster (`proves`, `gmNotes`…), puede salir en la vista del tablero ni en la de otro jugador. `tests/table.test.ts` lo comprueba.
 6. **El contenido es dato declarativo** (`src/data/`), validado con Zod (`src/engine/narrative/content-schema.ts`). Nada de funciones en el contenido. Marcadores de texto: `{actor}`, `{noteAuthor}`, `{photoA}`, `{photoB}`, `{hora}`.

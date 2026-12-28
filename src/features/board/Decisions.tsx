@@ -1,4 +1,5 @@
 import { Face, shortName } from '../../components/Face';
+import { chapterLabel } from '../../engine/narrative/campaign';
 import { artUrl } from '../../services/art';
 import { LEAVE_VOTE, READY_VOTE } from '../../engine/state/schema';
 import type { BoardView } from '../../engine/table/views';
@@ -8,7 +9,7 @@ export function ActCover({ view }: { view: BoardView }) {
   const illustrated = view.stage.kind === 'arte' && artUrl(view.stage.art);
   return (
     <div className={`act-cover ${illustrated ? '' : 'bare'}`}>
-      <small>{view.ended ? 'Desenlace' : `Capítulo ${view.act.number}`}</small>
+      <small>{view.ended ? 'Desenlace' : chapterLabel(view.act.number)}</small>
       <h1>{view.ended ? view.ended.title : view.act.title}</h1>
     </div>
   );
@@ -39,7 +40,8 @@ export function DecisionPanel({ view }: { view: BoardView }) {
         <Voters view={view} choice={LEAVE_VOTE} />
       </div>
     );
-  if (view.exits.filter((e) => e.enabled).length < 2) return null;
+  // El director pregunta cuando ha terminado de contar; hasta entonces, la ilustración.
+  if (view.exits.filter((e) => e.enabled).length < 2 || (view.auto && !view.auto.deciding)) return null;
   return (
     <div className="decision" role="status">
       <h2>¿Qué camino tomáis?</h2>

@@ -3,7 +3,7 @@ import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Face } from '../../components/Face';
 import { Sheet } from '../../components/Sheet';
-import { actOf, investigatorName, render, speechOf } from '../../engine/narrative/campaign';
+import { actOf, chapterLabel, investigatorName, render, speechOf } from '../../engine/narrative/campaign';
 import { NARRATOR, type SpeechSegment } from '../../engine/narrative/speech-text';
 import { actionAvailability, canLeaveScene, closeInterlude, currentBeat, currentScene, findAction, leaveScene, sceneExits, startPlay, takeExit, visibleElements, type ActionRef } from '../../engine/state/engine';
 import { LEAVE_VOTE, type Stage, type TableRequest } from '../../engine/state/schema';
@@ -59,7 +59,7 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
   if (cover)
     return (
       <>
-        <div className="section-label">Capítulo {cover.number}</div>
+        <div className="section-label">{chapterLabel(cover.number)}</div>
         <h2 className="scene-title">{cover.title}</h2>
         {paragraphs.length > 0 && narration}
         <p className="small muted">El tablero enseña la portada. La escena empieza cuando la abras.</p>

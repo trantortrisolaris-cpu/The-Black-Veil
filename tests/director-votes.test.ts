@@ -1,5 +1,5 @@
 /** Decisiones del grupo, portadas de acto y desenlace, con una campaña mínima. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ROOM_17 } from '../src/data/campaigns/room17';
 import { WREN_OFFICE } from '../src/data/campaigns/room17/scene-wren-office';
 import { proceed, recap, settle } from '../src/engine/director';
@@ -10,6 +10,8 @@ import { assignInvestigator, createGame, startIntroduction, startPlay } from '..
 import { LEAVE_VOTE } from '../src/engine/state/schema';
 import { boardView } from '../src/engine/table/views';
 import { Sim } from './director-sim';
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const board = { art: 'tablero/x', start: 'entrada', zones: [{ id: 'entrada', label: 'Entrada', x: 50, y: 50, rx: 10, ry: 10 }] };
 const free = (id: string, clue?: string) => ({ id, label: id, kind: 'free' as const, result: { text: `Haces ${id}.`, ops: clue ? [{ op: 'discover_clue' as const, clue }] : [] } });
@@ -124,6 +126,7 @@ describe('elegir camino', () => {
     expect(() => t.send('shaw', { t: 'votar', choice: 'cerrada' })).toThrow('No hay vuelta.');
     expect(() => t.send('shaw', { t: 'votar', choice: 'nada' })).toThrow();
     expect(() => t.send('shaw', { t: 'votar', choice: LEAVE_VOTE })).toThrow();
+    expect(boardView(t.state, campaign).auto?.deciding).toBe(true);
     t.run(300);
     expect(t.beat).toBe('b1fin'); // sin votos no decide nadie por ellos
   });

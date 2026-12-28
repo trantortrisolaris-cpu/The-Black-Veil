@@ -79,7 +79,7 @@ export interface BoardView extends Common {
   sound: Pick<GameState['settings'], 'sound' | 'volume' | 'music' | 'voice' | 'voiceSpeed'>;
   ambience: string[];
   /** Con director automático: a quién se espera y qué se puede hacer. Solo lo que todos pueden saber. */
-  auto: { paused: boolean; waiting: { id: string; name: string; for: 'tirada' | 'estabilidad' | 'reaccion' }[]; reading: boolean; hint: string[] } | null;
+  auto: { paused: boolean; waiting: { id: string; name: string; for: 'tirada' | 'estabilidad' | 'reaccion' }[]; reading: boolean; /** Ya se ha preguntado qué camino tomar. */ deciding: boolean; hint: string[] } | null;
 }
 
 export interface PlayerActionView {
@@ -167,6 +167,7 @@ function autoView(state: GameState, campaign: Campaign): BoardView['auto'] {
       ...state.table.reactions.map((id) => who(id, 'reaccion')),
     ],
     reading: state.privateMessages.some((m) => !m.delivered),
+    deciding: d.told.includes(`decidir:${state.campaign.beatId}`),
     hint: d.hints ? publicOptions(state, campaign) : [],
   };
 }
