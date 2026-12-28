@@ -1,6 +1,7 @@
 import { Art } from '../../components/Art';
 import { shortName } from '../../components/Face';
 import { chapterLabel } from '../../engine/narrative/campaign';
+import { LondonMap } from '../../components/LondonMap';
 import type { PlayerView } from '../../engine/table/views';
 import type { Send } from './PlayerApp';
 
@@ -28,14 +29,17 @@ export function Ballot({ view, send }: { view: PlayerView; send: Send }) {
     <>
       <div className="section-label">¿Qué camino tomáis?</div>
       <p className="small muted">{app ? 'Hablad y votad. Gana el más votado; si hay empate, el que se propuso primero.' : 'Hablad y votad. El máster dirá cuándo os vais.'}</p>
+      {view.map.some((p) => p.arrives) && <LondonMap places={view.map} onPick={(e) => void send({ t: 'votar', choice: mine === e ? null : e })} />}
       <div className="action-list">
         {view.exits.map((e) => {
+          const spot = view.map.find((p) => p.exit === e.id);
           const who = view.party.filter((p) => view.votes[p.id] === e.id).map((p) => shortName(p.name));
           return (
             <button key={e.id} className={`action ${mine === e.id ? 'chosen' : ''}`} aria-pressed={mine === e.id} disabled={!e.enabled} onClick={() => void send({ t: 'votar', choice: mine === e.id ? null : e.id })}>
               <span className="txt">
                 {e.label}
                 <small>{e.enabled ? e.hint : e.reason}</small>
+                {e.enabled && spot?.arrives && <small>Llegaríais el {spot.arrives}{spot.hours ? `. ${spot.hours}.` : ''}</small>}
                 {who.length > 0 && <small className="who">Lo eligen: {who.join(', ')}</small>}
               </span>
             </button>

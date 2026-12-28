@@ -10,9 +10,12 @@ import type { Campaign } from '../narrative/campaign';
 import { actOf, formatClock } from '../narrative/campaign';
 import type { Mood } from '../narrative/content-schema';
 import { actionAvailability, actionKey, canLeaveScene, currentBeat, currentScene, sceneExits, visibleElements, type ActionRef, type ExitOption } from '../state/engine';
+import { agendaView, mapView, notebookView, theoriesView, when, type AgendaEntry, type NotebookEntry, type PlaceView, type TheoryView } from '../investigation';
 import { publicOptions } from '../director/step';
 import type { Cue, GameState, InvestigatorState, Reply, RollRequest, TableRequest } from '../state/schema';
 import { clueText, documentContent, freeInvestigators, investigatorOf, zoneState, type DocumentContent } from './table';
+
+export type { PlaceView } from '../investigation';
 
 export interface PartyMember {
   id: string;
@@ -59,11 +62,18 @@ interface Common {
   exits: ExitOption[];
   leave: { label: string } | null;
   votes: Record<string, string>;
+  /** Investigación común: fecha, plano, agenda, teorías y lo que ha dicho cada personaje. Todo público. */
+  date: string;
+  map: PlaceView[];
+  agenda: AgendaEntry[];
+  theories: TheoryView[];
+  notebook: NotebookEntry[];
 }
 
 export type StageView =
   | { kind: 'plano' }
   | { kind: 'panorama' }
+  | { kind: 'teorias' }
   | { kind: 'arte'; art: string; title: string }
   | { kind: 'documento'; doc: DocumentContent }
   | { kind: 'pista'; id: string; name: string; text: string[]; doc?: DocumentContent };
@@ -121,6 +131,7 @@ function common(state: GameState, campaign: Campaign): Common {
   const beat = currentBeat(state, campaign);
   const playing = state.phase === 'juego';
   const act = actOf(campaign, scene.id);
+  const exits = sceneExits(state, campaign);
   const ending = state.campaign.ended ? (beat.final ?? { id: state.campaign.ended, title: beat.title }) : null;
   return {
     campaign: campaign.id,
@@ -148,9 +159,14 @@ function common(state: GameState, campaign: Campaign): Common {
     act: { id: act.id, number: act.number, title: act.title },
     interlude: state.campaign.interlude !== null,
     ended: ending,
-    exits: sceneExits(state, campaign),
+    exits,
     leave: canLeaveScene(state, campaign) ? { label: scene.leave.label } : null,
     votes: state.table.votes,
+    date: when(state, state.clock.minutes).split(' · ')[0]!,
+    map: mapView(state, campaign, exits),
+    agenda: agendaView(state, campaign),
+    theories: theoriesView(state, campaign),
+    notebook: notebookView(state, campaign),
   };
 }
 

@@ -22,6 +22,7 @@ Todos los dispositivos necesitan internet. No hay cuentas ni coste. Detalles y l
 - **Móvil del máster** (si dirige una persona): narración para leer o proyectar, notas de dirección, peticiones con las consecuencias a la vista antes de aplicarlas, tiradas secretas, estado de cada investigador, la verdad de cada pista y los personajes. Puede cambiar cualquier resultado.
 - **Secretos de verdad**: sobres que solo se leen con el dedo encima, señuelos para los demás, una fotografía que cada móvil enseña distinta y un teléfono que suena solo para una persona.
 - **Habla con tu móvil**: mantén pulsado el micrófono y di qué hace tu personaje («miro detrás del marco», «vamos al club»). El juego lo convierte en una acción posible, pregunta si duda o contesta si no se puede. También se puede escribir o usar los botones. Ver [docs/VOICE_ACTIONS.md](docs/VOICE_ACTIONS.md).
+- **Investigar en grupo**: tablero de teorías, plano de Londres con horarios, agenda, prensa de cada mañana y lo que ha dicho cada personaje. Ver [docs/INVESTIGATION.md](docs/INVESTIGATION.md).
 - **Campaña completa**: *El expediente de la habitación 17*, cinco actos, once escenas, más de cien pistas y seis desenlaces, ilustrada y narrada de principio a fin.
 - **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada.
 - **Dados** de verdad o digitales, a elegir al crear la partida y en cualquier momento.

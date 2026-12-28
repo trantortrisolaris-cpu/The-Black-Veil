@@ -20,7 +20,8 @@ El juego no necesita servidor hasta que entre la IA: todo el estado vive en el d
 | Campaign Manager + Game Master (guionizado) | `src/engine/state/engine.ts` + `src/engine/narrative/` |
 | Investigator Manager | `src/data/investigators/`, funciones de asignación en el motor, `features/player/` |
 | Clue Manager | `evidence` en el estado, `discover`/`shareClue` en el motor, `features/player/` |
-| NPC Manager | PNJ definidos en el contenido (`npcs`); conversación libre en Fase 2 |
+| NPC Manager | PNJ definidos en el contenido (`npcs`), conversación por temas (`src/engine/improv/`) |
+| Investigación | `src/engine/investigation/` — teorías, plano y agenda, prensa, cuaderno y «Previamente…» (`docs/INVESTIGATION.md`) |
 | Map Engine | Zonas y objetos en el contenido (`board`, `zone`, `pin`) + `features/board/MapBoard.tsx` |
 | Mesa | `src/engine/table/` — peticiones, tiradas, secretos, vistas por dispositivo |
 | Director automático | `src/engine/director/` — `step.ts` (qué toca ahora), `speaker.ts` (cola del altavoz), `votes.ts`, `utterance.ts` (frases habladas); `src/app/director.ts` lo pone en marcha |

@@ -133,6 +133,7 @@ export const StageSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('panorama') }),
   z.object({ kind: z.literal('documento'), id: z.string() }),
   z.object({ kind: z.literal('pista'), id: z.string() }),
+  z.object({ kind: z.literal('teorias') }),
 ]);
 export type Stage = z.infer<typeof StageSchema>;
 
@@ -239,6 +240,17 @@ export const DirectorSchema = z.object({
 });
 export type DirectorState = z.infer<typeof DirectorSchema>;
 
+/** Lo que alguien cree que ha pasado. El juego no dice si acierta. */
+export const TheorySchema = z.object({
+  id: z.string(),
+  by: z.string(),
+  text: z.string(),
+  clues: z.array(z.string()).default([]),
+  votes: z.record(z.string(), z.enum(['creo', 'dudo'])).default({}),
+  minute: z.number().int(),
+});
+export type Theory = z.infer<typeof TheorySchema>;
+
 export const TableSchema = z.object({
   /** Código de la sala (el mismo aunque el máster cierre y vuelva a abrir). */
   room: z.string().default(''),
@@ -267,6 +279,8 @@ export const TableSchema = z.object({
   replies: z.record(z.string(), ReplySchema).default({}),
   /** Lo que propone cada investigador al decidir en grupo: id de una salida o `LEAVE_VOTE`. */
   votes: z.record(z.string(), z.string()).default({}),
+  /** Tablero de teorías, común a toda la mesa. */
+  theories: z.array(TheorySchema).default([]),
   /** Con cada secreto, los demás reciben un señuelo. */
   decoys: z.boolean().default(true),
   /** Memoria del director automático. */
@@ -327,6 +341,9 @@ export const GameStateSchema = z.object({
     beatId: z.string(),
     /** Escenas ya visitadas, en orden (incluida la actual). */
     scenesVisited: z.array(z.string()).default([]),
+    /** Agenda: cuándo se llegó a cada sitio y qué prensa ha salido. */
+    visits: z.array(z.object({ scene: z.string(), minute: z.number().int() })).default([]),
+    news: z.array(z.object({ id: z.string(), minute: z.number().int() })).default([]),
     /** Reloj y acciones al entrar en la escena: base de `minutesAtLeast` y `doneCountAtLeast`. */
     sceneStart: z.object({ minutes: z.number().int(), done: z.number().int() }).default({ minutes: 0, done: 0 }),
     /** Portada de un acto nuevo en pantalla; la escena empieza al cerrarla. */

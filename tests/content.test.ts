@@ -101,7 +101,7 @@ describe('referencias del contenido', () => {
   });
 
   it('los documentos referenciados existen y todos se usan', () => {
-    const used = new Set([campaign.invitationDocument, ...campaign.clues.flatMap((c) => (c.document ? [c.document] : []))]);
+    const used = new Set([campaign.invitationDocument, ...campaign.news.map((n) => n.document), ...campaign.clues.flatMap((c) => (c.document ? [c.document] : []))]);
     for (const d of used) expect(docIds.has(d), d).toBe(true);
     expect([...docIds].filter((d) => !used.has(d))).toEqual([]);
   });

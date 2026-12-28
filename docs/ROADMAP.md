@@ -63,14 +63,17 @@ Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el 
 - [ ] Probar el micrófono en móviles de verdad (Android, iPhone) y ajustar el vocabulario con lo que diga la mesa.
 - [ ] Ajustar los tiempos de espera (`WAIT`) tras jugar en una mesa de verdad.
 
-## Fase 2 — Investigación (propuesta)
+## Fase 2 — Investigación (entregada, pendiente de validar)
 
-- [ ] **Tablero de hipótesis**: el grupo vincula pruebas y formula teorías; el motor no las valida como verdaderas, solo registra.
-- [ ] **PNJ conversables** con memoria de lo dicho: hoy se les pregunta con las acciones escritas en cada escena.
-- [ ] **Tiempo de investigación**: agenda de días, cierres de establecimientos, eventos con hora.
-- [ ] **Mapa de Londres** para elegir destino.
-- [ ] Mostrar en la recuperación de pistas esenciales los mensajes privados asociados (hoy `leaveScene` recupera la pista, pero no reenvía las notas personales vinculadas).
-- [ ] Pantalla de resumen entre sesiones ("Previamente…").
+Ver `docs/INVESTIGATION.md`.
+
+- [x] **Tablero de teorías**: el grupo las propone, les une pistas y dice si las cree; el motor solo las guarda.
+- [x] **PNJ con memoria**: lo que cada uno ha contado queda en un cuaderno común.
+- [x] **Agenda**: días, horarios, hora de llegada a cada sitio y prensa de cada mañana.
+- [x] **Plano de Londres** para elegir destino.
+- [x] Al recuperar una pista esencial llegan también las notas privadas que la acompañan.
+- [x] Pantalla «Previamente…» al reabrir la mesa.
+- [ ] Probarlo en una mesa de verdad: si las teorías se usan y si el plano se lee desde el sofá.
 
 ## Tras la prueba en móvil (entregada, pendiente de validar)
 

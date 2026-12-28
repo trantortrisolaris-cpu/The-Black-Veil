@@ -13,6 +13,8 @@ export const DIRECTOR_LINES = {
   decidido: 'Está decidido.',
   /** Alguien enseña una pista a toda la mesa. */
   pista: 'Alguien pone algo sobre la mesa. Miradlo bien.',
+  /** Se enseña el tablero de teorías. */
+  teoria: 'Esto es lo que creéis hasta ahora. Que sea verdad es otra cosa.',
 } as const;
 
 /** Si nadie hace nada en un buen rato. Se dicen por turno y nunca más de tres veces seguidas. */
