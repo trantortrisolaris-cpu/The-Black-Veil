@@ -304,9 +304,41 @@ try {
   await shot(tab, '17_final');
   await shot(ana, '18_final_movil');
   await check();
+  // ------------------------------------------------------------ del Capítulo I al II
+  const until = async (what, ok, act = async () => {}) => {
+    for (const end = Date.now() + 120_000; !(await ok().catch(() => false)); ) {
+      if (Date.now() > end) fail(`no llega: ${what}`);
+      await skip.click({ timeout: 300 }).catch(() => 0);
+      await act();
+      await pause(300);
+    }
+  };
+  await until('la votación', () => visible(tab.locator('.decision .paths')));
+  await shot(tab, '21_votacion');
+  await shot(bea, '22_votacion_movil');
+  // Ana lo pide con sus palabras; los demás, con el botón.
+  await btn(ana, /Escribirlo/).click();
+  await ana.getByLabel('Escribe qué haces').fill('vamos al club');
+  await ana.keyboard.press('Enter');
+  await until('el voto de Ana', async () => (await tab.locator('.path', { hasText: 'San Bartolomé' }).locator('.voters > *').count()) === 1);
+  for (const p of [bea, leo]) await btn(p, /Sociedad de San Bartolomé/).first().click();
+  await until('la portada del Capítulo II', () => visible(tab.locator('.act-cover')));
+  await pause(1500);
+  await shot(tab, '23_capitulo_II');
+  await until('el club', async () => (await title()) === 'Una puerta sin placa');
+  await pause(1200);
+  await shot(tab, '24_club');
+  await until('la exploración del club', async () => (await title()) === 'Alfombras gruesas', async () => {
+    for (const p of phones) await turn(p, 0);
+  });
+  await hush();
+  await pause(1500);
+  await shot(tab, '25_club_plano');
+  await shot(leo, '26_club_movil');
+  await check();
   if (secrets.size < 5) fail(`solo se han visto ${secrets.size} secretos: la comprobación no vale`);
   if (errors.length) fail('errores en consola:\n' + errors.slice(0, 12).join('\n'));
-  log(`Capítulo I completo sin máster, sin errores; ${secrets.size} secretos, ninguno en la tableta`);
+  log(`Capítulo I completo y entrada en el II sin máster, sin errores; ${secrets.size} secretos, ninguno en la tableta`);
 } catch (e) {
   exit = 1;
   console.error('FALLO', e.message);

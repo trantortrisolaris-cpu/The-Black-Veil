@@ -58,14 +58,15 @@ Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el 
 - [x] La tableta abre la sala, narra, atiende peticiones, pide tiradas, lanza sucesos y lleva las votaciones sin nadie que dirija.
 - [x] Se conserva el máster humano, a elegir al montar la mesa y cambiable después.
 - [x] Partida completa del Capítulo I probada sin máster, en el motor y con cuatro dispositivos.
-- [ ] Grabar las frases fijas del director (`src/engine/narrative/director-lines.ts`).
+- [x] Los jugadores hablan a su móvil y el juego convierte lo dicho en una acción posible, una pregunta o una respuesta (`docs/VOICE_ACTIONS.md`). Sin IA ni claves.
+- [x] Campaña completa en cinco actos con seis desenlaces, ilustrada y narrada.
+- [ ] Probar el micrófono en móviles de verdad (Android, iPhone) y ajustar el vocabulario con lo que diga la mesa.
 - [ ] Ajustar los tiempos de espera (`WAIT`) tras jugar en una mesa de verdad.
 
 ## Fase 2 — Investigación (propuesta)
 
 - [ ] **Tablero de hipótesis**: el grupo vincula pruebas y formula teorías; el motor no las valida como verdaderas, solo registra.
-- [ ] **PNJ conversables** con memoria de lo dicho (Hargreaves, Dobbs, Finch, Crowe, Lady Margaret, Bell): árbol de temas declarativo, con tiradas sociales opcionales.
-- [ ] **Más localizaciones del Capítulo I**: Hotel Marlowe, comisaría de Bow Street, archivo de la Sociedad, casa de Ashcombe.
+- [ ] **PNJ conversables** con memoria de lo dicho: hoy se les pregunta con las acciones escritas en cada escena.
 - [ ] **Tiempo de investigación**: agenda de días, cierres de establecimientos, eventos con hora.
 - [ ] **Mapa de Londres** para elegir destino.
 - [ ] Mostrar en la recuperación de pistas esenciales los mensajes privados asociados (hoy `leaveScene` recupera la pista, pero no reenvía las notas personales vinculadas).
@@ -81,8 +82,8 @@ Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el 
 
 ## Fase 4 — Campaña completa
 
-- [ ] Capítulos II–V con su red de pistas, finales múltiples y consecuencias persistentes.
-- [ ] Ilustraciones y narración grabada de los capítulos II–V.
+- [x] Capítulos II–V con su red de pistas, finales múltiples y consecuencias persistentes.
+- [x] Ilustraciones y narración grabada de los capítulos II–V.
 - [ ] APK firmado para distribución (keystore fuera del repositorio) y, si se desea, publicación en Google Play.
 
 ## Mejoras técnicas pendientes

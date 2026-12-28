@@ -1,6 +1,6 @@
 # Ilustraciones
 
-Todos los huecos del Capítulo I tienen ya su ilustración, incluida la panorámica de 360° del despacho. Los de los actos II–V están listados más abajo; `npm test` dice cuáles faltan. Esta lista sirve para saber dónde aparece cada una y para sustituirla si se quiere otra.
+Todos los huecos de los cinco actos tienen ya su ilustración: retratos, planos cenitales de las once escenas, momentos, objetos y documentos, además de la panorámica de 360° del despacho. Los de los actos II–V están listados más abajo; `npm test` dice cuáles faltan. Esta lista sirve para saber dónde aparece cada una y para sustituirla si se quiere otra.
 
 **Cómo están hechas**: son escenas 3D propias, modeladas por código e iluminadas con [Blender](https://www.blender.org/), con un acabado pictórico posterior (pinceladas, niebla, halo, grano). Los scripts están en `scripts/art/`. Las figuras humanas parten de la malla base de MakeHuman/MPFB, con licencia CC0; peinados, ropa, mobiliario y decorados son originales. Ningún personaje reproduce a una persona real.
 

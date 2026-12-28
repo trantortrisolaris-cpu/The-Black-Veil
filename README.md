@@ -21,7 +21,8 @@ Todos los dispositivos necesitan internet. No hay cuentas ni coste. Detalles y l
 - **Máster automático**: la tableta lleva la partida sola con lo escrito en el guion, sin IA ni servicios de pago. Hay pausa, repetir y saltar, y nadie bloquea la mesa si se desconecta.
 - **Móvil del máster** (si dirige una persona): narración para leer o proyectar, notas de dirección, peticiones con las consecuencias a la vista antes de aplicarlas, tiradas secretas, estado de cada investigador, la verdad de cada pista y los personajes. Puede cambiar cualquier resultado.
 - **Secretos de verdad**: sobres que solo se leen con el dedo encima, señuelos para los demás, una fotografía que cada móvil enseña distinta y un teléfono que suena solo para una persona.
-- **Primera escena completa**: *El despacho de Frederick Wren* (Capítulo I de «El expediente de la habitación 17»), con 13 puntos de interés y 17 pistas.
+- **Habla con tu móvil**: mantén pulsado el micrófono y di qué hace tu personaje («miro detrás del marco», «vamos al club»). El juego lo convierte en una acción posible, pregunta si duda o contesta si no se puede. También se puede escribir o usar los botones. Ver [docs/VOICE_ACTIONS.md](docs/VOICE_ACTIONS.md).
+- **Campaña completa**: *El expediente de la habitación 17*, cinco actos, once escenas, más de cien pistas y seis desenlaces, ilustrada y narrada de principio a fin.
 - **Regla de oro**: ninguna pista esencial se pierde por fallar una tirada.
 - **Dados** de verdad o digitales, a elegir al crear la partida y en cualquier momento.
 - **Guardado automático** en el dispositivo que dirige. Si un dispositivo se cae, vuelve a su sitio.
@@ -73,7 +74,7 @@ docs/               # diseño, reglas, datos, arquitectura, campaña y red de pi
 android/            # proyecto nativo (Capacitor)
 ```
 
-Documentación: [edición de mesa](docs/TABLE_EDITION.md) · [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [ilustraciones](docs/ART_LIST.md) · [audio](docs/AUDIO.md) · [hoja de ruta](docs/ROADMAP.md).
+Documentación: [edición de mesa](docs/TABLE_EDITION.md) · [diseño original](docs/GAME_DESIGN.md) · [arquitectura](docs/ARCHITECTURE.md) · [modelo de datos](docs/DATA_MODEL.md) · [reglas](docs/RULES.md) · [ambientación](docs/SETTING.md) · [personajes](docs/CHARACTERS.md) · [campaña](docs/CAMPAIGN_ROOM_17.md) (spoilers) · [red de pistas](docs/CLUE_GRAPH.md) (spoilers) · [hablar con el móvil](docs/VOICE_ACTIONS.md) · [ilustraciones](docs/ART_LIST.md) · [audio](docs/AUDIO.md) · [hoja de ruta](docs/ROADMAP.md).
 
 ## Créditos
 
@@ -83,4 +84,4 @@ Documentación: [edición de mesa](docs/TABLE_EDITION.md) · [diseño original](
 
 ## Siguiente fase
 
-Ver [docs/ROADMAP.md](docs/ROADMAP.md): primero, probar esta edición en una mesa real; después, más localizaciones del Capítulo I.
+Ver [docs/ROADMAP.md](docs/ROADMAP.md): primero, probar la campaña en una mesa real; después, un máster con IA que improvise cuando el guion no llega.

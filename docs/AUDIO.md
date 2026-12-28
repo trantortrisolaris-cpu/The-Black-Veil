@@ -2,7 +2,7 @@
 
 ## Narración
 
-Suena en el tablero, cuando el máster lo pide; las llamadas, solo en el móvil de quien descuelga. Todo lo que se narra en el Capítulo I viene **grabado dentro de la app**: funciona sin conexión, no cuesta nada al jugar y suena igual en todos los móviles.
+Suena en el tablero, cuando toca (o cuando el máster humano lo pide); las llamadas, solo en el móvil de quien descuelga. Todo lo que se narra en los cinco actos viene **grabado dentro de la app** (en la web se descarga y se guarda la primera vez que suena; en el APK va dentro): no cuesta nada al jugar y suena igual en todos los móviles.
 
 - Cada fragmento se parte en unidades de una a tres frases (`src/engine/narrative/recording.ts`). Cada unidad es un archivo `public/voice/<clave>.mp3`. La clave sale del papel y del texto.
 - `src/data/voice/manifest.json` lista las grabaciones y su duración.
@@ -18,6 +18,7 @@ Suena en el tablero, cuando el máster lo pide; las llamadas, solo en el móvil 
 | Hargreaves | Seco, cansado | Sala pequeña |
 | Dobbs | Nervioso, más agudo | Sala pequeña; susurros con aire |
 | Wren | Formal, sereno | Eco de lectura de carta |
+| Lady Margaret, Mrs Finch, Crowe, Bell, Marlowe | Cada cual con su edad y su compostura | Sala según el lugar |
 | Voz del teléfono | Lentísima, entre susurro y voz | Banda telefónica y eco |
 
 Voces, ritmo, tono y espacio se ajustan en `CAST`, `EMOTION` y `FX` de `scripts/voice/studio.py`.
