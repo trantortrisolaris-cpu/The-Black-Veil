@@ -1016,5 +1016,9 @@ export const WREN_OFFICE: SceneDef = {
     requires: { flag: 'inspector_se_fue' },
     beat: 'telefono_suena',
     essentialRecoveryText: 'Mientras recogéis, {actor} repara en lo que se os había pasado por alto:',
-  },
+  },  exits: [
+    { id: 'wren_a_yard', label: 'Bajar al sótano del viejo Scotland Yard', hint: 'Los Casos Especiales: el cajón que nadie quiere abrir.', scene: 'casos_especiales', arrive: '10:00', keywords: ['vamos a la policía', 'Scotland Yard', 'Casos Especiales', 'los archivos'] },
+    { id: 'wren_a_larkfield', label: 'Ir al sanatorio de Larkfield', hint: 'Hampstead. Allí trabaja el Dr. Crowe, que firma todos los certificados.', scene: 'sanatorio_larkfield', arrive: '11:00', keywords: ['vamos al sanatorio', 'ir a ver a Crowe', 'Hampstead', 'Larkfield'] },
+    { id: 'wren_a_club', label: 'Ir a la Sociedad de San Bartolomé', hint: 'St James’s. Un club que no figura en ninguna guía. Wren, sí, entre sus socios.', scene: 'san_bartolome', arrive: '17:00', keywords: ['vamos al club', 'ir a la Sociedad', 'San Bartolomé'] },
+  ],
 };

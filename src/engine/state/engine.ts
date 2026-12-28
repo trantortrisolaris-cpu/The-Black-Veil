@@ -231,6 +231,7 @@ export function evalCondition(cond: Condition | undefined, state: GameState): bo
   const c = state.campaign;
   if ('all' in cond) return cond.all.every((x) => evalCondition(x, state));
   if ('any' in cond) return cond.any.some((x) => evalCondition(x, state));
+  if ('of' in cond) return cond.of.filter((x) => evalCondition(x, state)).length >= cond.atLeast;
   if ('notFlag' in cond) return !c.flags[cond.notFlag];
   if ('flag' in cond) return cond.equals === undefined ? Boolean(c.flags[cond.flag]) : c.flags[cond.flag] === cond.equals;
   if ('clue' in cond) return cond.clue in state.evidence;
@@ -810,6 +811,13 @@ export function sceneExits(state: GameState, campaign: Campaign): ExitOption[] {
   });
 }
 
+/** Minutos que faltan para la próxima vez que el reloj de juego marque esa hora. */
+function minutesUntil(start: string, minutes: number, hhmm: string): number {
+  const at = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const now = (at(start.slice(11, 16)) + minutes) % 1440;
+  return (at(hhmm) - now + 1440) % 1440;
+}
+
 /** Toma una salida. Si la escena es de otro acto, queda abierta su portada (`interlude`). */
 export function takeExit(state: GameState, campaign: Campaign, exitId: string): GameState {
   const option = sceneExits(state, campaign).find((e) => e.id === exitId);
@@ -822,6 +830,8 @@ export function takeExit(state: GameState, campaign: Campaign, exitId: string): 
   const scene = getScene(campaign, exit.scene);
   const act = actOf(campaign, scene.id);
   s.clock.minutes += exit.minutes;
+  if (exit.arrive) s.clock.minutes += minutesUntil(s.clock.start, s.clock.minutes, exit.arrive);
+  if (exit.flag) s.campaign.flags[exit.flag.key] = exit.flag.value;
   s.campaign.sceneId = scene.id;
   s.campaign.beatId = scene.startBeat;
   if (!s.campaign.scenesVisited.includes(scene.id)) s.campaign.scenesVisited.push(scene.id);

@@ -19,4 +19,5 @@ export const CAST: VoiceProfile[] = [
   { id: 'bell', name: 'Jonah Bell', gender: 'm', pitch: 0.9, rate: 0.88, description: 'Anciano ferroviario, voz rota.' },
   { id: 'finch', name: 'Mrs. Finch', gender: 'f', pitch: 1.05, rate: 0.98, description: 'Amable, precisa, demasiado familiar.' },
   { id: 'lady_margaret', name: 'Lady Margaret', gender: 'f', pitch: 0.97, rate: 0.92, description: 'Gélida e irónica.' },
+  { id: 'marlowe', name: 'Josiah Marlowe', gender: 'm', pitch: 1.03, rate: 0.97, description: 'Caballero jovial de sesenta años. Buen humor, y de pronto un hueco.' },
 ];

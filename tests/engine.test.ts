@@ -6,6 +6,7 @@ import {
   canFinishSelection,
   canLeaveScene,
   chooseReaction,
+  essentialClues,
   freeAction,
   GameError,
   leaveScene,
@@ -195,7 +196,7 @@ describe('escena del despacho de Wren', () => {
     s = performAction(s, campaign, el('nota', 'leer'), 'shaw').state;
     s = { ...s, campaign: { ...s.campaign, beatId: 'tras_inspector', flags: { ...s.campaign.flags, inspector_se_fue: true } } };
     const r = leaveScene(s, campaign, 'pembroke');
-    const essentials = campaign.clues.filter((c) => c.type === 'esencial').map((c) => c.id);
+    const essentials = essentialClues(campaign, campaign.scenes[0]!).map((c) => c.id);
     for (const id of essentials) expect(r.state.evidence[id], id).toBeDefined();
     expect(r.text).toContain('La fotografía de los diecisiete');
     expect(r.state.campaign.beatId).toBe('telefono_suena');
