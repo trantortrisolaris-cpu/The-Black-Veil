@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { ROOM_17 } from '../src/data/campaigns/room17';
 import { WREN_OFFICE } from '../src/data/campaigns/room17/scene-wren-office';
-import type { Campaign } from '../src/engine/narrative/campaign';
+import { formatClock, type Campaign } from '../src/engine/narrative/campaign';
 import { CampaignDefSchema } from '../src/engine/narrative/content-schema';
 import { assignInvestigator, canLeaveScene, closeInterlude, createGame, evalCondition, leaveScene, sceneExits, startIntroduction, startPlay, takeExit } from '../src/engine/state/engine';
 import type { GameState } from '../src/engine/state/schema';
@@ -69,6 +69,22 @@ describe('escenas y actos', () => {
     expect(sceneExits(s, campaign).map((e) => [e.id, e.enabled])).toEqual([['tren', true], ['cerrada', false]]);
     expect(() => takeExit(s, campaign, 'cerrada')).toThrow('No hay vuelta.');
     expect(() => takeExit(s, campaign, 'oculta')).toThrow();
+  });
+
+  it('«al menos n de» cuenta condiciones cumplidas', () => {
+    const s = playing();
+    s.campaign.flags = { a: true, b: true };
+    const of = [{ flag: 'a' }, { flag: 'b' }, { flag: 'c' }];
+    expect(evalCondition({ atLeast: 2, of }, s)).toBe(true);
+    expect(evalCondition({ atLeast: 3, of }, s)).toBe(false);
+  });
+
+  it('una salida con hora de llegada pone el reloj en esa hora', () => {
+    const c = structuredClone(campaign);
+    c.scenes[0]!.exits[0]!.minutes = 0;
+    c.scenes[0]!.exits[0]!.arrive = '03:17';
+    const s = leaveScene(playing(), c, 'shaw').state;
+    expect(formatClock(s.clock.start, takeExit(s, c, 'tren').clock.minutes)).toMatchObject({ time: '03:17', dayOffset: 1 });
   });
 
   it('pasar de acto enseña su portada; la escena empieza al cerrarla', () => {

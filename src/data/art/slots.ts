@@ -16,6 +16,8 @@ export function artSlots(c: Campaign): ArtSlot[] {
   return [
     { id: 'portada/portada', kind: 'portada', aspect: '3:4' },
     { id: 'portada/introduccion', kind: 'portada', aspect: '4:3' },
+    // Portada de cada acto a partir del II (la del I es la introducción).
+    ...c.acts.filter((a) => a.number > 1).map((a) => ({ id: `actos/${a.id}`, kind: 'portada' as const, aspect: '4:3' as const })),
     ...c.scenes.map((s) => ({ id: `escenas/${s.id}`, kind: 'escena' as const, aspect: '4:3' as const })),
     ...c.scenes.flatMap((s) => (s.panorama ? [{ id: s.panorama.art, kind: 'escena' as const, aspect: '360°' as const }] : [])),
     ...c.scenes.flatMap((s) => (s.board ? [{ id: s.board.art, kind: 'tablero' as const, aspect: '4:3' as const }] : [])),

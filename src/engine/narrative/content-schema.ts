@@ -106,7 +106,9 @@ export type Condition =
   | { doneCountAtLeast: number }
   | { present: string }
   | { all: Condition[] }
-  | { any: Condition[] };
+  | { any: Condition[] }
+  /** Se cumplen al menos `atLeast` de las condiciones de `of` (p. ej. cuatro pistas de siete). */
+  | { atLeast: number; of: Condition[] };
 
 export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
   z.union([
@@ -119,6 +121,7 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ present: z.string() }).strict(),
     z.object({ all: z.array(ConditionSchema) }).strict(),
     z.object({ any: z.array(ConditionSchema) }).strict(),
+    z.object({ atLeast: z.number().int().min(1), of: z.array(ConditionSchema) }).strict(),
   ]),
 );
 
@@ -220,6 +223,8 @@ export const ExitDefSchema = z.object({
   scene: z.string(),
   /** Minutos de juego que lleva llegar (pueden ser días). */
   minutes: z.number().int().min(0).default(0),
+  /** Hora de llegada («23:50»): tras `minutes`, el reloj avanza hasta la próxima vez que sea esa hora. */
+  arrive: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
   requires: ConditionSchema.optional(),
   lockedHint: z.string().optional(),
   keywords: z.array(z.string()).default([]),
