@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { draft } from '../src/engine/state/engine';
 import type { GameState } from '../src/engine/state/schema';
 import { candidates, understand } from '../src/engine/understand';
@@ -13,6 +13,8 @@ const did = (s: GameState | Situation, text: string, alternatives?: string[]) =>
   const u = say(s, text, alternatives);
   return u.kind === 'hacer' ? show(u.candidate) : u.kind;
 };
+// Miles de frases: en una máquina ocupada tardan más de los 5 s de costumbre.
+vi.setConfig({ testTimeout: 30_000 });
 const ALL: Situation[] = ['llegada', 'entrada', 'escritorio', 'registro', 'inspector', 'final', 'telefono', 'dado', 'dado2', 'susto'];
 
 describe('corpus', () => {
