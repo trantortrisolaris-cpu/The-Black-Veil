@@ -5,7 +5,7 @@ import { getCampaign, getScene } from '../../engine/narrative/campaign';
 import type { BoardView } from '../../engine/table/views';
 import { artUrl } from '../../services/art';
 
-/** Lo que el máster pone encima del plano: ilustraciones, documentos, pistas o la vista de 360°. */
+/** Lo que se pone encima del plano: ilustraciones, documentos, pistas o la vista de 360°. */
 export function StageLayer({ view }: { view: BoardView }) {
   const st = view.stage;
   if (st.kind === 'plano') return null;
@@ -26,7 +26,7 @@ export function StageLayer({ view }: { view: BoardView }) {
         <img className="front" src={url} alt={st.title} />
         <span className="gaslight" aria-hidden="true" />
         <Atmosphere kind={/llegada|fin|introduccion/.test(st.art) ? 'lluvia' : 'polvo'} />
-        {st.title && <h1>{st.title}</h1>}
+        {st.title && !view.interlude && !view.ended && <h1>{st.title}</h1>}
       </div>
     );
   }

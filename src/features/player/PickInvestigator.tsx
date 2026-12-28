@@ -26,7 +26,7 @@ export function PickInvestigator({ view, send, exit }: { view: PlayerView; send:
       <button className="btn ghost small" onClick={exit}>‹ Salir</button>
       <h1 style={{ marginTop: 16 }}>{me ? 'Ya tienes investigador' : '¿Quién vas a ser?'}</h1>
       <p className="muted">
-        {me ? 'Puedes cambiar mientras el máster no empiece. Cuando empiece, aquí verás lo que tu personaje no cuenta a nadie.' : `${view.playerName}, elige un investigador. Su secreto lo conocerás al empezar, y solo tú.`}
+        {me ? 'Puedes cambiar hasta que empiece la partida. Entonces aquí verás lo que tu personaje no cuenta a nadie.' : `${view.playerName}, elige un investigador. Su secreto lo conocerás al empezar, y solo tú.`}
       </p>
       <div className="pick-grid">
         {INVESTIGATORS.map((t) => {

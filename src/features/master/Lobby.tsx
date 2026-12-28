@@ -5,6 +5,7 @@ import { Qr, RoomCode } from '../../components/Qr';
 import { canFinishSelection, MAX_PLAYERS, MIN_PLAYERS, startIntroduction } from '../../engine/state/engine';
 import { removePlayer } from '../../engine/table/table';
 import { joinUrl } from '../../services/device';
+import { setDirector } from '../../engine/director';
 import { rng } from '../../services/random';
 
 export function Lobby() {
@@ -71,6 +72,7 @@ export function Lobby() {
       <div style={{ marginTop: 22 }}>
         {!ready.ok && <p className="small muted center">{ready.reason}</p>}
         <button className="btn primary block big" disabled={!ready.ok} onClick={() => act((g) => startIntroduction(g, rng))}>Empezar la partida</button>
+        <button className="link center" onClick={() => act((g) => setDirector(g, 'app', Date.now()))}>Prefiero que dirija la aplicación</button>
       </div>
     </div>
   );

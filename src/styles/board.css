@@ -19,12 +19,13 @@
 .lobby-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 4vw; padding: 5vh 6vw; }
 .lobby h1 { font-size: clamp(2.4rem, 6vw, 5rem); text-shadow: 0 3px 30px #000; margin: 0; }
 .arrivals { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 4vh; min-height: 140px; }
-.arrival { display: flex; flex-direction: column; align-items: center; width: 96px; text-align: center; animation: art-in 0.8s ease both; }
+.arrival { display: flex; flex-direction: column; align-items: center; width: 104px; text-align: center; animation: art-in 0.8s ease both; }
 .arrival small { color: var(--marfil-3); }
 .empty-face { width: 72px; height: 90px; border-radius: 50% / 40%; border: 2px dashed var(--laton); display: grid; place-items: center; font-family: var(--titulo); font-size: 2rem; color: var(--laton); }
-.join-card { background: #141311d9; border: 1px solid var(--laton); border-radius: 18px; padding: 22px; text-align: center; max-width: 330px; justify-self: center; }
-.join-card .qr { max-width: 240px; margin: 0 auto 14px; }
+.join-card { background: #141311d9; border: 1px solid var(--laton); border-radius: 18px; padding: 22px; text-align: center; max-width: 480px; justify-self: center; }
+.join-card .qr { width: clamp(200px, 46vmin, 420px); margin: 0 auto 14px; }
 .join-card p { margin: 0 0 12px; color: var(--marfil-2); font-size: 0.98rem; }
+.join-card .room-code { font-size: clamp(2.4rem, 7vmin, 4rem); }
 
 /* Mesa */
 .table { position: absolute; inset: 0; display: grid; grid-template: 'plate clock' auto 'map party' 1fr / 1fr auto; }
@@ -100,12 +101,51 @@
 @keyframes shake { from { transform: rotate(-3deg) translateX(-3px); } to { transform: rotate(3deg) translateX(3px); } }
 @keyframes slam { from { transform: scale(1.7); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* Portada de capítulo y desenlace */
+.act-cover { position: absolute; inset: 0; z-index: 21; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 6vh 6vw; pointer-events: none; text-shadow: 0 3px 26px #000, 0 0 8px #000; animation: fadein 1.6s ease both; }
+.act-cover.bare { background: radial-gradient(ellipse at 50% 40%, #2a2016, #0a0908 75%); }
+.act-cover small { font-size: clamp(1rem, 2vw, 1.5rem); text-transform: uppercase; letter-spacing: 0.3em; color: var(--marfil-2); }
+.act-cover h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.05; color: var(--laton-2); }
+.board.speaking .act-cover { justify-content: flex-start; padding-top: 12vh; }
+
+/* Lo que el grupo tiene que decidir */
+.decision { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 25; margin: 0 auto; width: min(92vw, 940px); padding: 20px 24px; text-align: center; background: #141311ee; border: 1px solid var(--laton); border-radius: 18px; }
+.decision h2 { margin: 0 0 14px; color: var(--laton-2); font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.decision > small { color: var(--marfil-3); font-size: 0.95rem; }
+.decision .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.decision .path { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #211e1a; border: 1px solid #4a4337; border-radius: 12px; }
+.decision .path b { font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.decision .path small { color: var(--marfil-3); }
+.decision .path.shut { opacity: 0.5; }
+.voters { display: flex; justify-content: center; gap: 6px; min-height: 42px; margin-top: auto; }
+.decision.slim { top: 14px; transform: none; width: max-content; max-width: 70vw; display: flex; align-items: center; gap: 14px; padding: 8px 18px; border-radius: 999px; }
+.decision.slim p { margin: 0; font-size: 1.1rem; }
+.decision.slim .voters { min-height: 0; }
+
+/* La tableta que dirige: controles y avisos */
+.corner { position: absolute; right: 8px; bottom: 8px; z-index: 48; display: flex; gap: 4px; }
+.corner button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #14131199; color: var(--marfil-2); font-size: 1.05rem; cursor: pointer; opacity: 0.6; }
+.corner button:disabled { opacity: 0.2; cursor: default; }
+.corner button:focus-visible, .corner button:hover:enabled { opacity: 1; }
+.prompts { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100vw - 480px); }
+.prompt { display: flex; align-items: center; gap: 10px; padding: 8px 18px; background: #141311e6; border: 1px solid #5a4d30; border-radius: 999px; font-size: 1.05rem; animation: fadein 0.6s ease both; }
+.prompt.hint { color: var(--marfil-2); font-style: italic; border-radius: 16px; }
+.reopen { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 6vh 6vw; text-align: center; background: #0a0908d9; }
+.reopen h1 { margin: 0 0 10px; color: var(--laton-2); font-size: clamp(2rem, 5vw, 3.6rem); }
+.board-claims { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 65; width: min(92vw, 620px); }
+.board-claims .notice span { flex: 1; }
+.host-lobby { margin-top: 4vh; }
+.host-lobby .btn { min-width: min(320px, 80vw); }
+.seat-row { flex-wrap: nowrap; padding: 6px 0; border-bottom: 1px solid #2a2620; }
+
 @media (orientation: portrait) {
   .table { grid-template: 'plate clock' auto 'map map' 1fr 'party party' auto / 1fr auto; }
   .party { flex-direction: row; flex-wrap: wrap; padding: 10px 16px 18px; gap: 10px 18px; }
   .lobby-in { grid-template-columns: 1fr; align-content: center; justify-items: center; text-align: center; gap: 3vh; }
   .arrivals { justify-content: center; margin-top: 2vh; min-height: 0; }
   .doc-stage { flex-direction: column; justify-content: flex-start; }
+  .prompts { bottom: 62px; max-width: 94vw; }
+  .table:has(~ .corner) .party { padding-bottom: 62px; }
 }
 @media (max-height: 520px) {
   .plate { padding: 8px 16px 4px; }
@@ -115,7 +155,7 @@
   .clock { padding: 6px 12px 0; font-size: 1.15rem; }
   .clock svg { width: 32px; height: 32px; }
   .join-card { padding: 12px; }
-  .join-card .qr { max-width: 150px; }
+  .join-card .qr { width: 150px; }
   .join-card p { font-size: 0.85rem; }
   .room-code { font-size: 1.8rem; }
   .arrivals { min-height: 0; }

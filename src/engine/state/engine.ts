@@ -527,6 +527,8 @@ export interface MasterChoice {
   degree?: Degree;
   /** Consecuencias del guion que el máster descarta (índices de `ops`). */
   skip?: number[];
+  /** Director automático: el momento siguiente espera a que se narre el resultado (`director.next`). */
+  defer?: boolean;
 }
 
 /** Resultado que corresponde a una acción (y a un grado, si lleva tirada). */
@@ -548,6 +550,17 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
   let speech: SpeechSegment[] = [];
   let check: ActionResult['check'];
   let call = false;
+  let deferred = false;
+  /** Deja para después el cambio de momento que pide un resultado. */
+  const postpone = (ops: ParsedOperation[]) => {
+    for (const o of ops) {
+      if (o.op !== 'goto_beat') continue;
+      if (choice.defer) s.table.director.next = o.beat;
+      else if (!s.table.suggestions.includes(o.beat)) s.table.suggestions.push(o.beat);
+      deferred = true;
+    }
+    return ops.filter((o) => o.op !== 'goto_beat');
+  };
   /** Aplica un resultado; si es una llamada, la oye solo el actor y el momento siguiente queda propuesto. */
   const resolve = (outcome: { text: string; ops: ParsedOperation[]; call?: boolean }) => {
     text = render(outcome.text, s, actorId);
@@ -557,9 +570,8 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
     if (call) {
       pushLog(s, 'privado', `Solo ${actor.name} lo oye: ${text}`, true);
       s.privateMessages.push({ id: nextId(s, 'P'), source: `llamada:${actionKey(ref)}`, to: actorId, title: 'Una llamada', body: text, speech, kind: 'llamada', delivered: false, minute: s.clock.minutes });
-      for (const o of ops) if (o.op === 'goto_beat' && !s.table.suggestions.includes(o.beat)) s.table.suggestions.push(o.beat);
-      ops = ops.filter((o) => o.op !== 'goto_beat');
     } else if (text) pushLog(s, 'narracion', text);
+    if (call || choice.defer) ops = postpone(ops);
     applyOps(s, campaign, ops, actorId);
   };
   s.clock.minutes += a.time;
@@ -585,7 +597,7 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
     resolve(a.result ?? { text: '', ops: [] });
   }
 
-  checkEvents(s, campaign);
+  if (!(choice.defer && deferred)) checkEvents(s, campaign);
   s.updatedAt = new Date().toISOString();
   return { state: s, text, speech, check, sceneChanged: s.campaign.beatId !== beatBefore, call };
 }
@@ -600,6 +612,14 @@ function checkEvents(s: GameState, campaign: Campaign): void {
     s.table.suggestions.push(ev.beat);
     return; // un suceso por acción
   }
+}
+
+/** El tiempo pasa sin que nadie haga nada: puede bastar para que ocurra un suceso. */
+export function passTime(state: GameState, campaign: Campaign, minutes: number): GameState {
+  const s = draft(state);
+  s.clock.minutes += minutes;
+  checkEvents(s, campaign);
+  return s;
 }
 
 /** Acción libre declarada por la mesa (sin contenido guionizado). Solo registra. */
@@ -763,6 +783,7 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
       s.evidence[c.id]!.status = 'compartida';
     }
   }
+  s.table.votes = {};
   enterBeat(s, campaign, scene.leave.beat, actorId);
   return { state: s, text, speech, sceneChanged: true };
 }
@@ -807,7 +828,8 @@ export function takeExit(state: GameState, campaign: Campaign, exitId: string): 
   s.campaign.sceneStart = { minutes: s.clock.minutes, done: s.campaign.actionsDone.length };
   s.campaign.chapter = act.number;
   // Nada de la escena anterior sigue en la mesa.
-  Object.assign(s.table, { requests: [], rolls: [], suggestions: [], votes: {}, replies: {}, outcome: null, lastRoll: null, mood: null, frozen: false });
+  Object.assign(s.table, { requests: [], rolls: [], suggestions: [], votes: {}, replies: {}, outcome: null, mood: null, frozen: false });
+  Object.assign(s.table.director, { queue: [], current: null, next: null, exit: null, beat: null, choices: {}, waits: {}, hints: 0 });
   placeTokens(s, campaign);
   if (act.id !== before.id) {
     s.campaign.interlude = act.id;

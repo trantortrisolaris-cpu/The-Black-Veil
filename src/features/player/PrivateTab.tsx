@@ -11,6 +11,7 @@ const STATUS_LABEL: Record<SecretStatus, string> = { oculto: 'Oculto', insinuado
 /** Lo que tu personaje no cuenta a nadie. */
 export function PrivateTab({ view, send }: { view: PlayerView; send: Send }) {
   const me = view.me!;
+  const app = view.director === 'app';
   const t = getInvestigatorTemplate(me.id);
   const [to, setTo] = useState('master');
   const [note, setNote] = useState('');
@@ -32,12 +33,12 @@ export function PrivateTab({ view, send }: { view: PlayerView; send: Send }) {
         }}
       >
         <div className="row">
-          <button type="button" className={`chip ${to === 'master' ? 'on' : ''}`} onClick={() => setTo('master')}>Al máster</button>
+          <button type="button" className={`chip ${to === 'master' ? 'on' : ''}`} onClick={() => setTo('master')}>{app ? 'Al narrador' : 'Al máster'}</button>
           {view.party.filter((p) => p.id !== me.id).map((p) => (
             <button key={p.id} type="button" className={`chip ${to === p.id ? 'on' : ''}`} onClick={() => setTo(p.id)}>{shortName(p.name)}</button>
           ))}
         </div>
-        <textarea className="short" style={{ marginTop: 8 }} maxLength={600} aria-label="Texto de la nota" placeholder={to === 'master' ? '«Mientras hablan, me guardo la carta en el bolsillo.»' : 'Lo que solo esa persona debe leer (el máster también lo ve)'} value={note} onChange={(e) => setNote(e.target.value)} />
+        <textarea className="short" style={{ marginTop: 8 }} maxLength={600} aria-label="Texto de la nota" placeholder={to === 'master' ? '«Mientras hablan, me guardo la carta en el bolsillo.»' : (app ? 'Lo que solo esa persona debe leer' : 'Lo que solo esa persona debe leer (el máster también lo ve)')} value={note} onChange={(e) => setNote(e.target.value)} />
         <button className="btn block" disabled={!note.trim()}>Pasar la nota</button>
       </form>
 

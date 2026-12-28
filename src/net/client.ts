@@ -98,7 +98,7 @@ export class Client {
       this.key = await pairKey(this.me, m.data.pub, this.room);
       this.pinned.set(m.data.pub);
     }
-    if (m.data.v !== PROTOCOL) return this.set('fuera', 'El máster tiene otra versión del juego. Actualizad los dos dispositivos.');
+    if (m.data.v !== PROTOCOL) return this.set('fuera', 'La mesa tiene otra versión del juego. Actualizad los dos dispositivos.');
     if (first || this.state !== 'en_mesa') await this.hello();
   }
 
@@ -138,7 +138,7 @@ export class Client {
       if (Date.now() - w.sent < RETRY_MS) continue;
       if (++w.tries > 20) {
         this.waiting.delete(w.msg.id);
-        w.resolve('El máster no responde. Inténtalo otra vez.');
+        w.resolve('La mesa no responde. Inténtalo otra vez.');
       } else {
         w.sent = Date.now();
         void this.sendUp(w.msg);

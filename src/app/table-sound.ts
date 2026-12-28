@@ -12,12 +12,17 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * @param active este dispositivo es el altavoz de la mesa.
+ * @param onSpoken una orden de sonido ha terminado de sonar entera (o de leerse, si no hay voz).
  * @returns lo que se está diciendo ahora (para mostrarlo escrito).
  */
-export function useTableSound(view: BoardView | null, active: boolean): SpeechSegment | null {
+export function useTableSound(view: BoardView | null, active: boolean, onSpoken?: (cue: number) => void): SpeechSegment | null {
   const [line, setLine] = useState<SpeechSegment | null>(null);
   const s = view?.sound;
   const on = Boolean(active && view);
+  const finished = useRef(onSpoken);
+  finished.current = onSpoken;
+  /** El narrador está cantando una tirada: lo siguiente espera a que acabe. */
+  const calling = useRef<Promise<unknown>>(Promise.resolve());
 
   useEffect(() => {
     if (!on || !s) return;
@@ -48,7 +53,8 @@ export function useTableSound(view: BoardView | null, active: boolean): SpeechSe
     if (!view) return;
     const prev = beat.current;
     beat.current = view.phase === 'juego' ? view.beatId : view.phase;
-    if (!on || prev === null || prev === beat.current || view.phase !== 'juego') return;
+    // El director automático lo incluye en su orden de sonido, junto a la narración.
+    if (!on || prev === null || prev === beat.current || view.phase !== 'juego' || view.director === 'app') return;
     const { sting } = getBeat(getScene(getCampaign(view.campaign), view.sceneId), view.beatId);
     if (sting && sting !== 'ninguno') audio.sting(sting);
   }, [on, view?.beatId, view?.phase]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -63,10 +69,12 @@ export function useTableSound(view: BoardView | null, active: boolean): SpeechSe
     heard.current = n;
     if (prev === null || n <= prev || !cue || !on) return;
     let cancelled = false;
-    hush();
     setLine(null);
-    if (cue.sting !== 'ninguno') audio.sting(cue.sting);
     void (async () => {
+      if (view.director === 'app' && cue.speech.length) await Promise.race([calling.current, wait(3500)]);
+      if (cancelled) return;
+      hush();
+      if (cue.sting !== 'ninguno') audio.sting(cue.sting);
       const opts = { cast: getCampaign(view.campaign).cast, speed: view.sound.voiceSpeed, enabled: view.sound.voice && view.sound.sound && voiceAvailable(), mood: view.mood, names: view.names };
       if (cue.sting !== 'ninguno' && cue.speech.length) await wait(1600);
       for (const seg of cue.speech) {
@@ -79,7 +87,9 @@ export function useTableSound(view: BoardView | null, active: boolean): SpeechSe
         if (!said && Date.now() - t0 < 400) await wait(1500 + seg.text.length * 55);
         await wait(550);
       }
-      if (!cancelled) setLine(null);
+      if (cancelled) return;
+      setLine(null);
+      finished.current?.(cue.n);
     })();
     return () => {
       cancelled = true;
@@ -100,7 +110,7 @@ export function useTableSound(view: BoardView | null, active: boolean): SpeechSe
     const t = setTimeout(() => {
       if (isSpeaking()) return;
       const text = [rollLine(roll.kept), `${DEGREE_LABEL[roll.degree]}.`];
-      void narrate(text.map((x) => ({ voice: NARRATOR, text: x })), { cast: getCampaign(view.campaign).cast, speed: view.sound.voiceSpeed, enabled: view.sound.voice && view.sound.sound, mood: 'investigacion' });
+      calling.current = narrate(text.map((x) => ({ voice: NARRATOR, text: x })), { cast: getCampaign(view.campaign).cast, speed: view.sound.voiceSpeed, enabled: view.sound.voice && view.sound.sound, mood: 'investigacion' });
     }, 1300);
     return () => clearTimeout(t);
   }, [roll?.n, on]); // eslint-disable-line react-hooks/exhaustive-deps
