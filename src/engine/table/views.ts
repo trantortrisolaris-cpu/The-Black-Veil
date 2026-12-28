@@ -7,10 +7,11 @@
  * - `playerView`: lo público más lo de ese jugador, y nada de los demás.
  */
 import type { Campaign } from '../narrative/campaign';
-import { formatClock } from '../narrative/campaign';
+import { actOf, formatClock } from '../narrative/campaign';
 import type { Mood } from '../narrative/content-schema';
-import { actionAvailability, actionKey, currentBeat, currentScene, visibleElements, type ActionRef } from '../state/engine';
-import type { Cue, GameState, InvestigatorState, RollRequest, TableRequest } from '../state/schema';
+import { actionAvailability, actionKey, canLeaveScene, currentBeat, currentScene, sceneExits, visibleElements, type ActionRef, type ExitOption } from '../state/engine';
+import { publicOptions } from '../director/step';
+import type { Cue, GameState, InvestigatorState, Reply, RollRequest, TableRequest } from '../state/schema';
 import { clueText, documentContent, freeInvestigators, investigatorOf, zoneState, type DocumentContent } from './table';
 
 export interface PartyMember {
@@ -48,6 +49,16 @@ interface Common {
   zones: ZoneView[];
   mood: Mood;
   names: string[];
+  director: GameState['settings']['director'];
+  act: { id: string; number: number; title: string };
+  /** Portada de acto en pantalla: la escena aún no ha empezado. */
+  interlude: boolean;
+  /** Desenlace alcanzado. */
+  ended: { id: string; title: string } | null;
+  /** Decisión del grupo: salidas de la escena o, en exploración, darla por terminada. Los votos son públicos. */
+  exits: ExitOption[];
+  leave: { label: string } | null;
+  votes: Record<string, string>;
 }
 
 export type StageView =
@@ -67,6 +78,8 @@ export interface BoardView extends Common {
   lastRoll: GameState['table']['lastRoll'];
   sound: Pick<GameState['settings'], 'sound' | 'volume' | 'music' | 'voice' | 'voiceSpeed'>;
   ambience: string[];
+  /** Con director automático: a quién se espera y qué se puede hacer. Solo lo que todos pueden saber. */
+  auto: { paused: boolean; waiting: { id: string; name: string; for: 'tirada' | 'estabilidad' | 'reaccion' }[]; reading: boolean; /** Ya se ha preguntado qué camino tomar. */ deciding: boolean; hint: string[] } | null;
 }
 
 export interface PlayerActionView {
@@ -94,6 +107,8 @@ export interface PlayerView extends Common {
   beatActions: PlayerActionView[];
   requests: TableRequest[];
   rolls: RollRequest[];
+  /** Última respuesta del director, solo para este jugador. */
+  reply: Reply | null;
   checks: GameState['pendingChecks'];
   reaction: boolean;
   messages: GameState['privateMessages'];
@@ -105,6 +120,8 @@ function common(state: GameState, campaign: Campaign): Common {
   const scene = currentScene(state, campaign);
   const beat = currentBeat(state, campaign);
   const playing = state.phase === 'juego';
+  const act = actOf(campaign, scene.id);
+  const ending = state.campaign.ended ? (beat.final ?? { id: state.campaign.ended, title: beat.title }) : null;
   return {
     campaign: campaign.id,
     table: state.tableName,
@@ -127,7 +144,40 @@ function common(state: GameState, campaign: Campaign): Common {
     zones: zoneState(state, campaign).map(({ id, label, x, y, rx, ry, open, explored }) => ({ id, label, x, y, rx, ry, open, explored })),
     mood: state.table.mood ?? (playing ? (beat.mood ?? scene.mood) : 'calma'),
     names: state.investigators.map((i) => i.name),
+    director: state.settings.director,
+    act: { id: act.id, number: act.number, title: act.title },
+    interlude: state.campaign.interlude !== null,
+    ended: ending,
+    exits: sceneExits(state, campaign),
+    leave: canLeaveScene(state, campaign) ? { label: scene.leave.label } : null,
+    votes: state.table.votes,
   };
+}
+
+/** Lo que el tablero cuenta del director automático: nunca sus planes ni qué ha pedido cada uno. */
+function autoView(state: GameState, campaign: Campaign): BoardView['auto'] {
+  if (state.settings.director !== 'app') return null;
+  const d = state.table.director;
+  const who = (id: string, what: 'tirada' | 'estabilidad' | 'reaccion') => ({ id, name: state.investigators.find((i) => i.id === id)?.name ?? '', for: what });
+  return {
+    paused: d.paused,
+    waiting: [
+      ...state.table.rolls.filter((r) => !r.result && !r.secret).map((r) => who(r.investigatorId, 'tirada')),
+      ...state.pendingChecks.map((c) => who(c.investigatorId, 'estabilidad')),
+      ...state.table.reactions.map((id) => who(id, 'reaccion')),
+    ],
+    reading: state.privateMessages.some((m) => !m.delivered),
+    deciding: d.told.includes(`decidir:${state.campaign.beatId}`),
+    hint: d.hints ? publicOptions(state, campaign) : [],
+  };
+}
+
+/** El tablero anuncia un momento cuando empieza a contarlo, no antes. */
+function announced(state: GameState, campaign: Campaign): { beatId: string; beatTitle: string } | null {
+  const id = state.table.director.beat;
+  if (state.settings.director !== 'app' || state.phase !== 'juego' || !id) return null;
+  const beat = currentScene(state, campaign).beats.find((b) => b.id === id);
+  return beat ? { beatId: beat.id, beatTitle: beat.title } : null;
 }
 
 function stageView(state: GameState, campaign: Campaign): StageView {
@@ -148,6 +198,8 @@ export function boardView(state: GameState, campaign: Campaign): BoardView {
   const { sound, volume, music, voice, voiceSpeed } = state.settings;
   return {
     ...base,
+    ...announced(state, campaign),
+    auto: autoView(state, campaign),
     role: 'tablero',
     players: state.players.map((p) => ({ id: p.id, name: p.name, investigator: investigatorOf(state, p.id)?.id })),
     boardArt: scene.board?.art,
@@ -208,6 +260,7 @@ export function playerView(state: GameState, campaign: Campaign, device: string)
     beatActions: me && state.phase === 'juego' ? beat.actions.map((a) => actionView({ scope: 'beat', owner: beat.id, action: a.id }, a)).filter(real) : [],
     requests,
     rolls: mine(state.table.rolls).filter((r) => !r.secret),
+    reply: me ? (state.table.replies[me.id] ?? null) : null,
     checks: mine(state.pendingChecks),
     reaction: Boolean(me && state.table.reactions.includes(me.id)),
     messages: me ? state.privateMessages.filter((m) => m.to === me.id).map(({ source: _s, ...m }) => ({ ...m, source: '' })) : [],

@@ -29,10 +29,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,avif,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 3_000_000,
-        // La música y las voces (varios MB) se guardan en caché la primera vez que suenan.
+        // Imágenes, música y voces (decenas de MB en toda la campaña) no se descargan
+        // de golpe en cada móvil: se guardan en caché la primera vez que se usan.
         runtimeCaching: [
+          {
+            urlPattern: /\/assets\/.*\.(webp|jpg|avif)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'laminas', expiration: { maxEntries: 500 } },
+          },
           {
             urlPattern: /\/music\/.*\.mp3$/,
             handler: 'CacheFirst',
@@ -41,7 +47,7 @@ export default defineConfig({
           {
             urlPattern: /\/voice\/.*\.mp3$/,
             handler: 'CacheFirst',
-            options: { cacheName: 'voces', rangeRequests: true, expiration: { maxEntries: 900 } },
+            options: { cacheName: 'voces', rangeRequests: true, expiration: { maxEntries: 2500 } },
           },
         ],
       },
@@ -50,5 +56,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+    // Las partidas simuladas enteras tardan, sobre todo en una máquina cargada.
+    testTimeout: 60_000,
   },
 });

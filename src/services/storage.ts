@@ -22,6 +22,7 @@ export interface SaveSummary {
   phase: GameState['phase'];
   investigators: string[];
   minutes: number;
+  director: GameState['settings']['director'];
 }
 
 export class StorageError extends Error {}
@@ -64,7 +65,7 @@ export async function listSaves(): Promise<SaveSummary[]> {
   for (const k of all) {
     try {
       const g = parseGame(await get(k, db()));
-      out.push({ id: g.id, tableName: g.tableName, updatedAt: g.updatedAt, phase: g.phase, investigators: g.investigators.map((i) => i.name), minutes: g.clock.minutes });
+      out.push({ id: g.id, tableName: g.tableName, updatedAt: g.updatedAt, phase: g.phase, investigators: g.investigators.map((i) => i.name), minutes: g.clock.minutes, director: g.settings.director });
     } catch {
       // Se omiten guardados ilegibles; no deben impedir abrir los demás.
     }
@@ -74,6 +75,16 @@ export async function listSaves(): Promise<SaveSummary[]> {
 
 export function exportGame(state: GameState): string {
   return JSON.stringify(state, null, 2);
+}
+
+/** Descarga una copia de la partida. */
+export function downloadGame(state: GameState): void {
+  const url = URL.createObjectURL(new Blob([exportGame(state)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `black-veil-${state.tableName.replace(/\W+/g, '-').toLowerCase()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function importGame(json: string): GameState {

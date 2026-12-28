@@ -32,7 +32,7 @@ export function JoinScreen() {
       <button type="button" className="btn ghost small" onClick={() => { clearHash(); go('inicio'); }}>‹ Inicio</button>
       <h1 style={{ marginTop: 16 }}>Sentarse a la mesa</h1>
       <label className="field">
-        <span>Código de la sala (lo tiene el máster y sale en el tablero)</span>
+        <span>Código de la sala (sale en la tableta del centro o en el móvil del máster)</span>
         <input className="code-input" type="text" autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABC 234" value={code} onChange={(e) => setCode(normalizeCode(e.target.value))} />
       </label>
       <div className="section-label">Este dispositivo es…</div>
@@ -43,7 +43,7 @@ export function JoinScreen() {
         </button>
         <button type="button" className={role === 'tablero' ? 'on' : ''} aria-pressed={role === 'tablero'} onClick={() => setRole('tablero')}>
           <b>El tablero</b>
-          <span>Una tableta o un móvil en el centro de la mesa, a la vista de todos.</span>
+          <span>Otra pantalla a la vista de todos. Si dirige la aplicación, ya lo es la tableta que abrió la mesa.</span>
         </button>
       </div>
       {role === 'jugador' && (

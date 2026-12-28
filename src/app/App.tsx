@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BoardApp } from '../features/board/BoardApp';
+import { TableApp } from '../features/board/TableApp';
 import { HelpScreen } from '../features/home/HelpScreen';
 import { HomeScreen } from '../features/home/HomeScreen';
 import { JoinScreen } from '../features/home/JoinScreen';
@@ -22,7 +23,7 @@ function Router() {
   if (screen === 'partida' && game)
     content = (
       <RoomProvider key={game.id}>
-        <MasterApp />
+        {game.settings.director === 'app' ? <TableApp /> : <MasterApp />}
       </RoomProvider>
     );
   else if (screen === 'mesa' && seat) content = seat.role === 'tablero' ? <BoardApp seat={seat} /> : <PlayerApp seat={seat} />;

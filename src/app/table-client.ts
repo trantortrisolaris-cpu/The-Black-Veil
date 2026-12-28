@@ -34,7 +34,7 @@ export function useTable(seat: Seat, onError: (msg: string) => void) {
     };
   }, [code, role]);
 
-  /** Manda una intención. Devuelve true si el máster la aceptó. */
+  /** Manda una intención. Devuelve true si la mesa la aceptó. */
   const send = useCallback(
     async (i: PlayerIntent | BoardIntent): Promise<boolean> => {
       const error = await (client.current?.send(i) ?? Promise.resolve('Todavía no hay conexión con la mesa.'));
@@ -50,9 +50,9 @@ export function useTable(seat: Seat, onError: (msg: string) => void) {
 
 export const LINK_TEXT: Record<LinkState, string> = {
   conectando: 'Conectando…',
-  buscando: 'Buscando la mesa… El máster tiene que tener la partida abierta.',
+  buscando: 'Buscando la mesa… Tiene que estar abierta en la tableta o en el móvil del máster.',
   en_mesa: '',
   sin_red: 'Sin conexión. Reintentando…',
-  sin_master: 'El móvil del máster no responde. En cuanto vuelva, seguís donde estabais.',
+  sin_master: 'La mesa no responde. En cuanto vuelva, seguís donde estabais.',
   fuera: 'Fuera de la mesa',
 };

@@ -107,6 +107,6 @@ elif n=='foto54':
         if z: box((7.5,.8,z),(0,y,z/2),st,bevel=.01)
         for j in range(m):
             f=k in fem; x=(j-(m-1)/2)*sp+rr.uniform(-.06,.06)
-            if k!=(int(sys.argv[4]) if len(sys.argv)>4 else -1): figura((x,y+rr.uniform(-.06,.06),z),rr.uniform(-.18,.18),not f,rr.choice((.15,.4,.7,.9)),rr.uniform(-.3,.4),T[k%4],None if f or k%3==0 else rr.choice(('chistera','chistera','hongo_blando')),'#141311',long_=not f and k%2==0,dress=D[k%4],seed=60+k,turn=rr.uniform(-.2,.2),elbow=rr.choice((0,.2)),hairc=rr.choice(('#2a1c12','#8b8478','#4a3220')))
+            if str(k) not in sys.argv[4:]: figura((x,y+rr.uniform(-.06,.06),z),rr.uniform(-.18,.18),not f,rr.choice((.15,.4,.7,.9)),rr.uniform(-.3,.4),T[k%4],None if f or k%3==0 else rr.choice(('chistera','chistera','hongo_blando')),'#141311',long_=not f and k%2==0,dress=D[k%4],seed=60+k,turn=rr.uniform(-.2,.2),elbow=rr.choice((0,.2)),hairc=rr.choice(('#2a1c12','#8b8478','#4a3220')))
             k+=1
     world((.75,.78,.8),1.0); light('AREA',(-6,-9,10),'#ffffff',1500,6,(0,0,1)); s=1; shoot(out,(0,-9.0,1.75),(0,1,1.55),50,(1040,800),**kw)

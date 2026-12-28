@@ -1,0 +1,38 @@
+/* Barra de voz del jugador: encima de las pestañas o dentro de una hoja. */
+.speak { background: #161412; border-top: 1px solid #39342b; padding: 8px 12px; display: grid; gap: 8px; }
+.sheet .speak { background: none; border-top: 0; padding: 12px 0 0; }
+.speak p { margin: 0; }
+.speak-row { display: flex; align-items: center; gap: 8px; }
+
+.speak-main {
+  flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 14px;
+  border: 1px solid var(--laton-2); border-radius: 999px; background: linear-gradient(var(--verde-2), var(--verde)); color: var(--marfil);
+  font-size: 1.05rem; line-height: 1.15; cursor: pointer;
+  /* Mantener pulsado no debe seleccionar texto, abrir menús ni mover la página. */
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.speak-main svg { flex: none; pointer-events: none; }
+.speak:is(.abriendo, .oyendo, .pausa) .speak-main { background: linear-gradient(var(--burdeos-2), var(--burdeos)); }
+.speak.cerrando .speak-main { opacity: 0.75; }
+.speak.oyendo .speak-main svg { animation: speak-on 1.2s ease-in-out infinite; }
+@keyframes speak-on { 50% { transform: scale(1.22); } }
+.speak-write { border-color: #4a4337; }
+
+.speak input { flex: 1; min-width: 0; min-height: 48px; }
+.speak-send { padding: 8px 14px; }
+
+.speak-card { position: relative; max-height: 42vh; overflow: auto; overscroll-behavior: contain; padding: 10px 14px; border: 1px solid #4a4337; border-left: 3px solid var(--laton); border-radius: 10px; background: #211e19; line-height: 1.35; display: grid; gap: 6px; animation: fadein 0.25s ease both; }
+.speak-card .link { padding: 6px 2px; min-height: 36px; }
+.speak-card > small { color: var(--marfil-3); }
+.speak-card > small.on { color: var(--laton-2); }
+.speak-live { font-style: italic; font-size: 1.1rem; min-height: 1.35em; }
+.speak-heard { color: var(--marfil-3); font-size: 0.92rem; }
+.speak-card:has(.speak-close) > p:first-of-type { padding-right: 30px; }
+.speak-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; background: none; border: 0; color: var(--marfil-3); cursor: pointer; }
+.speak-options { display: grid; gap: 6px; }
+.speak-options .btn { min-height: 44px; text-align: left; }
+.speak-options .link { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .speak-card, .speak.oyendo .speak-main svg { animation: none; }
+}

@@ -17,11 +17,11 @@ export const WREN_OFFICE: SceneDef = {
     art: 'escenas/plano_despacho',
     start: 'rellano',
     zones: [
-      { id: 'rellano', label: 'El rellano', x: 24, y: 52.6, rx: 15, ry: 38 },
-      { id: 'escritorio', label: 'El escritorio', x: 47, y: 50, rx: 24, ry: 27, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
-      { id: 'archivo', label: 'El archivo', x: 55, y: 24.5, rx: 25, ry: 20, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
-      { id: 'chimenea', label: 'La chimenea', x: 57, y: 74, rx: 25, ry: 19, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
-      { id: 'ventana', label: 'La ventana', x: 77, y: 50, rx: 14, ry: 36, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'rellano', label: 'El rellano', keywords: ['pasillo', 'escalera', 'puerta', 'fuera', 'salir del despacho', 'volver a la entrada'], x: 24, y: 52.6, rx: 15, ry: 38 },
+      { id: 'escritorio', label: 'El escritorio', keywords: ['mesa', 'despacho', 'entrar en el despacho'], x: 47, y: 50, rx: 24, ry: 27, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'archivo', label: 'El archivo', keywords: ['estantería', 'expedientes'], x: 55, y: 24.5, rx: 25, ry: 20, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'chimenea', label: 'La chimenea', keywords: ['fuego', 'hogar'], x: 57, y: 74, rx: 25, ry: 19, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
+      { id: 'ventana', label: 'La ventana', keywords: ['ventanal', 'cristales'], x: 77, y: 50, rx: 14, ry: 36, requires: { flag: 'puerta_abierta' }, lockedHint: 'La puerta está cerrada.' },
     ],
   },
   startBeat: 'llegada',
@@ -45,6 +45,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'llamar',
           label: 'Llamar y escuchar',
+          keywords: ['llamar a la puerta', 'escuchar detrás de la puerta', 'golpear el cristal', 'golpear la puerta con los nudillos', 'preguntar si hay alguien', 'mirar por el ojo de la cerradura'],
           kind: 'free',
           time: 2,
           result: {
@@ -55,6 +56,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'ganzua',
           label: 'Abrir la cerradura',
+          keywords: ['ganzúa', 'horquilla', 'alambre', 'forzar la cerradura', 'abrir la puerta con una ganzúa', 'abrir el pestillo', 'girar la llave', 'empujar la llave de dentro', 'tirar la llave al suelo'],
           hint: 'Empujar la llave interior y forzar el pestillo con una ganzúa o una horquilla.',
           kind: 'check',
           skills: ['cerrajeria', 'agilidad'],
@@ -86,6 +88,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'derribar',
           label: 'Forzar la puerta',
+          keywords: ['derribar la puerta', 'romper la puerta', 'empujar la puerta', 'abrir la puerta a golpes', 'golpear la puerta con el hombro', 'romper el cristal'],
           hint: 'Un buen empujón de hombro. Rápido, pero ruidoso.',
           kind: 'check',
           skills: ['atletismo', 'fisico'],
@@ -110,6 +113,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'portero',
           label: 'Convencer al portero',
+          keywords: ['portero', 'señor Dobbs', 'convencer a Dobbs', 'hablar con el portero', 'pedir la llave al portero', 'pedir al portero que abra la puerta', 'abrir la puerta con la llave maestra', 'llave maestra', 'ofrecer unas monedas al portero', 'amenazar al portero'],
           hint: 'Mr. Dobbs tiene una llave maestra… y miedo a perder el empleo.',
           kind: 'check',
           skills: ['persuasion', 'trato_social', 'elocuencia', 'investigacion_policial'],
@@ -180,6 +184,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'hablar',
           label: 'Hablar con el inspector',
+          keywords: ['inspector Hargreaves', 'hablar con Hargreaves', 'convencer al inspector', 'preguntar al inspector', 'enseñar la fotografía al inspector', 'pedir media hora al inspector', 'presentarnos al inspector'],
           hint: 'Convencerle de que os deje quedaros, o de que cuente lo que sabe.',
           kind: 'check',
           skills: ['persuasion', 'trato_social', 'elocuencia', 'investigacion_policial'],
@@ -214,6 +219,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'leer',
           label: 'Observar al inspector',
+          keywords: ['mirar al inspector', 'leer la cara del inspector', 'fijarse en Hargreaves', 'estudiar sus gestos', 'comprobar si el inspector miente', 'comprobar si está nervioso'],
           hint: '¿Hostil, asustado, mintiendo?',
           kind: 'check',
           skills: ['psicologia', 'empatia', 'investigacion_policial'],
@@ -231,6 +237,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'comparar',
           label: 'Comparar su rostro con la fotografía',
+          keywords: ['comparar la cara del inspector con la fotografía', 'mirar el bigote del inspector', 'reconocer al inspector'],
           hint: 'El hombre del bigote de la última fila…',
           kind: 'free',
           time: 1,
@@ -246,6 +253,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'ocultar',
           label: 'Ocultar la fotografía',
+          keywords: ['esconder la foto', 'guardar la fotografía', 'coger la fotografía', 'meter la foto bajo el abrigo', 'quitar la foto de la vista'],
           hint: 'Que el inspector no se la lleve.',
           kind: 'check',
           skills: ['sigilo', 'disfraz', 'agilidad'],
@@ -264,6 +272,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'despedir',
           label: 'Dejar que el inspector se marche',
+          keywords: ['despedir al inspector', 'dejar marchar a Hargreaves', 'decir adiós al inspector', 'dejar que se vaya', 'esperar a que se vaya'],
           kind: 'free',
           time: 1,
           result: {
@@ -314,6 +323,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'seguir',
           label: 'Comparar lo que habéis visto y seguir',
+          keywords: ['hablar de lo que hemos visto', 'contar lo que he visto', 'comparar las fotografías', 'callar lo que he visto', 'seguir', 'continuar'],
           hint: 'Hablad entre vosotros. Contad lo que queráis contar.',
           kind: 'free',
           time: 5,
@@ -355,6 +365,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'contestar',
           label: 'Descolgar el auricular',
+          keywords: ['contestar', 'coger el teléfono', 'responder al teléfono', 'descolgar el teléfono', 'atender la llamada'],
           hint: 'Quien descuelgue oirá lo que haya al otro lado.',
           kind: 'free',
           time: 1,
@@ -371,6 +382,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'dejar_sonar',
           label: 'Dejar que suene',
+          keywords: ['ignorar el teléfono', 'no contestar', 'no coger el teléfono', 'no descolgar', 'no tocar el teléfono', 'esperar a que se calle'],
           kind: 'free',
           time: 2,
           result: {
@@ -391,12 +403,12 @@ export const WREN_OFFICE: SceneDef = {
         'Pregunta a cada uno: ¿qué no has contado a los demás?',
       ],
       mood: 'calma',
-      title: 'Fin de la escena',
+      title: 'Hatton Row, a medianoche',
       ending: true,
       narration: [
         'Salís a Hatton Row. La niebla se ha espesado y las farolas son apenas manchas amarillas. Mr. Dobbs cierra el portal a vuestra espalda sin despedirse.',
         'Lleváis en los bolsillos una fotografía imposible, una nota con una letra conocida y más preguntas que respuestas. En algún lugar de Londres, alguien sabe quiénes son los diecisiete.',
-        'Aquí termina la primera escena de «El expediente de la habitación 17». El Capítulo II, «Los ausentes», continuará la investigación.',
+        'Mañana habrá que elegir por dónde se empieza a buscar a un ausente.',
       ],
       onEnter: [{ op: 'log', kind: 'evento', text: 'Fin de la escena del despacho de Wren.' }],
     },
@@ -409,6 +421,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 62.8, y: 52.3 },
       label: 'La nota',
+      keywords: ['hoja', 'hoja doblada', 'papel', 'mensaje', 'carta'],
       icon: '✉',
       map: { x: 58, y: 40 },
       view: { x: 37.74, y: 75.15 },
@@ -417,6 +430,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'leer',
           label: 'Leer la nota',
+          keywords: ['mirar la nota', 'coger la nota', 'desdoblar la hoja', 'abrir la nota', 'leer el papel'],
           kind: 'free',
           time: 1,
           result: {
@@ -431,6 +445,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'analizar',
           label: 'Analizar papel y tinta',
+          keywords: ['examinar el papel', 'estudiar la tinta', 'mirar la nota a contraluz', 'analizar la nota', 'buscar la filigrana', 'comparar la letra'],
           kind: 'check',
           skills: ['arte_falsificacion', 'quimica', 'investigacion_documental', 'investigacion_policial'],
           time: 10,
@@ -449,6 +464,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 63.6, y: 47.3 },
       label: 'La fotografía',
+      keywords: ['foto', 'retrato'],
       icon: '▣',
       map: { x: 42, y: 40 },
       view: { x: 34.29, y: 73.78 },
@@ -457,6 +473,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'mirar',
           label: 'Mirar la fotografía',
+          keywords: ['coger la foto', 'examinar la fotografía', 'observar a las personas de la foto', 'mirar el retrato'],
           kind: 'free',
           time: 2,
           result: {
@@ -472,6 +489,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'reverso',
           label: 'Leer el reverso',
+          keywords: ['dar la vuelta a la foto', 'dar la vuelta al marco', 'girar la fotografía', 'mirar por detrás de la foto', 'leer la lista de nombres', 'mirar el dorso'],
           kind: 'free',
           time: 3,
           requires: { done: 'fotografia/mirar' },
@@ -488,6 +506,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'analizar',
           label: 'Analizar la copia',
+          keywords: ['comprobar si la foto es un montaje', 'analizar la fotografía', 'estudiar la fotografía a fondo', 'buscar un retoque'],
           hint: '¿Montaje, doble exposición, retoque?',
           kind: 'check',
           skills: ['fotografia', 'arte_falsificacion', 'buscar_examinar'],
@@ -506,6 +525,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'volver',
           label: 'Volver a mirar la fotografía',
+          keywords: ['mirar la fotografía otra vez', 'comprobar si la foto ha cambiado'],
           kind: 'free',
           time: 1,
           requires: { all: [{ done: 'fotografia/mirar' }, { flag: 'inspector_se_fue' }, { notFlag: 'foto_cambio' }] },
@@ -518,6 +538,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 61.4, y: 45.6 },
       label: 'El marco',
+      keywords: ['marco de la fotografía', 'cartón', 'clavitos'],
       icon: '⌑',
       map: { x: 34, y: 48 },
       view: { x: 32.71, y: 77.2 },
@@ -527,6 +548,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Examinar el marco',
+          keywords: ['mirar detrás del marco', 'abrir el marco', 'desmontar el marco', 'quitar el cartón', 'buscar una inscripción'],
           kind: 'check',
           skills: ['buscar_examinar', 'arte_falsificacion', 'historia'],
           time: 5,
@@ -556,6 +578,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 62.4, y: 58.3 },
       label: 'La taza',
+      keywords: ['té', 'infusión', 'porcelana'],
       icon: '☕',
       map: { x: 66, y: 47 },
       view: { x: 41.93, y: 72.64 },
@@ -564,6 +587,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'tocar',
           label: 'Tocar la taza',
+          keywords: ['coger la taza', 'comprobar si está caliente', 'comprobar la temperatura'],
           kind: 'free',
           time: 1,
           result: {
@@ -574,6 +598,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'analizar',
           label: 'Analizar el contenido',
+          keywords: ['oler el té', 'oler la taza', 'probar el té', 'analizar el té', 'analizar el líquido', 'examinar el contenido', 'usar el reactivo'],
           kind: 'check',
           skills: ['medicina', 'quimica', 'ciencias_naturales', 'fotografia'],
           time: 10,
@@ -601,6 +626,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'archivo',
       pin: { x: 71.3, y: 11.5 },
       label: 'El reloj',
+      keywords: ['péndulo', 'reloj de pared', 'agujas'],
       icon: '◷',
       map: { x: 8, y: 30 },
       view: { x: 22.55, y: 34.44 },
@@ -609,6 +635,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Examinar el mecanismo',
+          keywords: ['abrir la caja del reloj', 'mirar el reloj por dentro', 'examinar el péndulo', 'mirar las agujas', 'poner en marcha el reloj', 'averiguar por qué se ha parado el reloj'],
           kind: 'check',
           skills: ['buscar_examinar', 'ciencias_naturales', 'investigacion_policial'],
           time: 5,
@@ -650,6 +677,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 58.2, y: 50.0 },
       label: 'El cajón cerrado',
+      keywords: ['cajón del escritorio', 'cerradura del cajón'],
       icon: '▤',
       map: { x: 50, y: 53 },
       view: { x: 36.11, y: 89.58 },
@@ -658,6 +686,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'abrir',
           label: 'Abrirlo con la llave del reloj',
+          keywords: ['usar la llave en el cajón', 'abrir el cajón con la llave', 'meter la llave en la cerradura'],
           kind: 'free',
           time: 1,
           requires: { flag: 'llave_cajon' },
@@ -667,6 +696,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'forzar',
           label: 'Forzar el cajón',
+          keywords: ['abrir el cajón con la ganzúa', 'reventar el cajón', 'forzar la cerradura del cajón', 'romper el cajón', 'ganzúa'],
           kind: 'check',
           skills: ['cerrajeria', 'atletismo', 'fisico'],
           time: 5,
@@ -682,6 +712,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'leer_agenda',
           label: 'Leer la agenda',
+          keywords: ['coger la agenda', 'abrir la agenda', 'mirar la agenda', 'hojear la agenda', 'mirar dentro del cajón'],
           kind: 'free',
           time: 10,
           requires: { flag: 'cajon_abierto' },
@@ -699,6 +730,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'estudiar_agenda',
           label: 'Estudiar la agenda a fondo',
+          keywords: ['analizar la agenda', 'examinar la agenda a fondo', 'comparar las fechas', 'buscar en la agenda'],
           kind: 'check',
           skills: ['investigacion_documental', 'contabilidad', 'historia', 'investigacion_policial'],
           time: 15,
@@ -723,6 +755,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'escritorio',
       pin: { x: 66.4, y: 41.6 },
       label: 'El escritorio',
+      keywords: ['mesa', 'secante', 'pluma', 'tintero'],
       icon: '✒',
       map: { x: 50, y: 26 },
       view: { x: 31.33, y: 58.86 },
@@ -731,6 +764,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'registrar',
           label: 'Registrar el escritorio',
+          keywords: ['buscar en el escritorio', 'buscar entre los papeles', 'mirar el secante', 'examinar la mesa', 'mirar la pluma', 'mirar el tintero', 'levantar el secante'],
           kind: 'check',
           skills: ['buscar_examinar', 'investigacion_policial', 'investigacion_documental'],
           time: 10,
@@ -764,6 +798,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'archivo',
       pin: { x: 50.2, y: 12.9 },
       label: 'El archivo',
+      keywords: ['expedientes', 'estantería', 'carpetas', 'cintas rojas'],
       icon: '▥',
       map: { x: 10, y: 66 },
       view: { x: 13.5, y: 45.05 },
@@ -772,6 +807,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'revisar',
           label: 'Revisar los expedientes',
+          keywords: ['buscar en el archivo', 'mirar los documentos', 'leer los expedientes', 'examinar la estantería', 'buscar en las carpetas'],
           kind: 'check',
           skills: ['investigacion_documental', 'contabilidad', 'buscar_examinar'],
           time: 15,
@@ -797,6 +833,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'chimenea',
       pin: { x: 63.3, y: 82.8 },
       label: 'La chimenea',
+      keywords: ['cenizas', 'fuego', 'hogar'],
       icon: '♨',
       map: { x: 92, y: 45 },
       view: { x: 51.3, y: 66.38 },
@@ -805,6 +842,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Remover las cenizas',
+          keywords: ['mirar las cenizas', 'buscar en la chimenea', 'examinar la chimenea', 'buscar restos quemados', 'buscar papeles quemados'],
           kind: 'check',
           skills: ['buscar_examinar', 'investigacion_policial', 'ciencias_naturales'],
           time: 5,
@@ -827,6 +865,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'ventana',
       pin: { x: 85.8, y: 50.0 },
       label: 'La ventana',
+      keywords: ['cristales', 'calle', 'alféizar'],
       icon: '⊞',
       map: { x: 50, y: 6 },
       view: { x: 36.11, y: 36.74 },
@@ -835,6 +874,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'mirar',
           label: 'Asomarse a la calle',
+          keywords: ['mirar por la ventana', 'mirar a la calle', 'examinar la ventana', 'comprobar el pestillo de la ventana', 'abrir la ventana', 'mirar fuera'],
           kind: 'free',
           time: 2,
           result: {
@@ -849,6 +889,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'rellano',
       pin: { x: 35.4, y: 54.1 },
       label: 'La puerta',
+      keywords: ['cerradura', 'llave de la puerta', 'pestillo'],
       icon: '⌂',
       map: { x: 50, y: 84 },
       view: { x: 94.94, y: 48.54 },
@@ -857,6 +898,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Examinar cerradura y llave',
+          keywords: ['mirar la puerta', 'mirar la cerradura', 'mirar la llave', 'buscar marcas en la llave', 'examinar el pestillo'],
           hint: '¿Pudo alguien cerrar desde fuera?',
           kind: 'check',
           skills: ['investigacion_policial', 'cerrajeria', 'buscar_examinar'],
@@ -880,6 +922,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'chimenea',
       pin: { x: 46.6, y: 88.3 },
       label: 'El teléfono',
+      keywords: ['auricular', 'aparato', 'cable del teléfono'],
       icon: '☏',
       map: { x: 88, y: 76 },
       view: { x: 60.83, y: 43.6 },
@@ -888,6 +931,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Examinar el teléfono',
+          keywords: ['mirar el teléfono', 'mirar el cable', 'descolgar el teléfono', 'comprobar si hay línea', 'coger el auricular'],
           kind: 'check',
           skills: ['ciencias_naturales', 'buscar_examinar'],
           time: 3,
@@ -906,6 +950,7 @@ export const WREN_OFFICE: SceneDef = {
       zone: 'rellano',
       pin: { x: 18.9, y: 37.2 },
       label: 'Mr. Dobbs',
+      keywords: ['portero', 'conserje', 'Abel'],
       icon: '☺',
       map: { x: 26, y: 94 },
       view: { x: 85.23, y: 51.76 },
@@ -914,6 +959,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'interrogar',
           label: 'Interrogar al portero',
+          keywords: ['hablar con el portero', 'preguntar a Dobbs', 'preguntar por Wren', 'pedir ayuda al portero', 'sonsacar al portero', 'ofrecer unas monedas al portero'],
           kind: 'check',
           skills: ['psicologia', 'empatia', 'persuasion', 'trato_social', 'investigacion_policial'],
           modifierHint: { modifier: 'ventaja', reason: 'Si le ofrecéis unas monedas o le tratasteis bien al abrir' },
@@ -970,5 +1016,9 @@ export const WREN_OFFICE: SceneDef = {
     requires: { flag: 'inspector_se_fue' },
     beat: 'telefono_suena',
     essentialRecoveryText: 'Mientras recogéis, {actor} repara en lo que se os había pasado por alto:',
-  },
+  },  exits: [
+    { id: 'wren_a_yard', label: 'Bajar al sótano del viejo Scotland Yard', hint: 'Los Casos Especiales: el cajón que nadie quiere abrir.', scene: 'casos_especiales', arrive: '10:00', keywords: ['vamos a la policía', 'Scotland Yard', 'Casos Especiales', 'los archivos'] },
+    { id: 'wren_a_larkfield', label: 'Ir al sanatorio de Larkfield', hint: 'Hampstead. Allí trabaja el Dr. Crowe, que firma todos los certificados.', scene: 'sanatorio_larkfield', arrive: '11:00', keywords: ['vamos al sanatorio', 'ir a ver a Crowe', 'Hampstead', 'Larkfield'] },
+    { id: 'wren_a_club', label: 'Ir a la Sociedad de San Bartolomé', hint: 'St James’s. Un club que no figura en ninguna guía. Wren, sí, entre sus socios.', scene: 'san_bartolome', arrive: '17:00', keywords: ['vamos al club', 'ir a la Sociedad', 'San Bartolomé'] },
+  ],
 };

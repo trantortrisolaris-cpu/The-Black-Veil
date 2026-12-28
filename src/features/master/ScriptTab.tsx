@@ -3,10 +3,10 @@ import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Face } from '../../components/Face';
 import { Sheet } from '../../components/Sheet';
-import { investigatorName, render, speechOf } from '../../engine/narrative/campaign';
+import { actOf, chapterLabel, investigatorName, render, speechOf } from '../../engine/narrative/campaign';
 import { NARRATOR, type SpeechSegment } from '../../engine/narrative/speech-text';
-import { actionAvailability, canLeaveScene, currentBeat, currentScene, findAction, leaveScene, startPlay, visibleElements, type ActionRef } from '../../engine/state/engine';
-import type { Stage, TableRequest } from '../../engine/state/schema';
+import { actionAvailability, canLeaveScene, closeInterlude, currentBeat, currentScene, findAction, leaveScene, sceneExits, startPlay, takeExit, visibleElements, type ActionRef } from '../../engine/state/engine';
+import { LEAVE_VOTE, type Stage, type TableRequest } from '../../engine/state/schema';
 import { clearOutcome, dismissSuggestion, launchBeat, playCue, resolveFree, sendSecret, setStage, stopCue } from '../../engine/table/table';
 import { DirectAction, Resolver } from './Resolver';
 
@@ -20,9 +20,10 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
   const beat = currentBeat(game, campaign);
   const narrate = (speech: SpeechSegment[]) => act((g) => playCue(g, { speech }));
   const intro = game.phase === 'introduccion';
+  const cover = game.campaign.interlude ? actOf(campaign, scene.id) : null;
   const paragraphs = intro
     ? campaign.introduction.map((t) => ({ text: t, speech: [{ voice: NARRATOR, text: t, emotion: 'misterio' }] }))
-    : beat.narration.map((t) => ({ text: render(t, game), speech: speechOf(t, game) }));
+    : (cover?.opening ?? beat.narration).map((t) => ({ text: render(t, game), speech: speechOf(t, game) }));
   const { outcome, suggestions, requests } = game.table;
   const speaking = (game.table.cue?.speech.length ?? 0) > 0;
 
@@ -54,6 +55,21 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
         <button className="btn primary block big" style={{ marginTop: 18 }} onClick={() => act((g) => startPlay(g, campaign))}>Subir al despacho de Wren</button>
       </>
     );
+
+  if (cover)
+    return (
+      <>
+        <div className="section-label">{chapterLabel(cover.number)}</div>
+        <h2 className="scene-title">{cover.title}</h2>
+        {paragraphs.length > 0 && narration}
+        <p className="small muted">El tablero enseña la portada. La escena empieza cuando la abras.</p>
+        <button className="btn primary block big" style={{ marginTop: 18 }} onClick={() => act((g) => closeInterlude(g, campaign))}>Empezar: {beat.title}</button>
+      </>
+    );
+
+  const exits = sceneExits(game, campaign);
+  const votes = (choice: string) => Object.entries(game.table.votes).filter(([, v]) => v === choice).map(([id]) => investigatorName(game, id));
+  const wantOut = votes(LEAVE_VOTE);
 
   return (
     <>
@@ -94,6 +110,30 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
       {narration}
       {beat.gm.length > 0 && <div className="gm-notes">{beat.gm.map((t, i) => <p key={i}>{t}</p>)}</div>}
 
+      {game.campaign.ended && (
+        <section className="card result">
+          <small>Desenlace</small>
+          <h3>{beat.final?.title ?? beat.title}</h3>
+          <p className="small">La historia termina aquí. La partida queda guardada, con su crónica en «Sala».</p>
+        </section>
+      )}
+      {exits.length > 0 && (
+        <>
+          <div className="section-label">¿Adónde van?</div>
+          <p className="small muted">Pueden votarlo en sus móviles. Decides tú cuándo se van.</p>
+          <div className="action-list">
+            {exits.map((e) => {
+              const who = votes(e.id);
+              return (
+                <button key={e.id} className="action" disabled={!e.enabled} onClick={() => confirm(`¿Seguir por «${e.label}»? La escena se cierra.`) && act((g) => takeExit(g, campaign, e.id))}>
+                  <span className="txt">{e.label}<small>{who.length ? `Lo proponen: ${who.join(', ')}` : e.enabled ? e.hint : e.reason}</small></span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
       {beat.actions.length > 0 && (
         <>
           <div className="section-label">Lo que pueden intentar</div>
@@ -117,7 +157,7 @@ export function ScriptTab({ onWrite }: { onWrite: (investigatorId: string) => vo
         </>
       )}
       {scene.leave && beat.exploration && (
-        <button className="btn block" style={{ marginTop: 20 }} disabled={!canLeaveScene(game, campaign)} onClick={() => setClosing(true)}>{scene.leave.label}</button>
+        <button className="btn block" style={{ marginTop: 20 }} disabled={!canLeaveScene(game, campaign)} onClick={() => setClosing(true)}>{scene.leave.label}{wantOut.length > 0 && <small>Lo proponen: {wantOut.join(', ')}</small>}</button>
       )}
 
       {direct && <DirectAction actionRef={direct} onClose={() => setDirect(null)} />}

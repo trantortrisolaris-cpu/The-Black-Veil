@@ -4,11 +4,11 @@ import { statLabel, type StatId } from '../engine/rules/skills';
 import { rollD100 } from '../services/random';
 
 /**
- * Tirada pedida por el máster. Con dados digitales rueda en pantalla; con dados
+ * Una tirada, con la mejor habilidad ya elegida. Con dados digitales rueda en pantalla; con dados
  * físicos se escribe el número. El grado lo calcula siempre el motor.
  */
 export function DiceRoller({ stats, modifier = 'normal', valueOf, digital, onRoll }: { stats: StatId[]; modifier?: Modifier; valueOf: (s: StatId) => number; digital: boolean; onRoll: (stat: StatId, rolls: number[]) => void }) {
-  const [stat, setStat] = useState<StatId>(stats[0]!);
+  const [stat, setStat] = useState<StatId>(() => stats.reduce((a, b) => (valueOf(b) > valueOf(a) ? b : a)));
   const [typed, setTyped] = useState(['', '']);
   const [manual, setManual] = useState(!digital);
   const [rolling, setRolling] = useState<number[] | null>(null);

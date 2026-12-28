@@ -10,6 +10,7 @@ import { resolveCheck, type CheckResult, type Degree, type Modifier, DEGREE_LABE
 import { baseSkillValue, isAttributeId, SKILLS, statLabel, type StatId } from '../rules/skills';
 import { clamp, stabilityLoss, SUDDEN_LOSS_THRESHOLD, TEMPORARY_REACTIONS, INTENSITY_LABEL } from '../rules/stability';
 import {
+  actOf,
   getBeat,
   getClue,
   getScene,
@@ -19,6 +20,7 @@ import {
   type Action,
   type Campaign,
   type Element,
+  type Scene,
 } from '../narrative/campaign';
 import type { Condition } from '../narrative/content-schema';
 import { NARRATOR, type SpeechSegment } from '../narrative/speech-text';
@@ -81,7 +83,7 @@ export function createGame(input: NewGameInput): GameState {
     updatedAt: input.now,
     seq: 0,
     phase: 'seleccion',
-    settings: { diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
+    settings: { director: 'humano', diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
     players,
     investigators: [],
     campaign: {
@@ -89,6 +91,10 @@ export function createGame(input: NewGameInput): GameState {
       chapter: 1,
       sceneId: scene.id,
       beatId: scene.startBeat,
+      scenesVisited: [scene.id],
+      sceneStart: { minutes: 0, done: 0 },
+      interlude: null,
+      ended: null,
       beatsEntered: [],
       flags: {},
       vars: { noteAuthor: '', photoA: '', photoB: '' },
@@ -190,11 +196,7 @@ export function startPlay(state: GameState, campaign: Campaign): GameState {
   if (state.phase !== 'introduccion') throw new GameError('La partida no está en la introducción.');
   const s = draft(state);
   s.phase = 'juego';
-  const board = getScene(campaign, s.campaign.sceneId).board;
-  if (board) {
-    for (const i of s.investigators) s.table.zones[i.id] = board.start;
-    s.table.explored = [board.start];
-  }
+  placeTokens(s, campaign);
   enterBeat(s, campaign, s.campaign.beatId, s.investigators[0]!.id);
   return s;
 }
@@ -229,12 +231,13 @@ export function evalCondition(cond: Condition | undefined, state: GameState): bo
   const c = state.campaign;
   if ('all' in cond) return cond.all.every((x) => evalCondition(x, state));
   if ('any' in cond) return cond.any.some((x) => evalCondition(x, state));
+  if ('of' in cond) return cond.of.filter((x) => evalCondition(x, state)).length >= cond.atLeast;
   if ('notFlag' in cond) return !c.flags[cond.notFlag];
   if ('flag' in cond) return cond.equals === undefined ? Boolean(c.flags[cond.flag]) : c.flags[cond.flag] === cond.equals;
   if ('clue' in cond) return cond.clue in state.evidence;
   if ('done' in cond) return c.actionsDone.includes(cond.done);
-  if ('minutesAtLeast' in cond) return state.clock.minutes >= cond.minutesAtLeast;
-  if ('doneCountAtLeast' in cond) return c.actionsDone.length >= cond.doneCountAtLeast;
+  if ('minutesAtLeast' in cond) return state.clock.minutes - c.sceneStart.minutes >= cond.minutesAtLeast;
+  if ('doneCountAtLeast' in cond) return c.actionsDone.length - c.sceneStart.done >= cond.doneCountAtLeast;
   if ('present' in cond) return state.investigators.some((i) => i.id === cond.present);
   return false;
 }
@@ -287,7 +290,7 @@ export function actionAvailability(state: GameState, campaign: Campaign, ref: Ac
   const a = findAction(state, campaign, ref);
   const beat = currentBeat(state, campaign);
   const done = state.campaign.actionsDone.includes(actionKey(ref));
-  if (state.phase !== 'juego') return { visible: false, enabled: false, done };
+  if (state.phase !== 'juego' || state.campaign.interlude || state.campaign.ended) return { visible: false, enabled: false, done };
   if (ref.scope === 'beat' && ref.owner !== beat.id) return { visible: false, enabled: false, done };
   if (ref.scope === 'element') {
     if (!beat.exploration) return { visible: false, enabled: false, done };
@@ -468,6 +471,13 @@ export function discover(s: GameState, campaign: Campaign, clueId: string, detai
   }
 }
 
+/** Todas las fichas en la entrada de la escena, con el resto del plano en niebla. */
+function placeTokens(s: GameState, campaign: Campaign): void {
+  const board = currentScene(s, campaign).board;
+  s.table.zones = board ? Object.fromEntries(s.investigators.map((i) => [i.id, board.start])) : {};
+  s.table.explored = board ? [board.start] : [];
+}
+
 export function enterBeat(s: GameState, campaign: Campaign, beatId: string, actorId: string): void {
   const beat = getBeat(currentScene(s, campaign), beatId);
   s.campaign.beatId = beat.id;
@@ -478,6 +488,7 @@ export function enterBeat(s: GameState, campaign: Campaign, beatId: string, acto
   if (s.table.cue?.speech.length) s.table.cue = { n: s.table.cue.n + 1, speech: [], sting: 'ninguno', caption: true };
   if (s.campaign.beatsEntered.includes(beat.id)) return;
   s.campaign.beatsEntered.push(beat.id);
+  if (beat.final) s.campaign.ended = beat.final.id;
   s.table.suggestions = s.table.suggestions.filter((b) => b !== beat.id);
   applyOps(s, campaign, beat.onEnter, actorId);
 }
@@ -517,6 +528,8 @@ export interface MasterChoice {
   degree?: Degree;
   /** Consecuencias del guion que el máster descarta (índices de `ops`). */
   skip?: number[];
+  /** Director automático: el momento siguiente espera a que se narre el resultado (`director.next`). */
+  defer?: boolean;
 }
 
 /** Resultado que corresponde a una acción (y a un grado, si lleva tirada). */
@@ -538,6 +551,17 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
   let speech: SpeechSegment[] = [];
   let check: ActionResult['check'];
   let call = false;
+  let deferred = false;
+  /** Deja para después el cambio de momento que pide un resultado. */
+  const postpone = (ops: ParsedOperation[]) => {
+    for (const o of ops) {
+      if (o.op !== 'goto_beat') continue;
+      if (choice.defer) s.table.director.next = o.beat;
+      else if (!s.table.suggestions.includes(o.beat)) s.table.suggestions.push(o.beat);
+      deferred = true;
+    }
+    return ops.filter((o) => o.op !== 'goto_beat');
+  };
   /** Aplica un resultado; si es una llamada, la oye solo el actor y el momento siguiente queda propuesto. */
   const resolve = (outcome: { text: string; ops: ParsedOperation[]; call?: boolean }) => {
     text = render(outcome.text, s, actorId);
@@ -547,9 +571,8 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
     if (call) {
       pushLog(s, 'privado', `Solo ${actor.name} lo oye: ${text}`, true);
       s.privateMessages.push({ id: nextId(s, 'P'), source: `llamada:${actionKey(ref)}`, to: actorId, title: 'Una llamada', body: text, speech, kind: 'llamada', delivered: false, minute: s.clock.minutes });
-      for (const o of ops) if (o.op === 'goto_beat' && !s.table.suggestions.includes(o.beat)) s.table.suggestions.push(o.beat);
-      ops = ops.filter((o) => o.op !== 'goto_beat');
     } else if (text) pushLog(s, 'narracion', text);
+    if (call || choice.defer) ops = postpone(ops);
     applyOps(s, campaign, ops, actorId);
   };
   s.clock.minutes += a.time;
@@ -575,7 +598,7 @@ export function performAction(state: GameState, campaign: Campaign, ref: ActionR
     resolve(a.result ?? { text: '', ops: [] });
   }
 
-  checkEvents(s, campaign);
+  if (!(choice.defer && deferred)) checkEvents(s, campaign);
   s.updatedAt = new Date().toISOString();
   return { state: s, text, speech, check, sceneChanged: s.campaign.beatId !== beatBefore, call };
 }
@@ -590,6 +613,14 @@ function checkEvents(s: GameState, campaign: Campaign): void {
     s.table.suggestions.push(ev.beat);
     return; // un suceso por acción
   }
+}
+
+/** El tiempo pasa sin que nadie haga nada: puede bastar para que ocurra un suceso. */
+export function passTime(state: GameState, campaign: Campaign, minutes: number): GameState {
+  const s = draft(state);
+  s.clock.minutes += minutes;
+  checkEvents(s, campaign);
+  return s;
 }
 
 /** Acción libre declarada por la mesa (sin contenido guionizado). Solo registra. */
@@ -715,9 +746,20 @@ export function updateSettings(state: GameState, patch: Partial<Settings>): Game
 // Cierre de escena
 // ===========================================================================
 
+/** Pistas esenciales que se pueden encontrar en una escena. */
+export function essentialClues(campaign: Campaign, scene: Scene) {
+  const actions = [...scene.beats.flatMap((b) => b.actions), ...scene.elements.flatMap((e) => e.actions)];
+  const ops = [
+    ...scene.beats.flatMap((b) => b.onEnter),
+    ...actions.flatMap((a) => [a.result, ...Object.values(a.outcomes ?? {})].flatMap((o) => o?.ops ?? [])),
+  ];
+  const here = new Set(ops.flatMap((o) => (o.op === 'discover_clue' ? [o.clue] : [])));
+  return campaign.clues.filter((c) => c.type === 'esencial' && here.has(c.id));
+}
+
 export function canLeaveScene(state: GameState, campaign: Campaign): boolean {
   const scene = currentScene(state, campaign);
-  return state.phase === 'juego' && currentBeat(state, campaign).exploration && !state.pendingChecks.length && evalCondition(scene.leave.requires, state);
+  return state.phase === 'juego' && !state.campaign.interlude && currentBeat(state, campaign).exploration && !state.pendingChecks.length && evalCondition(scene.leave.requires, state);
 }
 
 /**
@@ -728,7 +770,7 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
   if (!canLeaveScene(state, campaign)) throw new GameError('Todavía no podéis dar la escena por terminada.');
   const s = draft(state);
   const scene = currentScene(s, campaign);
-  const missing = campaign.clues.filter((c) => c.type === 'esencial' && !(c.id in s.evidence));
+  const missing = essentialClues(campaign, scene).filter((c) => !(c.id in s.evidence));
   let text = '';
   let speech: SpeechSegment[] = [];
   if (missing.length) {
@@ -742,6 +784,78 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
       s.evidence[c.id]!.status = 'compartida';
     }
   }
+  s.table.votes = {};
   enterBeat(s, campaign, scene.leave.beat, actorId);
   return { state: s, text, speech, sceneChanged: true };
+}
+
+// ===========================================================================
+// Paso de una escena a otra y de un acto a otro
+// ===========================================================================
+
+export interface ExitOption {
+  id: string;
+  label: string;
+  hint?: string;
+  enabled: boolean;
+  reason?: string;
+}
+
+/** Salidas que se ofrecen ahora: solo en el momento de cierre de la escena. */
+export function sceneExits(state: GameState, campaign: Campaign): ExitOption[] {
+  if (state.phase !== 'juego' || state.campaign.interlude || state.campaign.ended || !currentBeat(state, campaign).ending) return [];
+  return currentScene(state, campaign).exits.flatMap((e) => {
+    const enabled = evalCondition(e.requires, state);
+    if (!enabled && !e.lockedHint) return [];
+    return [{ id: e.id, label: e.label, enabled, ...(e.hint ? { hint: e.hint } : {}), ...(enabled ? {} : { reason: e.lockedHint! }) }];
+  });
+}
+
+/** Minutos que faltan para la próxima vez que el reloj de juego marque esa hora. */
+function minutesUntil(start: string, minutes: number, hhmm: string): number {
+  const at = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const now = (at(start.slice(11, 16)) + minutes) % 1440;
+  return (at(hhmm) - now + 1440) % 1440;
+}
+
+/** Toma una salida. Si la escena es de otro acto, queda abierta su portada (`interlude`). */
+export function takeExit(state: GameState, campaign: Campaign, exitId: string): GameState {
+  const option = sceneExits(state, campaign).find((e) => e.id === exitId);
+  if (!option) throw new GameError('Ahora no se puede ir por ahí.');
+  if (!option.enabled) throw new GameError(option.reason ?? 'Ese camino está cerrado.');
+  if (state.pendingChecks.length) throw new GameError('Antes hay que resolver las pruebas de Estabilidad.');
+  const exit = currentScene(state, campaign).exits.find((e) => e.id === exitId)!;
+  const s = draft(state);
+  const before = actOf(campaign, s.campaign.sceneId);
+  const scene = getScene(campaign, exit.scene);
+  const act = actOf(campaign, scene.id);
+  s.clock.minutes += exit.minutes;
+  if (exit.arrive) s.clock.minutes += minutesUntil(s.clock.start, s.clock.minutes, exit.arrive);
+  if (exit.flag) s.campaign.flags[exit.flag.key] = exit.flag.value;
+  s.campaign.sceneId = scene.id;
+  s.campaign.beatId = scene.startBeat;
+  if (!s.campaign.scenesVisited.includes(scene.id)) s.campaign.scenesVisited.push(scene.id);
+  s.campaign.sceneStart = { minutes: s.clock.minutes, done: s.campaign.actionsDone.length };
+  s.campaign.chapter = act.number;
+  // Nada de la escena anterior sigue en la mesa.
+  Object.assign(s.table, { requests: [], rolls: [], suggestions: [], votes: {}, replies: {}, outcome: null, mood: null, frozen: false });
+  Object.assign(s.table.director, { queue: [], current: null, next: null, exit: null, beat: null, choices: {}, waits: {}, hints: 0 });
+  placeTokens(s, campaign);
+  if (act.id !== before.id) {
+    s.campaign.interlude = act.id;
+    s.table.stage = { kind: 'arte', art: `actos/${act.id}`, title: act.title };
+    if (s.table.cue?.speech.length) s.table.cue = { n: s.table.cue.n + 1, speech: [], sting: 'ninguno', caption: true };
+    pushLog(s, 'evento', `Capítulo ${act.number}: ${act.title}.`);
+  } else enterBeat(s, campaign, scene.startBeat, s.investigators[0]!.id);
+  s.updatedAt = new Date().toISOString();
+  return s;
+}
+
+/** Cierra la portada del acto y empieza la escena. */
+export function closeInterlude(state: GameState, campaign: Campaign): GameState {
+  if (!state.campaign.interlude) throw new GameError('No hay ningún acto por abrir.');
+  const s = draft(state);
+  s.campaign.interlude = null;
+  enterBeat(s, campaign, s.campaign.beatId, s.investigators[0]!.id);
+  return s;
 }

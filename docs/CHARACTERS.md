@@ -24,7 +24,7 @@ El diseño dejaba abiertos algunos nombres; se han fijado así:
 - El editor de Reed: **Gideon Pike**.
 - El símbolo que Vale destruyó: el círculo abierto con diecisiete trazos.
 
-## Cómo los usa la primera escena
+## Cómo los usa el Acto I
 
 Cada secreto tiene al menos un punto de contacto en el despacho, entregado como nota privada solo si ese investigador está en la mesa:
 
@@ -38,6 +38,41 @@ Cada secreto tiene al menos un punto de contacto en el despacho, entregado como 
 | Ashcombe | La llave con su escudo; el marco de la abuela | examinar el reloj; examinar el marco |
 | Autor de la nota (variable) | «Es tu letra»; la voz del teléfono era la suya | leer la nota; el cierre |
 | Retratados (variables) | Versiones distintas de la fotografía | el suceso de la fotografía |
+
+## Su historia en los actos II–V
+
+Cada uno recibe notas privadas en casi todas las escenas. Cuentan hechos y sensaciones; qué hacer con ellos lo decide el jugador. Ninguna es necesaria para avanzar.
+
+| Investigador | Recorrido | Su pregunta | El cierre |
+|---|---|---|---|
+| Pembroke | El certificado con letra de Crowe (Yard); el apretón de manos (Larkfield); Marlowe en persona (tren); certificar a un hombre que se borra (hab. 17) | Marlowe estaba vivo, detrás de la puerta | El certificado en blanco, y a quién se lo cuenta |
+| Shaw | Su firma de 1881 y Hargreaves (Yard); las manos del muchacho (tren); el buzón y la partitura (casa); la séptima carta (hab. 17) | La escribió Daniel, desde dentro | Daniel vuelve, o se despide desde la fila |
+| Holloway | La habitación de la voz (Larkfield); la dama del velo (club); la pared de Lily (casa); el vaho (hab. 17) | La voz hablaba a Lady Margaret, sentada en su mesa | Lily vuelve, o deja un dibujo |
+| Reed | Sus crónicas retiradas (Yard); quién paga a Pike (club); la oferta y la página seis (tren); la escalera de su placa (casa); su cámara (hab. 17) | Para Lady Margaret, y para sí mismo | Qué publica |
+| Vale | La ficha del préstamo (club); el margen del segundo ejemplar (casa); el cristal de su estudio (hab. 17) | Funcionaba, y quiso probarlo | Reconstruirlo o no |
+| Ashcombe | Las cartas de Catherine (Larkfield); tía Margaret (club); el retrato y el número (casa); el cristal del jardín (hab. 17) | Las escribía ella, viva, desde Larkfield | Un esqueje y una llave sin casa |
+
+Los papeles variables (`noteAuthor`, `photoA`, `photoB`) tienen además los suyos: el resguardo de Bell, la ropa del baúl, la puerta verde o burdeos, el nombre que se olvida y la nota que hay que escribir.
+
+## Personajes de la campaña
+
+| Personaje | Dónde | Cómo habla | Qué quiere |
+|---|---|---|---|
+| Frederick Wren | IV y V | Notarial, exacto, cortés hasta la crueldad | Completar la fotografía y soltar a los demás |
+| Dr. Silas Crowe | II y IV | Encantador; pregunta en vez de contestar | Fabricar la puerta. Después, que alguien recuerde su nombre |
+| Lady Margaret Ashcombe | II y IV | Frases cortas, ironía, ningún ruego | Que nadie sume dos y dos |
+| Mrs. Ada Finch | III y V | Doméstica y dulce; confunde antes y después | No quedarse sola en una casa vacía |
+| Jonah Bell | II y V | Por orden, sin prisa, sin mentir | Devolver lo que le dejaron |
+| Miles Hargreaves | I, II y V | Seco; mejor a oscuras | Saber quién era |
+| Josiah Marlowe | III y V | Difunto de buen humor | Recordar cómo se llamaba su mujer |
+| Sargento Tibbs | II | Socarrón, con migas | Jubilarse el viernes sin quemar nada |
+| Winifred Quill | II | Lo dice todo con lo que no dice | Atreverse |
+| Samuel Oake | II | Pocas palabras, muchos dibujos | Salir de allí con los otros dos |
+| Lionel Pym | II | Confunde a los vivos y recuerda a los muertos | Que nadie manche la alfombra |
+| Gideon Pike | III | Contesta con preguntas | Cobrar. Luego, bajarse del tren |
+| Noakes | III | De reglamento | Que cuadren los billetes |
+
+De los nuevos, solo Marlowe tiene voz propia. A Tibbs, Quill, Oake, Pym, Pike y Noakes los cita el narrador.
 
 ## Reglas de selección
 

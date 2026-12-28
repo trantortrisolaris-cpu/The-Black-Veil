@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { DiceRoller, RollResult } from '../../components/DiceRoller';
 import { Sheet } from '../../components/Sheet';
 import { resolveCheck, type Degree } from '../../engine/rules/dice';
@@ -7,8 +7,8 @@ import { investigatorStat } from '../../engine/state/engine';
 import type { PlayerView } from '../../engine/table/views';
 import type { Send } from './PlayerApp';
 
-/** El máster pide una tirada: salta en el móvil de quien tiene que tirar. */
-export function RollPrompt({ view, send }: { view: PlayerView; send: Send }) {
+/** Hay que tirar: salta en el móvil de quien tiene que hacerlo. `children`: la barra de voz. */
+export function RollPrompt({ view, send, children }: { view: PlayerView; send: Send; children?: ReactNode }) {
   const me = view.me!;
   const [shock, setShock] = useState<{ kept: number; degree: Degree; loss: number } | null>(null);
   const [hidden, setHidden] = useState<string | null>(null);
@@ -40,6 +40,7 @@ export function RollPrompt({ view, send }: { view: PlayerView; send: Send }) {
           ))}
           <button className="btn ghost block" onClick={() => void send({ t: 'reaccion', id: null })}>Lo interpreto a mi manera</button>
         </div>
+        {children}
       </Sheet>
     );
 
@@ -48,11 +49,16 @@ export function RollPrompt({ view, send }: { view: PlayerView; send: Send }) {
       <Sheet closable={false} title={roll.reason} onClose={() => undefined}>
         {roll.result ? (
           <>
-            <RollResult kept={roll.result.kept} degree={roll.result.degree} note="El máster está mirando el resultado…" />
+            <RollResult kept={roll.result.kept} degree={roll.result.degree} note={view.director === 'app' ? 'Mira el tablero.' : 'El máster está mirando el resultado…'} />
             <button className="btn ghost block" onClick={() => setHidden(roll.id)}>Cerrar</button>
           </>
         ) : (
-          <DiceRoller key={roll.id} stats={roll.stats} modifier={roll.modifier} valueOf={(s) => investigatorStat(me, s)} digital={digital} onRoll={(stat, rolls) => void send({ t: 'tirar', roll: roll.id, stat, rolls })} />
+          <>
+            {roll.note && <p className="center small muted">{roll.note}</p>}
+            <DiceRoller key={roll.id} stats={roll.stats} modifier={roll.modifier} valueOf={(s) => investigatorStat(me, s)} digital={digital} onRoll={(stat, rolls) => void send({ t: 'tirar', roll: roll.id, stat, rolls })} />
+            {view.director === 'app' && roll.requestId && <button className="link center" onClick={() => void send({ t: 'retirar', request: roll.requestId! })}>Mejor no lo hago</button>}
+            {children}
+          </>
         )}
       </Sheet>
     );
@@ -72,6 +78,7 @@ export function RollPrompt({ view, send }: { view: PlayerView; send: Send }) {
             void send({ t: 'estabilidad', check: check.id, rolls }).then((ok) => ok && setShock({ kept: r.kept, degree: r.degree, loss: stabilityLoss(check.intensity, r.degree) }));
           }}
         />
+        {children}
       </Sheet>
     );
   return null;

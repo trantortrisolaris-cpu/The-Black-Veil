@@ -96,6 +96,7 @@ export type PrivateMessageDef = z.infer<typeof PrivateMessageDefSchema>;
 // Condiciones, acciones, elementos, momentos (beats) y sucesos
 // ---------------------------------------------------------------------------
 
+/** `minutesAtLeast` y `doneCountAtLeast` cuentan desde que empezó la escena actual. */
 export type Condition =
   | { flag: string; equals?: z.infer<typeof FlagValue> }
   | { notFlag: string }
@@ -105,7 +106,9 @@ export type Condition =
   | { doneCountAtLeast: number }
   | { present: string }
   | { all: Condition[] }
-  | { any: Condition[] };
+  | { any: Condition[] }
+  /** Se cumplen al menos `atLeast` de las condiciones de `of` (p. ej. cuatro pistas de siete). */
+  | { atLeast: number; of: Condition[] };
 
 export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
   z.union([
@@ -118,6 +121,7 @@ export const ConditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ present: z.string() }).strict(),
     z.object({ all: z.array(ConditionSchema) }).strict(),
     z.object({ any: z.array(ConditionSchema) }).strict(),
+    z.object({ atLeast: z.number().int().min(1), of: z.array(ConditionSchema) }).strict(),
   ]),
 );
 
@@ -133,6 +137,8 @@ export const ActionDefSchema = z.object({
   id: z.string(),
   label: z.string(),
   hint: z.string().optional(),
+  /** Otras formas de pedirlo de palabra («forzar la cerradura», «echar la puerta abajo»). */
+  keywords: z.array(z.string()).default([]),
   kind: z.enum(['check', 'free']),
   /** Habilidades válidas; la primera es la sugerida. El jugador puede argumentar otra. */
   skills: z.array(StatIdSchema).optional(),
@@ -164,6 +170,8 @@ export const ElementDefSchema = z.object({
   /** Posición (en %) sobre la panorámica de la escena, si la tiene. */
   view: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
   icon: z.string(),
+  /** Otros nombres con los que un jugador puede referirse a él. */
+  keywords: z.array(z.string()).default([]),
   /** Zona del tablero desde la que se puede examinar. */
   zone: z.string().optional(),
   /** Posición (en %) sobre el plano ilustrado del tablero. */
@@ -193,8 +201,10 @@ export const BeatDefSchema = z.object({
   sting: z.enum(['telefono', 'golpe', 'campana', 'ninguno']).default('ninguno'),
   /** Estado de ánimo de la música; si falta, el de la escena. */
   mood: MoodSchema.optional(),
-  /** Si true, es el cierre de la escena. */
+  /** Si true, es el cierre de la escena: desde aquí se toman las salidas (`scene.exits`). */
   ending: z.boolean().default(false),
+  /** Si está, este momento es un desenlace: la campaña termina con él. */
+  final: z.object({ id: z.string(), title: z.string() }).optional(),
 });
 export type BeatDef = z.input<typeof BeatDefSchema>;
 
@@ -204,6 +214,24 @@ export const EventDefSchema = z.object({
   trigger: ConditionSchema,
   beat: z.string(),
 });
+
+/** Camino hacia otra escena. Con una sola salida abierta se sigue; con varias, elige el grupo. */
+export const ExitDefSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  hint: z.string().optional(),
+  scene: z.string(),
+  /** Minutos de juego que lleva llegar (pueden ser días). */
+  minutes: z.number().int().min(0).default(0),
+  /** Hora de llegada («23:50»): tras `minutes`, el reloj avanza hasta la próxima vez que sea esa hora. */
+  arrive: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
+  requires: ConditionSchema.optional(),
+  lockedHint: z.string().optional(),
+  /** Flag que queda puesto al tomarla: así una votación decide algo más que el destino. */
+  flag: z.object({ key: z.string(), value: z.union([z.boolean(), z.string()]) }).optional(),
+  keywords: z.array(z.string()).default([]),
+});
+export type ExitDef = z.input<typeof ExitDefSchema>;
 
 export const SceneDefSchema = z.object({
   id: z.string(),
@@ -230,6 +258,7 @@ export const SceneDefSchema = z.object({
           ry: z.number(),
           requires: ConditionSchema.optional(),
           lockedHint: z.string().optional(),
+          keywords: z.array(z.string()).default([]),
         }),
       ),
     })
@@ -240,6 +269,7 @@ export const SceneDefSchema = z.object({
   events: z.array(EventDefSchema),
   /** Acción de «dar por terminada la escena»; garantiza las pistas esenciales. */
   leave: z.object({ label: z.string(), requires: ConditionSchema, beat: z.string(), essentialRecoveryText: z.string() }),
+  exits: z.array(ExitDefSchema).default([]),
 });
 export type SceneDef = z.input<typeof SceneDefSchema>;
 
@@ -257,6 +287,19 @@ export const VoiceProfileSchema = z.object({
 });
 export type VoiceProfile = z.infer<typeof VoiceProfileSchema>;
 
+/** Acto (capítulo) de la campaña: agrupa escenas y se abre con una portada narrada. */
+export const ActDefSchema = z.object({
+  id: z.string(),
+  number: z.number().int().min(1),
+  title: z.string(),
+  /** Narración de apertura, con la portada en el tablero. En el acto I la sustituye la introducción. */
+  opening: z.array(z.string()),
+  /** «Anteriormente…»: para retomar la campaña otro día. */
+  recap: z.array(z.string()).default([]),
+  scenes: z.array(z.string()).min(1),
+});
+export type ActDef = z.input<typeof ActDefSchema>;
+
 export const CampaignDefSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -264,6 +307,7 @@ export const CampaignDefSchema = z.object({
   startTime: z.string(),
   introduction: z.array(z.string()),
   invitationDocument: z.string(),
+  acts: z.array(ActDefSchema).min(1),
   scenes: z.array(SceneDefSchema),
   clues: z.array(ClueDefSchema),
   documents: z.array(DocumentDefSchema),

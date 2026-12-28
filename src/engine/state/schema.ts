@@ -105,6 +105,8 @@ export const RollRequestSchema = z.object({
   stats: z.array(StatIdSchema).min(1),
   modifier: z.enum(['normal', 'ventaja', 'penalizacion']),
   reason: z.string(),
+  /** Por qué hay ventaja o penalización. */
+  note: z.string().optional(),
   /** El máster tira tras la pantalla: ni el jugador ni el tablero lo saben. */
   secret: z.boolean(),
   requestId: z.string().optional(),
@@ -151,6 +153,85 @@ export const OutcomeCardSchema = z.object({
   privately: z.boolean().default(false),
 });
 
+/** Voto para dar por terminada la escena (los demás votos son ids de salidas). */
+export const LEAVE_VOTE = '$terminar';
+
+/** Voto para salir de la introducción y empezar a jugar (solo con director automático). */
+export const READY_VOTE = '$listos';
+
+/** Respuesta del director a una sola persona. Cada `n` se enseña (y se dice) una vez. */
+export const ReplySchema = z.object({
+  n: z.number().int(),
+  /** Lo que el director ha entendido que dijo. */
+  heard: z.string().default(''),
+  text: z.string(),
+  speech: z.array(SpeechSchema).default([]),
+  /** Si hay duda: qué puede haber querido decir. Se contesta con el intent `escoger`. */
+  options: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+});
+export type Reply = z.infer<typeof ReplySchema>;
+
+/** Lo que puede hacer un jugador de palabra (mismo contrato que `Move` en understand/types.ts). */
+export const MoveSchema = z.discriminatedUnion('do', [
+  z.object({ do: z.literal('accion'), ref: ActionRefSchema, goTo: z.string().optional() }),
+  z.object({ do: z.literal('mover'), zone: z.string() }),
+  z.object({ do: z.literal('votar'), choice: z.string() }),
+  z.object({ do: z.literal('nota'), to: z.string(), text: z.string() }),
+  z.object({ do: z.literal('mostrar'), clue: z.string(), to: z.string().nullable() }),
+  z.object({ do: z.literal('tirada'), roll: z.string(), rolls: z.array(z.number().int()), stat: z.string().optional() }),
+  z.object({ do: z.literal('consulta'), about: z.enum(['opciones', 'lugar', 'pistas', 'estado', 'repetir', 'hora']) }),
+]);
+
+/** Algo que el director dice o enseña en el tablero. Se atienden en orden, de una en una. */
+export const LineSchema = z.object({
+  /** De qué se trata: «introduccion», «acto:…», «momento:…», «resultado», «pista:…», «aviso»… */
+  id: z.string(),
+  speech: z.array(SpeechSchema).default([]),
+  sting: z.enum(['telefono', 'golpe', 'campana', 'ninguno']).default('ninguno'),
+  /** Lo que enseña el tablero mientras tanto; sin ella, no cambia. */
+  stage: StageSchema.optional(),
+  /** Milisegundos que se deja en pantalla al terminar de decirlo. */
+  hold: z.number().default(0),
+});
+export type Line = z.infer<typeof LineSchema>;
+
+/**
+ * Memoria del director automático (`src/engine/director/`). Se guarda con la
+ * partida para seguir donde iba. Los tiempos son milisegundos del reloj real y
+ * se ponen a cero al retomar (`resume`). Nunca sale en ninguna vista tal cual.
+ */
+export const DirectorSchema = z.object({
+  paused: z.boolean().default(false),
+  /** Lo que queda por decir. */
+  queue: z.array(LineSchema).default([]),
+  /** Lo que se está diciendo: orden de sonido `cue`, desde `since`; `until`, si ya solo se está enseñando. */
+  current: z.object({ line: LineSchema, cue: z.number().int(), since: z.number(), until: z.number().nullable() }).nullable().default(null),
+  /** Última narración, para repetirla. */
+  last: z.array(LineSchema).default([]),
+  /** Lo que ya se ha contado (ids de `Line`), para no contarlo dos veces. */
+  told: z.array(z.string()).default([]),
+  /** Momento anunciado en el tablero: va por detrás del real mientras se narra lo anterior. */
+  beat: z.string().nullable().default(null),
+  /** Momento que sigue a la última acción, en cuanto se termine de narrar. */
+  next: z.string().nullable().default(null),
+  /** Salida ya elegida por el grupo. */
+  exit: z.string().nullable().default(null),
+  /** Desde cuándo se espera cada cosa (tiradas, pruebas, mensajes sin abrir, votos). */
+  waits: z.record(z.string(), z.number()).default({}),
+  /** Desde cuándo falta cada investigador sin conexión. */
+  away: z.record(z.string(), z.number()).default({}),
+  /** Investigadores que la mesa ha dado por ausentes aunque su móvil siga conectado. */
+  benched: z.array(z.string()).default([]),
+  /** Última vez que alguien hizo algo, y la huella con que se detecta. */
+  activity: z.number().default(0),
+  mark: z.string().default(''),
+  /** Indicaciones dadas desde la última actividad. */
+  hints: z.number().int().default(0),
+  /** Qué hace cada opción ofrecida a un jugador cuando había dudas. */
+  choices: z.record(z.string(), z.array(z.object({ id: z.string(), label: z.string(), move: MoveSchema }))).default({}),
+});
+export type DirectorState = z.infer<typeof DirectorSchema>;
+
 export const TableSchema = z.object({
   /** Código de la sala (el mismo aunque el máster cierre y vuelva a abrir). */
   room: z.string().default(''),
@@ -175,8 +256,14 @@ export const TableSchema = z.object({
   lastRoll: z.object({ n: z.number().int(), investigatorId: z.string(), label: z.string(), kept: z.number().int(), degree: z.enum(['critico', 'exito', 'fallo', 'pifia']) }).nullable().default(null),
   /** Música elegida a mano por el máster (si no, la del momento). */
   mood: MoodSchema.nullable().default(null),
+  /** Lo que el director automático contesta a cada investigador, solo en su móvil. */
+  replies: z.record(z.string(), ReplySchema).default({}),
+  /** Lo que propone cada investigador al decidir en grupo: id de una salida o `LEAVE_VOTE`. */
+  votes: z.record(z.string(), z.string()).default({}),
   /** Con cada secreto, los demás reciben un señuelo. */
   decoys: z.boolean().default(true),
+  /** Memoria del director automático. */
+  director: DirectorSchema.prefault({}),
 });
 export type TableState = z.infer<typeof TableSchema>;
 
@@ -191,6 +278,8 @@ export const LogEntrySchema = z.object({
 export type LogEntry = z.infer<typeof LogEntrySchema>;
 
 export const SettingsSchema = z.object({
+  /** app: dirige el propio dispositivo del tablero · humano: dirige una persona con el móvil del máster. */
+  director: z.enum(['app', 'humano']).default('humano'),
   diceMode: z.enum(['fisico', 'digital']).default('fisico'),
   hidePrivateInLog: z.boolean().default(true),
   sound: z.boolean().default(true),
@@ -223,6 +312,14 @@ export const GameStateSchema = z.object({
     chapter: z.number().int(),
     sceneId: z.string(),
     beatId: z.string(),
+    /** Escenas ya visitadas, en orden (incluida la actual). */
+    scenesVisited: z.array(z.string()).default([]),
+    /** Reloj y acciones al entrar en la escena: base de `minutesAtLeast` y `doneCountAtLeast`. */
+    sceneStart: z.object({ minutes: z.number().int(), done: z.number().int() }).default({ minutes: 0, done: 0 }),
+    /** Portada de un acto nuevo en pantalla; la escena empieza al cerrarla. */
+    interlude: z.string().nullable().default(null),
+    /** Desenlace alcanzado (`beat.final`). */
+    ended: z.string().nullable().default(null),
     /** Momentos ya visitados (sus onEnter ya se aplicaron). */
     beatsEntered: z.array(z.string()),
     flags: z.record(z.string(), FlagValue),

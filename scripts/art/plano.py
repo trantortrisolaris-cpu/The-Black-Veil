@@ -2,9 +2,10 @@
 import sys,json,office
 from figuras import *
 from office import *
-pct=int(sys.argv[1]); S=int(sys.argv[2]); reset(); P=HERE+'/out/foto54t.png'
+pct=int(sys.argv[1]); S=int(sys.argv[2]); VISP=len(sys.argv)>3; reset(); P=HERE+('/out/foto54dos.png' if VISP else '/out/foto54t.png')
 OF=sys.modules['office']; _room=OF.room; OF.room=lambda ceiling=True,**k:_room(ceiling=False,**k)
-OF.office(P,door_open=-1.9,lampw=110)
+OF.HORA=(9,20) if VISP else (3,17); OF.office(P,door_open=0 if VISP else -1.9,lampw=130 if VISP else 110,nt=not VISP)
+if VISP: from props import gdoor; gdoor((-2.93,1.86,0),math.pi/2,-.5,num='17'); light('AREA',(-2.6,1.9,1.3),'#ffd9a0',40,.7,(0,1.2,0))
 # rellano y escalera
 wp=mat('pared','#3a3a2a',.85,tex='damask',scale=3.0,col2='#4a4833',ramp=(.35,.55),dirt=.6); mh=mat('mahog'); fl=mat('floor')
 box((3.2,2.3,.05),(-.2,-3.75,-.03),fl,bevel=0); box((1.7,1.0,.012),(-.1,-3.4,.006),mat('burg'),bevel=.003)
@@ -23,11 +24,11 @@ s=bpy.context.scene; c=bpy.data.cameras.new('c'); o=bpy.data.objects.new('c',c);
 HC=26; CY=-1.12; o.location=(0,CY,HC); o.rotation_euler=(0,0,-math.pi/2+math.pi); RX,RY=1600,1200
 c.sensor_width=36; WID=10.3; c.lens=36*(HC-0.0)/WID*1.0
 r=s.render; r.resolution_x,r.resolution_y=RX,RY; r.resolution_percentage=pct; cy=s.cycles; cy.device='CPU'; cy.samples=S; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=7; cy.diffuse_bounces=3; cy.sample_clamp_indirect=4; cy.caustics_reflective=cy.caustics_refractive=False
-s.view_settings.view_transform='Standard'; s.view_layers[0].use_pass_mist=True; s.world.mist_settings.start=40; s.world.mist_settings.depth=8; r.image_settings.media_type='MULTI_LAYER_IMAGE'; r.image_settings.file_format='OPEN_EXR_MULTILAYER'; r.image_settings.color_depth='16'; r.filepath=HERE+'/out/plano.exr'
+s.view_settings.view_transform='Standard'; s.view_layers[0].use_pass_mist=True; s.world.mist_settings.start=40; s.world.mist_settings.depth=8; r.image_settings.media_type='MULTI_LAYER_IMAGE'; r.image_settings.file_format='OPEN_EXR_MULTILAYER'; r.image_settings.color_depth='16'; r.filepath=HERE+('/out/tab_despacho_vispera.exr' if VISP else '/out/plano.exr')
 from bpy_extras.object_utils import world_to_camera_view as w2c
 bpy.context.view_layer.update()
 A=dict(nota=(.17,.16,.8),fotografia=(-.2,.24,.8),marco=(-.33,.02,.8),taza=(.62,.12,.84),reloj=(-2.8,.95,1.5),cajon=(0,-.3,.64),escritorio=(-.62,.5,1.12),archivo=(-2.7,-1.1,1.5),chimenea=(2.45,.2,.9),ventana=(0,2.4,1.2),puerta=(.3,-2.55,1.2),telefono=(2.8,-1.45,1.4),dobbs=(-.95,-4.2,1.0))
 Z=dict(rellano=(.2,-3.8,0),archivo=(-2.0,-.6,0),escritorio=(0,-1.15,0),ventana=(0,1.55,0),chimenea=(1.95,-.4,0))
 pos={k:[round(q.x*100,2),round((1-q.y)*100,2)] for k,q in((k,w2c(s,o,Vector(v))) for k,v in{**{'e_'+k:v for k,v in A.items()},**{'z_'+k:v for k,v in Z.items()}}.items())}
-json.dump(pos,open(HERE+'/out/plano.json','w')); print(pos)
+VISP or json.dump(pos,open(HERE+'/out/plano.json','w')); print(pos)
 bpy.ops.render.render(write_still=True); print('OK')

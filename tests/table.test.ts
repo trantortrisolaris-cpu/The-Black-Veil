@@ -1,7 +1,7 @@
 /** La mesa: máster humano, peticiones, tiradas, secretos y lo que ve cada pantalla. */
 import { describe, expect, it } from 'vitest';
 import { getInvestigatorTemplate } from '../src/data/investigators';
-import { createGame, GameError, leaveScene } from '../src/engine/state/engine';
+import { createGame, essentialClues, GameError, leaveScene } from '../src/engine/state/engine';
 import type { GameState } from '../src/engine/state/schema';
 import { GameStateSchema } from '../src/engine/state/schema';
 import { applyBoardIntent, applyPlayerIntent } from '../src/engine/table/intents';
@@ -232,7 +232,7 @@ describe('máster', () => {
   it('cerrar la escena entrega las pistas esenciales que faltan', () => {
     let s = launchBeat(inOffice(), campaign, 'tras_inspector');
     s = leaveScene(s, campaign, 'shaw').state;
-    for (const c of campaign.clues.filter((x) => x.type === 'esencial')) expect(s.evidence[c.id]?.knownBy).toHaveLength(3);
+    for (const c of essentialClues(campaign, campaign.scenes[0]!)) expect(s.evidence[c.id]?.knownBy).toHaveLength(3);
   });
 });
 

@@ -11,6 +11,7 @@
  */
 import type { Campaign } from './campaign';
 import type { Mood } from './content-schema';
+import { DIRECTOR_EMOTION, directorLines } from './director-lines';
 import { MOOD_EMOTION, normalizeForSpeech, numberWords, sentences } from './prosody';
 import { NARRATOR, splitSpeech, type SpeechSegment } from './speech-text';
 
@@ -103,6 +104,8 @@ export function allUnits(c: Campaign, investigators: string[], degrees: string[]
   const say = (voice: string, emotion?: string) => (text: string): SpeechSegment[] => [{ voice, text, ...(emotion ? { emotion } : {}) }];
 
   c.introduction.forEach((t) => add(t, 'calma', say(NARRATOR, 'misterio')));
+  for (const act of c.acts) [...act.opening, ...act.recap].forEach((t) => add(t, 'calma', (x) => splitSpeech(x).map((seg) => (seg.voice === NARRATOR && !seg.emotion ? { ...seg, emotion: 'misterio' } : seg))));
+  directorLines().forEach((t) => add(t, 'calma', say(NARRATOR, DIRECTOR_EMOTION)));
   for (const scene of c.scenes) {
     const action = (a: { result?: { text: string }; outcomes?: Record<string, { text: string } | undefined> }, mood: Mood) => {
       if (a.result?.text) add(a.result.text, mood);

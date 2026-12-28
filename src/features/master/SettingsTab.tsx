@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Qr, RoomCode } from '../../components/Qr';
+import { setDirector } from '../../engine/director';
 import type { Mood } from '../../engine/narrative/content-schema';
 import { formatClock } from '../../engine/narrative/campaign';
 import { currentScene, updateSettings } from '../../engine/state/engine';
 import type { Settings } from '../../engine/state/schema';
 import { launchBeat, setMood } from '../../engine/table/table';
 import { joinUrl } from '../../services/device';
-import { exportGame } from '../../services/storage';
+import { downloadGame } from '../../services/storage';
 import { VoiceCastSheet } from './VoiceCastSheet';
 
 const MOODS: [Mood | null, string][] = [[null, 'La del guion'], ['calma', 'Calma'], ['investigacion', 'Investigación'], ['tension', 'Tensión'], ['horror', 'Horror'], ['silencio', 'Silencio']];
@@ -19,14 +20,6 @@ export function SettingsTab({ speaker, setSpeaker }: { speaker: boolean; setSpea
   const [voices, setVoices] = useState(false);
   const s = game.settings;
   const set = (p: Partial<Settings>) => act((g) => updateSettings(g, p));
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([exportGame(game)], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `black-veil-${game.tableName.replace(/\W+/g, '-').toLowerCase()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
 
   return (
     <>
@@ -88,7 +81,13 @@ export function SettingsTab({ speaker, setSpeaker }: { speaker: boolean; setSpea
         ))}
       </details>
       <div className="stack" style={{ marginTop: 16 }}>
-        <button className="btn ghost block" onClick={download}>Guardar una copia (.json)</button>
+        <button
+          className="btn ghost block"
+          onClick={() => confirm('Este dispositivo pasará a ser el tablero y dirigirá solo la partida: ponlo en el centro de la mesa. ¿Seguir?') && act((g) => setDirector(g, 'app', Date.now()))}
+        >
+          Que dirija la aplicación
+        </button>
+        <button className="btn ghost block" onClick={() => downloadGame(game)}>Guardar una copia (.json)</button>
         <button className="btn danger block" onClick={() => confirm('¿Cerrar la mesa? Los demás esperarán hasta que la vuelvas a abrir.') && closeGame()}>Cerrar la mesa</button>
         {lastSaved && <p className="small muted center">Guardado a las {lastSaved}</p>}
       </div>

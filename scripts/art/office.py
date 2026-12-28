@@ -101,6 +101,7 @@ def scribble(p,w,hh,n,z,gap=.016,m='inkline',seed=3,r=.00045,strike=None):
             tube(pts,r,mat(m),res=2); x+=L+.005*hh/.008
         if strike==k:
             for q in range(9): tube([(p[0]-.004,y+rr.uniform(-.5,.5)*hh,z+.0004),((p[0]+end)/2,y+rr.uniform(-.5,.5)*hh,z+.0004),(end+.004,y+rr.uniform(-.5,.5)*hh,z+.0004)],r*1.6,mat(m),smooth=False,res=2)
+HORA=(3,17)
 def clock(loc,rot):
     with rec() as g:
         box((.38,.16,.86),(0,0,0),mat('mahogv'),bevel=.012); box((.44,.2,.05),(0,0,.44),mat('mahog'),bevel=.015); box((.44,.2,.05),(0,0,-.44),mat('mahog'),bevel=.015)
@@ -112,14 +113,14 @@ def clock(loc,rot):
             a=math.pi/2-i*math.pi/6; text(n,.03,(.106*math.cos(a),-.0925,.2+.106*math.sin(a)),mat('black'),(math.pi/2,a-math.pi/2 and -(a-math.pi/2),0),'garamond')
         for i in range(60):
             a=i*math.pi/30; box((.0012 if i%5 else .003,.001,.006),(.126*math.cos(a),-.092,.2+.126*math.sin(a)),mat('black'),(0,-(a-math.pi/2),0),bevel=0)
-        for ang,L,w in((3+17/60)/12*360,.066,.009),(17*6,.1,.006):
+        for ang,L,w in((HORA[0]+HORA[1]/60)/12*360,.066,.009),(HORA[1]*6,.1,.006):
             a=math.radians(90-ang); d=(math.cos(a),math.sin(a)); tube([(-d[0]*.018,-.096,.2-d[1]*.018),(d[0]*L*.6,-.096,.2+d[1]*L*.6),(d[0]*L,-.096,.2+d[1]*L)],w/2,mat('black'),smooth=False,radii=[.6,1,.2]); 
         ball(.008,(0,-.097,.2),mat('brass'))
         box((.24,.01,.36),(0,-.078,-.2),mat('black'),bevel=.002); 
         for s in(-1,1): box((.014,.02,.38),(s*.127,-.085,-.2),mat('gilt'),bevel=.003); box((.268,.02,.014),(0,-.085,-.2+s*.187),mat('gilt'),bevel=.003)
         cyl(.004,.27,(0,-.088,-.13),mat('brass')); cyl(.05,.012,(0,-.09,-.28),mat('brass'),(math.pi/2,0,0),n=48)
     return group(g.objs,loc,rot)
-def phone(loc,rot,swing=0):
+def phone(loc,rot,swing=0,cortado=True):
     with rec() as g:
         box((.24,.035,.62),(0,.0,0),mat('mahogv'),bevel=.012); box((.2,.12,.24),(0,-.075,.05),mat('mahogv'),bevel=.008); box((.22,.17,.02),(0,-.1,-.085),mat('mahog'),bevel=.006,rot=(.25,0,0)); box((.2,.1,.13),(0,-.065,-.2),mat('mahogv'),bevel=.008)
         for s in(-1,1): lathe([(0,.03),(.012,.03),(.03,.024),(.043,.008),(.046,0),(.043,0),(.03,.018),(0,.024)],(s*.055,-.022,.235),mat('brass'),(math.pi/2,0,0)); ball(.006,(s*.055,-.055,.235),mat('brass'))
@@ -130,9 +131,10 @@ def phone(loc,rot,swing=0):
         group(e.objs,(-.165,-.07,.0+.01),(math.pi*1+swing,swing*.6,0)); tube([(-.1,-.06,-.02),(-.14,-.06,-.03),(-.165,-.045,-.03),(-.168,-.1,-.02)],.005,mat('brass'))
         tube([(-.165,-.07,.01),(-.19,-.06,.08),(-.2,-.05,-.05),(-.2,-.04,-.2),(-.13,-.03,-.27),(-.09,-.03,-.24)],.004,mat('fabcord','#3a2a1a',.9))
         cyl(.008,.05,(.125,-.07,.03),mat('brass'),(0,math.pi/2,0)); tube([(.15,-.07,.03),(.15,-.11,.03),(.16,-.11,.03),(.18,-.11,.03)],.005,mat('brass'),smooth=False); ball(.012,(.185,-.11,.03),mat('mahog'),scale=(1.4,1,1))
-        # cable cortado
-        tube([(.05,.0,-.3),(.05,-.02,-.4),(.09,-.02,-.47),(.07,-.05,-.55),(.10,-.06,-.6)],.004,mat('fabcord')); 
-        for i in range(4): tube([(.10,-.06,-.6),(.10+.012*math.cos(i*1.6),-.06+.012*math.sin(i*1.6),-.625)],.0009,mat('copper','#c0643a',.3,1),smooth=False,res=2)
+        # cable cortado (o entero, hasta el zócalo)
+        if not cortado: tube([(.05,.0,-.3),(.05,-.01,-.6),(.05,-.01,-1.5)],.004,mat('fabcord','#3a2a1a',.9))
+        if cortado: tube([(.05,.0,-.3),(.05,-.02,-.4),(.09,-.02,-.47),(.07,-.05,-.55),(.10,-.06,-.6)],.004,mat('fabcord')); 
+        for i in range(4 if cortado else 0): tube([(.10,-.06,-.6),(.10+.012*math.cos(i*1.6),-.06+.012*math.sin(i*1.6),-.625)],.0009,mat('copper','#c0643a',.3,1),smooth=False,res=2)
     return group(g.objs,loc,rot)
 def window(cx,y):
     W,H,zb=1.15,1.75,.85

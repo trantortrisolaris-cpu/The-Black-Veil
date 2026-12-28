@@ -33,6 +33,12 @@ export function getScene(c: Campaign, sceneId: string): Scene {
   return s;
 }
 
+export function actOf(c: Campaign, sceneId: string): Campaign['acts'][number] {
+  const a = c.acts.find((x) => x.scenes.includes(sceneId));
+  if (!a) throw new Error(`Escena sin acto: ${sceneId}`);
+  return a;
+}
+
 export function getBeat(scene: Scene, beatId: string): Beat {
   const b = scene.beats.find((x) => x.id === beatId);
   if (!b) throw new Error(`Momento desconocido: ${beatId}`);
@@ -105,3 +111,6 @@ export function documentSpeech(c: Campaign, id: string, state: GameState): Speec
     .map((p) => render(p, state))
     .map((text) => ({ voice, text }));
 }
+
+/** «Capítulo II». */
+export const chapterLabel = (n: number): string => `Capítulo ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n - 1] ?? n}`;

@@ -16,6 +16,7 @@
     "android:open": "cap open android",
     "music:render": "node scripts/render-music.mjs",
     "e2e": "node tests/e2e/mesa.mjs",
+    "e2e:tableta": "node tests/e2e/tableta.mjs",
     "broker": "node scripts/broker.mjs",
     "voice:lines": "node scripts/voice/export-lines.mjs"
   },
@@ -24,6 +25,7 @@
     "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^8.7.1",
     "@capacitor/core": "^8.7.1",
+    "@capgo/capacitor-speech-recognition": "^8.6.0",
     "@fontsource/eb-garamond": "^5.3.1",
     "@fontsource/im-fell-english": "^5.3.1",
     "idb-keyval": "^6.3.0",
