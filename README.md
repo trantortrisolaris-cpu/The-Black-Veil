@@ -78,7 +78,7 @@ Documentación: [edición de mesa](docs/TABLE_EDITION.md) · [diseño original](
 
 ## Créditos
 
-- Narración generada con **Supertonic 2** (© 2026 Supertone Inc., modelo bajo licencia OpenRAIL-M) mediante sherpa-onnx (Apache 2.0). Las voces son sintéticas.
+- Narración generada con [Piper](https://github.com/OHF-Voice/piper1-gpl) y dos modelos de voz de España: **davefx** (CC0) y **sharvard**, entrenado con el *Sharvard Corpus* de V. Aubanel, M. L. García Lecumberri y M. Cooke ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). El tono y el timbre están modificados para cada personaje. Las voces son sintéticas.
 - Ilustraciones propias hechas con **Blender**; las figuras parten de la malla base de **MakeHuman/MPFB** (CC0).
 - Música, efectos, textos y personajes originales.
 

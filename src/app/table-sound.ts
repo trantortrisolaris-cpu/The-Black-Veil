@@ -29,7 +29,9 @@ export function useTableSound(view: BoardView | null, active: boolean, onSpoken?
     audio.setVolume(s.volume);
     audio.setEnabled(s.sound);
     audio.setMusicEnabled(s.music);
-  }, [on, s?.volume, s?.sound, s?.music]); // eslint-disable-line react-hooks/exhaustive-deps
+    audio.setMusicVolume(s.musicVolume);
+    audio.setAmbienceVolume(s.ambience ? s.ambienceVolume : 0);
+  }, [on, s?.volume, s?.sound, s?.music, s?.musicVolume, s?.ambience, s?.ambienceVolume]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ambience = view?.ambience.join(',');
   useEffect(() => {

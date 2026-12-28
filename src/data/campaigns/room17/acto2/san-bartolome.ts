@@ -43,7 +43,7 @@ export const SAN_BARTOLOME: SceneDef = {
           time: 2,
           requires: { clue: 'recibo_sociedad' },
           result: {
-            text: 'El mayordomo examina el recibo a dos dedos de las gafas. «El señor Wren está al corriente hasta 1900», informa. «Pasen. Los acompañantes no firman».',
+            text: '@pym El mayordomo examina el recibo a dos dedos de las gafas. «El señor Wren está al corriente hasta 1900», informa. «Pasen. Los acompañantes no firman».',
             ops: [{ op: 'set_flag', key: 'dentro_club', value: true }, { op: 'goto_beat', beat: 'club_bartolome' }],
           },
         },
@@ -55,7 +55,7 @@ export const SAN_BARTOLOME: SceneDef = {
           time: 2,
           requires: { present: 'ashcombe' },
           result: {
-            text: 'La puerta se abre de par en par. «Milord. Su tía cena a las ocho», dice el mayordomo. «Y su abuelo, que en paz descanse, ya ha llegado».',
+            text: '@pym La puerta se abre de par en par. «Milord. Su tía cena a las ocho», dice el mayordomo. «Y su abuelo, que en paz descanse, ya ha llegado».',
             ops: [{ op: 'set_flag', key: 'dentro_club', value: true }, { op: 'goto_beat', beat: 'club_bartolome' }],
           },
         },
@@ -68,7 +68,7 @@ export const SAN_BARTOLOME: SceneDef = {
           time: 5,
           outcomes: {
             exito: {
-              text: 'Le entregáis el sombrero sin mirarle, que es como lo hacen los socios. «Buenas tardes, coronel», dice el mayordomo. Ninguno de vosotros es coronel.',
+              text: '@pym Le entregáis el sombrero sin mirarle, que es como lo hacen los socios. «Buenas tardes, coronel», dice el mayordomo. Ninguno de vosotros es coronel.',
               ops: [{ op: 'set_flag', key: 'dentro_club', value: true }, { op: 'goto_beat', beat: 'club_bartolome' }],
             },
             fallo: {
@@ -267,11 +267,11 @@ export const SAN_BARTOLOME: SceneDef = {
           time: 10,
           outcomes: {
             exito: {
-              text: '«El señor Wren pide el libro verde cada 17 de noviembre», dice Pym. «Siempre con el mismo abrigo. Le aviso de que tiene gastado el codo. Se lo aviso desde que yo era botones».',
+              text: '@pym «El señor Wren pide el libro verde cada 17 de noviembre», dice Pym. «Siempre con el mismo abrigo. Le aviso de que tiene gastado el codo. Se lo aviso desde que yo era botones».',
               ops: [{ op: 'discover_clue', clue: 'wren_eterno', detail: 'detalle' }],
             },
             fallo: {
-              text: 'Pym os cuenta la vida entera de un almirante. Al final, sin venir a cuento, añade: «El señor Wren, en cambio, no se nos muere nunca. Es un alivio para el libro de cuotas».',
+              text: '@pym Pym os cuenta la vida entera de un almirante. Al final, sin venir a cuento, añade: «El señor Wren, en cambio, no se nos muere nunca. Es un alivio para el libro de cuotas».',
               ops: [{ op: 'advance_time', minutes: 15 }, { op: 'discover_clue', clue: 'wren_eterno' }],
             },
           },

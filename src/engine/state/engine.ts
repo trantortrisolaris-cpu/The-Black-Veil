@@ -83,7 +83,7 @@ export function createGame(input: NewGameInput): GameState {
     updatedAt: input.now,
     seq: 0,
     phase: 'seleccion',
-    settings: { director: 'humano', diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
+    settings: { director: 'humano', diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, musicVolume: 0.7, ambience: true, ambienceVolume: 0.7, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
     players,
     investigators: [],
     campaign: {

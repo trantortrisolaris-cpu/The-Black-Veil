@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Qr, RoomCode } from '../../components/Qr';
+import { SoundMixer } from '../../components/SoundMixer';
 import { Sheet } from '../../components/Sheet';
 import { bench, setDirector, type Context } from '../../engine/director';
 import { updateSettings } from '../../engine/state/engine';
@@ -18,7 +19,6 @@ export function TableSettings({ context, onClose, onExit, onRemove }: { context:
   const [recorded, setRecorded] = useState(recordedVoice);
   const s = game.settings;
   const set = (p: Partial<Settings>) => act((g) => updateSettings(g, p));
-  const toggle = (label: string, on: boolean, p: Partial<Settings>) => <button className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => set(p)}>{label}: {on ? 'sí' : 'no'}</button>;
 
   return (
     <Sheet title="La mesa" onClose={onClose}>
@@ -51,20 +51,8 @@ export function TableSettings({ context, onClose, onExit, onRemove }: { context:
         <button className={`chip ${s.diceMode === 'digital' ? 'on' : ''}`} onClick={() => set({ diceMode: 'digital' })}>En el móvil</button>
       </div>
       <div className="section-label">Sonido</div>
-      <div className="row">
-        {toggle('Sonido', s.sound, { sound: !s.sound })}
-        {toggle('Música', s.music, { music: !s.music })}
-        {toggle('Voz', s.voice, { voice: !s.voice })}
-        {recordingsAvailable() && <button className={`chip ${recorded ? 'on' : ''}`} aria-pressed={recorded} onClick={() => { setRecordedVoice(!recorded); setRecorded(!recorded); }}>{recorded ? 'Voces grabadas' : 'Voz del dispositivo'}</button>}
-      </div>
-      <label className="field" style={{ marginTop: 10 }}>
-        <span>Volumen</span>
-        <input type="range" min={0} max={1} step={0.05} value={s.volume} onChange={(e) => set({ volume: Number(e.target.value) })} style={{ width: '100%' }} />
-      </label>
-      <label className="field">
-        <span>Velocidad de la narración</span>
-        <input type="range" min={0.7} max={1.3} step={0.05} value={s.voiceSpeed} onChange={(e) => set({ voiceSpeed: Number(e.target.value) })} style={{ width: '100%' }} />
-      </label>
+      <SoundMixer settings={s} set={set} />
+      {recordingsAvailable() && <button className={`chip ${recorded ? 'on' : ''}`} aria-pressed={recorded} onClick={() => { setRecordedVoice(!recorded); setRecorded(!recorded); }}>{recorded ? 'Voces grabadas' : 'Voz del dispositivo'}</button>}
       <div className="section-label">Secretos</div>
       <button className={`chip ${game.table.decoys ? 'on' : ''}`} aria-pressed={game.table.decoys} onClick={() => commit((g) => ({ ...g, table: { ...g.table, decoys: !g.table.decoys } }))}>Señuelos: {game.table.decoys ? 'sí' : 'no'}</button>
       <p className="small muted">Cuando alguien recibe un secreto, los demás reciben un sobre sin importancia.</p>

@@ -45,7 +45,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           time: 2,
           requires: { clue: 'declaracion_hargreaves' },
           result: {
-            text: 'Al oír ese nombre, el sargento suspira. «Hargreaves me debe seis chelines y una explicación. Bajen, que se escapa el calor».',
+            text: '@tibbs Al oír ese nombre, el sargento suspira. «Hargreaves me debe seis chelines y una explicación. Bajen, que se escapa el calor».',
             ops: [{ op: 'set_flag', key: 'tibbs_amigo', value: true }, { op: 'set_flag', key: 'dentro_yard', value: true }, { op: 'goto_beat', beat: 'archivo_yard' }],
           },
         },
@@ -58,11 +58,11 @@ export const CASOS_ESPECIALES: SceneDef = {
           time: 5,
           outcomes: {
             exito: {
-              text: '«Tibbs, Enoch. Me jubilo el viernes», dice el sargento, y os acerca la lata de galletas. «Pregunten lo que quieran. ¿Qué me van a hacer?».',
+              text: '@tibbs «Tibbs, Enoch. Me jubilo el viernes», dice el sargento, y os acerca la lata de galletas. «Pregunten lo que quieran. ¿Qué me van a hacer?».',
               ops: [{ op: 'set_flag', key: 'tibbs_amigo', value: true }, { op: 'set_flag', key: 'dentro_yard', value: true }, { op: 'goto_beat', beat: 'archivo_yard' }],
             },
             fallo: {
-              text: '«Hay un impreso para eso», dice el sargento. Hay, en realidad, cuatro. Media hora después firma el último sin leerlo y os deja pasar.',
+              text: '@tibbs «Hay un impreso para eso», dice el sargento. Hay, en realidad, cuatro. Media hora después firma el último sin leerlo y os deja pasar.',
               ops: [{ op: 'advance_time', minutes: 25 }, { op: 'set_flag', key: 'dentro_yard', value: true }, { op: 'goto_beat', beat: 'archivo_yard' }],
             },
           },
@@ -77,11 +77,11 @@ export const CASOS_ESPECIALES: SceneDef = {
           time: 3,
           outcomes: {
             exito: {
-              text: 'El sargento se cuadra a medias, con la galleta en la mano. «Ya era hora de que mandaran a alguien», dice. No pregunta de dónde.',
+              text: '@tibbs El sargento se cuadra a medias, con la galleta en la mano. «Ya era hora de que mandaran a alguien», dice. No pregunta de dónde.',
               ops: [{ op: 'set_flag', key: 'dentro_yard', value: true }, { op: 'goto_beat', beat: 'archivo_yard' }],
             },
             fallo: {
-              text: '«Claro que sí», dice el sargento, y apunta vuestras señas en una libreta. No se ha creído una palabra, pero está muy solo aquí abajo.',
+              text: '@tibbs «Claro que sí», dice el sargento, y apunta vuestras señas en una libreta. No se ha creído una palabra, pero está muy solo aquí abajo.',
               ops: [{ op: 'set_flag', key: 'nombres_apuntados', value: true }, { op: 'set_flag', key: 'dentro_yard', value: true }, { op: 'goto_beat', beat: 'archivo_yard' }],
             },
           },
@@ -95,7 +95,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       gm: ['El corazón de la escena son las siete carpetas. Lo que cambia el caso es ver que tres son falsas.', 'La taza está aquí. Sigue caliente. No lo expliques nunca.'],
       narration: [
         'El sótano es más largo que el edificio de arriba. Tres filas de estanterías se alejan de la luz, y en cada balda hay carpetas atadas con cordel, sin orden aparente.',
-        '«Casos Especiales», presenta el sargento Tibbs. «Oficialmente es el cuarto de las escobas».',
+        '@tibbs «Casos Especiales», presenta el sargento Tibbs. «Oficialmente es el cuarto de las escobas».',
         'Una jaula de rejilla guarda las pruebas. Al fondo ronronea la caldera.',
       ],
     },
@@ -153,7 +153,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           kind: 'free',
           time: 10,
           result: {
-            text: 'Os apartáis. Tibbs ayuda a cargar, porque los muchachos lo hacen mal. «Al menos ustedes las han leído», dice.',
+            text: '@tibbs Os apartáis. Tibbs ayuda a cargar, porque los muchachos lo hacen mal. «Al menos ustedes las han leído», dice.',
             ops: [{ op: 'goto_beat', beat: 'tras_orden' }],
           },
         },
@@ -164,7 +164,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       title: 'Lo que ha apartado Tibbs',
       exploration: true,
       narration: [
-        'Cuando la carretilla se aleja, Tibbs saca de debajo del mostrador un montón de carpetas. «Estas me las había apartado para leer», dice, muy digno.',
+        '@tibbs Cuando la carretilla se aleja, Tibbs saca de debajo del mostrador un montón de carpetas. «Estas me las había apartado para leer», dice, muy digno.',
         'Son las de vuestra lista. Queda un rato antes de que alguien vuelva a contarlas.',
       ],
     },
@@ -273,11 +273,11 @@ export const CASOS_ESPECIALES: SceneDef = {
           time: 10,
           outcomes: {
             exito: {
-              text: '«Los viejos me dan pena», dice Tibbs. «Los de este año me dan mala espina. Huelen a nuevo. ¿Desde cuándo una desgracia huele a imprenta?».',
+              text: '@tibbs «Los viejos me dan pena», dice Tibbs. «Los de este año me dan mala espina. Huelen a nuevo. ¿Desde cuándo una desgracia huele a imprenta?».',
               ops: [{ op: 'discover_clue', clue: 'opinion_tibbs' }],
             },
             fallo: {
-              text: 'Tibbs os habla de Margate, de su jubilación y de un gato llamado Obispo. Al cabo de media hora añade: «Y los expedientes de este año huelen a nuevo».',
+              text: '@tibbs Tibbs os habla de Margate, de su jubilación y de un gato llamado Obispo. Al cabo de media hora añade: «Y los expedientes de este año huelen a nuevo».',
               ops: [{ op: 'advance_time', minutes: 20 }, { op: 'discover_clue', clue: 'opinion_tibbs' }],
             },
           },
@@ -453,7 +453,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           kind: 'free',
           time: 2,
           result: {
-            text: 'Sigue caliente. «La mido cada hora con el termómetro de mi mujer», dice Tibbs. «Ni sube ni baja. Al principio me molestaba».',
+            text: '@tibbs Sigue caliente. «La mido cada hora con el termómetro de mi mujer», dice Tibbs. «Ni sube ni baja. Al principio me molestaba».',
             ops: [{ op: 'discover_clue', clue: 'taza_caliente' }],
           },
         },

@@ -127,13 +127,19 @@ export function allUnits(c: Campaign, investigators: string[], degrees: string[]
   for (const m of c.privateMessages) [m.title, m.body].forEach((t) => add(t, 'horror', say(NARRATOR, 'misterio')));
   for (let n = 1; n <= 100; n++) add(rollLine(n), 'investigacion');
   degrees.forEach((d) => add(`${d}.`, 'investigacion'));
+  for (const t of c.talks) {
+    const lines = [t.look, t.greet, t.thanks, t.bye, t.unknown, t.again, t.threat, t.offended, t.calm, ...t.topics.map((x) => x.say)].flat();
+    lines.forEach((x) => add(x, 'investigacion'));
+  }
+  for (const d of c.improv) [d.result, d.check?.exito, d.check?.fallo].forEach((r) => r?.say.forEach((x) => add(x, 'investigacion')));
   for (const v of c.cast) add(presentation(v), 'calma', say(v.id));
   return [...found.values()];
 }
 
 /** Frase de muestra de cada papel en la pantalla del reparto. */
 export function presentation(v: { name: string; description: string }): string {
-  return `Soy ${v.name}. ${v.description}`;
+  const name = v.name.replace(/^(Narrador|Inspector|Sargento)/, (t) => `el ${t.toLowerCase()}`).replace(/^Enfermera/, 'la enfermera').replace(/^Dr\./, 'el doctor');
+  return `Soy ${name}. ${v.description}`;
 }
 
 /** Párrafos de un documento tal como se leen en voz alta (con marcadores). */

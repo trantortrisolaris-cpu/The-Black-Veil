@@ -20,4 +20,10 @@ export const CAST: VoiceProfile[] = [
   { id: 'finch', name: 'Mrs. Finch', gender: 'f', pitch: 1.05, rate: 0.98, description: 'Amable, precisa, demasiado familiar.' },
   { id: 'lady_margaret', name: 'Lady Margaret', gender: 'f', pitch: 0.97, rate: 0.92, description: 'Gélida e irónica.' },
   { id: 'marlowe', name: 'Josiah Marlowe', gender: 'm', pitch: 1.03, rate: 0.97, description: 'Caballero jovial de sesenta años. Buen humor, y de pronto un hueco.' },
+  { id: 'tibbs', name: 'Sargento Tibbs', gender: 'm', pitch: 0.88, rate: 0.98, description: 'Archivero campechano y burlón, a punto de jubilarse.' },
+  { id: 'quill', name: 'Enfermera Quill', gender: 'f', pitch: 0.95, rate: 1.02, description: 'Frases cortas, en voz baja, mirando a otro lado.' },
+  { id: 'oake', name: 'Samuel Oake', gender: 'm', pitch: 1.1, rate: 0.97, description: 'Delineante agotado y preciso.' },
+  { id: 'pym', name: 'Mr. Pym', gender: 'm', pitch: 1.18, rate: 0.88, description: 'Mayordomo diminuto, ceremonioso y despistado.' },
+  { id: 'pike', name: 'Gideon Pike', gender: 'm', pitch: 1.02, rate: 1.1, description: 'Editor cordial y rápido, siempre haciendo cuentas.' },
+  { id: 'noakes', name: 'Mr. Noakes', gender: 'm', pitch: 1.05, rate: 0.96, description: 'Revisor reglamentario y triste.' },
 ];

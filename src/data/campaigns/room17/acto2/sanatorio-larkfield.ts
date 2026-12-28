@@ -44,7 +44,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           time: 2,
           requires: { flag: 'falsos_vistos' },
           result: {
-            text: 'A la enfermera se le caen las llaves. No dice que Agnes Pell no esté. Dice: «Pasen. Deprisa. Y límpiense los pies».',
+            text: '@quill:susurro A la enfermera se le caen las llaves. No dice que Agnes Pell no esté. Dice: «Pasen. Deprisa. Y límpiense los pies».',
             ops: [{ op: 'set_flag', key: 'quill_aliada', value: true }, { op: 'set_flag', key: 'dentro_larkfield', value: true }, { op: 'goto_beat', beat: 'larkfield' }],
           },
         },
@@ -216,7 +216,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           time: 2,
           outcomes: {
             exito: {
-              text: 'Los dos vasitos se hacen añicos. «Qué torpeza», dice Quill, sin mirar a nadie en particular, y no va a buscar otros.',
+              text: '@quill Los dos vasitos se hacen añicos. «Qué torpeza», dice Quill, sin mirar a nadie en particular, y no va a buscar otros.',
               ops: [{ op: 'set_flag', key: 'dosis_evitada', value: true }, { op: 'goto_beat', beat: 'tras_campana' }],
             },
             fallo: {
@@ -231,7 +231,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           keywords: ['pasar con la enfermera', 'seguir a Quill', 'colarse por la puerta'],
           kind: 'free',
           time: 2,
-          result: { text: '«Yo no he visto a nadie», dice Quill, y os sujeta la puerta con el hombro.', ops: [{ op: 'goto_beat', beat: 'tras_campana' }] },
+          result: { text: '@quill «Yo no he visto a nadie», dice Quill, y os sujeta la puerta con el hombro.', ops: [{ op: 'goto_beat', beat: 'tras_campana' }] },
         },
       ],
     },
@@ -250,7 +250,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       narration: [
         'Agnes Pell y Henrietta Vance están en el pasillo, en camisón, cada una con el abrigo de otra. Samuel Oake ha recogido sus cuadernos sin que nadie se lo pida.',
         'La verja queda a cien pasos. La consulta de Crowe, a veinte.',
-        '«Esta noche volverá a hacernos beber», dice Samuel. «Y volverá a salir la puerta. Cada vez dura más».',
+        '@oake:cansado «Esta noche volverá a hacernos beber», dice Samuel. «Y volverá a salir la puerta. Cada vez dura más».',
       ],
       actions: [
         {
@@ -330,11 +330,11 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           time: 10,
           outcomes: {
             exito: {
-              text: '«Yo entré a cuidar gente, no a contar gotas», dice Quill en voz baja. «Hay tres que no figuran en mi libro. A las cinco se abre esa puerta. No digo más».',
+              text: '@quill «Yo entré a cuidar gente, no a contar gotas», dice Quill en voz baja. «Hay tres que no figuran en mi libro. A las cinco se abre esa puerta. No digo más».',
               ops: [{ op: 'set_flag', key: 'quill_aliada', value: true }],
             },
             fallo: {
-              text: '«Aquí todo está en orden», recita Quill. Pero mira dos veces hacia la puerta de cuero, y la segunda espera a que sigáis su mirada.',
+              text: '@quill «Aquí todo está en orden», recita Quill. Pero mira dos veces hacia la puerta de cuero, y la segunda espera a que sigáis su mirada.',
               ops: [{ op: 'advance_time', minutes: 5 }],
             },
           },
@@ -347,7 +347,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           time: 10,
           requires: { any: [{ present: 'ashcombe' }, { clue: 'libro_cuentas' }] },
           result: {
-            text: 'Quill se sienta. «Murió aquí, meses después de su propio funeral, de unas fiebres. Quiso la ventana abierta. Las cartas me las dictaba a mí, y yo las echaba al correo».',
+            text: '@quill:triste Quill se sienta. «Murió aquí, meses después de su propio funeral, de unas fiebres. Quiso la ventana abierta. Las cartas me las dictaba a mí, y yo las echaba al correo».',
             ops: [{ op: 'discover_clue', clue: 'muerte_catherine' }, { op: 'set_flag', key: 'quill_aliada', value: true }, { op: 'private_message', to: 'ashcombe', message: 'msg_ashcombe_cartas' }],
           },
         },
@@ -454,7 +454,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           requires: { flag: 'hablo_oake' },
           lockedHint: 'Todavía no se fía de vosotros.',
           result: {
-            text: 'Encuentra su nombre en el reverso: Samuel Oake. Luego busca su cara. «Este no soy yo», dice. «Es un muchacho con botas de cuadra. Me han puesto en el sitio de otro».',
+            text: '@oake Encuentra su nombre en el reverso: Samuel Oake. Luego busca su cara. «Este no soy yo», dice. «Es un muchacho con botas de cuadra. Me han puesto en el sitio de otro».',
             ops: [{ op: 'discover_clue', clue: 'nombres_cambiados' }, { op: 'share_clue', clue: 'nombres_cambiados' }],
           },
         },
@@ -519,7 +519,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           time: 3,
           requires: { all: [{ flag: 'quill_aliada' }, { notFlag: 'pabellon_abierto' }] },
           result: {
-            text: 'Quill saca del zapato una copia de la llave que no tiene. «Llevo dos meses atreviéndome», dice.',
+            text: '@quill:susurro Quill saca del zapato una copia de la llave que no tiene. «Llevo dos meses atreviéndome», dice.',
             ops: [{ op: 'set_flag', key: 'pabellon_abierto', value: true }],
           },
         },

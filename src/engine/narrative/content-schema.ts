@@ -300,6 +300,63 @@ export const ActDefSchema = z.object({
 });
 export type ActDef = z.input<typeof ActDefSchema>;
 
+/** Lo que un personaje contesta sobre un tema. */
+export const TopicDefSchema = z.object({
+  id: z.string(),
+  /** Palabras o giros que llevan a este tema. */
+  keywords: z.array(z.string()).min(1),
+  /** Solo en estas escenas (si falta, en todas). */
+  scenes: z.array(z.string()).optional(),
+  requires: ConditionSchema.optional(),
+  /** La primera vez, la segunda… Párrafos con su marca de hablante. */
+  say: z.array(z.string()).min(1),
+  /** Consecuencias, la primera vez que se dice. */
+  ops: z.array(OperationSchema).default([]),
+});
+
+/** Conversación libre con un personaje: lo que sale cuando nadie ha elegido una acción del guion. */
+export const TalkDefSchema = z.object({
+  /** Único. Es también su voz del reparto, salvo que se diga otra. */
+  id: z.string(),
+  voice: z.string().optional(),
+  /** Cómo se le puede llamar. */
+  keywords: z.array(z.string()).min(1),
+  /** Dónde está: en esos momentos, o mientras se vea ese elemento al explorar; sin ninguno de los dos, en toda la escena. */
+  where: z.array(z.object({ scene: z.string(), beats: z.array(z.string()).optional(), element: z.string().optional() })).min(1),
+  topics: z.array(TopicDefSchema),
+  look: z.array(z.string()).min(1),
+  greet: z.array(z.string()).min(1),
+  thanks: z.array(z.string()).min(1),
+  bye: z.array(z.string()).min(1),
+  /** No sabe de qué le hablan. */
+  unknown: z.array(z.string()).min(2),
+  /** Ya lo ha contado todo sobre eso. */
+  again: z.array(z.string()).min(1),
+  /** Le han amenazado o insultado; desde entonces no contesta (`offended`) hasta que se disculpen (`calm`). */
+  threat: z.array(z.string()).min(1),
+  offended: z.array(z.string()).min(1),
+  calm: z.array(z.string()).min(1),
+});
+export type TalkDef = z.input<typeof TalkDefSchema>;
+
+const ImprovOutcomeSchema = z.object({ say: z.array(z.string()).min(1), minutes: z.number().int().min(0).default(2), ops: z.array(OperationSchema).default([]) });
+/** Respuesta del máster a algo que no está en el guion. */
+export const ImprovDefSchema = z.object({
+  id: z.string(),
+  /** Familias o sentidos de los verbos (understand/synonyms.ts). */
+  on: z.array(z.string()).default([]),
+  /** Si las lleva, hay que nombrar alguna. */
+  keywords: z.array(z.string()).default([]),
+  scenes: z.array(z.string()).optional(),
+  /** Solo si hay algún personaje delante (true) o si no lo hay (false). */
+  company: z.boolean().optional(),
+  /** Sin tirada: qué ocurre. */
+  result: ImprovOutcomeSchema.optional(),
+  /** Con tirada: con qué, y qué ocurre según salga. */
+  check: z.object({ label: z.string(), stats: z.array(StatIdSchema).min(1), exito: ImprovOutcomeSchema, fallo: ImprovOutcomeSchema }).optional(),
+});
+export type ImprovDef = z.input<typeof ImprovDefSchema>;
+
 export const CampaignDefSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -314,6 +371,10 @@ export const CampaignDefSchema = z.object({
   privateMessages: z.array(PrivateMessageDefSchema),
   /** Reparto de voces: el narrador ('narrador') y cada personaje que habla. */
   cast: z.array(VoiceProfileSchema),
+  /** Conversación libre con los personajes. */
+  talks: z.array(TalkDefSchema).default([]),
+  /** Respuestas a lo que no está en el guion; gana la más concreta. */
+  improv: z.array(ImprovDefSchema).default([]),
   npcs: z.array(
     z.object({
       id: z.string(),

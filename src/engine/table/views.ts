@@ -76,7 +76,7 @@ export interface BoardView extends Common {
   stage: StageView;
   cue: Cue | null;
   lastRoll: GameState['table']['lastRoll'];
-  sound: Pick<GameState['settings'], 'sound' | 'volume' | 'music' | 'voice' | 'voiceSpeed'>;
+  sound: Pick<GameState['settings'], 'sound' | 'volume' | 'music' | 'musicVolume' | 'ambience' | 'ambienceVolume' | 'voice' | 'voiceSpeed'>;
   ambience: string[];
   /** Con director automático: a quién se espera y qué se puede hacer. Solo lo que todos pueden saber. */
   auto: { paused: boolean; waiting: { id: string; name: string; for: 'tirada' | 'estabilidad' | 'reaccion' }[]; reading: boolean; /** Ya se ha preguntado qué camino tomar. */ deciding: boolean; hint: string[] } | null;
@@ -195,7 +195,7 @@ export function boardView(state: GameState, campaign: Campaign): BoardView {
   const scene = currentScene(state, campaign);
   const base = common(state, campaign);
   const explored = new Set(state.table.explored);
-  const { sound, volume, music, voice, voiceSpeed } = state.settings;
+  const { sound, volume, music, musicVolume, ambience, ambienceVolume, voice, voiceSpeed } = state.settings;
   return {
     ...base,
     ...announced(state, campaign),
@@ -209,7 +209,7 @@ export function boardView(state: GameState, campaign: Campaign): BoardView {
     stage: stageView(state, campaign),
     cue: state.table.cue,
     lastRoll: state.table.lastRoll,
-    sound: { sound, volume, music, voice, voiceSpeed },
+    sound: { sound, volume, music, musicVolume, ambience, ambienceVolume, voice, voiceSpeed },
     ambience: base.phase === 'juego' ? scene.ambience : ['lluvia', 'reloj'],
   };
 }

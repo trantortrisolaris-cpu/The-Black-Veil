@@ -24,7 +24,7 @@ Un jugador mantiene pulsado un botón, dice lo que hace («me acerco a la chimen
 | `hacer` | Una opción clara (≥ 0,74 y con ventaja sobre la segunda) | La acción, hecha |
 | `duda` | Dos o tres parecidas, o una sola sin seguridad | «¿A qué te refieres?» con botones |
 | `imposible` | Se entiende, pero no se puede | El motivo, dentro de la ficción (`lockedHint`) |
-| `libre` | No encaja con nada | Una frase breve que no inventa ni revela nada |
+| `libre` | No encaja con nada | Se improvisa (abajo); si tampoco, una frase breve que no revela nada |
 
 El intérprete es puro y determinista: no cambia el estado, no usa azar ni reloj. La variedad de las respuestas sale de `seq`, el registro y la hora de la partida.
 
@@ -88,6 +88,19 @@ Frases inventadas por quien programó el intérprete, imitando el habla y los er
 | Control 3 | 60 | 91,7 % | 1 | 98,3 % |
 
 La cifra honesta es la de la primera pasada. La columna «ahora» solo dice que lo arreglado sigue arreglado.
+
+## Improvisar
+
+Lo que no es una acción del guion también tiene respuesta: la dice el tablero en voz alta y queda en la crónica. `src/engine/improv/` elige entre textos escritos y grabados; no los genera. A cambio funciona sin conexión y gratis, con la voz de cada personaje, y no puede contradecir la historia ni regalar una pista.
+
+1. **Conversación** (`conversaciones.ts`). Si hay un personaje delante y se le habla (se le nombra, se le pregunta, se le saluda…), contesta según el tema. Sin nombrar a nadie, contesta quien sepa del tema, con quien se estaba hablando o el más cercano. La segunda vez puede añadir algo; después hace notar que ya lo ha dicho. Lo que no conoce lo esquiva a su manera.
+2. **Trato.** Si se le insulta o se le amenaza, deja de contestar a toda la mesa hasta que alguien se disculpe (`trato_<id>` en los flags). Las acciones del guion con él siguen disponibles, para no cerrar la historia.
+3. **Entorno** (`improvisacion.ts`). Qué se oye, a qué huele y qué cosas de decorado hay en cada escena; y para cualquier sitio, verbos: cantar, rezar, esperar, encender…
+4. **Lo arriesgado pide tirada**: romper, trepar, esconderse, robar, quemar, curar. Puede costar Salud y siempre lleva su tiempo.
+
+Con máster humano no se responde solo: la petición le llega con la respuesta propuesta ya escrita. Si la deja igual, la dice el personaje.
+
+**Para añadir**: un tema es `T('id', ['palabras', 'otras palabras'], 'Lo que dice')`; una cosa de decorado, `['id', ['palabras'], 'Lo que se ve']`. No se nombra a los investigadores (basta una grabación por frase), no se revelan pistas y después hay que grabar. `tests/improv.test.ts` comprueba que a cada tema se llega preguntando.
 
 ## Escuchar
 

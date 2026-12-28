@@ -94,6 +94,10 @@ export const RequestSchema = z.object({
   kind: z.enum(['accion', 'libre', 'susurro']),
   ref: ActionRefSchema.optional(),
   text: z.string().default(''),
+  /** Acción improvisada que espera su tirada (id de `campaign.improv`). */
+  improv: z.string().optional(),
+  /** Con máster humano: lo que la aplicación propone contestar. */
+  suggest: z.string().optional(),
   minute: z.number().int(),
 });
 export type TableRequest = z.infer<typeof RequestSchema>;
@@ -225,6 +229,9 @@ export const DirectorSchema = z.object({
   /** Última vez que alguien hizo algo, y la huella con que se detecta. */
   activity: z.number().default(0),
   mark: z.string().default(''),
+  /** Con qué personaje hablaba cada investigador, y cuántas veces se ha dado cada respuesta improvisada. */
+  talking: z.record(z.string(), z.string()).default({}),
+  said: z.record(z.string(), z.number()).default({}),
   /** Indicaciones dadas desde la última actividad. */
   hints: z.number().int().default(0),
   /** Qué hace cada opción ofrecida a un jugador cuando había dudas. */
@@ -284,6 +291,10 @@ export const SettingsSchema = z.object({
   hidePrivateInLog: z.boolean().default(true),
   sound: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0.6),
+  /** Volumen propio de la música y del ambiente (lluvia, reloj, fuego…), dentro del general. */
+  musicVolume: z.number().min(0).max(1).default(0.7),
+  ambience: z.boolean().default(true),
+  ambienceVolume: z.number().min(0).max(1).default(0.7),
   /** El móvil narra en voz alta (narrador y personajes). */
   voice: z.boolean().default(true),
   /** Velocidad general de la narración (1 = normal). */

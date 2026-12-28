@@ -172,16 +172,19 @@ export function setVoiceFor(roleId: string, uri: string | null): void {
 
 /**
  * Voz asignada a cada papel. Respeta la elección del usuario; si no la hay,
- * reparte las voces instaladas según el timbre para que no suenen iguales.
+ * reparte las voces instaladas según el timbre para que no suenen iguales. Con
+ * alguna voz de España, solo esas: antes el mismo timbre que otro acento.
  */
 export function assignVoices(cast: VoiceProfile[], voices: DeviceVoice[]): Record<string, DeviceVoice | undefined> {
   const prefs = loadPrefs();
   const out: Record<string, DeviceVoice | undefined> = {};
   if (!voices.length) return out;
+  const spain = voices.filter((v) => v.lang.toLowerCase() === 'es-es');
+  const near = spain.length ? spain : voices;
   // Primero las voces del timbre pedido; después las de timbre desconocido.
   const byGender = (g: 'f' | 'm') => {
-    const pool = [...voices.filter((v) => v.gender === g), ...voices.filter((v) => !v.gender)];
-    return pool.length ? pool : voices;
+    const pool = [...near.filter((v) => v.gender === g), ...near.filter((v) => !v.gender)];
+    return pool.length ? pool : near;
   };
   const used: Record<'f' | 'm', number> = { f: 0, m: 0 };
   // El narrador elige primero: la primera voz de su timbre.
