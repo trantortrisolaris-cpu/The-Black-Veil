@@ -12,36 +12,44 @@ Suena en el tablero, cuando toca (o cuando el máster humano lo pide); las llama
 
 ### Reparto
 
-Acento de España (distinción de «casa» y «caza»). Hay tres voces de partida, dos de hombre y una de mujer; cada papel cambia el tamaño de la garganta (formantes), el tono, la viveza y el ritmo, y eso no toca el acento.
+El motor es **Chatterbox Multilingual, español de España** (Resemble AI, abierto): imita la voz de una muestra y pone él la entonación. Las muestras salen de lecturas de LibriVox en dominio público, con otra garganta, otro tono y otra viveza, así que ningún personaje es la voz de una persona concreta. Al cambiar la muestra y no el resultado, la voz final no suena retocada.
 
-| Papel | Carácter | Voz de partida |
+| Papel | Carácter | Lector |
 |---|---|---|
-| Narrador | Grave (unos 90 Hz), pausado, misterioso, en una sala oscura | sharvard, hombre |
-| Hargreaves, Wren, Marlowe, Bell, Tibbs, Pym | Del más grave (Bell) al más agudo (Pym) | davefx |
-| Dobbs, Crowe, Oake, Pike, Noakes | Del más nervioso (Dobbs) al más plano (Noakes) | sharvard, hombre |
-| Mrs. Finch, Lady Margaret, Quill | Dulce; gélida; seca y en voz baja | sharvard, mujer |
-| Voz del teléfono | Lentísima, entre susurro y voz | sharvard, hombre, por la línea |
+| Narrador | Grave (unos 90 Hz), pausado, misterioso, en una sala oscura | 1 |
+| Bell, Marlowe | Anciano y hondo; jovial | 1 |
+| Dobbs, Wren, Tibbs, Oake, Pym, Pike | Del más grave (Tibbs) al más agudo (Pym) | 8 |
+| Hargreaves, Crowe, Noakes, voz del teléfono | Seco; suave; plano; lentísima, por la línea | 10 |
+| Mrs. Finch, Quill | Dulce; seca y en voz baja | 0 |
+| Lady Margaret | Gélida e irónica | 13 |
 
-Voces, ritmo, tono y espacio se ajustan en `CAST`, `EMOTION` y `FX` de `scripts/voice/studio.py`.
+Cada muestra está en `scripts/voice/referencias.json`; la expresividad, el ritmo y el espacio, en `CAST`, `EMOTION` y `FX` de `scripts/voice/studio.py`; cómo se pronuncian los nombres ingleses, en `SAY`.
+
+**Acento**: se midió con pares como «casa» y «caza» generados con cada lector. Varios lectores del corpus apenas los distinguen y no se usan. Cuidado también con las gargantas pequeñas (`formant` por encima de 1,1): emborronan la «z».
 
 ### Volver a grabar
 
 Hace falta tras cambiar cualquier texto narrado (`npm test` avisa de lo que falte).
 
-1. Instala Python 3.11 o posterior, `ffmpeg`, y: `pip install piper-tts sherpa-onnx praat-parselmouth numpy scipy soundfile pyworld num2words "setuptools<81"`.
-2. Descarga y descomprime en una carpeta los modelos `vits-piper-es_ES-davefx-medium` y `vits-piper-es_ES-sharvard-medium` (versión `tts-models`) y `sherpa-onnx-whisper-small` (versión `asr-models`) de las publicaciones de [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases).
-3. `npm run voice:lines` exporta las frases.
-4. `VOICE_MODELS=/ruta/a/la/carpeta python scripts/voice/render.py` graba **solo lo que falta**, borra lo que sobra y actualiza el manifiesto. Con `--redo <clave>` se repite una toma.
+1. Python 3.11, `ffmpeg` con rubberband y `pip install chatterbox-tts "setuptools<81" sherpa-onnx praat-parselmouth pyworld pyloudnorm num2words soundfile scipy`.
+2. En una carpeta de modelos:
+   - `chatterbox/`: `t3_es_es.safetensors`, `s3gen_v3.safetensors` y `grapheme_mtl_merged_expanded_v1.json` de [Chatterbox-Multilingual-es-es](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es), y `ve.pt` y `Cangjie5_TC.json` de [chatterbox](https://huggingface.co/ResembleAI/chatterbox).
+   - `sherpa-onnx-whisper-small/`, de las publicaciones de [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases) (versión `asr-models`).
+3. `VOICE_MODELS=/ruta python scripts/voice/referencias.py` prepara las muestras.
+4. `npm run voice:lines` exporta las frases.
+5. `VOICE_MODELS=/ruta python scripts/voice/render.py` graba **solo lo que falta**, borra lo que sobra y actualiza el manifiesto. Se puede cortar y seguir. Con `--redo <clave>` se repite una toma; con `--only <papel>`, se graba un papel.
 
-Cada toma se transcribe con un reconocedor de voz y se compara con el texto; si no se entiende bien, se repite hasta cuatro veces. Al final se listan las dudosas (`REVISAR`). Los nombres ingleses suelen salir en esa lista por la ortografía, no por la pronunciación. **Conviene escucharlas**: la comprobación automática mide si se entiende, no si emociona.
+Cambiar la voz de un papel no cambia las claves: hay que borrar sus grabaciones para que se repitan.
+
+Sin tarjeta gráfica tarda más de lo que dura el audio (varias horas para todo). `motor.py` genera por lotes en bf16, que en procesadores con AMX ahorra buena parte.
+
+Cada toma se transcribe con un reconocedor de voz y se compara con el texto; si no se entiende bien, tiene silencios largos o un ritmo imposible, se repite hasta cuatro veces. Al final se listan las dudosas (`REVISAR`). Los nombres ingleses suelen salir en esa lista por la ortografía, no por la pronunciación. **Conviene escucharlas**: la comprobación automática mide si se entiende, no si emociona.
 
 ### Licencias
 
-- **davefx** (voz de Piper): datos CC0.
-- **sharvard** (voz de Piper): entrenada con el *Sharvard Corpus* de Aubanel, García Lecumberri y Cooke, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): hay que citarlo (está en el README).
-- **Piper** (GPL-3.0) y **Praat/Parselmouth** (GPL-3.0) son herramientas de grabación: no van dentro de la app. Se distribuye el audio, no los modelos.
-- Descartadas: *miro* (licencia no comercial) y *carlfm* (casi no distingue «casa» de «caza»).
-- **Whisper small** (MIT): solo se usa como control de calidad.
+- **Chatterbox** (código y modelos): MIT. Sus grabaciones llevan una marca de agua inaudible que las identifica como sintéticas; se conserva.
+- **Lecturas de LibriVox**: dominio público, a través del [corpus de Carlos Fonseca](https://huggingface.co/datasets/Blakus/Spanish_spain_dataset_100h) (PDDL).
+- **Praat/Parselmouth** (GPL-3.0), **rubberband** y **Whisper small** (MIT) son herramientas de grabación: no van dentro de la app. Se distribuye el audio, no los modelos.
 
 ## Música
 

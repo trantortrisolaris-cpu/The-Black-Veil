@@ -73,6 +73,8 @@ Ver `docs/INVESTIGATION.md`.
 - [x] **Plano de Londres** para elegir destino.
 - [x] Al recuperar una pista esencial llegan también las notas privadas que la acompañan.
 - [x] Pantalla «Previamente…» al reabrir la mesa.
+- [x] Voces nuevas, hechas a partir de lecturas de personas reales, con acento de España (`docs/AUDIO.md`).
+- [ ] Escuchar las grabaciones nuevas y repetir las que no convenzan.
 - [ ] Probarlo en una mesa de verdad: si las teorías se usan y si el plano se lee desde el sofá.
 
 ## Tras la prueba en móvil (entregada, pendiente de validar)
