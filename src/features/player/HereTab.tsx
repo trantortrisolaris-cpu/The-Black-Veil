@@ -104,16 +104,21 @@ export function HereTab({ view, send }: { view: PlayerView; send: Send }) {
         </button>
       )}
 
-      <div className="section-label">Otra cosa</div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (text.trim()) void send({ t: 'libre', text }).then((ok) => ok && setText(''));
-        }}
-      >
-        <textarea className="short" maxLength={600} placeholder="Escribe con tus palabras lo que intentas hacer…" aria-label="Lo que intentas hacer" value={text} onChange={(e) => setText(e.target.value)} />
-        <button className="btn block" disabled={!text.trim()}>{app ? 'Hacerlo' : 'Proponérselo al máster'}</button>
-      </form>
+      {/* Con la aplicación al mando, lo que se dice o se escribe va por la barra de voz. */}
+      {!app && (
+        <>
+          <div className="section-label">Otra cosa</div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (text.trim()) void send({ t: 'libre', text }).then((ok) => ok && setText(''));
+            }}
+          >
+            <textarea className="short" maxLength={600} placeholder="Escribe con tus palabras lo que intentas hacer…" aria-label="Lo que intentas hacer" value={text} onChange={(e) => setText(e.target.value)} />
+            <button className="btn block" disabled={!text.trim()}>Proponérselo al máster</button>
+          </form>
+        </>
+      )}
       {view.invitation && <button className="link center" style={{ marginTop: 16 }} onClick={() => setLetter(true)}>Releer la carta de Wren</button>}
 
       {letter && view.invitation && <Sheet onClose={() => setLetter(false)}><DocumentView doc={view.invitation} /></Sheet>}

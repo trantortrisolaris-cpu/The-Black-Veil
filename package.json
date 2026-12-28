@@ -16,6 +16,7 @@
     "android:open": "cap open android",
     "music:render": "node scripts/render-music.mjs",
     "e2e": "node tests/e2e/mesa.mjs",
+    "e2e:tableta": "node tests/e2e/tableta.mjs",
     "broker": "node scripts/broker.mjs",
     "voice:lines": "node scripts/voice/export-lines.mjs"
   },
