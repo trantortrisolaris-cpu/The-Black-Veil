@@ -37,7 +37,7 @@ export function HomeScreen() {
         <VeilLogo />
       )}
       <h1>The Black Veil</h1>
-      <p className="tagline">Un tablero, un máster y un móvil lleno de secretos para cada jugador.</p>
+      <p className="tagline">Un tablero que cuenta la historia y un móvil lleno de secretos para cada jugador.</p>
       <div className="stack home-actions">
         {seat && (
           <button className="btn primary block" onClick={() => sit(seat)}>
@@ -48,20 +48,21 @@ export function HomeScreen() {
           Unirse a una mesa <small>jugador o tablero</small>
         </button>
         <button className="btn block" onClick={() => go('nueva')}>
-          Dirigir una partida <small>este móvil será el del máster</small>
+          Montar una mesa <small>la dirige la aplicación o una persona</small>
         </button>
         <button className="btn ghost block" onClick={() => go('ayuda')}>Cómo se juega</button>
       </div>
 
       {saves.length > 0 && (
         <div style={{ maxWidth: 480, margin: '30px auto 0', width: '100%', textAlign: 'left' }}>
-          <div className="section-label">Partidas que diriges</div>
+          <div className="section-label">Partidas de este dispositivo</div>
           {saves.map((s) => (
             <div key={s.id} className="card">
               <div className="row">
                 <strong style={{ flex: 1 }}>{s.tableName}</strong>
                 <span className="badge laton">{PHASE_LABEL[s.phase]}</span>
               </div>
+              <div className="small muted">{s.director === 'app' ? 'Dirige la aplicación' : 'Dirige una persona'}</div>
               <div className="small muted">{s.investigators.join(' · ') || 'Sin investigadores todavía'}</div>
               <div className="small muted">{new Date(s.updatedAt).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' })}</div>
               <div className="row" style={{ marginTop: 8 }}>

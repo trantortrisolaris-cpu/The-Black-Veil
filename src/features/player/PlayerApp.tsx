@@ -14,6 +14,7 @@ import { PickInvestigator } from './PickInvestigator';
 import { PrivateTab } from './PrivateTab';
 import { RollPrompt } from './RollPrompt';
 import { SheetTab } from './SheetTab';
+import { SpeakBar } from './SpeakBar';
 
 export type Send = (i: PlayerIntent) => Promise<boolean>;
 const TABS = [
@@ -71,9 +72,12 @@ export function PlayerApp({ seat }: { seat: Seat }) {
 
   if (!view.playerId) return <div className="app">{banner}<TakeSeat view={view} claim={claim} exit={() => sit(null)} /></div>;
   if (view.phase === 'seleccion') return <div className="app">{banner}<PickInvestigator view={view} send={send} exit={exit} /></div>;
-  if (!view.me) return <div className="app"><div className="screen"><p>La partida ha empezado sin que eligieras investigador. Habla con el máster.</p></div></div>;
+  if (!view.me) return <div className="app"><div className="screen"><p>La partida ha empezado sin que eligieras investigador. Avisa a los demás.</p></div></div>;
 
   const news = view.clues.some((c) => !seen.includes(`${c.id}:${c.text.length}`));
+  // Si toca tirar, la barra de voz va dentro de esa hoja: el resultado también se puede dictar.
+  const rolling = view.reaction || view.checks.length > 0 || view.rolls.some((r) => !r.result);
+  const speak = view.phase === 'juego' && !view.interlude && !view.ended ? <SpeakBar view={view} send={send} /> : null;
   const zone = view.zones.find((z) => z.id === view.party.find((p) => p.id === view.me!.id)?.zone);
   return (
     <div className="app phone">
@@ -94,16 +98,19 @@ export function PlayerApp({ seat }: { seat: Seat }) {
         {tab === 'pistas' && <CluesTab view={view} send={send} />}
         {tab === 'privado' && <PrivateTab view={view} send={send} />}
       </main>
-      <nav className="tabs">
-        {TABS.map(([id, label, ico]) => (
-          <button key={id} className={tab === id ? 'on' : ''} aria-current={tab === id} onClick={() => { setTab(id); window.scrollTo(0, 0); }}>
-            <span className="ico" aria-hidden="true">{ico}</span>
-            {label}
-            {id === 'pistas' && news && tab !== 'pistas' && <span className="dot" />}
-          </button>
-        ))}
-      </nav>
-      <RollPrompt view={view} send={send} />
+      <div className="dock">
+        {!rolling && speak}
+        <nav className="tabs">
+          {TABS.map(([id, label, ico]) => (
+            <button key={id} className={tab === id ? 'on' : ''} aria-current={tab === id} onClick={() => { setTab(id); window.scrollTo(0, 0); }}>
+              <span className="ico" aria-hidden="true">{ico}</span>
+              {label}
+              {id === 'pistas' && news && tab !== 'pistas' && <span className="dot" />}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <RollPrompt view={view} send={send}>{rolling && speak}</RollPrompt>
       <Incoming view={view} send={send} />
     </div>
   );
@@ -126,11 +133,11 @@ function TakeSeat({ view, claim, exit }: { view: PlayerView; claim: (playerId: s
   return (
     <div className="screen">
       <h1>La partida ya ha empezado</h1>
-      <p>Si has cambiado de móvil, elige tu silla. El máster tiene que aceptarlo.</p>
+      <p>Si has cambiado de móvil, elige tu silla. {view.director === 'app' ? 'Hay que aceptarlo en la tableta.' : 'El máster tiene que aceptarlo.'}</p>
       <div className="action-list">
         {view.emptySeats.map((s) => (
           <button key={s.id} className="action" disabled={asked !== null} onClick={() => { setAsked(s.id); void claim(s.id); }}>
-            <span className="txt">{s.name}<small>{asked === s.id ? 'Esperando al máster…' : s.investigator}</small></span>
+            <span className="txt">{s.name}<small>{asked === s.id ? view.director === 'app' ? 'Acéptalo en la tableta…' : 'Esperando al máster…' : s.investigator}</small></span>
           </button>
         ))}
       </div>

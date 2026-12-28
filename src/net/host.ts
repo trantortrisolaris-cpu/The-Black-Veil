@@ -1,5 +1,5 @@
 /**
- * El móvil del máster: tiene la partida entera y es la única autoridad.
+ * El dispositivo que abre la sala (la tableta que dirige sola o el móvil del máster): tiene la partida entera y es la única autoridad.
  * Los demás reciben su vista y mandan intenciones.
  */
 import type { AnyView } from '../engine/table/views';
@@ -12,7 +12,7 @@ export interface Device {
   role: Role;
   online: boolean;
 }
-/** Un móvil nuevo quiere sentarse en la silla de alguien: decide el máster. */
+/** Un móvil nuevo quiere sentarse en la silla de alguien: se decide en el dispositivo que dirige. */
 export interface Claim {
   device: string;
   playerId: string;
@@ -107,7 +107,7 @@ export class Host {
     // Quien acaba de llegar aún no conoce la clave del máster.
     await this.beacon();
     if (v !== PROTOCOL) return this.send(p, { t: 'fuera', reason: 'Este dispositivo tiene otra versión del juego. Actualízalo (o recarga la página) y vuelve a entrar.' });
-    if (this.banned.has(id)) return this.send(p, { t: 'fuera', reason: 'El máster te ha retirado de la mesa.' });
+    if (this.banned.has(id)) return this.send(p, { t: 'fuera', reason: 'Te han retirado de la mesa.' });
     p.role = role;
     p.seen = Date.now();
     p.online = true;
@@ -148,7 +148,7 @@ export class Host {
       try {
         this.hooks.intent(id, p.role, up.intent);
       } catch (e) {
-        error = e instanceof Error && !('issues' in e) ? e.message : 'El máster no ha entendido esa acción.';
+        error = e instanceof Error && !('issues' in e) ? e.message : 'No se ha entendido esa acción.';
       }
     }
     p.done.set(up.id, error);
@@ -207,7 +207,7 @@ export class Host {
   kick(device: string): void {
     const p = this.peers.get(device);
     this.banned.add(device);
-    if (p) void this.send(p, { t: 'fuera', reason: 'El máster te ha retirado de la mesa.' });
+    if (p) void this.send(p, { t: 'fuera', reason: 'Te han retirado de la mesa.' });
     this.peers.delete(device);
     this.resolveClaim(device);
   }

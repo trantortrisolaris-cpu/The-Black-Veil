@@ -5,6 +5,7 @@
  *
  *   npm run e2e                       partida con tableta apaisada y móviles normales
  *   VERTICAL=1 npm run e2e            tableta en vertical y móviles pequeños
+ *   PUERTO_SALAS=… PUERTO_WEB=…       si los puertos están ocupados
  *   CAPTURAS=carpeta X2=1 npm run e2e guarda una captura de cada pantalla
  */
 import { spawn } from 'node:child_process';
@@ -12,7 +13,7 @@ import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const [MQTT, WEB] = [9107, 4187];
+const [MQTT, WEB] = [Number(process.env.PUERTO_SALAS ?? 9107), Number(process.env.PUERTO_WEB ?? 4187)];
 const S = process.env.CAPTURAS;
 if (S) mkdirSync(S, { recursive: true });
 const node = (args, env) => spawn(process.execPath, args, { stdio: 'ignore', env: { ...process.env, ...env } });
@@ -62,7 +63,8 @@ try {
   const shot = (p, n) => (S ? p.screenshot({ path: `${S}/${n}.png` }) : null);
   const btn = (p, n, o = {}) => p.getByRole('button', { name: n, ...o });
   await shot(gm, '01_inicio');
-  await btn(gm, /Dirigir una partida/).click();
+  await btn(gm, /Montar una mesa/).click();
+  await btn(gm, /Una persona/).click();
   await btn(gm, /Dados digitales/).click();
   await btn(gm, 'Abrir la sala').click();
   const code = (await gm.locator('.room-code').first().innerText()).replace(/\W/g, '');
