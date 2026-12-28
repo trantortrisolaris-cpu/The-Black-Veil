@@ -116,7 +116,7 @@ export function learnVerb(inf: string): void {
 
 const CLITIC = /(me|te|se|nos|os|lo|la|le|los|las|les)$/;
 /** Palabras que parecen un verbo y no lo son. */
-const NOT_VERBS = new Set('fijo fija para vale sala vela escuela tela suela ala hola pero sobre entre como llama casa cara nada vino era sale media tabla vela cuenta copa traje puesto lado vista pista cama saco meta mesa modo solo parte medico calle uno una cable falta noche muestra pena lima corte cera'.split(' '));
+const NOT_VERBS = new Set('consulta fijo fija para vale sala vela escuela tela suela ala hola pero sobre entre como llama casa cara nada vino era sale media tabla vela cuenta copa traje puesto lado vista pista cama saco meta mesa modo solo parte medico calle uno una cable falta noche muestra pena lima corte cera'.split(' '));
 /** …salvo que lleven delante o detrás algo que las delate; ver `verbOf`. */
 const HOMOGRAPHS = new Set('sale llama saco cuenta falta calle parte muestra meta corte'.split(' '));
 

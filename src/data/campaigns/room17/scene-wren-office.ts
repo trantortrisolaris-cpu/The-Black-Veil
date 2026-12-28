@@ -635,7 +635,7 @@ export const WREN_OFFICE: SceneDef = {
         {
           id: 'examinar',
           label: 'Examinar el mecanismo',
-          keywords: ['abrir la caja del reloj', 'mirar el reloj por dentro', 'examinar el péndulo', 'mirar las agujas', 'poner en marcha el reloj', 'averiguar por qué se ha parado'],
+          keywords: ['abrir la caja del reloj', 'mirar el reloj por dentro', 'examinar el péndulo', 'mirar las agujas', 'poner en marcha el reloj', 'averiguar por qué se ha parado el reloj'],
           kind: 'check',
           skills: ['buscar_examinar', 'ciencias_naturales', 'investigacion_policial'],
           time: 5,

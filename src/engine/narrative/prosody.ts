@@ -99,6 +99,8 @@ export function normalizeForSpeech(text: string): string {
   t = t.replace(/\b([A-ZÁÉÍÓÚÑÜ]{2,})\b/g, (w) => (/^[IVXLC]+$/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase()));
   // Comillas y paréntesis no se pronuncian; la raya es una pausa breve.
   t = t.replace(/[«»“”"]/g, '').replace(/[()]/g, ', ').replace(/\s*—\s*/g, ', ');
+  // Un paréntesis junto a otro signo no deja comas sueltas: «mire. (A ser posible, ella).»
+  t = t.replace(/([.:;])\s*,\s*|([?!…])\s+,\s*/g, '$1$2 ').replace(/,\s+([.;:])/g, '$1').replace(/([.:;?!…]?)\s*,\s*$/, (_, end: string) => end || '.');
   return t.replace(/\s*,\s*(,\s*)+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 }
 
