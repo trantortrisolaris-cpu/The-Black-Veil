@@ -145,7 +145,7 @@
   .lobby-in { grid-template-columns: 1fr; align-content: center; justify-items: center; text-align: center; gap: 3vh; }
   .arrivals { justify-content: center; margin-top: 2vh; min-height: 0; }
   .doc-stage { flex-direction: column; justify-content: flex-start; }
-  .prompts { bottom: 62px; max-width: 94vw; }
+  .prompts { bottom: 140px; max-width: 94vw; }
   .table:has(~ .corner) .party { padding-bottom: 62px; }
 }
 @media (max-height: 520px) {

@@ -1,5 +1,6 @@
 import { Art } from '../../components/Art';
 import { shortName } from '../../components/Face';
+import { chapterLabel } from '../../engine/narrative/campaign';
 import type { PlayerView } from '../../engine/table/views';
 import type { Send } from './PlayerApp';
 
@@ -8,7 +9,7 @@ export function Cover({ view }: { view: PlayerView }) {
   return (
     <div className="phone-cover">
       <Art id={view.ended ? `momentos/${view.beatId}` : `actos/${view.act.id}`} alt="" />
-      <small>{view.ended ? 'Desenlace' : `Capítulo ${view.act.number}`}</small>
+      <small>{view.ended ? 'Desenlace' : chapterLabel(view.act.number)}</small>
       <h1>{view.ended ? view.ended.title : view.act.title}</h1>
       <p className="muted">{view.ended ? 'La historia termina aquí. Tus pistas, tu ficha y tu secreto siguen en este móvil: ahora podéis contároslo todo.' : 'Escuchad.'}</p>
     </div>

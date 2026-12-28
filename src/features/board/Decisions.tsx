@@ -1,4 +1,5 @@
 import { Face, shortName } from '../../components/Face';
+import { chapterLabel } from '../../engine/narrative/campaign';
 import { artUrl } from '../../services/art';
 import { LEAVE_VOTE, READY_VOTE } from '../../engine/state/schema';
 import type { BoardView } from '../../engine/table/views';
@@ -8,7 +9,7 @@ export function ActCover({ view }: { view: BoardView }) {
   const illustrated = view.stage.kind === 'arte' && artUrl(view.stage.art);
   return (
     <div className={`act-cover ${illustrated ? '' : 'bare'}`}>
-      <small>{view.ended ? 'Desenlace' : `Capítulo ${view.act.number}`}</small>
+      <small>{view.ended ? 'Desenlace' : chapterLabel(view.act.number)}</small>
       <h1>{view.ended ? view.ended.title : view.act.title}</h1>
     </div>
   );
