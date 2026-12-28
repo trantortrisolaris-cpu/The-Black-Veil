@@ -13,7 +13,7 @@ const ADIOS = [
   { op: 'private_message', to: 'shaw', message: 'msg_shaw_adios' },
   { op: 'private_message', to: 'holloway', message: 'msg_holloway_adios' },
 ] as const;
-const SEGUIR = { op: 'goto_beat', beat: 'camino_de_vuelta' } as const;
+const SEGUIR = { op: 'goto_beat', beat: 'amanecer' } as const;
 
 export const TREN_DE_VUELTA: SceneDef = {
   id: 'tren_de_vuelta',
@@ -31,10 +31,10 @@ export const TREN_DE_VUELTA: SceneDef = {
       { id: 'coche_alba', label: 'El coche salón', x: 50, y: 86, rx: 34, ry: 9, keywords: ['salón', 'vagón', 'asientos'] },
     ],
   },
-  startBeat: 'amanecer',
+  startBeat: 'tres_dieciocho',
   beats: [
     {
-      id: 'amanecer',
+      id: 'tres_dieciocho',
       title: 'Las 3:18',
       gm: ['Lo que han votado ocurre ahora. Que lo haga quien ellos quieran, en voz alta.'],
       narration: ['Está decidido. Nadie se mueve durante un momento. Después cada cual hace su parte, con las manos torpes de frío.', 'En algún bolsillo, un reloj da un paso. Son las 3:18.'],
@@ -83,8 +83,8 @@ export const TREN_DE_VUELTA: SceneDef = {
           time: 0,
           requires: { flag: 'desenlace', equals: 'lista' },
           result: {
-            text: 'Los llamáis por un cumpleaños, por un miedo, por una canción mal cantada. Baja el primero, y otro. Los que no conocéis los van llamando ellos: la cocinera le grita al mozo que se limpie las botas, y el mozo se echa a llorar y baja. Nadie paga nada. La puerta se queda abierta un rato, sin nadie dentro, y se cae sola.',
-            ops: [...VUELVEN, SEGUIR],
+            text: 'Empezáis por lo que sabéis seguro: un cumpleaños de verdad. En la segunda fila, alguien parpadea.',
+            ops: [{ op: 'goto_beat', beat: 'pasar_lista' }],
           },
         },
         {
@@ -114,7 +114,25 @@ export const TREN_DE_VUELTA: SceneDef = {
       ],
     },
     {
-      id: 'camino_de_vuelta',
+      id: 'pasar_lista',
+      title: 'Pasar lista',
+      narration: ['Baja un escalón, luego otro, y se mira las manos. Después se vuelve hacia los de su lado y les tira de la manga.', 'No hace falta que los llaméis a todos. Hace falta que no paréis.'],
+      actions: [
+        {
+          id: 'seguir_lista',
+          label: 'Seguir llamando',
+          keywords: ['seguir con los nombres', 'continuar la lista', 'no parar'],
+          kind: 'free',
+          time: 0,
+          result: {
+            text: 'Los llamáis por un cumpleaños, por un miedo, por una canción mal cantada. Baja el primero, y otro. Los que no conocéis los van llamando ellos: la cocinera le grita al mozo que se limpie las botas, y el mozo se echa a llorar y baja. Nadie paga nada. La puerta se queda abierta un rato, sin nadie dentro, y se cae sola.',
+            ops: [...VUELVEN, SEGUIR],
+          },
+        },
+      ],
+    },
+    {
+      id: 'amanecer',
       title: 'Hollow Halt al alba',
       exploration: true,
       gm: ['Epílogo: cada elemento cuenta qué fue de alguien. Las notas privadas cierran la historia de cada investigador.', 'Al acabar, pide que cada jugador diga dónde estará su personaje dentro de un año.'],
