@@ -14,11 +14,11 @@ export const TREN_NOCTURNO: SceneDef = {
     art: 'tablero/tren_nocturno',
     start: 'salon_tren',
     zones: [
-      { id: 'salon_tren', label: 'El coche salón', x: 28, y: 30, rx: 17, ry: 19, keywords: ['ir al salón', 'volver a los sillones', 'el coche salón'] },
-      { id: 'compartimento', label: 'El compartimento', x: 64, y: 30, rx: 15, ry: 19, keywords: ['entrar en el compartimento', 'donde el caballero', 'ir con el del crisantemo'] },
-      { id: 'pasillo_tren', label: 'El pasillo', x: 46, y: 62, rx: 30, ry: 8, keywords: ['salir al pasillo', 'ir al corredor', 'donde el revisor'] },
-      { id: 'furgon', label: 'El furgón', x: 20, y: 86, rx: 17, ry: 10, keywords: ['ir al furgón', 'donde el equipaje', 'ver las maletas'] },
-      { id: 'plataforma', label: 'La plataforma trasera', x: 90, y: 46, rx: 8, ry: 22, keywords: ['salir a la plataforma', 'ir a la cola del tren', 'tomar el aire'] },
+      { id: 'salon_tren', label: 'El coche salón', x: 28, y: 30, rx: 17, ry: 19, keywords: ['salón', 'sillones', 'vagón'] },
+      { id: 'compartimento', label: 'El compartimento', x: 64, y: 30, rx: 15, ry: 19, keywords: ['asientos', 'cabina', 'compartimento'] },
+      { id: 'pasillo_tren', label: 'El pasillo', x: 46, y: 62, rx: 30, ry: 8, keywords: ['corredor', 'pasillo lateral', 'pasillo'] },
+      { id: 'furgon', label: 'El furgón', x: 20, y: 86, rx: 17, ry: 10, keywords: ['furgón de equipajes', 'equipaje', 'vagón de carga'] },
+      { id: 'plataforma', label: 'La plataforma trasera', x: 90, y: 46, rx: 8, ry: 22, keywords: ['cola del tren', 'balcón', 'plataforma'] },
     ],
   },
   startBeat: 'anden_noche',
@@ -185,7 +185,7 @@ export const TREN_NOCTURNO: SceneDef = {
           id: 'publicar',
           label: 'Ofrecerle una historia mejor',
           hint: 'Tenéis las pruebas de quién paga su silencio.',
-          keywords: ['que lo publique', 'amenazar con las cuentas', 'proponerle la exclusiva'],
+          keywords: ['pedirle que lo publique', 'amenazar con las cuentas', 'proponerle la exclusiva'],
           kind: 'free',
           time: 5,
           requires: { any: [{ clue: 'libro_cuentas' }, { clue: 'cronicas_retiradas' }, { clue: 'crimen_crowe' }] },
@@ -250,7 +250,7 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 20, y: 20 },
       icon: '⌗',
       label: 'El mapa de la línea',
-      keywords: ['el mapa', 'el plano enmarcado', 'la estación tapada'],
+      keywords: ['mapa', 'plano enmarcado', 'pintura verde'],
       description: 'Un mapa enmarcado, muy bonito. Al final de la línea alguien ha tapado una estación con pintura verde.',
       actions: [
         {
@@ -277,7 +277,7 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 33, y: 36 },
       icon: '▥',
       label: 'El periódico',
-      keywords: ['el diario', 'leer las noticias', 'la prensa'],
+      keywords: ['diario', 'prensa', 'pasatiempos'],
       description: 'Un diario doblado por los pasatiempos. Está muy leído y huele a tinta fresca.',
       actions: [
         {
@@ -300,13 +300,13 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 60, y: 27 },
       icon: '☺',
       label: 'El caballero del crisantemo',
-      keywords: ['Marlowe', 'Josiah Marlowe', 'el muerto', 'el caballero'],
+      keywords: ['caballero', 'crisantemo', 'señor mayor'],
       description: 'Sesenta años, mejillas rosadas y un traje de 1879 muy bien cepillado. Tiene un sitio libre a cada lado.',
       actions: [
         {
           id: 'saludar',
           label: 'Sentarse con él',
-          keywords: ['hablar con Marlowe', 'saludarle', 'preguntarle quién es'],
+          keywords: ['hablar con el caballero', 'saludarle', 'preguntarle quién es'],
           kind: 'free',
           time: 10,
           result: {
@@ -321,7 +321,7 @@ export const TREN_NOCTURNO: SceneDef = {
         {
           id: 'como_salio',
           label: 'Preguntarle cómo salió',
-          keywords: ['cómo escapó', 'qué tuvo que pagar', 'preguntar por la habitación'],
+          keywords: ['preguntar a Marlowe cómo escapó', 'preguntarle qué tuvo que pagar', 'preguntar por la habitación'],
           kind: 'free',
           time: 10,
           requires: { done: 'josiah_marlowe/saludar' },
@@ -334,7 +334,7 @@ export const TREN_NOCTURNO: SceneDef = {
         {
           id: 'recordar',
           label: 'Ayudarle a recordar algo suyo',
-          keywords: ['qué recuerda de su vida', 'preguntarle por su infancia', 'preguntarle por el crisantemo'],
+          keywords: ['preguntarle qué recuerda de su vida', 'preguntarle por su infancia', 'preguntar a Marlowe por el crisantemo'],
           kind: 'check',
           skills: ['empatia', 'psicologia', 'trato_social', 'medicina'],
           time: 10,
@@ -359,8 +359,8 @@ export const TREN_NOCTURNO: SceneDef = {
       pin: { x: 70, y: 37 },
       map: { x: 70, y: 37 },
       icon: '▣',
-      label: 'La maleta de Marlowe',
-      keywords: ['la maleta', 'las etiquetas de hotel', 'el equipaje de Marlowe'],
+      label: 'La maleta de las etiquetas',
+      keywords: ['maleta', 'etiquetas de hotel', 'equipaje del caballero'],
       description: 'Una maleta forrada de etiquetas de hotel. Hay tres del Meridian y ninguna es igual.',
       actions: [
         {
@@ -385,13 +385,13 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 30, y: 62 },
       icon: '⚑',
       label: 'El revisor',
-      keywords: ['Noakes', 'el hombre de la gorra', 'el empleado del tren'],
+      keywords: ['Noakes', 'empleado', 'gorra'],
       description: 'En la placa pone Noakes. Pica los billetes con un cuidado inmenso, como si les doliera.',
       actions: [
         {
           id: 'horario',
           label: 'Preguntar por la vuelta',
-          keywords: ['a qué hora vuelve', 'pedir el horario', 'preguntar por el tren de regreso'],
+          keywords: ['preguntar a qué hora vuelve', 'pedir el horario', 'preguntar por el tren de regreso'],
           kind: 'check',
           skills: ['trato_social', 'empatia', 'elocuencia'],
           time: 5,
@@ -415,14 +415,14 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 62, y: 62 },
       icon: '♟',
       label: 'El hombre del bombín',
-      keywords: ['el del puro', 'el que nos sigue', 'el hombre de espaldas'],
+      keywords: ['bombín', 'puro', 'hombre de espaldas'],
       description: 'Ancho de espaldas, bombín, un puro sin encender. Finge leer un horario que está del revés.',
       visibleIf: { notFlag: 'pike_visto' },
       actions: [
         {
           id: 'reconocer',
           label: 'Decirle que lo visteis en Hatton Row',
-          keywords: ['le vimos bajo la farola', 'reconocerle', 'encararse con él'],
+          keywords: ['decirle que le vimos bajo la farola', 'reconocerle', 'encararse con él'],
           kind: 'free',
           time: 2,
           requires: { flag: 'vigilante' },
@@ -448,7 +448,7 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 46, y: 65 },
       icon: '▢',
       label: 'La ventanilla',
-      keywords: ['mirar por la ventana', 'el reflejo', 'el cristal'],
+      keywords: ['ventana', 'reflejo', 'cristal'],
       description: 'Un cristal negro que devuelve el pasillo iluminado y vuestras caras.',
       actions: [
         {
@@ -471,13 +471,13 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 15, y: 85 },
       icon: '⊟',
       label: 'Los baúles',
-      keywords: ['el equipaje', 'las maletas del furgón', 'las etiquetas'],
+      keywords: ['equipaje', 'maletas', 'etiquetas'],
       description: 'Baúles antiguos, bien sujetos con correas. Cada uno lleva una etiqueta con un nombre.',
       actions: [
         {
           id: 'etiquetas',
           label: 'Leer las etiquetas',
-          keywords: ['buscar nuestros nombres', 'mirar los baúles', 'abrir un baúl'],
+          keywords: ['leer los nombres', 'mirar los baúles', 'abrir un baúl'],
           kind: 'free',
           time: 5,
           result: {
@@ -494,7 +494,7 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 26, y: 88 },
       icon: '⚗',
       label: 'Las cajas de Larkfield',
-      keywords: ['las cajas', 'los frascos', 'el envío de Crowe'],
+      keywords: ['cajas', 'frascos', 'paja'],
       description: 'Dos cajas con frascos entre paja. En la tapa pone «Larkfield, Hampstead. Frágil. A nombre del Dr. S. C.».',
       actions: [
         {
@@ -524,7 +524,7 @@ export const TREN_NOCTURNO: SceneDef = {
       map: { x: 90, y: 44 },
       icon: '✦',
       label: 'El farol de cola',
-      keywords: ['el farol rojo', 'la cola del tren', 'mirar la vía'],
+      keywords: ['farol rojo', 'vía', 'luz roja'],
       description: 'Un farol rojo ilumina los raíles que el tren va dejando atrás.',
       actions: [
         {

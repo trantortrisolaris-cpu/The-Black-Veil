@@ -14,13 +14,13 @@ export const HABITACION_17: SceneDef = {
     art: 'tablero/habitacion_17',
     start: 'umbral',
     zones: [
-      { id: 'umbral', label: 'La puerta', x: 11, y: 52, rx: 8, ry: 16, keywords: ['volver a la puerta', 'ir a la entrada', 'donde el teléfono'] },
-      { id: 'zona_cama', label: 'La cama', x: 32, y: 21, rx: 14, ry: 15, keywords: ['ir a la cama', 'sentarse en la cama', 'mirar debajo de la cama'] },
-      { id: 'zona_mesa', label: 'El escritorio', x: 62, y: 20, rx: 13, ry: 14, keywords: ['ir al escritorio', 'sentarse a la mesa', 'donde el tintero'] },
-      { id: 'zona_archivador', label: 'El archivador', x: 88, y: 27, rx: 9, ry: 21, keywords: ['ir al archivador', 'donde las carpetas', 'ver los expedientes'] },
-      { id: 'zona_camara', label: 'La cámara', x: 50, y: 56, rx: 13, ry: 13, keywords: ['ir a la cámara', 'acercarse al trípode', 'al centro de la habitación'] },
-      { id: 'zona_ventana', label: 'La ventana', x: 84, y: 72, rx: 12, ry: 18, keywords: ['ir a la ventana', 'mirar fuera', 'asomarse'] },
-      { id: 'zona_lavabo', label: 'El lavabo', x: 34, y: 85, rx: 16, ry: 11, keywords: ['ir al lavabo', 'donde el espejo', 'donde está Crowe'] },
+      { id: 'umbral', label: 'La puerta', x: 11, y: 52, rx: 8, ry: 16, keywords: ['la entrada', 'umbral', 'pared del teléfono'] },
+      { id: 'zona_cama', label: 'La cama', x: 32, y: 21, rx: 14, ry: 15, keywords: ['cama', 'colcha', 'pared de la cama'] },
+      { id: 'zona_mesa', label: 'El escritorio', x: 62, y: 20, rx: 13, ry: 14, keywords: ['mesa', 'silla', 'escritorio'] },
+      { id: 'zona_archivador', label: 'El archivador', x: 88, y: 27, rx: 9, ry: 21, keywords: ['carpetas', 'cajones', 'archivador'] },
+      { id: 'zona_camara', label: 'La cámara', x: 50, y: 56, rx: 13, ry: 13, keywords: ['trípode', 'centro de la habitación', 'cámara'] },
+      { id: 'zona_ventana', label: 'La ventana', x: 84, y: 72, rx: 12, ry: 18, keywords: ['cristales', 'ventana', 'paisaje'] },
+      { id: 'zona_lavabo', label: 'El lavabo', x: 34, y: 85, rx: 16, ry: 11, keywords: ['palangana', 'espejo', 'rincón del lavabo'] },
     ],
   },
   startBeat: 'dentro_17',
@@ -56,7 +56,7 @@ export const HABITACION_17: SceneDef = {
         {
           id: 'quien_dieciocho',
           label: 'Preguntarle a quién ha elegido',
-          keywords: ['quién será el dieciocho', 'por qué nosotros', 'a quién quiere sentar ahí'],
+          keywords: ['preguntarle quién será el dieciocho', 'preguntarle por qué nosotros', 'preguntarle a quién quiere sentar ahí'],
           kind: 'free',
           time: 5,
           result: {
@@ -67,7 +67,7 @@ export const HABITACION_17: SceneDef = {
         {
           id: 'por_que_usted',
           label: 'Preguntarle por qué no se sienta él',
-          keywords: ['siéntese usted', 'por qué no lo hace usted', 'que se quede él'],
+          keywords: ['pedirle que se siente él', 'preguntarle por qué no lo hace él', 'decirle que se quede él'],
           kind: 'free',
           time: 5,
           result: {
@@ -126,7 +126,7 @@ export const HABITACION_17: SceneDef = {
         {
           id: 'decirle_nombre',
           label: 'Decirle cómo se llama',
-          keywords: ['se llama Silas Crowe', 'recordarle su nombre', 'decir su nombre'],
+          keywords: ['se llama Silas Crowe', 'decirle que se llama Silas Crowe', 'recordarle su nombre', 'decir su nombre'],
           kind: 'free',
           time: 3,
           result: {
@@ -138,7 +138,7 @@ export const HABITACION_17: SceneDef = {
           id: 'confesion_por_nombre',
           label: 'Su nombre, a cambio de una confesión',
           hint: 'Por Agnes, por Henrietta y por Samuel.',
-          keywords: ['que confiese primero', 'que firme lo que hizo', 'pedirle una confesión'],
+          keywords: ['pedirle que confiese primero', 'hacerle firmar lo que hizo', 'pedirle una confesión'],
           kind: 'free',
           time: 10,
           requires: { clue: 'pacientes_ocultos' },
@@ -150,7 +150,7 @@ export const HABITACION_17: SceneDef = {
         {
           id: 'callar_nombre',
           label: 'No decirle nada',
-          keywords: ['callarse', 'que se olvide', 'decir que no le conocemos'],
+          keywords: ['callarse', 'dejar que se olvide', 'decir que no le conocemos'],
           kind: 'free',
           time: 2,
           result: {
@@ -191,7 +191,7 @@ export const HABITACION_17: SceneDef = {
           id: 'demostrar_error',
           label: 'Demostrarle que la cuenta está mal',
           hint: 'Dos pruebas distintas dicen lo mismo: con dieciocho, la puerta no se cierra.',
-          keywords: ['enseñarle las pruebas', 'con dieciocho no se cierra', 'repasar la cuenta con él'],
+          keywords: ['enseñarle las pruebas', 'explicarle que con dieciocho no se cierra', 'repasar la cuenta con él'],
           kind: 'free',
           time: 10,
           requires: {
@@ -215,7 +215,7 @@ export const HABITACION_17: SceneDef = {
           requires: { notFlag: 'wren_convencido' },
           outcomes: {
             exito: {
-              text: '@wren:triste «¿Y si está usted en lo cierto?», pregunta al cabo de un rato, y no suena a cortesía. Dobla el calco en cuatro. «Entonces llevo treinta y siete años llamando a la puerta equivocada».',
+              text: '@wren:triste «¿Y si está usted en lo cierto?», pregunta al cabo de un rato, y no suena a cortesía. Dobla el calco en cuatro. «Entonces llevo media vida llamando a la puerta equivocada».',
               ops: [{ op: 'set_flag', key: 'wren_convencido', value: true }, { op: 'discover_clue', clue: 'wren_convencido' }, { op: 'share_clue', clue: 'wren_convencido' }],
             },
             fallo: {
@@ -228,7 +228,7 @@ export const HABITACION_17: SceneDef = {
           id: 'su_frasco',
           label: 'Decirle dónde está su edad',
           hint: 'En el sótano de la casa, en un frasco con su etiqueta.',
-          keywords: ['hablarle del frasco', 'su edad está en el sótano', 'se puede devolver'],
+          keywords: ['hablarle del frasco', 'decirle que su edad está en el sótano', 'decirle que se puede devolver'],
           kind: 'free',
           time: 3,
           requires: { clue: 'pagos_sotano' },
@@ -240,7 +240,7 @@ export const HABITACION_17: SceneDef = {
         {
           id: 'salir_17',
           label: 'Cruzar la puerta',
-          keywords: ['salir de la habitación', 'irnos de aquí', 'abrir la puerta'],
+          keywords: ['salir de la habitación', 'irse de aquí', 'abrir la puerta'],
           kind: 'free',
           time: 2,
           result: {
@@ -271,7 +271,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 11, y: 60 },
       icon: '☏',
       label: 'El teléfono de la pared',
-      keywords: ['el teléfono', 'Bloomsbury 317', 'el auricular'],
+      keywords: ['auricular', 'aparato', 'Bloomsbury 317'],
       description: 'Es el teléfono del despacho de Wren, con el cable entero. Se pierde pared adentro.',
       actions: [
         {
@@ -307,7 +307,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 32, y: 19 },
       icon: '▭',
       label: 'La cama de latón',
-      keywords: ['la cama', 'el colchón', 'la almohada'],
+      keywords: ['colchón', 'almohada', 'colcha'],
       description: 'Está hecha, pero la colcha conserva la huella de alguien tumbado de lado, mirando a la puerta.',
       actions: [
         {
@@ -330,7 +330,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 57, y: 16 },
       icon: '✒',
       label: 'El tintero',
-      keywords: ['la tinta', 'la pluma', 'las cuartillas'],
+      keywords: ['tinta', 'pluma', 'papel de cartas'],
       description: 'Tinta parda, seca en los bordes, líquida en el centro. Al lado, un paquete de cuartillas recién abierto.',
       actions: [
         {
@@ -353,7 +353,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 67, y: 22 },
       icon: '□',
       label: 'La nota de Hatton Row',
-      keywords: ['la nota', 'la hoja doblada', 'la nota en blanco'],
+      keywords: ['nota', 'hoja doblada', 'papel'],
       description: 'La habéis traído vosotros, doblada en un bolsillo. Al dejarla en la mesa se abre sola.',
       actions: [
         {
@@ -376,7 +376,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 88, y: 20 },
       icon: '▤',
       label: 'El expediente completo',
-      keywords: ['las carpetas', 'los diecisiete expedientes', 'el cajón'],
+      keywords: ['carpetas', 'expedientes', 'cajón', 'separador'],
       description: 'Un cajón entero. Diecisiete carpetas en fila y, detrás, un separador vacío.',
       actions: [
         {
@@ -418,7 +418,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 50, y: 55 },
       icon: '◉',
       label: 'La cámara',
-      keywords: ['la cámara de fotos', 'el trípode', 'el objetivo'],
+      keywords: ['cámara de fotos', 'trípode', 'fuelle'],
       description: 'Una cámara de fuelle, de madera y latón. Le falta el paño. Os sigue sin moverse.',
       actions: [
         {
@@ -460,13 +460,13 @@ export const HABITACION_17: SceneDef = {
       map: { x: 86, y: 70 },
       icon: '▥',
       label: 'La ventana',
-      keywords: ['los cristales', 'el paisaje', 'las vistas'],
+      keywords: ['cristales', 'paisaje', 'vistas'],
       description: 'Una ventana de seis cristales. En cada uno es una hora distinta.',
       actions: [
         {
           id: 'mirar_cristales',
           label: 'Mirar cristal por cristal',
-          keywords: ['mirar por la ventana', 'qué se ve fuera', 'asomarse a cada cristal'],
+          keywords: ['mirar por la ventana', 'mirar qué se ve fuera', 'asomarse a cada cristal'],
           kind: 'free',
           time: 5,
           result: {
@@ -483,7 +483,7 @@ export const HABITACION_17: SceneDef = {
       map: { x: 27, y: 85 },
       icon: '○',
       label: 'El espejo',
-      keywords: ['el lavabo', 'mirarse al espejo', 'el agua de la palangana'],
+      keywords: ['palangana', 'vaho', 'agua'],
       description: 'Un espejo pequeño sobre una palangana. El agua está limpia y se mueve un poco.',
       actions: [
         {
@@ -519,13 +519,13 @@ export const HABITACION_17: SceneDef = {
       map: { x: 41, y: 86 },
       icon: '☺',
       label: 'El hombre descalzo',
-      keywords: ['Crowe', 'el doctor', 'Silas Crowe', 'el médico'],
+      keywords: ['Crowe', 'doctor', 'Silas Crowe', 'médico'],
       description: 'Es el Dr. Crowe, o lo que queda de él. Repasa con la pluma unas letras en la palma de la mano.',
       actions: [
         {
           id: 'hablar_crowe',
           label: 'Hablar con él',
-          keywords: ['preguntar a Crowe', 'qué hace aquí', 'preguntarle cómo entró'],
+          keywords: ['preguntar a Crowe', 'preguntarle qué hace aquí', 'preguntarle cómo entró'],
           kind: 'free',
           time: 5,
           result: {

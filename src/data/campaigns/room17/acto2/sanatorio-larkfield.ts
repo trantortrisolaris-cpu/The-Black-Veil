@@ -14,12 +14,12 @@ export const SANATORIO_LARKFIELD: SceneDef = {
     art: 'tablero/sanatorio_larkfield',
     start: 'recepcion',
     zones: [
-      { id: 'recepcion', label: 'La recepción', x: 42, y: 80, rx: 12, ry: 14, keywords: ['volver a la recepción', 'ir a la entrada', 'donde la enfermera'] },
-      { id: 'jardin_larkfield', label: 'El jardín', x: 13, y: 60, rx: 10, ry: 28, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['salir al jardín', 'ir a los rosales', 'tomar el aire'] },
-      { id: 'sala_dia', label: 'La sala de día', x: 40, y: 38, rx: 14, ry: 20, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['ir a la sala de día', 'donde están los pacientes', 'el ventanal'] },
-      { id: 'consulta_crowe', label: 'La consulta del Dr. Crowe', x: 70, y: 46, rx: 12, ry: 14, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['entrar en la consulta', 'el despacho del doctor', 'el gabinete de Crowe'] },
-      { id: 'lavanderia', label: 'La lavandería', x: 76, y: 82, rx: 13, ry: 13, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['bajar a la lavandería', 'ir donde la ropa', 'el lavadero'] },
-      { id: 'pabellon', label: 'El pabellón cerrado', x: 78, y: 15, rx: 17, ry: 12, requires: { flag: 'pabellon_abierto' }, lockedHint: 'Una puerta de cuero sin picaporte.', keywords: ['entrar en el pabellón', 'pasar por la puerta de cuero', 'ir a ver a las mujeres'] },
+      { id: 'recepcion', label: 'La recepción', x: 42, y: 80, rx: 12, ry: 14, keywords: ['la entrada', 'timbre', 'mostrador'] },
+      { id: 'jardin_larkfield', label: 'El jardín', x: 13, y: 60, rx: 10, ry: 28, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['rosales', 'jardín de rosas', 'exterior'] },
+      { id: 'sala_dia', label: 'La sala de día', x: 40, y: 38, rx: 14, ry: 20, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['ventanal', 'pacientes', 'sala'] },
+      { id: 'consulta_crowe', label: 'La consulta del Dr. Crowe', x: 70, y: 46, rx: 12, ry: 14, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['despacho del doctor', 'consulta', 'gabinete'] },
+      { id: 'lavanderia', label: 'La lavandería', x: 76, y: 82, rx: 13, ry: 13, requires: { flag: 'dentro_larkfield' }, lockedHint: 'Primero hay que cruzar la verja.', keywords: ['lavadero', 'ropa', 'sábanas'] },
+      { id: 'pabellon', label: 'El pabellón cerrado', x: 78, y: 15, rx: 17, ry: 12, requires: { flag: 'pabellon_abierto' }, lockedHint: 'Una puerta de cuero sin picaporte.', keywords: ['pabellón', 'ala cerrada', 'sala cerrada'] },
     ],
   },
   startBeat: 'verja_larkfield',
@@ -39,7 +39,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           id: 'nombres',
           label: 'Preguntar por Agnes Pell',
           hint: 'O por Henrietta Vance, o por Samuel Oake.',
-          keywords: ['preguntar por los desaparecidos', 'decir los nombres de los tres', 'Henrietta Vance', 'Samuel Oake'],
+          keywords: ['preguntar por los desaparecidos', 'decir los nombres de los tres', 'preguntar por Henrietta Vance', 'preguntar por Samuel Oake'],
           kind: 'free',
           time: 2,
           requires: { flag: 'falsos_vistos' },
@@ -51,7 +51,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'colega',
           label: 'Presentarse como colegas del doctor',
-          keywords: ['decir que somos médicos', 'visita profesional', 'fingir ser médicos'],
+          keywords: ['decir que somos médicos', 'fingir una visita profesional', 'hacerse pasar por médicos'],
           kind: 'check',
           skills: ['medicina', 'psicologia', 'elocuencia'],
           time: 5,
@@ -69,7 +69,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'familiar',
           label: 'Preguntar por un familiar',
-          keywords: ['venimos a ver a una prima', 'visita de familia', 'preguntar por un pariente', 'inventarse un enfermo'],
+          keywords: ['visita de familia', 'decir que es una visita de familia', 'preguntar por un pariente', 'preguntar por una prima', 'inventarse un enfermo'],
           kind: 'check',
           skills: ['empatia', 'disfraz', 'trato_social', 'persuasion'],
           time: 5,
@@ -134,7 +134,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           id: 'beber',
           label: 'Beber la infusión',
           hint: 'Quien beba recordará algo. No se sabe de quién.',
-          keywords: ['tomar la infusión', 'probar el té', 'aceptar la taza', 'bebérmelo'],
+          keywords: ['tomar la infusión', 'probar el té', 'aceptar la taza', 'beber de la taza'],
           kind: 'free',
           time: 10,
           result: {
@@ -256,7 +256,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'sacarlos',
           label: 'Sacarlos ahora',
-          keywords: ['llevárnoslos', 'huir con ellos', 'rescatarlos', 'salir corriendo con los tres'],
+          keywords: ['llevarse a los tres', 'huir con ellos', 'rescatarlos', 'salir corriendo con los tres'],
           kind: 'check',
           skills: ['sigilo', 'conducir_equitacion', 'atletismo', 'persuasion'],
           time: 25,
@@ -318,13 +318,13 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 42, y: 76 },
       icon: '☺',
       label: 'La enfermera Quill',
-      keywords: ['Quill', 'la enfermera', 'Winifred', 'la mujer de las llaves'],
+      keywords: ['Quill', 'enfermera', 'Winifred', 'llaves'],
       description: 'Winifred Quill lleva veinte años aquí y tiene las llaves de todo. De todo menos de una puerta.',
       actions: [
         {
           id: 'hablar',
           label: 'Hablar con ella a solas',
-          keywords: ['preguntar a la enfermera', 'ganarse a Quill', 'preguntar por el pabellón', 'qué pasa aquí'],
+          keywords: ['preguntar a la enfermera', 'ganarse a Quill', 'preguntar por el pabellón', 'preguntar qué pasa aquí'],
           kind: 'check',
           skills: ['empatia', 'trato_social', 'psicologia'],
           time: 10,
@@ -342,7 +342,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'catherine',
           label: 'Preguntar por Catherine Ashcombe',
-          keywords: ['la esposa de Lord Ashcombe', 'preguntar por Catherine', 'las cartas de Catherine'],
+          keywords: ['preguntar por Catherine', 'preguntar por la esposa de Lord Ashcombe', 'la esposa de Lord Ashcombe', 'preguntar por las cartas de Catherine'],
           kind: 'free',
           time: 10,
           requires: { any: [{ present: 'ashcombe' }, { clue: 'libro_cuentas' }] },
@@ -360,7 +360,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 48, y: 85 },
       icon: '✎',
       label: 'El libro de ingresos',
-      keywords: ['el registro de pacientes', 'el libro de la recepción', 'la lista de enfermos'],
+      keywords: ['registro de pacientes', 'libro', 'lista de enfermos'],
       description: 'Nombres, fechas de entrada, fechas de alta. La columna de altas tiene muy poca tinta.',
       actions: [
         {
@@ -390,7 +390,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 13, y: 50 },
       icon: '✿',
       label: 'El señor de los rosales',
-      keywords: ['el señor Fenn', 'el jardinero', 'el anciano', 'el hombre de las tijeras'],
+      keywords: ['señor Fenn', 'jardinero', 'anciano', 'tijeras de podar'],
       description: 'Un anciano de abrigo impecable poda unos rosales que ya están podados.',
       actions: [
         {
@@ -424,7 +424,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 36, y: 34 },
       icon: '✐',
       label: 'El muchacho que dibuja',
-      keywords: ['Samuel Oake', 'el dibujante', 'el chico del ventanal', 'el paciente que dibuja'],
+      keywords: ['dibujante', 'muchacho', 'chico del ventanal', 'joven'],
       description: 'Muy delgado, los dedos negros de carboncillo. Dibuja sin mirar el papel. En la manga lleva bordado «Birch».',
       actions: [
         {
@@ -448,7 +448,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'foto',
           label: 'Enseñarle la fotografía',
-          keywords: ['que mire la foto de los diecisiete', 'preguntarle si se reconoce', 'mostrarle el reverso'],
+          keywords: ['enseñar la foto a Samuel', 'preguntarle si se reconoce', 'mostrarle el reverso', 'pedirle que mire la foto'],
           kind: 'free',
           time: 5,
           requires: { flag: 'hablo_oake' },
@@ -467,7 +467,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 45, y: 44 },
       icon: '▦',
       label: 'Los dibujos de la pared',
-      keywords: ['los dibujos', 'la pared de los dibujos', 'las láminas'],
+      keywords: ['dibujos', 'láminas', 'pared'],
       description: 'Veinte dibujos de la misma habitación, clavados en fila. No los ha hecho una sola mano.',
       actions: [
         {
@@ -497,7 +497,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 50, y: 26 },
       icon: '⌂',
       label: 'La puerta de cuero',
-      keywords: ['la puerta forrada', 'la mirilla', 'la puerta del pabellón', 'la puerta sin picaporte'],
+      keywords: ['puerta forrada', 'mirilla', 'puerta sin picaporte'],
       description: 'Cuero claveteado, una mirilla y ningún picaporte por este lado.',
       actions: [
         {
@@ -514,7 +514,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
         {
           id: 'llave_quill',
           label: 'Pedirle a Quill que la abra',
-          keywords: ['pedir la llave', 'que abra la enfermera', 'usar la llave de Quill'],
+          keywords: ['pedir la llave', 'pedir a la enfermera que abra', 'usar la llave de Quill'],
           kind: 'free',
           time: 3,
           requires: { all: [{ flag: 'quill_aliada' }, { notFlag: 'pabellon_abierto' }] },
@@ -548,7 +548,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 67, y: 42 },
       icon: '⚗',
       label: 'El gabinete de los frascos',
-      keywords: ['los frascos', 'la vitrina de Crowe', 'el laboratorio', 'el cuaderno de ensayos'],
+      keywords: ['frascos', 'vitrina', 'laboratorio', 'cuaderno', 'balanza'],
       description: 'Frascos ámbar, una balanza de precisión, placas de cristal secándose y un cuaderno abierto. No está cerrado con llave.',
       actions: [
         {
@@ -589,7 +589,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 75, y: 51 },
       icon: '▤',
       label: 'El archivador',
-      keywords: ['los impresos', 'los certificados en blanco', 'los cajones de Crowe'],
+      keywords: ['impresos', 'sellos', 'papel bueno', 'cajones'],
       description: 'Impresos en blanco, tres sellos de caucho y una resma de papel bueno, recién empezada.',
       actions: [
         {
@@ -628,7 +628,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 72, y: 80 },
       icon: '▧',
       label: 'El cesto de la ropa',
-      keywords: ['la ropa sucia', 'los camisones', 'las etiquetas', 'las sábanas'],
+      keywords: ['ropa sucia', 'camisones', 'etiquetas', 'sábanas'],
       description: 'Camisones con el apellido cosido en el cuello. Algunas etiquetas están puestas encima de otras.',
       actions: [
         {
@@ -658,14 +658,14 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 84, y: 85 },
       icon: '⇧',
       label: 'El montaplatos',
-      keywords: ['el hueco de la pared', 'la cuerda', 'el ascensor de la comida'],
+      keywords: ['hueco', 'cuerda', 'ascensor de la comida'],
       description: 'Un hueco con una cuerda, para subir bandejas. Por el ruido, da al piso del pabellón.',
       visibleIf: { notFlag: 'pabellon_abierto' },
       actions: [
         {
           id: 'subir',
           label: 'Subir por el hueco',
-          keywords: ['trepar por el montaplatos', 'meterse en el hueco', 'subir por la cuerda'],
+          keywords: ['trepar por el montaplatos', 'meterse en el hueco', 'subir por la cuerda', 'examinar el montaplatos'],
           kind: 'check',
           skills: ['agilidad', 'atletismo', 'sigilo'],
           time: 10,
@@ -686,7 +686,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
       map: { x: 78, y: 14 },
       icon: '▭',
       label: 'Las camas del pabellón',
-      keywords: ['las dos mujeres', 'Agnes Pell', 'Henrietta Vance', 'las pacientes encerradas'],
+      keywords: ['mujeres', 'pacientes', 'enfermas', 'camas de hierro'],
       description: 'Cuatro camas de hierro. En dos hay mujeres despiertas, que os miran como a un cambio de turno.',
       actions: [
         {

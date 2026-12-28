@@ -14,12 +14,12 @@ export const CASOS_ESPECIALES: SceneDef = {
     art: 'tablero/casos_especiales',
     start: 'escalera_yard',
     zones: [
-      { id: 'escalera_yard', label: 'La escalera', x: 12, y: 78, rx: 9, ry: 16, keywords: ['volver a la escalera', 'ir a la entrada', 'los escalones'] },
-      { id: 'mostrador', label: 'El mostrador', x: 33, y: 66, rx: 11, ry: 15, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['ir al mostrador', 'acercarme al sargento', 'donde está Tibbs'] },
-      { id: 'estanterias', label: 'Las estanterías', x: 38, y: 24, rx: 26, ry: 18, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['ir a las estanterías', 'los estantes', 'donde están los expedientes'] },
-      { id: 'jaula', label: 'La jaula de pruebas', x: 82, y: 26, rx: 13, ry: 20, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['entrar en la jaula', 'ir a las pruebas', 'el depósito de pruebas', 'la rejilla'] },
-      { id: 'mesa_lectura', label: 'La mesa de lectura', x: 58, y: 74, rx: 13, ry: 15, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['sentarme a la mesa', 'ir a la mesa', 'la lámpara verde'] },
-      { id: 'caldera', label: 'La caldera', x: 86, y: 76, rx: 10, ry: 17, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['ir a la caldera', 'acercarme al fuego', 'el horno'] },
+      { id: 'escalera_yard', label: 'La escalera', x: 12, y: 78, rx: 9, ry: 16, keywords: ['la entrada', 'escalones', 'peldaños'] },
+      { id: 'mostrador', label: 'El mostrador', x: 33, y: 66, rx: 11, ry: 15, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['barra', 'puesto del sargento', 'manguitos'] },
+      { id: 'estanterias', label: 'Las estanterías', x: 38, y: 24, rx: 26, ry: 18, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['estantes', 'baldas', 'archivo'] },
+      { id: 'jaula', label: 'La jaula de pruebas', x: 82, y: 26, rx: 13, ry: 20, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['rejilla', 'el depósito de pruebas', 'pruebas'] },
+      { id: 'mesa_lectura', label: 'La mesa de lectura', x: 58, y: 74, rx: 13, ry: 15, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['mesa', 'lámpara verde', 'mesa larga'] },
+      { id: 'caldera', label: 'La caldera', x: 86, y: 76, rx: 10, ry: 17, requires: { flag: 'dentro_yard' }, lockedHint: 'Primero hay que bajar.', keywords: ['fuego', 'horno', 'carbón'] },
     ],
   },
   startBeat: 'puerta_yard',
@@ -40,7 +40,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           id: 'dar_nombre',
           label: 'Dar el nombre de Hargreaves',
           hint: 'El inspector os habló de este cajón.',
-          keywords: ['decir que venimos de parte de Hargreaves', 'enseñar la tarjeta del inspector', 'nos manda el inspector'],
+          keywords: ['decir que venimos de parte de Hargreaves', 'nombrar al inspector', 'decir que nos manda el inspector'],
           kind: 'free',
           time: 2,
           requires: { clue: 'declaracion_hargreaves' },
@@ -187,7 +187,7 @@ export const CASOS_ESPECIALES: SceneDef = {
         {
           id: 'quien',
           label: 'Preguntar quién le dio el puesto',
-          keywords: ['quién era ese hombre', 'quién le dio el abrigo', 'para quién trabaja', 'preguntarle por Crowe'],
+          keywords: ['quién era ese hombre', 'quién le dio el abrigo', 'preguntarle quién era ese hombre', 'preguntarle quién le dio el abrigo', 'preguntarle para quién trabaja', 'preguntarle por el puesto'],
           kind: 'free',
           time: 5,
           result: {
@@ -199,7 +199,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           id: 'mirarse',
           label: 'Enseñarle la fotografía',
           hint: 'Esta vez no podrá apartar la mirada.',
-          keywords: ['que mire la fotografía', 'enseñarle su cara', 'el hombre del bigote es usted'],
+          keywords: ['enseñarle su cara', 'pedirle que mire la fotografía', 'decirle que el hombre del bigote es él'],
           kind: 'free',
           time: 5,
           requires: { any: [{ clue: 'rostro_inspector' }, { flag: 'hargreaves_vio_foto' }] },
@@ -211,7 +211,7 @@ export const CASOS_ESPECIALES: SceneDef = {
         {
           id: 'convencer_mirar',
           label: 'Convencerle de que mire la fotografía',
-          keywords: ['que mire la fotografía', 'enseñarle la foto', 'preguntarle qué recuerda de antes'],
+          keywords: ['pedirle que mire la fotografía', 'enseñarle la foto', 'preguntarle qué recuerda de antes'],
           kind: 'check',
           skills: ['empatia', 'psicologia', 'persuasion'],
           time: 10,
@@ -230,7 +230,7 @@ export const CASOS_ESPECIALES: SceneDef = {
         {
           id: 'dejarle',
           label: 'Dejarle marchar',
-          keywords: ['despedirse del inspector', 'salir a la calle', 'irnos ya'],
+          keywords: ['despedirse del inspector', 'dejar que se vaya', 'salir a la calle'],
           kind: 'free',
           time: 2,
           result: {
@@ -261,13 +261,13 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 33, y: 62 },
       icon: '☺',
       label: 'El sargento Tibbs',
-      keywords: ['Tibbs', 'el sargento', 'el archivero', 'Enoch'],
+      keywords: ['Tibbs', 'sargento', 'archivero', 'Enoch'],
       description: 'Manguitos, patillas blancas y migas en la pechera. Lleva treinta años guardando lo que nadie quiere leer.',
       actions: [
         {
           id: 'preguntar',
           label: 'Preguntarle por los expedientes',
-          keywords: ['hablar con Tibbs', 'interrogar al sargento', 'qué opina de los casos', 'preguntar por los desaparecidos'],
+          keywords: ['hablar con Tibbs', 'interrogar al sargento', 'preguntar qué opina de los casos', 'preguntar por los desaparecidos'],
           kind: 'check',
           skills: ['empatia', 'trato_social', 'investigacion_policial'],
           time: 10,
@@ -286,7 +286,7 @@ export const CASOS_ESPECIALES: SceneDef = {
           id: 'parte_hatton',
           label: 'Leer el parte de Hatton Row',
           hint: 'Aquella noche hicisteis ruido.',
-          keywords: ['el parte de anoche', 'lo que dice de nosotros', 'la denuncia'],
+          keywords: ['leer el parte de anoche', 'leer la denuncia', 'ver qué dice de nosotros'],
           kind: 'free',
           time: 3,
           requires: { any: [{ flag: 'policia_avisada' }, { flag: 'ruido' }] },
@@ -304,13 +304,13 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 38, y: 72 },
       icon: '✎',
       label: 'El libro de consultas',
-      keywords: ['el registro de firmas', 'quién ha venido', 'el libro del mostrador'],
+      keywords: ['registro de firmas', 'libro', 'consultas'],
       description: 'Quién pidió qué, y cuándo. En treinta y siete años apenas se han llenado seis páginas.',
       actions: [
         {
           id: 'leer',
           label: 'Leer las firmas',
-          keywords: ['mirar quién ha consultado', 'leer el libro', 'ver las firmas', 'repasar el registro'],
+          keywords: ['mirar quién ha consultado', 'leer el libro', 'ver las firmas', 'repasar el registro', 'mirar el libro de consultas'],
           kind: 'free',
           time: 5,
           result: {
@@ -327,13 +327,13 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 24, y: 20 },
       icon: '▥',
       label: 'Los siete expedientes',
-      keywords: ['las carpetas grises', 'los expedientes de los desaparecidos', 'los certificados', 'las siete carpetas'],
+      keywords: ['carpetas grises', 'expedientes de los desaparecidos', 'certificados'],
       description: 'Siete carpetas grises atadas con el mismo cordel. Son los nombres de la agenda de Wren.',
       actions: [
         {
           id: 'leer',
           label: 'Leer los expedientes',
-          keywords: ['abrir las carpetas', 'leer los certificados', 'ver qué dicen'],
+          keywords: ['abrir las carpetas', 'leer los certificados', 'ver qué dicen', 'examinar los siete certificados'],
           kind: 'free',
           time: 15,
           result: {
@@ -371,7 +371,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 38, y: 28 },
       icon: '✋',
       label: 'La carpeta del guante',
-      keywords: ['Eliza Thorne', 'el guante', 'el expediente de 1862', 'la carpeta más antigua'],
+      keywords: ['Eliza Thorne', 'guante', 'expediente de 1862', 'alfiler'],
       description: 'Eliza Thorne, 1862. Alguien prendió dentro, con un alfiler, un guante gris de la mano izquierda.',
       actions: [
         {
@@ -413,7 +413,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 53, y: 22 },
       icon: '⚕',
       label: 'El certificado de 1879',
-      keywords: ['Marlowe', 'el certificado de defunción', 'Josiah Marlowe', 'la carpeta suelta'],
+      keywords: ['Josiah Marlowe', 'certificado de defunción', 'carpeta suelta'],
       description: 'Una carpeta fuera de sitio. Josiah Marlowe, defunción, 1879. No hay parte de entierro.',
       actions: [
         {
@@ -443,7 +443,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 79, y: 20 },
       icon: '☕',
       label: 'La taza de Hatton Row',
-      keywords: ['la taza', 'el té', 'la taza de Wren', 'la prueba precintada'],
+      keywords: ['taza', 'té', 'lacre'],
       description: 'La taza del despacho de Wren, con lacre y número de inventario. Empaña la rejilla.',
       actions: [
         {
@@ -472,7 +472,7 @@ export const CASOS_ESPECIALES: SceneDef = {
         {
           id: 'inventario_oculta',
           label: 'Leer el inventario del despacho',
-          keywords: ['el inventario', 'qué se llevó la policía', 'la lista de pruebas'],
+          keywords: ['leer la lista de pruebas', 'consultar el inventario', 'preguntar qué se llevó la policía'],
           kind: 'free',
           time: 3,
           requires: { flag: 'foto_oculta' },
@@ -481,7 +481,7 @@ export const CASOS_ESPECIALES: SceneDef = {
         {
           id: 'inventario_vista',
           label: 'Leer el inventario del despacho',
-          keywords: ['el inventario', 'qué se llevó la policía', 'la lista de pruebas'],
+          keywords: ['leer la lista de pruebas', 'consultar el inventario', 'preguntar qué se llevó la policía'],
           kind: 'free',
           time: 3,
           requires: { flag: 'hargreaves_vio_foto' },
@@ -496,7 +496,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 86, y: 34 },
       icon: '⚿',
       label: 'La caja del Meridian',
-      keywords: ['el hotel Meridian', 'los planos del hotel', 'el llavero', 'la caja de cartón'],
+      keywords: ['hotel Meridian', 'planos', 'llavero', 'caja'],
       description: 'Planos enrollados de un hotel Meridian y un llavero de latón al que le falta una llave.',
       actions: [
         {
@@ -526,7 +526,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 58, y: 72 },
       icon: '¶',
       label: 'El álbum de recortes',
-      keywords: ['los recortes', 'los periódicos', 'las noticias', 'el álbum'],
+      keywords: ['recortes', 'periódicos', 'noticias', 'álbum'],
       description: 'Pruebas de imprenta pegadas en un álbum. Varias llevan un sello rojo: «Retirado».',
       actions: [
         {
@@ -549,7 +549,7 @@ export const CASOS_ESPECIALES: SceneDef = {
       map: { x: 86, y: 72 },
       icon: '♨',
       label: 'La boca de la caldera',
-      keywords: ['la caldera', 'las cenizas', 'el papel quemado', 'el horno'],
+      keywords: ['cenizas', 'papel', 'brasas', 'membrete'],
       description: 'Tibbs la alimenta con periódicos viejos. Entre las brasas asoma un papel bueno, con membrete.',
       actions: [
         {

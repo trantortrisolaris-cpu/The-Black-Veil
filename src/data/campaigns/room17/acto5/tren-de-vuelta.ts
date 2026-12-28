@@ -25,10 +25,10 @@ export const TREN_DE_VUELTA: SceneDef = {
     art: 'tablero/tren_de_vuelta',
     start: 'prado',
     zones: [
-      { id: 'prado', label: 'El prado', x: 50, y: 22, rx: 30, ry: 14, keywords: ['volver al prado', 'ir a la hierba', 'donde estaba la casa'] },
-      { id: 'anden_alba', label: 'El andén', x: 27, y: 58, rx: 20, ry: 12, keywords: ['ir al andén', 'donde Bell', 'esperar en el apeadero'] },
-      { id: 'furgon_correo', label: 'El furgón de correos', x: 73, y: 58, rx: 20, ry: 12, keywords: ['ir al correo', 'ver las cartas', 'donde la saca'] },
-      { id: 'coche_alba', label: 'El coche salón', x: 50, y: 86, rx: 34, ry: 9, keywords: ['subir al tren', 'sentarse en el salón', 'donde Marlowe'] },
+      { id: 'prado', label: 'El prado', x: 50, y: 22, rx: 30, ry: 14, keywords: ['hierba', 'campo', 'prado'] },
+      { id: 'anden_alba', label: 'El andén', x: 27, y: 58, rx: 20, ry: 12, keywords: ['andén', 'apeadero', 'farol'] },
+      { id: 'furgon_correo', label: 'El furgón de correos', x: 73, y: 58, rx: 20, ry: 12, keywords: ['furgón', 'correo', 'furgón de correos'] },
+      { id: 'coche_alba', label: 'El coche salón', x: 50, y: 86, rx: 34, ry: 9, keywords: ['salón', 'vagón', 'asientos'] },
     ],
   },
   startBeat: 'amanecer',
@@ -42,7 +42,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_velada',
           label: 'Levantar la placa hacia la luz',
-          keywords: ['sacar la placa', 'levantar el cristal', 'hacerlo'],
+          keywords: ['levantar la placa', 'sacar la placa', 'levantar el cristal'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'velada' },
@@ -54,7 +54,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_olvido',
           label: 'Contar la puerta, todos a la vez',
-          keywords: ['recordarla mal', 'cada uno a su manera', 'hacerlo'],
+          keywords: ['recordarla mal', 'contarla cada uno a su manera', 'describir la puerta'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'olvido' },
@@ -66,7 +66,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_trueque',
           label: 'Llenar los frascos',
-          keywords: ['dar un recuerdo', 'pagar a Mrs. Finch', 'hacerlo'],
+          keywords: ['dar un recuerdo', 'pagar a Mrs. Finch', 'soplar en el frasco'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'trueque' },
@@ -78,7 +78,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_lista',
           label: 'Llamarlos uno por uno',
-          keywords: ['pasar lista', 'decir los nombres', 'hacerlo'],
+          keywords: ['pasar lista', 'decir los nombres', 'llamar a los huéspedes'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'lista' },
@@ -90,7 +90,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_notario',
           label: 'Tenderle la pluma a Wren',
-          keywords: ['dar la pluma a Wren', 'que firme', 'hacerlo'],
+          keywords: ['dar la pluma a Wren', 'dejar que firme Wren', 'pedirle que firme'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'notario' },
@@ -102,7 +102,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'hacer_huesped',
           label: 'Mirar atrás una vez',
-          keywords: ['despedirse', 'decir adiós', 'hacerlo'],
+          keywords: ['despedirse', 'decir adiós', 'mirar hacia la puerta'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'huesped' },
@@ -173,7 +173,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'cerrar_notario',
           label: 'Pasarle la carpeta a Wren',
-          keywords: ['cerrar el expediente', 'que lo cierre Wren', 'terminar'],
+          keywords: ['cerrar el expediente', 'dejar que lo cierre Wren', 'terminar'],
           kind: 'free',
           time: 0,
           requires: { flag: 'desenlace', equals: 'notario' },
@@ -254,7 +254,7 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 38, y: 20 },
       icon: '▯',
       label: 'La huella de la puerta',
-      keywords: ['el rectángulo de hierba', 'donde estaba la puerta', 'la hierba seca'],
+      keywords: ['rectángulo', 'hierba seca', 'marca'],
       description: 'En la hierba hay un rectángulo del tamaño de una puerta.',
       actions: [
         {
@@ -284,13 +284,13 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 63, y: 24 },
       icon: '♨',
       label: 'La bandeja del té',
-      keywords: ['Mrs. Finch', 'el té', 'la bandeja'],
+      keywords: ['Mrs. Finch', 'té', 'bandeja', 'tazas'],
       description: 'Una bandeja con tazas, posada con cuidado en la hierba.',
       actions: [
         {
           id: 'finch_se_va',
           label: 'Buscar a Mrs. Finch',
-          keywords: ['dónde está Mrs. Finch', 'llamar a Ada', 'preguntar por ella'],
+          keywords: ['preguntar dónde está Mrs. Finch', 'llamar a Ada', 'preguntar por ella'],
           kind: 'free',
           time: 0,
           requires: { flag: 'finch_invitada' },
@@ -302,7 +302,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'finch_se_queda',
           label: 'Buscar a Mrs. Finch',
-          keywords: ['dónde está Mrs. Finch', 'llamar a Ada', 'preguntar por ella'],
+          keywords: ['preguntar dónde está Mrs. Finch', 'llamar a Ada', 'preguntar por ella'],
           kind: 'free',
           time: 0,
           requires: { notFlag: 'finch_invitada' },
@@ -320,7 +320,7 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 19, y: 57 },
       icon: '✦',
       label: 'Jonah Bell, joven',
-      keywords: ['Bell', 'el ferroviario', 'dejar el paquete'],
+      keywords: ['Bell', 'ferroviario', 'farol'],
       description: 'Apaga el farol de un soplo. Aún no sabe que os va a esperar treinta y siete años.',
       actions: [
         {
@@ -329,8 +329,21 @@ export const TREN_DE_VUELTA: SceneDef = {
           keywords: ['dejar el paquete', 'entregarle el paño', 'pedirle que lo guarde'],
           kind: 'free',
           time: 0,
+          requires: { notFlag: 'se_queda' },
           result: {
-            text: '@bell Papel de estraza y bramante. «¿Hasta cuándo se lo guardo?», pregunta. Le decís que hasta que volváis. Lo apunta: a penique por semana. «¿Y cómo les reconozco?». Por las botas, le decís.',
+            text: '@bell «¿Hasta cuándo se lo guardo?», pregunta, y apunta: a penique por semana. Le dejáis también un recado: que cada uno la cuente a su manera. «¿Y cómo les reconozco?». Por las botas, le decís.',
+            ops: [{ op: 'set_flag', key: 'paquete_entregado', value: true }],
+          },
+        },
+        {
+          id: 'paquete_solo',
+          label: 'Preguntarle por el paquete del andén',
+          keywords: ['mirar el paquete', 'preguntar de quién es el bulto', 'hablar con Bell'],
+          kind: 'free',
+          time: 0,
+          requires: { flag: 'se_queda' },
+          result: {
+            text: '@bell «Estaba aquí cuando he vuelto», explica. Papel de estraza, bramante y un resguardo ya firmado. Pesa como pesa una tela doblada. «Alguien volverá a por él, digo yo». Y se lo lleva a la consigna, bajo el brazo.',
             ops: [{ op: 'set_flag', key: 'paquete_entregado', value: true }],
           },
         },
@@ -343,7 +356,7 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 35, y: 60 },
       icon: '☺',
       label: 'El hombre del bigote',
-      keywords: ['Hargreaves', 'el inspector', 'el del perro'],
+      keywords: ['Hargreaves', 'inspector', 'bigote'],
       description: 'Espera el tren con las manos en los bolsillos, como si no lo hubiera perdido nunca.',
       actions: [
         {
@@ -379,13 +392,13 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 66, y: 56 },
       icon: '✉',
       label: 'La saca del correo',
-      keywords: ['las cartas', 'los telegramas', 'el correo'],
+      keywords: ['cartas', 'telegramas', 'correo', 'sobres'],
       description: 'Una saca de lona a vuestro nombre. La letra del sobre de encima es la de Mr. Dobbs.',
       actions: [
         {
           id: 'telegrama_quill',
           label: 'Abrir el telegrama de Larkfield',
-          keywords: ['leer el telegrama', 'noticias de Quill', 'noticias de Agnes y Samuel'],
+          keywords: ['leer el telegrama', 'buscar noticias de Quill', 'buscar noticias de Agnes y Samuel'],
           kind: 'free',
           time: 0,
           requires: { flag: 'pacientes_libres' },
@@ -394,7 +407,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'telegrama_quill_sola',
           label: 'Abrir el telegrama de Larkfield',
-          keywords: ['leer el telegrama', 'noticias de Quill', 'noticias de Agnes y Samuel'],
+          keywords: ['leer el telegrama', 'buscar noticias de Quill', 'buscar noticias de Agnes y Samuel'],
           kind: 'free',
           time: 0,
           requires: { notFlag: 'pacientes_libres' },
@@ -403,7 +416,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'carta_dobbs',
           label: 'Leer la carta de Mr. Dobbs',
-          keywords: ['abrir la carta de Dobbs', 'qué dice Dobbs', 'noticias del portero'],
+          keywords: ['abrir la carta de Dobbs', 'mirar qué dice Dobbs', 'buscar noticias del portero'],
           kind: 'free',
           time: 0,
           result: { text: '@dobbs «Muy señores míos: la lámpara goteó toda la noche. Alguien tendrá que pagar la alfombra. Yo no he visto nada, nada de nada, pero les guardo un paraguas. Suyo, A. Dobbs».', ops: [{ op: 'set_flag', key: 'epilogo_dobbs', value: true }] },
@@ -411,7 +424,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'postal_tibbs',
           label: 'Leer la tarjeta de Margate',
-          keywords: ['la tarjeta de Tibbs', 'noticias del sargento', 'qué fue de la taza'],
+          keywords: ['leer la tarjeta de Tibbs', 'buscar noticias del sargento', 'averiguar qué fue de la taza'],
           kind: 'free',
           time: 0,
           result: { text: 'El sargento Tibbs se ha jubilado junto al mar, y se aburre. Al irse del Yard se llevó una taza en la maleta. Sigue caliente. La usa para las manos. «No se lo he contado a nadie. ¿Y ustedes?».', ops: [{ op: 'set_flag', key: 'epilogo_taza', value: true }] },
@@ -438,13 +451,13 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 80, y: 60 },
       icon: '▥',
       label: 'Los periódicos',
-      keywords: ['el diario', 'las noticias', 'la prensa de la semana'],
+      keywords: ['diario', 'noticias', 'prensa'],
       description: 'Un paquete de diarios de los próximos días, todavía atados.',
       actions: [
         {
           id: 'portada_pike',
           label: 'Mirar la portada',
-          keywords: ['leer la portada', 'ver si Pike publicó', 'las noticias del club'],
+          keywords: ['leer la portada', 'ver si Pike publicó', 'buscar noticias del club'],
           kind: 'free',
           time: 0,
           requires: { flag: 'pike_publica' },
@@ -453,7 +466,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'portada_nada',
           label: 'Mirar la portada',
-          keywords: ['leer la portada', 'ver si dicen algo', 'las noticias del club'],
+          keywords: ['leer la portada', 'ver si dicen algo', 'buscar noticias del club'],
           kind: 'free',
           time: 0,
           requires: { notFlag: 'pike_publica' },
@@ -462,7 +475,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'crowe_juicio',
           label: 'Buscar noticias del Dr. Crowe',
-          keywords: ['qué fue de Crowe', 'noticias del médico', 'el juicio de Crowe'],
+          keywords: ['buscar a Crowe en el periódico', 'averiguar qué fue de Crowe', 'leer el juicio del médico'],
           kind: 'free',
           time: 0,
           requires: { flag: 'crowe_confeso' },
@@ -471,7 +484,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'crowe_descalzo',
           label: 'Buscar noticias del Dr. Crowe',
-          keywords: ['qué fue de Crowe', 'noticias del médico', 'el hombre descalzo'],
+          keywords: ['buscar a Crowe en el periódico', 'averiguar qué fue de Crowe', 'buscar noticias del médico'],
           kind: 'free',
           time: 0,
           requires: { all: [{ flag: 'crowe_recordado' }, { notFlag: 'crowe_confeso' }] },
@@ -480,7 +493,7 @@ export const TREN_DE_VUELTA: SceneDef = {
         {
           id: 'crowe_nadie',
           label: 'Buscar noticias del Dr. Crowe',
-          keywords: ['qué fue de Crowe', 'noticias del médico', 'buscar su nombre'],
+          keywords: ['buscar a Crowe en el periódico', 'averiguar qué fue de Crowe', 'buscar noticias del médico'],
           kind: 'free',
           time: 0,
           requires: { flag: 'crowe_olvidado' },
@@ -495,13 +508,13 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 38, y: 86 },
       icon: '☺',
       label: 'Josiah Marlowe',
-      keywords: ['Marlowe', 'el difunto', 'el caballero del crisantemo'],
+      keywords: ['Marlowe', 'difunto', 'ojal vacío'],
       description: 'En su sitio de siempre, con un ojal vacío.',
       actions: [
         {
           id: 'clara',
           label: 'Decirle cómo se llamaba su mujer',
-          keywords: ['se llamaba Clara', 'devolverle el nombre', 'decirle Clara'],
+          keywords: ['decirle Clara', 'decirle que se llamaba Clara', 'devolverle el nombre'],
           kind: 'free',
           time: 0,
           requires: { flag: 'nombre_clara' },
@@ -531,7 +544,7 @@ export const TREN_DE_VUELTA: SceneDef = {
       map: { x: 62, y: 86 },
       icon: '▣',
       label: 'La fotografía',
-      keywords: ['mirar la foto', 'la fotografía de Wren', 'lo que llevamos en los bolsillos'],
+      keywords: ['foto', 'fotografía de Wren', 'bolsillos'],
       description: 'La habéis llevado encima todo este tiempo. Los bordes están vencidos.',
       actions: [
         {

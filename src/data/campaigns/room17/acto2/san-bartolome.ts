@@ -14,12 +14,12 @@ export const SAN_BARTOLOME: SceneDef = {
     art: 'tablero/san_bartolome',
     start: 'vestibulo_club',
     zones: [
-      { id: 'vestibulo_club', label: 'El vestíbulo', x: 47, y: 82, rx: 12, ry: 13, keywords: ['volver al vestíbulo', 'ir a la entrada', 'donde el mayordomo'] },
-      { id: 'salon_retratos', label: 'El salón de retratos', x: 17, y: 70, rx: 14, ry: 20, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['ir a los retratos', 'el salón de las copas', 'ver los cuadros'] },
-      { id: 'biblioteca_club', label: 'La biblioteca', x: 18, y: 24, rx: 15, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['ir a la biblioteca', 'donde los libros', 'los manuscritos'] },
-      { id: 'sala_actas', label: 'La sala de actas', x: 48, y: 26, rx: 12, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['ir a la sala de actas', 'donde los libros de cuentas', 'el archivo del club'] },
-      { id: 'vitrinas', label: 'El gabinete de vitrinas', x: 80, y: 24, rx: 15, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['ir a las vitrinas', 'ver la colección', 'el museo del club'] },
-      { id: 'salon_verde', label: 'El salón verde', x: 79, y: 72, rx: 16, ry: 20, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['ir al salón verde', 'donde el teléfono', 'el saloncito'] },
+      { id: 'vestibulo_club', label: 'El vestíbulo', x: 47, y: 82, rx: 12, ry: 13, keywords: ['la entrada', 'recibidor', 'puerta'] },
+      { id: 'salon_retratos', label: 'El salón de retratos', x: 17, y: 70, rx: 14, ry: 20, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['retratos', 'cuadros', 'comedor'] },
+      { id: 'biblioteca_club', label: 'La biblioteca', x: 18, y: 24, rx: 15, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['libros', 'fichas', 'biblioteca'] },
+      { id: 'sala_actas', label: 'La sala de actas', x: 48, y: 26, rx: 12, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['actas', 'archivo del club', 'sala'] },
+      { id: 'vitrinas', label: 'El gabinete de vitrinas', x: 80, y: 24, rx: 15, ry: 18, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['colección', 'museo del club', 'vitrinas'] },
+      { id: 'salon_verde', label: 'El salón verde', x: 79, y: 72, rx: 16, ry: 20, requires: { flag: 'dentro_club' }, lockedHint: 'La puerta sigue cerrada.', keywords: ['saloncito', 'salón', 'sofá verde'] },
     ],
   },
   startBeat: 'puerta_st_james',
@@ -38,7 +38,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'recibo',
           label: 'Presentar el recibo de Wren',
-          keywords: ['enseñar el recibo', 'decir que venimos de parte de Wren', 'la cuota de Wren'],
+          keywords: ['enseñar el recibo', 'decir que venimos de parte de Wren', 'pagar la cuota de Wren'],
           kind: 'free',
           time: 2,
           requires: { clue: 'recibo_sociedad' },
@@ -50,7 +50,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'apellido',
           label: 'Dar el apellido Ashcombe',
-          keywords: ['soy Lord Ashcombe', 'decir que viene Lord Ashcombe', 'usar el apellido'],
+          keywords: ['soy Lord Ashcombe', 'decir que viene Lord Ashcombe', 'presentarse como Lord Ashcombe', 'anunciar a Lord Ashcombe', 'usar el apellido'],
           kind: 'free',
           time: 2,
           requires: { present: 'ashcombe' },
@@ -80,7 +80,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'servicio',
           label: 'Colarse por la puerta de servicio',
-          keywords: ['entrar por detrás', 'por la cocina', 'forzar la puerta de atrás'],
+          keywords: ['entrar por detrás', 'entrar por la cocina', 'forzar la puerta de atrás'],
           kind: 'check',
           skills: ['sigilo', 'cerrajeria', 'agilidad'],
           time: 10,
@@ -183,7 +183,7 @@ export const SAN_BARTOLOME: SceneDef = {
           id: 'voz_nueve',
           label: 'Preguntarle por la llamada de las nueve',
           hint: 'El portero oyó a una señora mayor, muy educada.',
-          keywords: ['la voz que oyó Dobbs', 'usted habló con Wren', 'la señora mayor'],
+          keywords: ['preguntarle por la voz que oyó Dobbs', 'preguntarle si habló con Wren', 'preguntarle si llamó por teléfono'],
           kind: 'free',
           time: 5,
           requires: { clue: 'testimonio_dobbs' },
@@ -207,7 +207,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'segundo_piso',
           label: 'Preguntarle qué vio en la casa',
-          keywords: ['qué pasó en 1854', 'preguntar por el segundo piso', 'preguntarle por la fotografía'],
+          keywords: ['preguntarle qué pasó en 1854', 'preguntar por el segundo piso', 'preguntarle por la fotografía'],
           kind: 'check',
           skills: ['psicologia', 'trato_social', 'persuasion', 'empatia'],
           time: 10,
@@ -225,7 +225,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'despedirse_lady',
           label: 'Despedirse',
-          keywords: ['irse del club', 'dar las gracias y salir', 'marcharnos'],
+          keywords: ['irse del club', 'dar las gracias y salir', 'marcharse'],
           kind: 'free',
           time: 2,
           result: {
@@ -255,13 +255,13 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 47, y: 78 },
       icon: '☺',
       label: 'Mr. Pym',
-      keywords: ['el mayordomo', 'Pym', 'Lionel', 'el criado'],
+      keywords: ['mayordomo', 'Pym', 'Lionel', 'criado'],
       description: 'Lionel Pym confunde a los vivos, pero se sabe de memoria a todos los socios muertos y lo que bebían.',
       actions: [
         {
           id: 'preguntar_wren',
           label: 'Preguntarle por Wren',
-          keywords: ['hablar con el mayordomo', 'cuándo vio a Wren', 'preguntar a Pym'],
+          keywords: ['hablar con el mayordomo', 'cuándo vio a Wren', 'preguntar cuándo vio a Wren', 'preguntar a Pym'],
           kind: 'check',
           skills: ['trato_social', 'empatia', 'persuasion'],
           time: 10,
@@ -285,14 +285,14 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 13, y: 64 },
       icon: '◧',
       label: 'Los retratos',
-      keywords: ['los cuadros', 'los fundadores', 'el capitán Gale', 'el marinero de barba roja'],
+      keywords: ['cuadros', 'fundadores', 'capitán Gale', 'marinero de barba roja'],
       description: 'Los fundadores, en 1854. Todos miran un poco a la izquierda, hacia el mismo sitio vacío.',
       actions: [
         {
           id: 'gale',
           label: 'Examinar al capitán Gale',
           hint: 'Desaparecido en 1871. Barba roja, mandíbula de fanfarrón.',
-          keywords: ['mirar detrás del retrato', 'leer la placa', 'buscar a Rupert Gale'],
+          keywords: ['mirar detrás del retrato', 'leer la placa', 'buscar a Rupert Gale', 'mirar los retratos de los fundadores'],
           kind: 'check',
           skills: ['buscar_examinar', 'historia', 'trato_social'],
           time: 10,
@@ -328,7 +328,7 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 21, y: 78 },
       icon: '♀',
       label: 'La mesa de las copas',
-      keywords: ['las copas', 'la mesa puesta', 'la copa boca abajo'],
+      keywords: ['copas', 'mesa puesta', 'copa boca abajo'],
       description: 'Dieciocho copas en una mesa puesta para nadie. La última está boca abajo.',
       actions: [
         {
@@ -351,13 +351,13 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 18, y: 21 },
       icon: '▤',
       label: 'El fichero de manuscritos',
-      keywords: ['las fichas', 'el catálogo', 'el manuscrito del círculo'],
+      keywords: ['fichas', 'catálogo', 'préstamos', 'cajones'],
       description: 'Una ficha por manuscrito y por préstamo. Un cajón se abre mejor que los demás, de tanto usarlo.',
       actions: [
         {
           id: 'buscar',
           label: 'Buscar el símbolo del círculo',
-          keywords: ['buscar el círculo abierto', 'mirar las fichas', 'consultar el catálogo'],
+          keywords: ['buscar el círculo abierto', 'mirar las fichas', 'consultar el catálogo', 'examinar el fichero'],
           kind: 'check',
           skills: ['investigacion_documental', 'ocultismo', 'idiomas', 'historia'],
           time: 15,
@@ -381,13 +381,13 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 45, y: 21 },
       icon: '❧',
       label: 'El libro verde',
-      keywords: ['las actas', 'el acta de 1854', 'el libro de actas'],
+      keywords: ['actas', 'libro de actas', 'página manoseada'],
       description: 'Las actas de la Sociedad, encuadernadas en verde. Se abre solo por una página muy manoseada.',
       actions: [
         {
           id: 'leer',
           label: 'Leer el acta de 1854',
-          keywords: ['abrir el libro verde', 'leer la página manoseada', 'leer las actas'],
+          keywords: ['abrir el libro verde', 'leer la página manoseada', 'leer las actas', 'examinar el libro verde'],
           kind: 'free',
           time: 10,
           result: {
@@ -398,7 +398,7 @@ export const SAN_BARTOLOME: SceneDef = {
         {
           id: 'margen',
           label: 'Descifrar la nota al margen',
-          keywords: ['leer el margen', 'la letra pequeña', 'la anotación a lápiz'],
+          keywords: ['leer el margen', 'leer la letra pequeña', 'leer la anotación a lápiz'],
           kind: 'check',
           skills: ['historia', 'idiomas', 'fotografia', 'arte_falsificacion'],
           time: 10,
@@ -421,13 +421,13 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 53, y: 33 },
       icon: '£',
       label: 'El libro de cuentas',
-      keywords: ['las cuentas', 'los pagos', 'la contabilidad', 'el dinero del club'],
+      keywords: ['cuentas', 'pagos', 'contabilidad', 'dinero'],
       description: 'Columnas impecables, una por trimestre. Alguien ha puesto una regla encima para que no se cierre.',
       actions: [
         {
           id: 'revisar',
           label: 'Seguir el dinero',
-          keywords: ['revisar los pagos', 'a quién pagan', 'leer las cuentas', 'buscar a Crowe'],
+          keywords: ['revisar los pagos', 'a quién pagan', 'averiguar a quién pagan', 'leer las cuentas', 'examinar el libro de cuentas'],
           kind: 'check',
           skills: ['contabilidad', 'investigacion_documental', 'investigacion_policial'],
           time: 15,
@@ -451,13 +451,13 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 80, y: 21 },
       icon: '◉',
       label: 'La vitrina del fotógrafo',
-      keywords: ['el objetivo', 'el equipo de fotografía', 'la vitrina', 'la tela que falta'],
+      keywords: ['objetivo', 'equipo de fotografía', 'colodión', 'terciopelo'],
       description: 'El equipo de 1854: un objetivo de latón, un frasco de colodión y, en el terciopelo, la huella de una tela que ya no está.',
       actions: [
         {
           id: 'examinar',
           label: 'Examinar la vitrina',
-          keywords: ['leer la etiqueta', 'mirar el objetivo', 'qué falta aquí'],
+          keywords: ['leer la etiqueta', 'mirar el objetivo', 'qué falta aquí', 'averiguar qué falta'],
           kind: 'check',
           skills: ['fotografia', 'buscar_examinar', 'historia'],
           time: 5,
@@ -481,14 +481,14 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 87, y: 64 },
       icon: '☏',
       label: 'El teléfono del club',
-      keywords: ['el teléfono', 'la tarjeta', 'el número de Wren'],
+      keywords: ['teléfono', 'tarjeta', 'aparato'],
       description: 'El único teléfono de la casa. Al lado, una tarjeta muy sobada con un solo número: Bloomsbury 317.',
       actions: [
         {
           id: 'llamar',
           label: 'Pedir ese número',
           hint: 'Lo oirá solo quien llame.',
-          keywords: ['llamar a Bloomsbury 317', 'descolgar', 'telefonear a Wren'],
+          keywords: ['llamar a Bloomsbury 317', 'descolgar', 'telefonear a Wren', 'examinar el teléfono del club'],
           kind: 'free',
           time: 3,
           result: {
@@ -510,7 +510,7 @@ export const SAN_BARTOLOME: SceneDef = {
       map: { x: 73, y: 78 },
       icon: '♕',
       label: 'El retrato de la joven',
-      keywords: ['el retrato de Margaret', 'la mujer del velo', 'el cuadro del salón verde'],
+      keywords: ['retrato de Margaret', 'mujer joven', 'cuadro del salón verde'],
       description: 'Una mujer joven, en 1854, con el velo recogido sobre el sombrero. Al pie: Margaret Ashcombe.',
       actions: [
         {
@@ -525,7 +525,7 @@ export const SAN_BARTOLOME: SceneDef = {
               text: 'Lo pintaron en dos veces. En la primera sonreía. Después de aquella noche alguien, quizá ella, pidió que le corrigieran la boca.',
               ops: [{ op: 'discover_clue', clue: 'retrato_corregido' }],
             },
-            fallo: { text: 'Un buen retrato, de los caros. La joven mira hacia la puerta, como quien espera que alguien suba a buscarla.', ops: [] },
+            fallo: { text: 'Un buen retrato, de los caros. La joven mira hacia la puerta, y el pintor le ha dejado una mano en el brazo del sillón, lista para levantarse.', ops: [] },
           },
         },
       ],
