@@ -11,9 +11,8 @@ import json
 import os
 import struct
 import urllib.request
-import zlib
-
 import zipfile
+import zlib
 
 import librosa
 import numpy as np

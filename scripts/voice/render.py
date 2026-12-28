@@ -74,7 +74,7 @@ def main():
                     same = prev is not None and abs(err - prev[0]) < 0.005 and err < 0.15
                     if w is not None and (prev is None or err < prev[0]):
                         best[x['key']] = (err, w)
-                    if x['key'] in best and (err <= GOOD or same or t + 1 >= TRIES):
+                    if x['key'] in best and (err <= max(GOOD, 1.1 / len(x['text'])) or same or t + 1 >= TRIES):
                         ready.append(x)
                     elif t < 9:
                         again.append((x, t + 1))

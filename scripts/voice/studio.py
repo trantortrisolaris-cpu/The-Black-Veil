@@ -107,8 +107,12 @@ def plain(t):
     # Whisper escribe los números en cifras: se comparan siempre en palabras.
     t = re.sub(r'(\d{1,2}):(\d{2})', lambda m: f'{int(m[1])} y {int(m[2])}', t)
     t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='es'), t)
-    t = unicodedata.normalize('NFD', t.lower())
-    return re.sub(r'[^a-z0-9ñ]', '', ''.join(c for c in t if unicodedata.category(c) != 'Mn'))
+    t = unicodedata.normalize('NFD', t.lower().replace('ñ', '1'))
+    t = re.sub(r'[^a-z01]', '', ''.join(c for c in t if unicodedata.category(c) != 'Mn'))
+    # Por cómo suena, no por la ortografía: «avisa» y «abisa» son lo mismo; «casa» y «caza», no.
+    for a, b in ((r'ch', '2'), (r'h', ''), (r'v', 'b'), (r'll', 'y'), (r'c(?=[ei])', 'z'), (r'qu(?=[ei])|c', 'k'), (r'g(?=[ei])', 'j'), (r'gu(?=[ei])', 'g'), (r'x', 'ks'), (r'w', 'u')):
+        t = re.sub(a, b, t)
+    return t
 
 
 def distance(a, b):
