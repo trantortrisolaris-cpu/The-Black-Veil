@@ -161,3 +161,8 @@
   .room-code { font-size: 1.8rem; }
   .arrivals { min-height: 0; }
 }
+/* Apaisado: los avisos van bajo el grupo, a la derecha, para no tapar las fichas del plano. */
+@media (orientation: landscape) {
+  .prompts { left: auto; right: 16px; bottom: 74px; transform: none; align-items: flex-end; max-width: min(300px, 24vw); }
+  .prompt { flex-wrap: wrap; justify-content: flex-end; border-radius: 16px; padding: 6px 14px; font-size: 1rem; }
+}

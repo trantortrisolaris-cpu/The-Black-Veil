@@ -256,6 +256,7 @@ try {
   const turn = async (p, i) => {
     await attend(p);
     if (await visible(p.locator('.asked'))) return;
+    if (await visible(p.getByText('¿Qué camino tomáis?'))) return; // se vota al final, a propósito
     const beat = p.locator('main > .action-list .action:not(.done):not([disabled])');
     const phone = btn(p, /Descolgar el auricular/);
     if (await visible(phone)) return void (await phone.click({ timeout: 2500 }).catch(() => 0));
