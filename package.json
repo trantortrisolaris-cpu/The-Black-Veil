@@ -17,6 +17,7 @@
     "music:render": "node scripts/render-music.mjs",
     "e2e": "node tests/e2e/mesa.mjs",
     "e2e:tableta": "node tests/e2e/tableta.mjs",
+    "e2e:solo": "node tests/e2e/solo.mjs",
     "broker": "node scripts/broker.mjs",
     "voice:lines": "node scripts/voice/export-lines.mjs"
   },

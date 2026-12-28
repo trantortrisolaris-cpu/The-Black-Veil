@@ -178,6 +178,9 @@
 @media (orientation: landscape) {
   .prompts { right: calc(16px + var(--sr)); bottom: calc(74px + var(--sb)); }
 }
+/* En vertical el texto ocupa el sitio del grupo: mientras se narra, se aparta. */
 @media (orientation: portrait) {
+  .party { transition: opacity 0.3s; }
+  .board:has(.caption) .party { opacity: 0; }
   .prompts { bottom: calc(140px + var(--sb)); }
 }

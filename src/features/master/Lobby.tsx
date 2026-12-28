@@ -2,7 +2,7 @@ import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Face } from '../../components/Face';
 import { Qr, RoomCode } from '../../components/Qr';
-import { canFinishSelection, MAX_PLAYERS, MIN_PLAYERS, startIntroduction } from '../../engine/state/engine';
+import { canFinishSelection, MAX_PLAYERS, minPlayers, startIntroduction } from '../../engine/state/engine';
 import { removePlayer } from '../../engine/table/table';
 import { joinUrl } from '../../services/device';
 import { setDirector } from '../../engine/director';
@@ -44,7 +44,7 @@ export function Lobby() {
       )}
 
       <div className="section-label">Jugadores ({game.players.length} de {MAX_PLAYERS})</div>
-      {!game.players.length && <p className="muted">Hacen falta al menos {MIN_PLAYERS}. Irán apareciendo aquí.</p>}
+      {!game.players.length && <p className="muted">{minPlayers(game) === 1 ? 'Basta con uno. Aparecerá aquí.' : `Hacen falta al menos ${minPlayers(game)}. Irán apareciendo aquí.`}</p>}
       {game.players.map((p) => {
         const inv = game.investigators.find((i) => i.playerId === p.id);
         return (

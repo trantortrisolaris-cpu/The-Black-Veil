@@ -78,6 +78,7 @@ Rediseño completo: tablero en una tableta, un móvil por jugador y uno para el 
 - [x] Voces de España para todo el reparto, y voz propia para Tibbs, Quill, Oake, Pym, Pike y Noakes.
 - [x] Volumen de música y de ambiente por separado.
 - [x] Respuesta hablada a lo que no está en el guion: conversación por temas con los personajes, entorno y consecuencias (`docs/VOICE_ACTIONS.md`).
+- [x] Mesa en solitario: un móvil dirige y otro juega.
 - [ ] Ampliar temas con las preguntas que hagan jugadores de verdad.
 
 ## Fase 3 — Máster con IA

@@ -10,10 +10,11 @@ export function NewTableScreen() {
   const [tableName, setTableName] = useState('La mesa de los jueves');
   const [diceMode, setDiceMode] = useState<'fisico' | 'digital'>('fisico');
   const [director, setDirector] = useState<Settings['director']>('app');
+  const [solo, setSolo] = useState(false);
   const campaign = getCampaign(DEFAULT_CAMPAIGN_ID);
 
   const create = () => {
-    const g = run(() => createGame({ id: newId(), tableName, campaign, now: new Date().toISOString(), settings: { diceMode, director } }));
+    const g = run(() => createGame({ id: newId(), tableName, campaign, now: new Date().toISOString(), settings: { diceMode, director, solo } }));
     if (g) openGame(g);
   };
 
@@ -32,10 +33,21 @@ export function NewTableScreen() {
           <span>Este será el móvil del máster, con el guion y los secretos de todos: que nadie más lo mire. Hace falta otra pantalla como tablero.</span>
         </button>
       </div>
+      <div className="section-label">¿Cuántos jugáis?</div>
+      <div className="choice">
+        <button className={solo ? '' : 'on'} aria-pressed={!solo} onClick={() => setSolo(false)}>
+          <b>En grupo</b>
+          <span>De 3 a 6 jugadores. Es como está pensada la historia.</span>
+        </button>
+        <button className={solo ? 'on' : ''} aria-pressed={solo} onClick={() => setSolo(true)}>
+          <b>En solitario</b>
+          <span>Para probar el juego: {director === 'humano' ? 'basta un jugador, además del máster y del tablero' : 'este dispositivo dirige y tú juegas con otro móvil'}. Todos los secretos te tocan a ti.</span>
+        </button>
+      </div>
       <div className="card" style={{ marginTop: 18 }}>
         <div className="badge laton">Aventura</div>
         <h3 style={{ marginTop: 8 }}>{campaign.title}</h3>
-        <p className="muted small" style={{ marginBottom: 0 }}>{campaign.subtitle}. Londres, noviembre de 1891. Primera escena: el despacho del notario Frederick Wren. De 3 a 6 jugadores{director === 'humano' ? ', además del máster' : ', cada uno con su móvil'}.</p>
+        <p className="muted small" style={{ marginBottom: 0 }}>{campaign.subtitle}. Londres, noviembre de 1891. Primera escena: el despacho del notario Frederick Wren. {solo ? 'Un jugador' : 'De 3 a 6 jugadores'}{director === 'humano' ? ', además del máster' : solo ? ', con otro móvil' : ', cada uno con su móvil'}.</p>
       </div>
 
       <label className="field" style={{ marginTop: 18 }}>

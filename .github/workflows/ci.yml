@@ -35,6 +35,9 @@ jobs:
       - run: npm run e2e
         env:
           CAPTURAS: capturas
+      - run: npm run e2e:solo
+        env:
+          CAPTURAS: capturas
       - run: npm run e2e:tableta
         env:
           CAPTURAS: capturas

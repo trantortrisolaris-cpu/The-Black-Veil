@@ -288,6 +288,8 @@ export const SettingsSchema = z.object({
   /** app: dirige el propio dispositivo del tablero · humano: dirige una persona con el móvil del máster. */
   director: z.enum(['app', 'humano']).default('humano'),
   diceMode: z.enum(['fisico', 'digital']).default('fisico'),
+  /** Mesa para jugar solo o probar: basta un jugador en vez de tres. */
+  solo: z.boolean().default(false),
   hidePrivateInLog: z.boolean().default(true),
   sound: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0.6),

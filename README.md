@@ -48,6 +48,7 @@ npm run typecheck
 npm run build      # genera dist/ (PWA)
 npm run e2e        # partida completa con cinco dispositivos (requiere Playwright)
 npm run e2e:tableta # partida completa sin máster, dirigida por la tableta
+npm run e2e:solo   # mesa en solitario: un móvil dirige y otro juega
 npm run broker     # servidor de salas local, para desarrollar sin internet
 ```
 
