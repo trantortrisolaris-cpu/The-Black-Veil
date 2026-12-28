@@ -21,6 +21,12 @@ export const PlayerIntentSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('pedir'), ref: ActionRefSchema }),
   z.object({ t: z.literal('libre'), text: Text }),
   z.object({ t: z.literal('susurro'), text: Text }),
+  /** Lo que el jugador ha dicho a su móvil (o escrito). `alternatives`: otras transcripciones posibles. */
+  z.object({ t: z.literal('decir'), text: Text, alternatives: z.array(Text).max(5).default([]) }),
+  /** Contesta a una duda del director (`table.replies[yo].options`). */
+  z.object({ t: z.literal('escoger'), option: z.string() }),
+  /** Decisión del grupo: id de una salida, `LEAVE_VOTE`, o null para retirar el voto. */
+  z.object({ t: z.literal('votar'), choice: z.string().nullable() }),
   z.object({ t: z.literal('retirar'), request: z.string() }),
   z.object({ t: z.literal('tirar'), roll: z.string(), stat: StatIdSchema, rolls: Dice }),
   z.object({ t: z.literal('estabilidad'), check: z.string(), rolls: Dice }),
@@ -31,7 +37,7 @@ export const PlayerIntentSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('diario'), text: z.string().max(5000) }),
   z.object({ t: z.literal('secreto'), status: SecretStatus }),
 ]);
-export type PlayerIntent = z.infer<typeof PlayerIntentSchema>;
+export type PlayerIntent = z.input<typeof PlayerIntentSchema>;
 
 /** Desde el tablero solo se mueven fichas: es la pantalla de todos. */
 export const BoardIntentSchema = z.object({ t: z.literal('mover_ficha'), investigator: z.string(), zone: z.string() });
@@ -61,6 +67,11 @@ export function applyPlayerIntent(state: GameState, campaign: Campaign, device: 
     case 'libre':
     case 'susurro':
       return requestFree(state, me.id, i.text, i.t);
+    case 'decir':
+      return requestFree(state, me.id, i.text);
+    case 'escoger':
+    case 'votar':
+      throw new GameError('Todavía no se puede.');
     case 'retirar':
       if (state.table.requests.find((r) => r.id === i.request)?.investigatorId !== me.id) throw new GameError('Esa petición no es tuya.');
       return dropRequest(state, i.request);

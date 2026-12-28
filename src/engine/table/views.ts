@@ -7,10 +7,10 @@
  * - `playerView`: lo público más lo de ese jugador, y nada de los demás.
  */
 import type { Campaign } from '../narrative/campaign';
-import { formatClock } from '../narrative/campaign';
+import { actOf, formatClock } from '../narrative/campaign';
 import type { Mood } from '../narrative/content-schema';
-import { actionAvailability, actionKey, currentBeat, currentScene, visibleElements, type ActionRef } from '../state/engine';
-import type { Cue, GameState, InvestigatorState, RollRequest, TableRequest } from '../state/schema';
+import { actionAvailability, actionKey, canLeaveScene, currentBeat, currentScene, sceneExits, visibleElements, type ActionRef, type ExitOption } from '../state/engine';
+import type { Cue, GameState, InvestigatorState, Reply, RollRequest, TableRequest } from '../state/schema';
 import { clueText, documentContent, freeInvestigators, investigatorOf, zoneState, type DocumentContent } from './table';
 
 export interface PartyMember {
@@ -48,6 +48,16 @@ interface Common {
   zones: ZoneView[];
   mood: Mood;
   names: string[];
+  director: GameState['settings']['director'];
+  act: { id: string; number: number; title: string };
+  /** Portada de acto en pantalla: la escena aún no ha empezado. */
+  interlude: boolean;
+  /** Desenlace alcanzado. */
+  ended: { id: string; title: string } | null;
+  /** Decisión del grupo: salidas de la escena o, en exploración, darla por terminada. Los votos son públicos. */
+  exits: ExitOption[];
+  leave: { label: string } | null;
+  votes: Record<string, string>;
 }
 
 export type StageView =
@@ -94,6 +104,8 @@ export interface PlayerView extends Common {
   beatActions: PlayerActionView[];
   requests: TableRequest[];
   rolls: RollRequest[];
+  /** Última respuesta del director, solo para este jugador. */
+  reply: Reply | null;
   checks: GameState['pendingChecks'];
   reaction: boolean;
   messages: GameState['privateMessages'];
@@ -105,6 +117,8 @@ function common(state: GameState, campaign: Campaign): Common {
   const scene = currentScene(state, campaign);
   const beat = currentBeat(state, campaign);
   const playing = state.phase === 'juego';
+  const act = actOf(campaign, scene.id);
+  const ending = state.campaign.ended ? (beat.final ?? { id: state.campaign.ended, title: beat.title }) : null;
   return {
     campaign: campaign.id,
     table: state.tableName,
@@ -127,6 +141,13 @@ function common(state: GameState, campaign: Campaign): Common {
     zones: zoneState(state, campaign).map(({ id, label, x, y, rx, ry, open, explored }) => ({ id, label, x, y, rx, ry, open, explored })),
     mood: state.table.mood ?? (playing ? (beat.mood ?? scene.mood) : 'calma'),
     names: state.investigators.map((i) => i.name),
+    director: state.settings.director,
+    act: { id: act.id, number: act.number, title: act.title },
+    interlude: state.campaign.interlude !== null,
+    ended: ending,
+    exits: sceneExits(state, campaign),
+    leave: canLeaveScene(state, campaign) ? { label: scene.leave.label } : null,
+    votes: state.table.votes,
   };
 }
 
@@ -208,6 +229,7 @@ export function playerView(state: GameState, campaign: Campaign, device: string)
     beatActions: me && state.phase === 'juego' ? beat.actions.map((a) => actionView({ scope: 'beat', owner: beat.id, action: a.id }, a)).filter(real) : [],
     requests,
     rolls: mine(state.table.rolls).filter((r) => !r.secret),
+    reply: me ? (state.table.replies[me.id] ?? null) : null,
     checks: mine(state.pendingChecks),
     reaction: Boolean(me && state.table.reactions.includes(me.id)),
     messages: me ? state.privateMessages.filter((m) => m.to === me.id).map(({ source: _s, ...m }) => ({ ...m, source: '' })) : [],

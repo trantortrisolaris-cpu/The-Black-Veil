@@ -151,6 +151,21 @@ export const OutcomeCardSchema = z.object({
   privately: z.boolean().default(false),
 });
 
+/** Voto para dar por terminada la escena (los demás votos son ids de salidas). */
+export const LEAVE_VOTE = '$terminar';
+
+/** Respuesta del director a una sola persona. Cada `n` se enseña (y se dice) una vez. */
+export const ReplySchema = z.object({
+  n: z.number().int(),
+  /** Lo que el director ha entendido que dijo. */
+  heard: z.string().default(''),
+  text: z.string(),
+  speech: z.array(SpeechSchema).default([]),
+  /** Si hay duda: qué puede haber querido decir. Se contesta con el intent `escoger`. */
+  options: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+});
+export type Reply = z.infer<typeof ReplySchema>;
+
 export const TableSchema = z.object({
   /** Código de la sala (el mismo aunque el máster cierre y vuelva a abrir). */
   room: z.string().default(''),
@@ -175,6 +190,10 @@ export const TableSchema = z.object({
   lastRoll: z.object({ n: z.number().int(), investigatorId: z.string(), label: z.string(), kept: z.number().int(), degree: z.enum(['critico', 'exito', 'fallo', 'pifia']) }).nullable().default(null),
   /** Música elegida a mano por el máster (si no, la del momento). */
   mood: MoodSchema.nullable().default(null),
+  /** Lo que el director automático contesta a cada investigador, solo en su móvil. */
+  replies: z.record(z.string(), ReplySchema).default({}),
+  /** Lo que propone cada investigador al decidir en grupo: id de una salida o `LEAVE_VOTE`. */
+  votes: z.record(z.string(), z.string()).default({}),
   /** Con cada secreto, los demás reciben un señuelo. */
   decoys: z.boolean().default(true),
 });
@@ -191,6 +210,8 @@ export const LogEntrySchema = z.object({
 export type LogEntry = z.infer<typeof LogEntrySchema>;
 
 export const SettingsSchema = z.object({
+  /** app: dirige el propio dispositivo del tablero · humano: dirige una persona con el móvil del máster. */
+  director: z.enum(['app', 'humano']).default('humano'),
   diceMode: z.enum(['fisico', 'digital']).default('fisico'),
   hidePrivateInLog: z.boolean().default(true),
   sound: z.boolean().default(true),
@@ -223,6 +244,14 @@ export const GameStateSchema = z.object({
     chapter: z.number().int(),
     sceneId: z.string(),
     beatId: z.string(),
+    /** Escenas ya visitadas, en orden (incluida la actual). */
+    scenesVisited: z.array(z.string()).default([]),
+    /** Reloj y acciones al entrar en la escena: base de `minutesAtLeast` y `doneCountAtLeast`. */
+    sceneStart: z.object({ minutes: z.number().int(), done: z.number().int() }).default({ minutes: 0, done: 0 }),
+    /** Portada de un acto nuevo en pantalla; la escena empieza al cerrarla. */
+    interlude: z.string().nullable().default(null),
+    /** Desenlace alcanzado (`beat.final`). */
+    ended: z.string().nullable().default(null),
     /** Momentos ya visitados (sus onEnter ya se aplicaron). */
     beatsEntered: z.array(z.string()),
     flags: z.record(z.string(), FlagValue),

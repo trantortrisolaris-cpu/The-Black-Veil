@@ -18,6 +18,7 @@ export const ROOM_17: CampaignDef = {
     'Antes de subir, presentaos. Cada jugador describe a su investigador en voz alta: nombre, aspecto, a qué se dedica y por qué ha venido. Lo que calléis es cosa vuestra.',
   ],
   invitationDocument: 'doc_invitacion',
+  acts: [{ id: 'acto1', number: 1, title: 'La invitación', opening: [], scenes: [WREN_OFFICE.id] }],
   scenes: [WREN_OFFICE],
   clues: CLUES,
   documents: DOCUMENTS,
