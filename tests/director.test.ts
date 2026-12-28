@@ -4,7 +4,7 @@ import { getInvestigatorTemplate } from '../src/data/investigators';
 import { bench, dropFor, pause, proceed, repeatLast, resume, rollFor, setDirector, skipLine, step, WAIT } from '../src/engine/director';
 import type { Interpreter } from '../src/engine/director';
 import { DIRECTOR_HINTS, DIRECTOR_LINES } from '../src/engine/narrative/director-lines';
-import { startIntroduction } from '../src/engine/state/engine';
+import { essentialClues, startIntroduction } from '../src/engine/state/engine';
 import { LEAVE_VOTE, READY_VOTE, type GameState } from '../src/engine/state/schema';
 import { boardView, playerView } from '../src/engine/table/views';
 import type { Move } from '../src/engine/understand/types';
@@ -100,7 +100,7 @@ describe('partida completa sin máster', () => {
       expect(order.map(([, i]) => i)).toEqual([...order.map(([, i]) => i)].sort((a, b) => a - b));
       for (const b of campaign.scenes[0]!.beats) expect(t.heard.filter((h) => h === b.narration[0]).length, b.id).toBeLessThanOrEqual(1);
       // Regla de oro: las pistas esenciales, tarde o temprano, las tienen todos los que deben.
-      for (const c of campaign.clues.filter((x) => x.type === 'esencial')) expect(t.state.evidence[c.id], c.id).toBeDefined();
+      for (const c of essentialClues(campaign, campaign.scenes[0]!)) expect(t.state.evidence[c.id], c.id).toBeDefined();
       expect(t.state.table.requests).toEqual([]);
       expect(t.state.table.rolls).toEqual([]);
     }, 60_000);

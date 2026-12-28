@@ -32,6 +32,7 @@ CAST = {
     'crowe': dict(sid=8, speed=0.95, pitch=1.0, fx='sala'),
     'bell': dict(sid=6, speed=0.88, pitch=0.97, fx='sala'),
     'finch': dict(sid=2, speed=0.98, pitch=1.0, fx='sala'),
+    'marlowe': dict(sid=5, speed=0.98, pitch=0.945, fx='sala'),
     'lady_margaret': dict(sid=4, speed=0.92, pitch=0.97, fx='sala'),
 }
 # Emoción: ritmo, tono, aire en la voz (0 = normal, 1 = susurro puro).
@@ -149,7 +150,7 @@ def master(x, sr, role, emotion, out):
         n = int(0.06 * sr2)
         y[-n:] *= np.linspace(1, 0, n)
         sf.write(b, y, sr2)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', b, '-ac', '1', '-ar', '32000', '-codec:a', 'libmp3lame', '-b:a', '48k', out], check=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', b, '-ac', '1', '-ar', '32000', '-codec:a', 'libmp3lame', '-b:a', '40k', '-compression_level', '0', out], check=True)
 
 
 def record(text, role, emotion, out, tries=4, good=0.06):

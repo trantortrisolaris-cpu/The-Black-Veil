@@ -50,5 +50,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+    // Las partidas simuladas enteras tardan, sobre todo en una máquina cargada.
+    testTimeout: 60_000,
   },
 });

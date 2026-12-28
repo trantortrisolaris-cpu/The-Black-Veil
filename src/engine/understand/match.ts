@@ -308,7 +308,8 @@ function phraseScore(c: Clause, verbs: Verb[], p: Phrase, name: number, t: Targe
   if (lead && !p.verbs.some((x) => verbSim(x.lemma, lead.lemma) > 0.35)) verb *= 0.6;
   if (verb < 0.35) return 0.2 * noun;
   // Sin objeto («escucho», «contesto»): el verbo solo no basta si la frase del guion lleva objeto.
-  if (!c.nouns.length) return p.nouns.length ? 0.66 * verb : 0.88 * verb;
+  // Y con un pronombre suelto («examinarla») no se cruza la habitación: no se sabe de qué se habla.
+  if (!c.nouns.length) return p.nouns.length ? 0.66 * verb : (t.far && c.pronoun ? 0.6 : 0.88) * verb;
   return 0.5 * verb + 0.5 * noun;
 }
 
