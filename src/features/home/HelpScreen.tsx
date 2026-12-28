@@ -17,6 +17,7 @@ export function HelpScreen() {
         <li>Con todos dentro, toca «Empezar la partida» y sube el volumen: la tableta cuenta la historia.</li>
       </ol>
       <p>Si dirige una persona, la mesa se abre en su móvil y la tableta entra después con el código, como «El tablero».</p>
+      <p>¿Solo quieres probarlo? Elige «En solitario» al montar la mesa: un dispositivo dirige y tú juegas con otro.</p>
       <h3>Un turno cualquiera</h3>
       <ol className="steps">
         <li>El tablero narra lo que tenéis delante.</li>

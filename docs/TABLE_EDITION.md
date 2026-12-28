@@ -14,6 +14,8 @@ Cada dispositivo recibe **solo su parte** del estado (`src/engine/table/views.ts
 
 ## Máster automático
 
+**En solitario**: para probar el juego se puede elegir «En solitario» al montar la mesa (`settings.solo`). Basta un jugador: un móvil dirige y hace de tablero, el otro juega. La historia está pensada para grupos: aquí todos los secretos, y los dos rostros de la fotografía, son del mismo investigador. `npm run e2e:solo` lo comprueba.
+
 Al montar la mesa se elige quién dirige: **la aplicación** (lo que se propone) o **una persona**. Con la aplicación, la tableta es a la vez la que guarda la partida, el tablero, el altavoz y quien dirige. No hace falta nadie más, ni IA, ni ningún servicio de pago: el director solo usa lo que está escrito en el guion y las reglas del motor.
 
 **Montar la mesa.** La tableta enseña el QR, el código y quién falta por elegir. Con 3–6 personas listas se toca «Empezar la partida»; ese toque enciende también el sonido.

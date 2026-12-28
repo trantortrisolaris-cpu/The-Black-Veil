@@ -12,14 +12,15 @@ Suena en el tablero, cuando toca (o cuando el máster humano lo pide); las llama
 
 ### Reparto
 
-| Papel | Carácter | Tratamiento |
+Acento de España (distinción de «casa» y «caza»). Hay tres voces de partida, dos de hombre y una de mujer; cada papel cambia el tamaño de la garganta (formantes), el tono, la viveza y el ritmo, y eso no toca el acento.
+
+| Papel | Carácter | Voz de partida |
 |---|---|---|
-| Narrador | Grave (unos 90 Hz), pausado, misterioso | Tono algo más bajo, graves reforzados, sala oscura muy tenue |
-| Hargreaves | Seco, cansado | Sala pequeña |
-| Dobbs | Nervioso, más agudo | Sala pequeña; susurros con aire |
-| Wren | Formal, sereno | Eco de lectura de carta |
-| Lady Margaret, Mrs Finch, Crowe, Bell, Marlowe | Cada cual con su edad y su compostura | Sala según el lugar |
-| Voz del teléfono | Lentísima, entre susurro y voz | Banda telefónica y eco |
+| Narrador | Grave (unos 90 Hz), pausado, misterioso, en una sala oscura | sharvard, hombre |
+| Hargreaves, Wren, Marlowe, Bell, Tibbs, Pym | Del más grave (Bell) al más agudo (Pym) | davefx |
+| Dobbs, Crowe, Oake, Pike, Noakes | Del más nervioso (Dobbs) al más plano (Noakes) | sharvard, hombre |
+| Mrs. Finch, Lady Margaret, Quill | Dulce; gélida; seca y en voz baja | sharvard, mujer |
+| Voz del teléfono | Lentísima, entre susurro y voz | sharvard, hombre, por la línea |
 
 Voces, ritmo, tono y espacio se ajustan en `CAST`, `EMOTION` y `FX` de `scripts/voice/studio.py`.
 
@@ -27,8 +28,8 @@ Voces, ritmo, tono y espacio se ajustan en `CAST`, `EMOTION` y `FX` de `scripts/
 
 Hace falta tras cambiar cualquier texto narrado (`npm test` avisa de lo que falte).
 
-1. Instala Python 3.11 o posterior, `ffmpeg` con `rubberband`, y: `pip install sherpa-onnx numpy scipy soundfile pyworld num2words "setuptools<81"`.
-2. Descarga y descomprime en una carpeta los modelos `sherpa-onnx-supertonic-tts-int8-2026-03-06` (versión `tts-models`) y `sherpa-onnx-whisper-small` (versión `asr-models`) de las publicaciones de [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases).
+1. Instala Python 3.11 o posterior, `ffmpeg`, y: `pip install piper-tts sherpa-onnx praat-parselmouth numpy scipy soundfile pyworld num2words "setuptools<81"`.
+2. Descarga y descomprime en una carpeta los modelos `vits-piper-es_ES-davefx-medium` y `vits-piper-es_ES-sharvard-medium` (versión `tts-models`) y `sherpa-onnx-whisper-small` (versión `asr-models`) de las publicaciones de [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases).
 3. `npm run voice:lines` exporta las frases.
 4. `VOICE_MODELS=/ruta/a/la/carpeta python scripts/voice/render.py` graba **solo lo que falta**, borra lo que sobra y actualiza el manifiesto. Con `--redo <clave>` se repite una toma.
 
@@ -36,9 +37,14 @@ Cada toma se transcribe con un reconocedor de voz y se compara con el texto; si 
 
 ### Licencias
 
-- **Supertonic 2** (Supertone Inc.): modelo bajo OpenRAIL-M, código MIT. Se distribuye el audio generado, no el modelo. Las voces son sintéticas; la licencia pide no usarlas para engañar haciéndolas pasar por personas reales.
+- **davefx** (voz de Piper): datos CC0.
+- **sharvard** (voz de Piper): entrenada con el *Sharvard Corpus* de Aubanel, García Lecumberri y Cooke, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): hay que citarlo (está en el README).
+- **Piper** (GPL-3.0) y **Praat/Parselmouth** (GPL-3.0) son herramientas de grabación: no van dentro de la app. Se distribuye el audio, no los modelos.
+- Descartadas: *miro* (licencia no comercial) y *carlfm* (casi no distingue «casa» de «caza»).
 - **Whisper small** (MIT): solo se usa como control de calidad.
 
 ## Música
 
 Cuatro piezas originales en bucle (`public/music/`), compuestas por `src/services/music.ts` y grabadas con `npm run music:render`. Suenan según el `mood` de la escena o del momento y bajan mientras habla el narrador.
+
+En los ajustes de la mesa (tableta o móvil del máster) hay volumen general y, aparte, el de la música y el del ambiente (lluvia, reloj, fuego…); cada uno se puede apagar.

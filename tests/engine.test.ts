@@ -64,6 +64,14 @@ describe('selección de investigadores', () => {
     const two = assignInvestigator(assignInvestigator(createGame({ id: 't', tableName: 'Mesa', playerNames: ['A', 'B'], campaign, now: '2026-01-01T00:00:00Z' }), 'J1', 'shaw'), 'J2', 'vale');
     expect(() => startIntroduction(two, seqRng([0.5]))).toThrow(/al menos 3/);
   });
+  it('en solitario basta un jugador, pero hace falta uno', () => {
+    const empty = createGame({ id: 't', tableName: 'Mesa', campaign, now: '2026-01-01T00:00:00Z', settings: { solo: true } });
+    expect(canFinishSelection(empty).ok).toBe(false);
+    const one = createGame({ id: 't', tableName: 'Mesa', playerNames: ['A'], campaign, now: '2026-01-01T00:00:00Z', settings: { solo: true } });
+    expect(canFinishSelection(one).ok).toBe(false);
+    const s = startIntroduction(assignInvestigator(one, 'J1', 'shaw'), seqRng([0.5]));
+    expect(s.campaign.vars).toEqual({ noteAuthor: 'shaw', photoA: 'shaw', photoB: 'shaw' });
+  });
   it('recomienda perfiles complementarios para 3 jugadores', () => {
     expect(new Set(recommendedForThree()).size).toBe(3);
   });

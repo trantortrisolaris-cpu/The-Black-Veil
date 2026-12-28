@@ -83,7 +83,7 @@ export function createGame(input: NewGameInput): GameState {
     updatedAt: input.now,
     seq: 0,
     phase: 'seleccion',
-    settings: { director: 'humano', diceMode: 'fisico', hidePrivateInLog: true, sound: true, volume: 0.6, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
+    settings: { director: 'humano', diceMode: 'fisico', solo: false, hidePrivateInLog: true, sound: true, volume: 0.6, musicVolume: 0.7, ambience: true, ambienceVolume: 0.7, voice: true, voiceSpeed: 1, autoAdvance: true, music: true, ...input.settings },
     players,
     investigators: [],
     campaign: {
@@ -155,8 +155,12 @@ export function recommendedForThree(): string[] {
   return [byRole('investigacion'), byRole('medicina'), byRole('social_ocultismo')];
 }
 
+/** Tres, salvo en una mesa en solitario. */
+export const minPlayers = (state: GameState): number => (state.settings.solo ? 1 : MIN_PLAYERS);
+
 export function canFinishSelection(state: GameState): { ok: boolean; reason?: string } {
-  if (state.players.length < MIN_PLAYERS) return { ok: false, reason: `Hacen falta al menos ${MIN_PLAYERS} jugadores.` };
+  const min = minPlayers(state);
+  if (state.players.length < min) return { ok: false, reason: min === 1 ? 'Únete con otro móvil para empezar.' : `Hacen falta al menos ${min} jugadores.` };
   const missing = state.players.filter((p) => !state.investigators.some((i) => i.playerId === p.id));
   if (missing.length) return { ok: false, reason: `Falta elegir investigador: ${missing.map((p) => p.name).join(', ')}.` };
   return { ok: true };

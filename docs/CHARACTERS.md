@@ -72,7 +72,7 @@ Los papeles variables (`noteAuthor`, `photoA`, `photoB`) tienen además los suyo
 | Gideon Pike | III | Contesta con preguntas | Cobrar. Luego, bajarse del tren |
 | Noakes | III | De reglamento | Que cuadren los billetes |
 
-De los nuevos, solo Marlowe tiene voz propia. A Tibbs, Quill, Oake, Pym, Pike y Noakes los cita el narrador.
+Todos tienen voz propia y contestan a lo que se les pregunte fuera del guion: `src/data/campaigns/room17/conversaciones.ts`.
 
 ## Reglas de selección
 

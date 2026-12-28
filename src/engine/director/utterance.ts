@@ -13,6 +13,8 @@ import { playerView, type PlayerView } from '../table/views';
 import { statLabel } from '../rules/skills';
 import { understand } from '../understand';
 import type { Candidate, Move, Understanding } from '../understand/types';
+import { carryOut, plan } from '../improv';
+import { stripSpeaker } from '../narrative/speech-text';
 import { DIRECTOR_LINES } from '../narrative/director-lines';
 import { clueLine, enqueue, say } from './speaker';
 import { castVote } from './votes';
@@ -67,6 +69,9 @@ export function handleUtterance(state: GameState, campaign: Campaign, investigat
   if (state.campaign.interlude) return answer(state, investigatorId, { heard, text: 'Un momento. Escucha.' });
 
   const u = interpret(state, campaign, investigatorId, heard, alternatives);
+  // Lo que no está en el guion también tiene respuesta, en voz alta y con consecuencias.
+  const p = plan(state, campaign, investigatorId, heard, u);
+  if (p) return answer(carryOut(state, campaign, investigatorId, heard, p), investigatorId, p.roll ? { heard, text: 'Puede salir bien o mal. Tendrás que tirar.' } : { heard, text: `${stripSpeaker(p.text)} ${p.hint ?? ''}`.trim(), silent: true });
   if (u.kind === 'duda') return answer(state, investigatorId, { heard, text: u.reply, options: u.options });
   if (u.kind !== 'hacer') return answer(state, investigatorId, { heard, text: u.reply });
   return doMove(state, campaign, investigatorId, u.candidate.move, heard, u.candidate.label);
@@ -207,6 +212,12 @@ export function whisper(state: GameState, investigatorId: string, text: string):
 export function relay(state: GameState, campaign: Campaign, investigatorId: string, text: string, alternatives: string[], interpret: Interpreter = understand): GameState {
   if (state.phase !== 'juego') return requestFree(state, investigatorId, text);
   const u = interpret(state, campaign, investigatorId, text, alternatives);
+  const p = plan(state, campaign, investigatorId, text, u);
+  if (p?.text) {
+    const s = draft(requestFree(state, investigatorId, text));
+    s.table.requests.at(-1)!.suggest = p.text;
+    return s;
+  }
   if (u.kind !== 'hacer' || u.candidate.move.do === 'consulta') return requestFree(state, investigatorId, text);
   const move = u.candidate.move;
   if (move.do === 'accion') return requestHeard(state, investigatorId, move.ref, text);

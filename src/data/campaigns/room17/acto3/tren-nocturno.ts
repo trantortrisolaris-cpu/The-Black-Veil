@@ -52,7 +52,7 @@ export const TREN_NOCTURNO: SceneDef = {
           kind: 'free',
           time: 3,
           result: {
-            text: 'El revisor cuenta cabezas y corta un billete por cada una. Son todos de ida. «La vuelta la despachan allí», dice. «Si la hay».',
+            text: '@noakes El revisor cuenta cabezas y corta un billete por cada una. Son todos de ida. «La vuelta la despachan allí», dice. «Si la hay».',
             ops: [{ op: 'set_flag', key: 'billetes_ida', value: true }, { op: 'goto_beat', beat: 'en_marcha' }],
           },
         },
@@ -147,7 +147,7 @@ export const TREN_NOCTURNO: SceneDef = {
       title: 'Asientos hundidos',
       exploration: true,
       mood: 'tension',
-      narration: ['Vuelve la luz. Los asientos están vacíos, pero el terciopelo sigue hundido y va subiendo despacio.', 'El caballero del crisantemo no ha dejado de leer. «Siempre se sientan», comenta. «Es gente educada».'],
+      narration: ['Vuelve la luz. Los asientos están vacíos, pero el terciopelo sigue hundido y va subiendo despacio.', '@marlowe:ironia El caballero del crisantemo no ha dejado de leer. «Siempre se sientan», comenta. «Es gente educada».'],
     },
     {
       id: 'trato_pike',
@@ -156,7 +156,7 @@ export const TREN_NOCTURNO: SceneDef = {
       gm: ['Pike es un vendedor: nunca se ofende. No sabe qué hay al final de la vía, y se le nota.', 'Aceptar su dinero no estropea la partida: se lleva una copia, no el original.', 'La nota de Reed es personal. No la comentes en voz alta.'],
       narration: [
         'El hombre del bombín se vuelve por fin y sonríe con toda la dentadura. Se presenta: Gideon Pike, editor. Lleva un puro sin encender y un sobre muy gordo.',
-        'Os propone un negocio. La fotografía, a cambio del sobre. «Y nos volvemos todos a casa», dice, mirando de reojo la ventanilla. «Este tren para antes, ¿no? Tiene que parar antes».',
+        '@pike Os propone un negocio. La fotografía, a cambio del sobre. «Y nos volvemos todos a casa», dice, mirando de reojo la ventanilla. «Este tren para antes, ¿no? Tiene que parar antes».',
       ],
       onEnter: [
         { op: 'set_flag', key: 'pike_visto', value: true },
@@ -190,7 +190,7 @@ export const TREN_NOCTURNO: SceneDef = {
           time: 5,
           requires: { any: [{ clue: 'libro_cuentas' }, { clue: 'cronicas_retiradas' }, { clue: 'crimen_crowe' }] },
           result: {
-            text: 'Pike deja de sonreír y hace cuentas. Tres secuestros, un médico, una Lady. «Eso son seis ediciones», murmura. Se guarda el sobre y saca un lápiz.',
+            text: '@pike Pike deja de sonreír y hace cuentas. Tres secuestros, un médico, una Lady. «Eso son seis ediciones», murmura. Se guarda el sobre y saca un lápiz.',
             ops: [{ op: 'set_flag', key: 'pike_publica', value: true }, { op: 'discover_clue', clue: 'encargo_pike' }, { op: 'goto_beat', beat: 'tras_pike' }],
           },
         },
@@ -218,7 +218,7 @@ export const TREN_NOCTURNO: SceneDef = {
           keywords: ['rechazar el trato', 'mandarle a paseo', 'no vender nada'],
           kind: 'free',
           time: 2,
-          result: { text: '«Ustedes mismos», dice Pike, y se deja caer en un asiento. Está pálido. Ha visto algo en la ventanilla y no quiere volver a mirarlo.', ops: [{ op: 'goto_beat', beat: 'tras_pike' }] },
+          result: { text: '@pike:miedo «Ustedes mismos», dice Pike, y se deja caer en un asiento. Está pálido. Ha visto algo en la ventanilla y no quiere volver a mirarlo.', ops: [{ op: 'goto_beat', beat: 'tras_pike' }] },
         },
       ],
     },
@@ -226,7 +226,7 @@ export const TREN_NOCTURNO: SceneDef = {
       id: 'tras_pike',
       title: 'Campo blanco',
       exploration: true,
-      narration: ['Fuera ya no hay casas ni luces. Un campo blanco pasa despacio, siempre el mismo árbol.', 'El revisor recorre el pasillo apagando lámparas. «Próxima, Hollow Halt», avisa. «Quien vaya a arrepentirse, que lo haga sentado».'],
+      narration: ['Fuera ya no hay casas ni luces. Un campo blanco pasa despacio, siempre el mismo árbol.', '@noakes El revisor recorre el pasillo apagando lámparas. «Próxima, Hollow Halt», avisa. «Quien vaya a arrepentirse, que lo haga sentado».'],
     },
     {
       id: 'hollow_halt',
@@ -397,7 +397,7 @@ export const TREN_NOCTURNO: SceneDef = {
           time: 5,
           outcomes: {
             exito: {
-              text: 'Noakes baja la voz. El tren vuelve a las 3:17 y espera lo que tarda en consumirse un farol. «No cuente los que suben», aconseja. «Cuente los que quieren subir».',
+              text: '@noakes:susurro Noakes baja la voz. El tren vuelve a las 3:17 y espera lo que tarda en consumirse un farol. «No cuente los que suben», aconseja. «Cuente los que quieren subir».',
               ops: [{ op: 'discover_clue', clue: 'consejo_noakes' }],
             },
             fallo: {
@@ -437,7 +437,7 @@ export const TREN_NOCTURNO: SceneDef = {
           keywords: ['hablar con él', 'tocarle el hombro', 'preguntarle quién es'],
           kind: 'free',
           time: 2,
-          result: { text: 'Cierra el horario con calma y se guarda el puro. «Pensé que no lo preguntarían nunca», dice.', ops: [{ op: 'goto_beat', beat: 'trato_pike' }] },
+          result: { text: '@pike Cierra el horario con calma y se guarda el puro. «Pensé que no lo preguntarían nunca», dice.', ops: [{ op: 'goto_beat', beat: 'trato_pike' }] },
         },
       ],
     },

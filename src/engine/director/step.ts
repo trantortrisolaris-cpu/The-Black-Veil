@@ -8,7 +8,8 @@
  */
 import { actOf, speechOf, type Campaign } from '../narrative/campaign';
 import { DIRECTOR_EMOTION, DIRECTOR_HINTS, DIRECTOR_LINES } from '../narrative/director-lines';
-import { NARRATOR } from '../narrative/speech-text';
+import { NARRATOR, stripSpeaker } from '../narrative/speech-text';
+import { carryOut, rolled } from '../improv';
 import {
   actionAvailability,
   canLeaveScene,
@@ -159,6 +160,12 @@ function calls(state: GameState, campaign: Campaign, ctx: Context): GameState | 
   if (state.table.director.next || state.phase !== 'juego' || state.campaign.interlude) return null;
   for (const q of state.table.requests) {
     if (q.kind === 'susurro') return whisper(dropRequest(state, q.id), q.investigatorId, q.text);
+    if (q.improv) {
+      const c = campaign.improv.find((d) => d.id === q.improv)?.check;
+      if (!c) return dropRequest(state, q.id);
+      if (state.table.rolls.some((r) => r.requestId === q.id)) continue;
+      return callRoll(state, { investigatorId: q.investigatorId, stats: c.stats, reason: c.label, requestId: q.id });
+    }
     if (!q.ref) return handleUtterance(dropRequest(state, q.id), campaign, q.investigatorId, q.text, [], ctx.interpret);
     const no = refusal(state, campaign, q);
     if (no) return answer(dropRequest(state, q.id), q.investigatorId, { text: no });
@@ -209,11 +216,16 @@ function overdue(state: GameState, ctx: Context): GameState | null {
 function resolveNext(state: GameState, campaign: Campaign, ctx: Context): GameState | null {
   if (state.table.director.next || state.phase !== 'juego') return null;
   for (const q of state.table.requests) {
-    if (!q.ref) continue;
+    if (!q.ref && !q.improv) continue;
     const roll = state.table.rolls.find((r) => r.requestId === q.id);
     if (roll) {
       if (!roll.result || ctx.now - (state.table.director.waits[`dado:${roll.id}`] ?? ctx.now) < WAIT.dice) continue;
-    } else if (findAction(state, campaign, q.ref).kind === 'check') continue;
+    } else if (!q.ref || findAction(state, campaign, q.ref).kind === 'check') continue;
+    if (!q.ref) {
+      const p = rolled(state, campaign, q.improv!, roll!.result!.degree === 'exito' || roll!.result!.degree === 'critico');
+      const done = dropRequest(state, q.id);
+      return p ? answer(carryOut(done, campaign, q.investigatorId, q.text, p), q.investigatorId, { heard: q.text, text: stripSpeaker(p.text), silent: true }) : done;
+    }
     let s: GameState;
     try {
       s = resolveAction(state, campaign, { ref: q.ref, actorId: q.investigatorId, requestId: q.id, choice: { defer: true } });

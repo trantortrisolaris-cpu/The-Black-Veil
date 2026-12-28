@@ -17,9 +17,9 @@ function dice(seed: number): (n: number) => number {
   };
 }
 
-function play(seed: number, die: number): Sim {
+function play(seed: number, die: number, ids: string[]): Sim {
   const pick = dice(seed);
-  const t = new Sim(startIntroduction(newGame(['shaw', 'pembroke', 'ashcombe']), seqRng([0.999])), campaign);
+  const t = new Sim(startIntroduction(newGame(ids), seqRng([0.999])), campaign);
   t.die = die;
   t.run(5);
   for (const id of t.present) t.send(id, { t: 'votar', choice: READY_VOTE });
@@ -56,12 +56,14 @@ function play(seed: number, die: number): Sim {
 }
 const currentEnds = (t: Sim): boolean => campaign.scenes.find((s) => s.id === t.state.campaign.sceneId)!.beats.find((b) => b.id === t.state.campaign.beatId)!.ending ?? false;
 
-for (const [name, seed, die] of [
-  ['con suerte', 7, 5],
-  ['sin suerte', 23, 95],
+for (const [name, seed, die, ids] of [
+  ['con suerte', 7, 5, ['shaw', 'pembroke', 'ashcombe']],
+  ['sin suerte', 23, 95, ['shaw', 'pembroke', 'ashcombe']],
+  ['en solitario', 7, 5, ['shaw']],
+  ['en solitario y sin suerte', 23, 95, ['shaw']],
 ] as const)
   it(`la campaña acaba sin que nadie dirija, ${name}`, () => {
-    const t = play(seed, die);
+    const t = play(seed, die, [...ids]);
     // Cada momento por el que se ha pasado se ha contado, y una sola vez.
     const beats = campaign.scenes.flatMap((s) => s.beats);
     for (const id of t.state.campaign.beatsEntered) {

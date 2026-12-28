@@ -1,10 +1,11 @@
 """Estudio de voz: genera, comprueba y procesa cada frase narrada.
 
 Modelos abiertos (no se incluyen en el repositorio; ver docs/AUDIO.md):
-  - Supertonic 2 (Supertone, OpenRAIL-M) para las voces.
+  - Piper con voces entrenadas con hablantes de España: davefx (CC0) y sharvard (CC BY 3.0).
   - Whisper small, solo para comprobar que cada frase se entiende.
 """
 import functools
+import json
 import os
 import re
 import subprocess
@@ -19,27 +20,35 @@ from num2words import num2words
 from scipy.signal import resample_poly
 
 MODELS = os.environ.get('VOICE_MODELS', os.path.join(os.path.dirname(__file__), 'models'))
-ST = os.path.join(MODELS, 'sherpa-onnx-supertonic-tts-int8-2026-03-06')
 WH = os.path.join(MODELS, 'sherpa-onnx-whisper-small')
 
-# Voz del modelo, ritmo, tono final (1 = sin tocar) y espacio acústico de cada papel.
+# Voz española de partida, tamaño de la garganta (formantes: <1 más grande), tono medio en Hz,
+# viveza de la entonación, ritmo y espacio acústico de cada papel.
+# (La voz «carlfm», también de España, no distingue bien «casa» de «caza»: no se usa.)
+D, H, M = ('davefx-medium', None), ('sharvard-medium', 0), ('sharvard-medium', 1)
 CAST = {
-    'narrador': dict(sid=9, speed=1.08, pitch=0.915, fx='narrador'),
-    'hargreaves': dict(sid=7, speed=1.1, pitch=0.97, fx='sala'),
-    'dobbs': dict(sid=5, speed=1.18, pitch=1.0, fx='sala'),
-    'wren': dict(sid=8, speed=1.03, pitch=0.94, fx='carta'),
-    'voz_telefono': dict(sid=6, speed=0.9, pitch=0.93, fx='telefono'),
-    'crowe': dict(sid=8, speed=0.95, pitch=1.0, fx='sala'),
-    'bell': dict(sid=6, speed=0.88, pitch=0.97, fx='sala'),
-    'finch': dict(sid=2, speed=0.98, pitch=1.0, fx='sala'),
-    'marlowe': dict(sid=5, speed=0.98, pitch=0.945, fx='sala'),
-    'lady_margaret': dict(sid=4, speed=0.92, pitch=0.97, fx='sala'),
+    'narrador': dict(v=H, formant=0.93, f0=92, range=1.15, speed=0.9, fx='narrador'),
+    'hargreaves': dict(v=D, formant=0.97, f0=108, range=1.1, speed=1.0, fx='sala'),
+    'dobbs': dict(v=H, formant=1.06, f0=136, range=1.35, speed=1.1, fx='sala'),
+    'wren': dict(v=D, formant=1.03, f0=112, range=0.9, speed=0.9, fx='carta'),
+    'voz_telefono': dict(v=H, formant=0.9, f0=98, range=0.7, speed=0.8, fx='telefono'),
+    'crowe': dict(v=H, formant=1.02, f0=114, range=0.95, speed=0.9, fx='sala'),
+    'bell': dict(v=D, formant=0.87, f0=90, range=1.2, speed=0.84, fx='sala'),
+    'finch': dict(v=M, formant=1.02, f0=205, range=1.15, speed=0.96, fx='sala'),
+    'marlowe': dict(v=D, formant=1.07, f0=130, range=1.4, speed=1.0, fx='sala'),
+    'lady_margaret': dict(v=M, formant=0.94, f0=172, range=1.0, speed=0.88, fx='sala'),
+    'tibbs': dict(v=D, formant=0.9, f0=96, range=1.3, speed=0.95, fx='sala'),
+    'quill': dict(v=M, formant=0.97, f0=186, range=0.9, speed=1.04, fx='sala'),
+    'oake': dict(v=H, formant=1.1, f0=142, range=1.0, speed=0.98, fx='sala'),
+    'pym': dict(v=D, formant=1.15, f0=152, range=1.25, speed=0.86, fx='sala'),
+    'pike': dict(v=H, formant=0.98, f0=124, range=1.35, speed=1.12, fx='sala'),
+    'noakes': dict(v=H, formant=1.03, f0=112, range=0.75, speed=0.96, fx='sala'),
 }
-# Emoción: ritmo, tono, aire en la voz (0 = normal, 1 = susurro puro).
+# Emoción: ritmo, tono, viveza, aire en la voz (0 = normal, 1 = susurro puro).
 EMOTION = {
-    'neutra': (1.0, 1.0, 0), 'calma': (0.97, 1.0, 0), 'misterio': (0.92, 0.985, 0), 'tension': (1.03, 1.0, 0),
-    'susurro': (0.93, 0.98, 0.55), 'miedo': (1.07, 1.03, 0), 'urgente': (1.1, 1.03, 0), 'cansado': (0.91, 0.97, 0),
-    'frio': (0.95, 0.98, 0), 'triste': (0.9, 0.97, 0), 'ironia': (0.96, 1.02, 0),
+    'neutra': (1.0, 1.0, 1.0, 0), 'calma': (0.97, 0.99, 0.95, 0), 'misterio': (0.93, 0.97, 1.05, 0), 'tension': (1.03, 1.03, 1.15, 0),
+    'susurro': (0.92, 0.96, 0.8, 0.55), 'miedo': (1.08, 1.1, 1.25, 0.15), 'urgente': (1.12, 1.08, 1.3, 0), 'cansado': (0.88, 0.95, 0.8, 0),
+    'frio': (0.94, 0.96, 0.75, 0), 'triste': (0.87, 0.95, 0.85, 0.12), 'ironia': (0.95, 1.03, 1.3, 0),
 }
 FX = {
     # Grave y cercana: cuerpo en los graves, menos brillo y una sala oscura muy tenue.
@@ -53,15 +62,15 @@ FX = {
 
 
 @functools.lru_cache(None)
-def tts():
-    d = ST + '/'
-    m = so.OfflineTtsModelConfig(
-        supertonic=so.OfflineTtsSupertonicModelConfig(
-            duration_predictor=d + 'duration_predictor.int8.onnx', text_encoder=d + 'text_encoder.int8.onnx',
-            vector_estimator=d + 'vector_estimator.int8.onnx', vocoder=d + 'vocoder.int8.onnx', tts_json=d + 'tts.json',
-            unicode_indexer=d + 'unicode_indexer.bin', voice_style=d + 'voice.bin'),
-        num_threads=1)
-    return so.OfflineTts(so.OfflineTtsConfig(model=m, max_num_sentences=1))
+def tts(name):
+    import onnxruntime as ort
+    from piper import PiperVoice
+    from piper.config import PiperConfig
+    f = os.path.join(MODELS, f'vits-piper-es_ES-{name}', f'es_ES-{name}.onnx')
+    o = ort.SessionOptions()
+    o.intra_op_num_threads = 1
+    with open(f + '.json') as c:
+        return PiperVoice(session=ort.InferenceSession(f, o, providers=['CPUExecutionProvider']), config=PiperConfig.from_dict(json.load(c)))
 
 
 @functools.lru_cache(None)
@@ -70,13 +79,34 @@ def asr():
                                              tokens=WH + '/small-tokens.txt', language='es', num_threads=1)
 
 
-def speak(text, sid, speed):
+def speak(text, voice, speed, life=1.0):
+    """Lee el texto con una voz española; entre frases, la pausa que pide su puntuación."""
+    from piper import SynthesisConfig
+    name, spk = voice
     text = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='es'), text)
-    g = so.GenerationConfig()
-    g.sid, g.speed, g.num_steps = sid, speed, 16
-    g.extra['lang'] = 'es'
-    a = tts().generate(text, g)
-    return trim(np.array(a.samples, dtype=np.float32), a.sample_rate), a.sample_rate
+    cfg = SynthesisConfig(speaker_id=spk, length_scale=1 / speed, noise_scale=0.667 * life, noise_w_scale=0.8)
+    out, sr = [], 22050
+    for part in re.split(r'(?<=[.!?…])\s+', text):
+        chunks = list(tts(name).synthesize(part, cfg))
+        if not chunks:
+            continue
+        sr = chunks[0].sample_rate
+        if out:
+            out.append(np.zeros(int(sr * pause / speed), dtype=np.float32))
+        out.append(trim(np.concatenate([c.audio_float_array for c in chunks]).astype(np.float32), sr))
+        pause = 0.5 if part.endswith('…') else 0.3
+    return np.concatenate(out), sr
+
+
+def shape(x, sr, role, emotion):
+    """Convierte la voz de partida en la del personaje: garganta, tono y viveza, sin tocar el acento."""
+    import parselmouth
+    from parselmouth.praat import call
+    c, (_, tone, life, _) = CAST[role], EMOTION[emotion]
+    lo, hi = (110, 420) if c['v'][1] == 1 else (60, 300)
+    s = parselmouth.Sound(x.astype(np.float64), sr)
+    y = call(s, 'Change gender', lo, hi, c['formant'], c['f0'] * tone, c['range'] * life, 1.0)
+    return y.values[0].astype(np.float32), int(y.sampling_frequency)
 
 
 def trim(x, sr):
@@ -129,17 +159,15 @@ def whisper(x, sr, amount):
 
 def master(x, sr, role, emotion, out):
     c = CAST[role]
-    _, p, air = EMOTION[emotion]
+    air = EMOTION[emotion][3]
     if role == 'voz_telefono':
         air = 0.5
     if air:
         x = whisper(x, sr, air)
-    pitch = c['pitch'] * p
     with tempfile.TemporaryDirectory() as d:
         a, b = d + '/a.wav', d + '/b.wav'
         sf.write(a, np.pad(x, (0, int(0.2 * sr))), sr)
-        rb = f'rubberband=pitch={pitch:.4f}:formant=shifted:pitchq=quality,' if abs(pitch - 1) > 0.004 else ''
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', a, '-af', rb + FX[c['fx']], b], check=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', a, '-af', FX[c['fx']], b], check=True)
         y, sr2 = sf.read(b, dtype='float32')
         if y.ndim > 1:
             y = y.mean(axis=1)
@@ -159,11 +187,13 @@ def record(text, role, emotion, out, tries=4, good=0.06):
     speed = c['speed'] * EMOTION[emotion][0]
     best = None
     for i in range(tries):
-        x, sr = speak(text, c['sid'], speed * (1 + 0.015 * (i % 3 - 1)))
+        x, sr = shape(*speak(text, c['v'], speed * (1 + 0.015 * (i % 3 - 1)), 1.0 if i < 2 else 0.8), role, emotion)
         err = distance(plain(text), plain(hear(x, sr)))
+        # Dos tomas igual de mal oídas: es un nombre propio que Whisper no conoce, no la voz.
+        same = best is not None and abs(err - best[0]) < 0.005 and err < 0.15
         if best is None or err < best[0]:
             best = (err, x, sr)
-        if err <= good:
+        if err <= good or same:
             break
     master(best[1], best[2], role, emotion, out)
     return best[0]

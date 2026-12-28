@@ -13,7 +13,7 @@ import { readDice } from './dice';
 import { enabled, literal, lower, onlyOne, scoreOf, targetsOf, type Target } from './match';
 import { parse, prepare, type Clause } from './parse';
 import { peopleOf } from './people';
-import { ASK_MANY, ASK_ONE, DONE, free, HERE, pick, type Mood } from './replies';
+import { ASK_MANY, ASK_ONE, DONE, free, hintFor, HERE, pick, type Mood } from './replies';
 import { askCandidate, known, QUESTIONS, readAsk, readNote, readShow, showCandidate } from './talk';
 import { nounKey, plain } from './text';
 import type { Candidate, Understanding } from './types';
@@ -112,7 +112,7 @@ function readActions(state: GameState, campaign: Campaign, who: string, text: st
   if (/^que (dice|pone) /.test(bare)) prepared = `leer ${prepared}`;
   const clauses = parse(prepared, (k) => vocabulary.has(k), together ? [] : others);
 
-  const say = (mood: Mood, other?: string): Reading => ({ result: { kind: 'libre', reply: free(state, mood, { ...around(state, campaign, who), other }) }, score: 0 });
+  const say = (mood: Mood, other?: string): Reading => ({ result: { kind: 'libre', reply: free(state, mood, { ...around(state, campaign, who), other }), hint: mood === 'condicion' ? undefined : hintFor(state, mood, around(state, campaign, who)) }, score: 0 });
   // Dicho casi como lo escribió quien hizo el guion: no hay nada que interpretar.
   const exact = targets.filter((t) => literal(bare, t));
   if (exact.length === 1) return settle(state, exact.map((t) => ({ t, s: 0.96 })))!;

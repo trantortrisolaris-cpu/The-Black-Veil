@@ -16,7 +16,7 @@ export function seqRng(values: number[]): () => number {
 }
 
 export function newGame(ids = ['shaw', 'pembroke', 'ashcombe']): GameState {
-  let s = createGame({ id: 'test', tableName: 'Mesa de prueba', playerNames: ids.map((_, i) => `Jugador ${i + 1}`), campaign, now: '2026-01-01T00:00:00Z' });
+  let s = createGame({ id: 'test', tableName: 'Mesa de prueba', playerNames: ids.map((_, i) => `Jugador ${i + 1}`), campaign, now: '2026-01-01T00:00:00Z', settings: { solo: ids.length < 3 } });
   ids.forEach((id, i) => (s = assignInvestigator(s, `J${i + 1}`, id)));
   return s;
 }

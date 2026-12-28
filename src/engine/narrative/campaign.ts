@@ -80,6 +80,8 @@ function fill(text: string, state: GameState, actorId?: string): string {
   return text
     .replaceAll('{actor}', actorId ? investigatorName(state, actorId) : 'Alguien')
     .replaceAll('{noteAuthor}', investigatorName(state, v.noteAuthor))
+    // En solitario los dos rostros son el mismo.
+    .replaceAll('{photoA} y {photoB}', v.photoA === v.photoB ? '{photoA}' : '{photoA} y {photoB}')
     .replaceAll('{photoA}', investigatorName(state, v.photoA))
     .replaceAll('{photoB}', investigatorName(state, v.photoB))
     .replaceAll('{hora}', formatClock(state.clock.start, state.clock.minutes).time);

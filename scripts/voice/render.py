@@ -11,8 +11,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'public', 'voice')
-MANIFEST = os.path.join(ROOT, 'src', 'data', 'voice', 'manifest.json')
+OUT = os.environ.get('VOICE_OUT', os.path.join(ROOT, 'public', 'voice'))
+MANIFEST = os.environ.get('VOICE_MANIFEST', os.path.join(ROOT, 'src', 'data', 'voice', 'manifest.json'))
 
 
 def job(line):

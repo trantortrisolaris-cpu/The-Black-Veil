@@ -1,4 +1,6 @@
 /** El expediente de la habitación 17 — campaña en cinco actos (CAMPAIGN_ROOM_17.md). */
+import { TALKS } from './conversaciones';
+import { IMPROV } from './improvisacion';
 import type { CampaignDef } from '../../../engine/narrative/content-schema';
 import { ACTO2, CLUES_ACTO2, DOCUMENTS_ACTO2, NPCS_ACTO2, PRIVATE_MESSAGES_ACTO2, SCENES_ACTO2 } from './acto2';
 import { ACTO3, CLUES_ACTO3, DOCUMENTS_ACTO3, NPCS_ACTO3, PRIVATE_MESSAGES_ACTO3, SCENES_ACTO3 } from './acto3';
@@ -28,5 +30,7 @@ export const ROOM_17: CampaignDef = {
   documents: [...DOCUMENTS, ...DOCUMENTS_ACTO2, ...DOCUMENTS_ACTO3, ...DOCUMENTS_ACTO4],
   privateMessages: [...PRIVATE_MESSAGES, ...PRIVATE_MESSAGES_ACTO2, ...PRIVATE_MESSAGES_ACTO3, ...PRIVATE_MESSAGES_ACTO4, ...PRIVATE_MESSAGES_ACTO5],
   cast: CAST,
+  talks: TALKS,
+  improv: IMPROV,
   npcs: [...NPCS, ...NPCS_ACTO2, ...NPCS_ACTO3],
 };

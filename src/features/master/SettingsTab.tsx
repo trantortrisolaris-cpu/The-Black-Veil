@@ -1,3 +1,4 @@
+import { SoundMixer } from '../../components/SoundMixer';
 import { useState } from 'react';
 import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
@@ -42,19 +43,7 @@ export function SettingsTab({ speaker, setSpeaker }: { speaker: boolean; setSpea
         {MOODS.map(([m, label]) => <button key={label} className={`chip ${game.table.mood === m ? 'on' : ''}`} onClick={() => act((g) => setMood(g, m))}>{label}</button>)}
       </div>
       <div className="section-label">Sonido</div>
-      <div className="row">
-        <button className={`chip ${s.sound ? 'on' : ''}`} aria-pressed={s.sound} onClick={() => set({ sound: !s.sound })}>Sonido: {s.sound ? 'sí' : 'no'}</button>
-        <button className={`chip ${s.music ? 'on' : ''}`} aria-pressed={s.music} onClick={() => set({ music: !s.music })}>Música: {s.music ? 'sí' : 'no'}</button>
-        <button className={`chip ${s.voice ? 'on' : ''}`} aria-pressed={s.voice} onClick={() => set({ voice: !s.voice })}>Voz: {s.voice ? 'sí' : 'no'}</button>
-      </div>
-      <label className="field" style={{ marginTop: 10 }}>
-        <span>Volumen</span>
-        <input type="range" min={0} max={1} step={0.05} value={s.volume} onChange={(e) => set({ volume: Number(e.target.value) })} style={{ width: '100%' }} />
-      </label>
-      <label className="field">
-        <span>Velocidad de la narración</span>
-        <input type="range" min={0.7} max={1.3} step={0.05} value={s.voiceSpeed} onChange={(e) => set({ voiceSpeed: Number(e.target.value) })} style={{ width: '100%' }} />
-      </label>
+      <SoundMixer settings={s} set={set} />
       <button className={`chip ${speaker ? 'on' : ''}`} aria-pressed={speaker} onClick={() => setSpeaker(!speaker)}>{speaker ? 'Este móvil también suena' : 'Que suene en este móvil (si no hay tablero)'}</button>
       <button className="link" style={{ display: 'block', marginTop: 10 }} onClick={() => setVoices(true)}>Voces de los personajes en este móvil</button>
 

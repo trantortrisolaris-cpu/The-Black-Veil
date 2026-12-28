@@ -3,6 +3,7 @@ import { useGame } from '../../app/store';
 import { DiceRoller, RollResult } from '../../components/DiceRoller';
 import { Sheet } from '../../components/Sheet';
 import { investigatorName, render } from '../../engine/narrative/campaign';
+import { stripSpeaker } from '../../engine/narrative/speech-text';
 import { DEGREE_LABEL, type Degree, type Modifier } from '../../engine/rules/dice';
 import { ATTRIBUTES, SKILL_IDS, statLabel, type StatId } from '../../engine/rules/skills';
 import { actionAvailability, findAction, plannedOutcome, statValue, type ActionRef } from '../../engine/state/engine';
@@ -26,7 +27,7 @@ export function Resolver({ actorId, actionRef, request, onDone }: { actorId: str
   const [forced, setForced] = useState<Degree | null>(null);
   const [skip, setSkip] = useState<number[]>([]);
   const [asking, setAsking] = useState(false);
-  const [story, setStory] = useState('');
+  const [story, setStory] = useState(() => (request?.suggest ? stripSpeaker(request.suggest) : ''));
   const [minutes, setMinutes] = useState(5);
   const [behind, setBehind] = useState(false);
 

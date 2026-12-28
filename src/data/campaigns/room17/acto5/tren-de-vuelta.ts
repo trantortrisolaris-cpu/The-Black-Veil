@@ -420,7 +420,7 @@ export const TREN_DE_VUELTA: SceneDef = {
           kind: 'free',
           time: 0,
           requires: { flag: 'pacientes_libres' },
-          result: { text: 'Lo firma Quill. «Agnes come por tres. Henrietta ha pedido un abogado y un sombrero. Samuel dibuja perros. Ninguna puerta en toda la casa tiene ya llave. Stop. Gracias. Stop».', ops: [{ op: 'set_flag', key: 'epilogo_larkfield', value: true }] },
+          result: { text: '@quill Lo firma Quill. «Agnes come por tres. Henrietta ha pedido un abogado y un sombrero. Samuel dibuja perros. Ninguna puerta en toda la casa tiene ya llave. Stop. Gracias. Stop».', ops: [{ op: 'set_flag', key: 'epilogo_larkfield', value: true }] },
         },
         {
           id: 'telegrama_quill_sola',
@@ -429,7 +429,7 @@ export const TREN_DE_VUELTA: SceneDef = {
           kind: 'free',
           time: 0,
           requires: { notFlag: 'pacientes_libres' },
-          result: { text: 'Lo firma Quill. «Abrí yo la puerta. Tardé veinte años y un minuto. Salieron los tres por su pie. Preguntan por ustedes. Les he dicho que volverán. Stop».', ops: [{ op: 'set_flag', key: 'epilogo_larkfield', value: true }] },
+          result: { text: '@quill Lo firma Quill. «Abrí yo la puerta. Tardé veinte años y un minuto. Salieron los tres por su pie. Preguntan por ustedes. Les he dicho que volverán. Stop».', ops: [{ op: 'set_flag', key: 'epilogo_larkfield', value: true }] },
         },
         {
           id: 'carta_dobbs',

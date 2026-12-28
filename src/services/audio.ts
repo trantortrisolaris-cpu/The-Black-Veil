@@ -27,6 +27,9 @@ class AudioEngine {
   private music = new MusicPlayer();
   private mood: Mood = 'silencio';
   private musicOn = true;
+  private musicLevel = 0.7;
+  private ambienceBus: GainNode | null = null;
+  private ambienceLevel = 0.7;
   private ducked = false;
 
   /** Debe llamarse desde un gesto del usuario (requisito de los navegadores). */
@@ -39,6 +42,9 @@ class AudioEngine {
       this.master = this.ctx.createGain();
       this.master.gain.value = this.enabled ? this.volume : 0;
       this.master.connect(this.ctx.destination);
+      this.ambienceBus = this.ctx.createGain();
+      this.ambienceBus.gain.value = this.ambienceLevel;
+      this.ambienceBus.connect(this.master);
       this.noise = this.makeNoise();
       this.sync();
     }
@@ -77,6 +83,18 @@ class AudioEngine {
     this.syncMusic();
   }
 
+  /** Volumen propio de la música, dentro del general (0–1). */
+  setMusicVolume(v: number): void {
+    this.musicLevel = Math.max(0, Math.min(1, v));
+    this.music.setGain(this.musicGain());
+  }
+
+  /** Volumen propio del ambiente (lluvia, reloj, fuego…); 0 lo calla. */
+  setAmbienceVolume(v: number): void {
+    this.ambienceLevel = Math.max(0, Math.min(1, v));
+    if (this.ctx && this.ambienceBus) this.ambienceBus.gain.setTargetAtTime(this.ambienceLevel, this.ctx.currentTime, 0.1);
+  }
+
   /** Baja la música mientras habla el narrador. */
   duck(on: boolean): void {
     this.ducked = on;
@@ -85,7 +103,7 @@ class AudioEngine {
 
   private musicGain(): number {
     // La música va por debajo de la conversación de la mesa.
-    return (this.enabled ? this.volume : 0) * 0.6 * (this.ducked ? 0.35 : 1);
+    return (this.enabled ? this.volume : 0) * 0.86 * this.musicLevel * (this.ducked ? 0.35 : 1);
   }
 
   private syncMusic(): void {
@@ -168,7 +186,7 @@ class AudioEngine {
     const gain = ctx.createGain();
     gain.gain.value = 0;
     gain.gain.setTargetAtTime(level, ctx.currentTime, 1.2);
-    gain.connect(this.master!);
+    gain.connect(this.ambienceBus!);
     return {
       gain,
       fadeOut: (after) => {

@@ -166,3 +166,21 @@
   .prompts { left: auto; right: 16px; bottom: 74px; transform: none; align-items: flex-end; max-width: min(300px, 24vw); }
   .prompt { flex-wrap: wrap; justify-content: flex-end; border-radius: 16px; padding: 6px 14px; font-size: 1rem; }
 }
+/* Márgenes seguros: barras del sistema, cámara en pantalla o esquinas. El fondo llega al borde; lo que se lee o se toca, no. */
+.board { --st: env(safe-area-inset-top, 0px); --sr: env(safe-area-inset-right, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); }
+.table { padding: var(--st) var(--sr) var(--sb) var(--sl); }
+.lobby-in { box-sizing: border-box; padding: calc(5vh + var(--st)) calc(6vw + var(--sr)) calc(5vh + var(--sb)) calc(6vw + var(--sl)); }
+.doc-stage { box-sizing: border-box; padding: calc(5vh + var(--st)) calc(5vw + var(--sr)) calc(5vh + var(--sb)) calc(5vw + var(--sl)); }
+.corner { right: calc(8px + var(--sr)); bottom: calc(8px + var(--sb)); }
+.caption { bottom: calc(4vh + var(--sb)); }
+.board:has(> .corner) .caption { bottom: calc(62px + var(--sb)); }
+.board-claims { top: calc(14px + var(--st)); }
+@media (orientation: landscape) {
+  .prompts { right: calc(16px + var(--sr)); bottom: calc(74px + var(--sb)); }
+}
+/* En vertical el texto ocupa el sitio del grupo: mientras se narra, se aparta. */
+@media (orientation: portrait) {
+  .party { transition: opacity 0.3s; }
+  .board:has(.caption) .party { opacity: 0; }
+  .prompts { bottom: calc(140px + var(--sb)); }
+}

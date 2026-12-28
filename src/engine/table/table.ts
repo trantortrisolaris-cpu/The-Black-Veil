@@ -8,11 +8,11 @@ import { getInvestigatorTemplate, INVESTIGATORS } from '../../data/investigators
 import { currentScene, draft, enterBeat, evalCondition, findAction, findInv, freeAction, GameError, MAX_PLAYERS, nextId, performAction, pushLog, statValue, actionAvailability, type ActionRef, type ActionResult, type MasterChoice } from '../state/engine';
 import type { GameState, RollRequest, Stage, TableRequest } from '../state/schema';
 import type { Campaign } from '../narrative/campaign';
-import { getBeat, getClue, getDocument, render } from '../narrative/campaign';
+import { getBeat, getClue, getDocument, render, speechOf } from '../narrative/campaign';
 import type { Mood } from '../narrative/content-schema';
 import { DEGREE_LABEL, formatD100, resolveCheck, type Modifier } from '../rules/dice';
 import { statLabel, type StatId } from '../rules/skills';
-import type { SpeechSegment } from '../narrative/speech-text';
+import { stripSpeaker, type SpeechSegment } from '../narrative/speech-text';
 
 const MAX_TEXT = 600;
 const clean = (t: string) => t.replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
@@ -257,7 +257,9 @@ export function resolveFree(state: GameState, requestId: string, narration: stri
   if (q.kind === 'susurro') return dropRequest(state, requestId);
   const text = narration.trim();
   const res = freeAction(state, q.investigatorId, q.text, undefined, minutes);
-  return finish(state, { ...res, text, speech: text ? [{ voice: 'narrador', text }] : [] }, q.text, q.investigatorId, requestId);
+  // Si acepta lo que proponía la aplicación, cada cual lo dice con su voz.
+  const speech = q.suggest && text === stripSpeaker(q.suggest) ? speechOf(q.suggest, state, q.investigatorId) : text ? [{ voice: 'narrador', text }] : [];
+  return finish(state, { ...res, text, speech }, q.text, q.investigatorId, requestId);
 }
 
 export function clearOutcome(state: GameState): GameState {

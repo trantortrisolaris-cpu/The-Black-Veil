@@ -45,12 +45,17 @@ const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.
 /** `near`: cosas públicas al alcance; `now`: acciones públicas del momento. */
 export function free(state: GameState, mood: Mood, o: { other?: string; near?: string[]; now?: string[] } = {}): string {
   const line = pick(state, LINES[mood]).replace('{otro}', o.other ?? 'otra persona');
-  if (mood === 'otro' || mood === 'negado' || mood === 'vacio' || mood === 'fuera') return line;
+  return `${line} ${hintFor(state, mood, o) ?? ''}`.trim();
+}
+
+/** Lo que puede hacer ahora. `undefined` si no ha pedido hacer nada. */
+export function hintFor(state: GameState, mood: Mood, o: { near?: string[]; now?: string[] }): string | undefined {
+  if (mood === 'otro' || mood === 'negado' || mood === 'vacio' || mood === 'fuera') return undefined;
   const n = turn(state);
   const some = (l: string[]) => (l.length <= 2 ? l : [l[n % l.length]!, l[(n + 1) % l.length]!]);
-  if (o.now?.length) return `${line} Ahora puedes: ${some(o.now).map((x) => x[0]!.toLowerCase() + x.slice(1)).join(', o ').replace(/, o (?=h?o)/, ', u ')}.`;
-  if (o.near?.length) return `${line} A tu alcance: ${list(some(o.near))}.`;
-  return line;
+  if (o.now?.length) return `Ahora puedes: ${some(o.now).map((x) => x[0]!.toLowerCase() + x.slice(1)).join(', o ').replace(/, o (?=h?o)/, ', u ')}.`;
+  if (o.near?.length) return `A tu alcance: ${list(some(o.near))}.`;
+  return '';
 }
 
 export const DONE = ['Eso ya está hecho.', 'Eso ya lo habéis hecho.', 'Ya se hizo, y no hay más que sacar de ahí por ese camino.'];
