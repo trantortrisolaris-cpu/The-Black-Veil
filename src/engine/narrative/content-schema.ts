@@ -227,6 +227,8 @@ export const ExitDefSchema = z.object({
   arrive: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
   requires: ConditionSchema.optional(),
   lockedHint: z.string().optional(),
+  /** Flag que queda puesto al tomarla: así una votación decide algo más que el destino. */
+  flag: z.object({ key: z.string(), value: z.union([z.boolean(), z.string()]) }).optional(),
   keywords: z.array(z.string()).default([]),
 });
 export type ExitDef = z.input<typeof ExitDefSchema>;

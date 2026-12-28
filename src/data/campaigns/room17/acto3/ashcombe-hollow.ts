@@ -525,7 +525,7 @@ export const ASHCOMBE_HOLLOW: SceneDef = {
           outcomes: {
             exito: {
               text: 'Los trazos son los huéspedes. El hueco del círculo es por donde salen. Quien se ponga en el hueco para mirar lo cierra, y la habitación se queda abierta para siempre.',
-              ops: [{ op: 'discover_clue', clue: 'procedimiento', detail: 'detalle' }],
+              ops: [{ op: 'discover_clue', clue: 'procedimiento', detail: 'detalle' }, { op: 'set_flag', key: 'leyo_circulo', value: true }],
             },
             fallo: { text: 'Después de un cuarto de hora, los trazos parecen dieciséis. Luego dieciocho. Lo cerráis antes de que os convenza.', ops: [{ op: 'stability_check', target: '$actor', intensity: 'leve', reason: 'Un dibujo que no se deja contar' }] },
           },

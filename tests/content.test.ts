@@ -107,8 +107,9 @@ describe('referencias del contenido', () => {
   });
 
   it('las condiciones usan acciones existentes y flags que algo establece', () => {
-    const flagsSet = new Set(allOps.flatMap((o) => (o.op === 'set_flag' ? [o.key] : [])));
-    const values = new Set(allOps.flatMap((o) => (o.op === 'set_flag' ? [`${o.key}=${o.value}`] : [])));
+    const set = [...allOps.flatMap((o) => (o.op === 'set_flag' ? [o] : [])), ...campaign.scenes.flatMap((s) => s.exits.flatMap((e) => (e.flag ? [e.flag] : [])))];
+    const flagsSet = new Set(set.map((f) => f.key));
+    const values = new Set(set.map((f) => `${f.key}=${f.value}`));
     for (const c of allConditions) {
       if ('done' in c) expect(actionKeys.has(c.done), c.done).toBe(true);
       if ('flag' in c) expect(c.equals === undefined ? flagsSet.has(c.flag) : values.has(`${c.flag}=${c.equals}`), c.flag).toBe(true);

@@ -157,7 +157,7 @@ export const SANATORIO_LARKFIELD: SceneDef = {
           outcomes: {
             exito: {
               text: '@crowe «Con dos personas que recuerden lo mismo basta para que haya una puerta», explica, encantado de que le sigan. «Con dieciocho, no habría manera de volver a cerrarla».',
-              ops: [{ op: 'discover_clue', clue: 'teoria_crowe', detail: 'detalle' }, { op: 'share_clue', clue: 'teoria_crowe' }],
+              ops: [{ op: 'discover_clue', clue: 'teoria_crowe', detail: 'detalle' }, { op: 'share_clue', clue: 'teoria_crowe' }, { op: 'set_flag', key: 'oyo_teoria', value: true }],
             },
             fallo: {
               text: '@crowe «Qué interesante que lo pregunte», dice, y lo apunta. Habla diez minutos sin contestar. Solo se le escapa una cifra, y le brillan los ojos: «Dieciocho».',

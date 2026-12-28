@@ -407,7 +407,7 @@ export const SAN_BARTOLOME: SceneDef = {
           outcomes: {
             exito: {
               text: 'Letra de mujer: «La placa no está fijada. Mientras siga a oscuras, siguen ahí. Si alguien ocupa el sitio del dieciocho, la puerta no volverá a cerrarse».',
-              ops: [{ op: 'discover_clue', clue: 'acta_1854', detail: 'detalle' }],
+              ops: [{ op: 'discover_clue', clue: 'acta_1854', detail: 'detalle' }, { op: 'set_flag', key: 'leyo_margen', value: true }],
             },
             fallo: { text: 'Letra de mujer, a lápiz, casi borrada. Solo se salvan dos palabras: «sin fijar».', ops: [{ op: 'advance_time', minutes: 10 }] },
           },

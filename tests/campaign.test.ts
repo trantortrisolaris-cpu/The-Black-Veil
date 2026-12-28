@@ -87,6 +87,12 @@ describe('escenas y actos', () => {
     expect(formatClock(s.clock.start, takeExit(s, c, 'tren').clock.minutes)).toMatchObject({ time: '03:17', dayOffset: 1 });
   });
 
+  it('una salida puede dejar puesto un flag', () => {
+    const c = structuredClone(campaign);
+    c.scenes[0]!.exits[0]!.flag = { key: 'decision', value: 'cerrar' };
+    expect(takeExit(leaveScene(playing(), c, 'shaw').state, c, 'tren').campaign.flags.decision).toBe('cerrar');
+  });
+
   it('pasar de acto enseña su portada; la escena empieza al cerrarla', () => {
     let s = takeExit(leaveScene(playing(), campaign, 'shaw').state, campaign, 'tren');
     expect(s.campaign).toMatchObject({ sceneId: 's2', chapter: 2, interlude: 'a2', ended: null, scenesVisited: ['s1', 's2'] });

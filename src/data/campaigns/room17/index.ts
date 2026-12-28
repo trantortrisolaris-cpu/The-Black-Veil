@@ -2,6 +2,8 @@
 import type { CampaignDef } from '../../../engine/narrative/content-schema';
 import { ACTO2, CLUES_ACTO2, DOCUMENTS_ACTO2, NPCS_ACTO2, PRIVATE_MESSAGES_ACTO2, SCENES_ACTO2 } from './acto2';
 import { ACTO3, CLUES_ACTO3, DOCUMENTS_ACTO3, NPCS_ACTO3, PRIVATE_MESSAGES_ACTO3, SCENES_ACTO3 } from './acto3';
+import { ACTO4, CLUES_ACTO4, DOCUMENTS_ACTO4, PRIVATE_MESSAGES_ACTO4, SCENES_ACTO4 } from './acto4';
+import { ACTO5, CLUES_ACTO5, PRIVATE_MESSAGES_ACTO5, SCENES_ACTO5 } from './acto5';
 import { CAST } from './cast';
 import { CLUES } from './clues';
 import { DOCUMENTS, NPCS, PRIVATE_MESSAGES } from './documents';
@@ -20,11 +22,11 @@ export const ROOM_17: CampaignDef = {
     'Antes de subir, presentaos. Cada jugador describe a su investigador en voz alta: nombre, aspecto, a qué se dedica y por qué ha venido. Lo que calléis es cosa vuestra.',
   ],
   invitationDocument: 'doc_invitacion',
-  acts: [{ id: 'acto1', number: 1, title: 'La invitación', opening: [], scenes: [WREN_OFFICE.id] }, ACTO2, ACTO3],
-  scenes: [WREN_OFFICE, ...SCENES_ACTO2, ...SCENES_ACTO3],
-  clues: [...CLUES, ...CLUES_ACTO2, ...CLUES_ACTO3],
-  documents: [...DOCUMENTS, ...DOCUMENTS_ACTO2, ...DOCUMENTS_ACTO3],
-  privateMessages: [...PRIVATE_MESSAGES, ...PRIVATE_MESSAGES_ACTO2, ...PRIVATE_MESSAGES_ACTO3],
+  acts: [{ id: 'acto1', number: 1, title: 'La invitación', opening: [], scenes: [WREN_OFFICE.id] }, ACTO2, ACTO3, ACTO4, ACTO5],
+  scenes: [WREN_OFFICE, ...SCENES_ACTO2, ...SCENES_ACTO3, ...SCENES_ACTO4, ...SCENES_ACTO5],
+  clues: [...CLUES, ...CLUES_ACTO2, ...CLUES_ACTO3, ...CLUES_ACTO4, ...CLUES_ACTO5],
+  documents: [...DOCUMENTS, ...DOCUMENTS_ACTO2, ...DOCUMENTS_ACTO3, ...DOCUMENTS_ACTO4],
+  privateMessages: [...PRIVATE_MESSAGES, ...PRIVATE_MESSAGES_ACTO2, ...PRIVATE_MESSAGES_ACTO3, ...PRIVATE_MESSAGES_ACTO4, ...PRIVATE_MESSAGES_ACTO5],
   cast: CAST,
   npcs: [...NPCS, ...NPCS_ACTO2, ...NPCS_ACTO3],
 };

@@ -810,6 +810,7 @@ export function takeExit(state: GameState, campaign: Campaign, exitId: string): 
   const act = actOf(campaign, scene.id);
   s.clock.minutes += exit.minutes;
   if (exit.arrive) s.clock.minutes += minutesUntil(s.clock.start, s.clock.minutes, exit.arrive);
+  if (exit.flag) s.campaign.flags[exit.flag.key] = exit.flag.value;
   s.campaign.sceneId = scene.id;
   s.campaign.beatId = scene.startBeat;
   if (!s.campaign.scenesVisited.includes(scene.id)) s.campaign.scenesVisited.push(scene.id);
