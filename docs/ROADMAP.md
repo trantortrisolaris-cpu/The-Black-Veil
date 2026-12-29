@@ -33,7 +33,8 @@ El proyecto avanza por fases. Al cerrar cada una se entrega código ejecutable, 
 
 ## Versión inmersiva (entregada)
 
-- [x] Narración neuronal grabada e incluida en la app, gratis y sin conexión, con narrador grave (`docs/AUDIO.md`). Se dijo que las voces neuronales eran de pago; hay modelos abiertos que no lo son.
+- [x] Narración neuronal grabada, gratis, con narrador grave (`docs/AUDIO.md`). Se dijo que las voces neuronales eran de pago; hay modelos abiertos que no lo son.
+- [x] Voces en línea: el APK pesa unos 65 MB menos; cada grabación se descarga y se guarda la primera vez (`src/services/clips.ts`).
 - [x] Ilustraciones de todos los huecos del Capítulo I (`docs/ART_LIST.md`).
 - [x] Panorámica de 360° del despacho en lugar del plano.
 - [x] Ilustraciones a sangre con lluvia, niebla y luz de gas; telón entre momentos; portada animada; vibración con el teléfono y los golpes. Todo se detiene si el sistema pide reducir el movimiento.

@@ -1,4 +1,4 @@
-"""Motor de voz: Chatterbox (español de España) por lotes, en CPU con bf16.
+"""Motor de voz: Chatterbox (español de España) por lotes, en CPU (en bf16 si el procesador tiene AMX).
 
 El paquete original genera de una en una y con atención lenta. Aquí van varias frases a la vez; el
 vigilante de alineación del paquete (corta repeticiones y finales alargados) se conserva por frase.
@@ -20,6 +20,9 @@ from safetensors.torch import load_file  # noqa: E402
 
 RATE = 24000
 STEPS = 10
+# Sin AMX, bf16 se emula y va mucho más lento que la precisión normal.
+AMX = 'amx_bf16' in open('/proc/cpuinfo').read() if os.path.exists('/proc/cpuinfo') else False
+DTYPE = torch.bfloat16 if AMX else torch.float32
 
 
 class Watch(AlignmentStreamAnalyzer):
@@ -45,11 +48,11 @@ class Motor:
         self.tts.DEC_COND_LEN = int(ref_seconds * RATE)
         self.t3, self.gen = t3, gen
         t3.tfmr.config._attn_implementation = 'sdpa'
-        t3.tfmr.to(torch.bfloat16)
+        t3.tfmr.to(DTYPE)
         flow = gen.flow.inference
 
         def fast_flow(*a, **k):
-            with torch.autocast('cpu', dtype=torch.bfloat16):
+            with torch.autocast('cpu', dtype=torch.bfloat16, enabled=AMX):
                 r = flow(*a, **k)
             return (r[0].float(), *r[1:])
 
@@ -115,7 +118,7 @@ class Motor:
         self.watching = True
         for step in range(max(limit)):
             self.first, self.mask = step == 0, mask
-            o = t3.tfmr(inputs_embeds=x.to(torch.bfloat16), attention_mask=mask, position_ids=pos, past_key_values=past, use_cache=True)
+            o = t3.tfmr(inputs_embeds=x.to(DTYPE), attention_mask=mask, position_ids=pos, past_key_values=past, use_cache=True)
             past = o.past_key_values
             logits = t3.speech_head(o.last_hidden_state[:, -1].float())
             cond, uncond = logits[0::2], logits[1::2]

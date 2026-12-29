@@ -9,7 +9,7 @@ import { allUnits, findRecording, rollLine, spokenNumber, unitKey, unitsOf } fro
 import { DEGREE_LABEL } from '../src/engine/rules/dice';
 
 const DIR = join(__dirname, '..', 'public', 'voice');
-const clips = manifest as Record<string, number>;
+const clips = manifest as unknown as Record<string, [number, string]>;
 const units = allUnits(getCampaign('habitacion17'), INVESTIGATORS.map((i) => i.name), Object.values(DEGREE_LABEL));
 
 describe('unidades de narración', () => {

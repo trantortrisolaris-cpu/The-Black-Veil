@@ -5,6 +5,7 @@ Uso:  VOICE_MODELS=/ruta/modelos python scripts/voice/render.py [--only papel…
 import argparse
 import ctypes
 import gc
+import hashlib
 import json
 import os
 import subprocess
@@ -16,12 +17,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.environ.get('VOICE_OUT', os.path.join(ROOT, 'public', 'voice'))
 MANIFEST = os.environ.get('VOICE_MANIFEST', os.path.join(ROOT, 'src', 'data', 'voice', 'manifest.json'))
+# Si se indica, guarda cada toma sin tratar: así se puede cambiar el acabado sin volver a grabar.
+RAW = os.environ.get('VOICE_RAW')
 TRIES, GOOD = 4, 0.06
 CHARS = 1900  # letras por lote, con relleno: cabe en 15 GB
 
 
 def seconds(f):
     return round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f])), 1)
+
+
+def entry(f):
+    """Lo que guarda el manifiesto: duración y huella, para que la app vuelva a descargar lo que cambie."""
+    return [seconds(f), hashlib.sha256(open(f, 'rb').read()).hexdigest()[:6]]
 
 
 def main():
@@ -56,6 +64,8 @@ def main():
 
         def finish(x):
             err, w = best.pop(x['key'])
+            if RAW:
+                studio.sf.write(os.path.join(RAW, x['key'] + '.flac'), w, motor.RATE)
             studio.master(w, motor.RATE, x['voice'], x.get('emotion') or 'neutra', path(x['key']))
             old.pop(x['key'], None)
             if err > 0.12:
@@ -71,7 +81,7 @@ def main():
                 group, queue = queue[:n], queue[n:]
                 items = []
                 for x, t in group:
-                    ex, cfg = studio.EMOTION[x.get('emotion') or 'neutra'][:2]
+                    ex, cfg = studio.EMOTION[x.get('emotion') or 'neutra']
                     items.append((studio.spoken(x['text']), x['voice'], max(0.25, ex + studio.CAST[x['voice']]['ex'] - 0.1 * (t > 1)), cfg + 0.1 * (t > 1)))
                 waves = [studio.trim(m.wave(k, x['voice']), motor.RATE) if k and len(k) > 5 else None for (x, _), k in zip(group, m.tokens(items))]
                 errors = list(pool.map(lambda p: studio.judge(p[0], motor.RATE, p[1][0]['text']) if p[0] is not None else 9, zip(waves, group)))
@@ -101,7 +111,7 @@ def main():
                 os.remove(os.path.join(OUT, f))
     have = [k for k in sorted(keys) if os.path.exists(path(k))]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        man = dict(zip(have, pool.map(lambda k: old.get(k) or seconds(path(k)), have)))
+        man = dict(zip(have, pool.map(lambda k: old.get(k) or entry(path(k)), have)))
     json.dump(man, open(MANIFEST, 'w'), indent=0)
     print('grabadas', len(man), 'segundos', round(sum(man.values())))
     for b in sorted(bad, reverse=True):

@@ -6,7 +6,7 @@ Juego de rol de mesa para 3–6 jugadores, cada uno con su móvil, y una tableta
 
 - `npm test` — pruebas (Vitest). Deben pasar siempre.
 - `npm run typecheck` — TypeScript estricto.
-- `npm run build` — PWA en `dist/`.
+- `npm run build` — PWA en `dist/`. `npm run build:apk` — lo mismo sin las voces, que el APK descarga (`docs/AUDIO.md`).
 - `npm run e2e` — partida completa con cinco dispositivos (tras `npm run build`; necesita Playwright).
 - `npm run e2e:tableta` — partida completa sin máster: la tableta dirige y juegan tres móviles.
 - `npm run e2e:solo` — mesa en solitario: un móvil dirige y otro juega (un minuto). Estas pruebas, de una en una.

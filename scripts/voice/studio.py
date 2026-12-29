@@ -16,46 +16,45 @@ import numpy as np
 import sherpa_onnx as so
 import soundfile as sf
 from num2words import num2words
-from scipy.signal import resample_poly
+from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 MODELS = os.environ.get('VOICE_MODELS', os.path.join(os.path.dirname(__file__), 'models'))
 WH = os.path.join(MODELS, 'sherpa-onnx-whisper-small')
 
-# Expresividad de base, ritmo y espacio acústico de cada papel. La voz en sí (lector, garganta,
+# Expresividad de base y espacio acústico de cada papel. La voz en sí (lector, garganta,
 # tono y viveza) está en la muestra de referencia: ver referencias.py.
 CAST = {
-    'narrador': dict(ex=0.05, speed=0.95, fx='narrador'),
-    'hargreaves': dict(ex=-0.05, speed=1.0, fx='sala'),
-    'dobbs': dict(ex=0.15, speed=1.06, fx='sala'),
-    'wren': dict(ex=-0.05, speed=0.96, fx='carta'),
-    'voz_telefono': dict(ex=-0.1, speed=0.88, fx='telefono'),
-    'crowe': dict(ex=0, speed=0.95, fx='sala'),
-    'bell': dict(ex=0.1, speed=0.95, fx='sala'),
-    'finch': dict(ex=0.05, speed=0.97, fx='sala'),
-    'marlowe': dict(ex=0.15, speed=1.0, fx='sala'),
-    'lady_margaret': dict(ex=0, speed=0.93, fx='sala'),
-    'tibbs': dict(ex=0.15, speed=1.0, fx='sala'),
-    'quill': dict(ex=-0.05, speed=0.95, fx='sala'),
-    'oake': dict(ex=0, speed=0.95, fx='sala'),
-    'pym': dict(ex=0.05, speed=0.95, fx='sala'),
-    'pike': dict(ex=0.15, speed=1.06, fx='sala'),
-    'noakes': dict(ex=-0.1, speed=0.96, fx='sala'),
+    'narrador': dict(ex=0.05, fx='narrador'),
+    'hargreaves': dict(ex=-0.05, fx='sala'),
+    'dobbs': dict(ex=0.15, fx='sala'),
+    'wren': dict(ex=-0.05, fx='carta'),
+    'voz_telefono': dict(ex=-0.1, fx='telefono'),
+    'crowe': dict(ex=0, fx='sala'),
+    'bell': dict(ex=0.1, fx='sala'),
+    'finch': dict(ex=0.05, fx='sala'),
+    'marlowe': dict(ex=0.15, fx='sala'),
+    'lady_margaret': dict(ex=0, fx='sala'),
+    'tibbs': dict(ex=0.15, fx='sala'),
+    'quill': dict(ex=-0.05, fx='sala'),
+    'oake': dict(ex=0, fx='sala'),
+    'pym': dict(ex=0.05, fx='sala'),
+    'pike': dict(ex=0.15, fx='sala'),
+    'noakes': dict(ex=-0.1, fx='sala'),
 }
-# Emoción: expresividad, adherencia a la voz (menos = más pausado), ritmo y aire (0 = normal, 1 = susurro puro).
+# Emoción: expresividad y adherencia a la voz (menos = más pausado).
 EMOTION = {
-    'neutra': (0.5, 0.4, 1.0, 0), 'calma': (0.4, 0.4, 0.98, 0), 'misterio': (0.55, 0.35, 0.97, 0), 'tension': (0.7, 0.4, 1.02, 0),
-    'susurro': (0.4, 0.4, 0.95, 0.5), 'miedo': (0.85, 0.35, 1.03, 0.08), 'urgente': (0.8, 0.4, 1.08, 0), 'cansado': (0.4, 0.35, 0.94, 0),
-    'frio': (0.3, 0.5, 0.97, 0), 'triste': (0.6, 0.35, 0.94, 0.06), 'ironia': (0.75, 0.35, 1.0, 0),
+    'neutra': (0.5, 0.4), 'calma': (0.4, 0.35), 'misterio': (0.55, 0.3), 'tension': (0.7, 0.4), 'susurro': (0.35, 0.3), 'miedo': (0.85, 0.35),
+    'urgente': (0.8, 0.45), 'cansado': (0.4, 0.3), 'frio': (0.3, 0.45), 'triste': (0.6, 0.3), 'ironia': (0.75, 0.35),
 }
+# Sin ecos sueltos ni cambios de ritmo por software: eran lo que hacía sonar metálicas las voces.
 FX = {
-    # Grave y cercana: cuerpo en los graves, menos brillo y una sala oscura muy tenue.
-    'narrador': 'highpass=f=45,bass=g=4.5:f=130:w=0.7,equalizer=f=350:t=q:w=1.1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1,'
-                'acompressor=threshold=-22dB:ratio=3:attack=12:release=180:makeup=2,aecho=0.9:0.95:31|67|113|181:0.10|0.075|0.05|0.035',
-    'sala': 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140,aecho=0.9:0.95:23|47|83:0.10|0.07|0.045',
-    'carta': 'highpass=f=60,bass=g=2:f=140,treble=g=-3:f=6500,aecho=0.9:0.9:41|97|173|269:0.14|0.10|0.07|0.05',
-    'telefono': 'highpass=f=330,highpass=f=330,lowpass=f=3000,lowpass=f=3400,acompressor=threshold=-24dB:ratio=6:makeup=3,'
-                'aecho=0.85:0.85:70|150|260:0.16|0.09|0.05',
+    'narrador': 'highpass=f=45,bass=g=3:f=130:w=0.7,acompressor=threshold=-20dB:ratio=2:attack=20:release=250',
+    'sala': 'highpass=f=60,acompressor=threshold=-18dB:ratio=1.8:attack=20:release=250',
+    'carta': 'highpass=f=60,bass=g=2:f=140,treble=g=-2:f=7000',
+    'telefono': 'highpass=f=330,highpass=f=330,lowpass=f=3000,lowpass=f=3400,acompressor=threshold=-24dB:ratio=5:makeup=2',
 }
+# Sala: nivel y duración (s) de una cola difusa y apagada, muy por debajo de la voz.
+ROOM = {'narrador': (0.07, 0.7), 'carta': (0.10, 1.0)}
 
 
 @functools.lru_cache(None)
@@ -125,42 +124,34 @@ def distance(a, b):
     return prev[-1] / max(1, len(a))
 
 
-def whisper(x, sr, amount):
-    """Convierte la voz en susurro: sustituye la vibración de las cuerdas por aire."""
-    import pyworld as pw
-    d = x.astype(np.float64)
-    f0, t = pw.harvest(d, sr, f0_floor=55, f0_ceil=400)
-    env = pw.cheaptrick(d, f0, t, sr)
-    ap = pw.d4c(d, f0, t, sr)
-    air = pw.synthesize(np.zeros_like(f0), env, np.ones_like(ap), sr).astype(np.float32)[:len(x)]
-    air = np.pad(air, (0, len(x) - len(air)))
-    air *= np.sqrt(np.mean(x**2) / (np.mean(air**2) + 1e-9))
-    return x * np.sqrt(1 - amount) * 0.6 + air * np.sqrt(amount)
+def room(x, sr, level, length):
+    """Cola de sala difusa (ruido que se apaga, sin rebotes sueltos que suenen a lata)."""
+    n = int(length * sr)
+    ir = np.random.default_rng(17).standard_normal(n) * np.exp(-6.9 * np.arange(n) / n)
+    ir = sosfilt(butter(2, [150, 3200], 'bandpass', fs=sr, output='sos'), ir)
+    ir[:int(0.012 * sr)] *= np.linspace(0, 1, int(0.012 * sr))
+    wet = fftconvolve(np.pad(x, (0, n // 2)), ir)[:len(x) + n // 2]
+    dry = np.pad(x, (0, n // 2))
+    return dry + wet * level * np.sqrt(np.mean(x**2) / (np.mean(wet**2) + 1e-9))
 
 
 def master(x, sr, role, emotion, out):
     c = CAST[role]
-    air = EMOTION[emotion][3]
-    speed = c['speed'] * EMOTION[emotion][2]
-    if role == 'voz_telefono':
-        air = 0.5
-    if air:
-        x = whisper(x, sr, air)
     with tempfile.TemporaryDirectory() as d:
         a, b = d + '/a.wav', d + '/b.wav'
-        sf.write(a, np.pad(x, (0, int(0.2 * sr))), sr)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', a, '-af', f"rubberband=tempo={speed:.3f}:formant=preserved,{FX[c['fx']]}", b], check=True)
-        y, sr2 = sf.read(b, dtype='float32')
-        if y.ndim > 1:
-            y = y.mean(axis=1)
-        # Nivel uniforme sobre la parte hablada, sin saturar.
+        sf.write(a, np.pad(x, (0, int(0.12 * sr))), sr, subtype='FLOAT')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', a, '-af', FX[c['fx']], '-ar', str(sr), '-c:a', 'pcm_f32le', b], check=True)
+        y, _ = sf.read(b, dtype='float32')
+        if c['fx'] in ROOM:
+            y = room(y, sr, *ROOM[c['fx']])
+        # Nivel uniforme sobre la parte hablada; los picos se bajan enteros, sin recortarlos.
         e = np.abs(y) > 0.05 * np.abs(y).max()
-        y = y * ((0.11 if air else 0.125) / (np.sqrt(np.mean(y[e]**2)) + 1e-9))
-        y = np.tanh(y * 1.05) if np.abs(y).max() > 0.95 else y
-        n = int(0.06 * sr2)
+        y = y * ((0.085 if emotion == 'susurro' else 0.125) / (np.sqrt(np.mean(y[e]**2)) + 1e-9))
+        y = y / max(1, np.abs(y).max() / 0.95)
+        n = int(0.06 * sr)
         y[-n:] *= np.linspace(1, 0, n)
-        sf.write(b, y, sr2)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', b, '-ac', '1', '-ar', '32000', '-codec:a', 'libmp3lame', '-b:a', '40k', '-compression_level', '0', out], check=True)
+        sf.write(b, y, sr, subtype='FLOAT')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', b, '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', '-compression_level', '0', out], check=True)
 
 
 def judge(x, sr, text):

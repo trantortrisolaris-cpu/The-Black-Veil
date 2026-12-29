@@ -1,12 +1,13 @@
 /** El sonido de la mesa: música, ambiente, golpes de efecto y narración. Lo lleva el tablero. */
 import { useEffect, useRef, useState } from 'react';
 import { getBeat, getCampaign, getScene } from '../engine/narrative/campaign';
-import { rollLine } from '../engine/narrative/recording';
+import { rollLine, sceneKeys } from '../engine/narrative/recording';
 import { NARRATOR, type SpeechSegment } from '../engine/narrative/speech-text';
 import { DEGREE_LABEL } from '../engine/rules/dice';
 import type { BoardView } from '../engine/table/views';
 import { audio, type AmbienceLayer } from '../services/audio';
-import { hush, isSpeaking, narrate, voiceAvailable } from '../services/voice';
+import { downloadClips, keepClips, pruneClips } from '../services/clips';
+import { hush, isSpeaking, narrate, prepareVoices, recordedVoice, voiceAvailable } from '../services/voice';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -39,6 +40,20 @@ export function useTableSound(view: BoardView | null, active: boolean, onSpoken?
     audio.setAmbience(view.ambience as AmbienceLayer[]);
     audio.setMood(view.mood);
   }, [on, ambience, view?.mood]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Las voces se descargan escena a escena, antes de que hagan falta.
+  const scene = view?.phase === 'juego' || view?.phase === 'introduccion' ? view.sceneId : null;
+  const names = view?.names.join('|');
+  useEffect(() => {
+    if (!on || !view || !scene || !s?.voice || !recordedVoice()) return;
+    const stop = new AbortController();
+    void (async () => {
+      await keepClips();
+      await downloadClips(sceneKeys(getCampaign(view.campaign), scene, view.names), { signal: stop.signal });
+      await pruneClips();
+    })().catch(() => undefined);
+    return () => stop.abort();
+  }, [on, scene, names, s?.voice]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Al salir, silencio.
   useEffect(() => {
@@ -76,6 +91,7 @@ export function useTableSound(view: BoardView | null, active: boolean, onSpoken?
       if (view.director === 'app' && cue.speech.length) await Promise.race([calling.current, wait(3500)]);
       if (cancelled) return;
       hush();
+      if (cue.speech.length && view.sound.voice) prepareVoices(cue.speech, view.names);
       if (cue.sting !== 'ninguno') audio.sting(cue.sting);
       const opts = { cast: getCampaign(view.campaign).cast, speed: view.sound.voiceSpeed, enabled: view.sound.voice && view.sound.sound && voiceAvailable(), mood: view.mood, names: view.names };
       if (cue.sting !== 'ninguno' && cue.speech.length) await wait(1600);

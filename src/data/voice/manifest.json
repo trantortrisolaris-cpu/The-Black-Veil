@@ -1,2081 +1,8318 @@
 {
-"100wvczsq0p": 10.9,
-"102bwpeodha": 7.8,
-"102ve7fmwy4": 3.9,
-"105q2df7230": 11.4,
-"105z0cujaf4": 3.4,
-"1064azpvr31": 10.7,
-"108fhqco081": 1.5,
-"1094d8wjyxe": 3.7,
-"10baw5tyxuo": 13.2,
-"10coa6cdrbu": 4.2,
-"10d7kegj2p8": 9.1,
-"10h7g8jdtvf": 12.0,
-"10i84esqkbh": 9.4,
-"10j9gv7t7ez": 10.3,
-"10lftrg62yg": 4.5,
-"10m1cdvf309": 1.7,
-"10r62ovg48g": 2.1,
-"10rxuaqm8g7": 6.8,
-"10s94m0p1t3": 5.1,
-"10uye8sw6gx": 7.9,
-"10vkd85pul": 2.8,
-"10yf0p4wxwh": 6.9,
-"10zg06qdfzk": 9.7,
-"10zrhddxhz8": 20.5,
-"10zs21odu6x": 9.1,
-"110d7upnxfv": 10.6,
-"111col68i9c": 2.3,
-"1121ro3jhl0": 8.0,
-"114u5g9num8": 3.8,
-"118d9a7ae3i": 2.2,
-"119ifpsu127": 2.4,
-"119sp3v91hp": 10.5,
-"11acptdbcev": 10.0,
-"11brv3rh87x": 13.6,
-"11fr4wcw9o4": 9.5,
-"11iwafgtwsy": 1.9,
-"11j2h6g1or2": 7.0,
-"11jacyhovl8": 12.9,
-"11lobo8hnw5": 3.9,
-"11m44oz0y6z": 5.8,
-"11ndvkgpi08": 6.7,
-"11oj6b8g29e": 2.0,
-"11oumdytiay": 3.2,
-"11p0u0ml3av": 7.6,
-"11p2vg82jar": 10.9,
-"11pncmxwbhg": 2.3,
-"11r9ozrnnc": 12.1,
-"11s6w4dqcl4": 3.0,
-"11sybzqf0ff": 5.0,
-"11ugwqwcmzb": 11.4,
-"11uuazzgdry": 9.7,
-"11we26jnpzk": 9.5,
-"11wr9vnnr20": 5.9,
-"11xdqooue14": 6.2,
-"11xxbqg048m": 2.7,
-"120jx2juqmt": 9.5,
-"121k2dlgdmi": 11.2,
-"123fbtazri2": 6.2,
-"124c4u7loxl": 11.6,
-"124q4ab491v": 13.1,
-"125jjmpoub5": 1.4,
-"1288rq6fml": 9.6,
-"12fu0t3u3b6": 10.7,
-"12h57gx3pj8": 4.1,
-"12ianvkmohw": 1.0,
-"12iromvj38h": 8.9,
-"12itkplssio": 2.6,
-"12jsrvs3fy9": 8.1,
-"12mcl738xxd": 6.5,
-"12pext4iltr": 4.7,
-"12psjavuw0p": 3.3,
-"12ysqc6i08": 12.6,
-"12zmfcvjmx7": 3.9,
-"130e44gglvs": 1.6,
-"131o60l6bgs": 6.6,
-"134w6dne6gl": 5.2,
-"13829lm5pzn": 7.2,
-"1384vquigfx": 2.8,
-"1390heqz5mu": 3.6,
-"13adxsfahrq": 3.7,
-"13b4z1xg9t1": 4.1,
-"13c3u5fi1md": 4.2,
-"13co7sn91tv": 4.8,
-"13dtburgz8u": 8.3,
-"13gpzjp3r44": 1.8,
-"13i338wftpl": 4.2,
-"13iw9e5q29n": 11.2,
-"13kbqmpymqn": 8.7,
-"13l7w7v4oae": 5.7,
-"13lm9lo2pju": 8.2,
-"13mtw4m3pjq": 4.8,
-"13ny5t7jh8g": 2.2,
-"13oln9xfhor": 3.2,
-"13ovdjx5ub9": 7.2,
-"13pmlf10el6": 8.1,
-"13vi66dxyt1": 4.6,
-"13vo5p435ax": 6.7,
-"13xieado54i": 11.6,
-"13xsgb33u40": 2.0,
-"13y4z53873k": 4.4,
-"13yalzkti89": 9.8,
-"141f6jqjpfn": 2.4,
-"142g9i3n1pf": 5.7,
-"144sx1hu8fv": 2.1,
-"1469j4pdmew": 8.1,
-"146oiemcj8e": 3.3,
-"147i4kvp0st": 1.4,
-"149l34npvmt": 8.9,
-"14bik49jq39": 4.0,
-"14bmeuzlx03": 5.4,
-"14boyt6my0l": 7.5,
-"14cmg6h72df": 9.1,
-"14eo2pw4tb": 12.3,
-"14fjhz9g2wd": 3.7,
-"14hmo0umtu7": 2.0,
-"14i8dhbwxbq": 3.3,
-"14k4hx5zfmc": 3.0,
-"14lyxyh8n07": 4.8,
-"14nh2h59aqu": 9.2,
-"14ouavlsrsq": 10.4,
-"14p3bjz4jgj": 8.6,
-"14qh5wr9xt6": 7.2,
-"14qoztu2p9b": 5.5,
-"14qukamqxm9": 7.5,
-"14szqroweq": 6.9,
-"14ut03x3t7k": 8.9,
-"14vgdf4e580": 7.6,
-"14xzm0mt440": 8.3,
-"14xzq9b5z9d": 1.5,
-"1513qqqiam": 2.7,
-"151j2km5o0g": 12.5,
-"151ol76v653": 1.7,
-"154l78ajm0r": 3.1,
-"157mkr2xay5": 5.2,
-"158uu1d2jtl": 7.3,
-"1592vq6peqb": 3.6,
-"1599yp1r2aq": 1.8,
-"15akry4h16h": 6.3,
-"15apkjgdxe1": 7.0,
-"15dugxqx9fw": 3.6,
-"15eqv62lvdl": 6.2,
-"15gq0n85ehb": 13.1,
-"15hesuelbdm": 3.8,
-"15k13xpkvu0": 6.3,
-"15l8zssbatf": 11.9,
-"15okza2f5df": 10.4,
-"15pffrsnura": 6.8,
-"15r7asl5q66": 1.9,
-"15srgm9xbcq": 8.2,
-"15u2kahbvxm": 11.1,
-"15uyijfnwyf": 4.3,
-"15v8ttib1ga": 8.9,
-"15vcyo4mr9k": 5.8,
-"15vwqfqsocl": 5.1,
-"15z979p8l9e": 9.3,
-"1605ct5cwe7": 1.1,
-"16060eqw8bk": 3.7,
-"163ft8dda2k": 11.4,
-"167rq54b5x7": 7.3,
-"168onwi8teg": 4.9,
-"169l3g4lm4z": 5.7,
-"169z6ue7g4e": 5.5,
-"16axg9my8xj": 5.4,
-"16blqylar06": 5.7,
-"16idvm9xhpq": 13.4,
-"16iy80ws64b": 3.5,
-"16li5jcn46y": 2.5,
-"16o31b77zsl": 5.0,
-"16ptmv458t9": 3.4,
-"16rnzzcon2u": 5.8,
-"16t832yjy78": 6.8,
-"16uxg9ix8t2": 3.8,
-"16vepo37znq": 10.8,
-"16vfne2odl7": 8.9,
-"16wqpptiw8c": 7.4,
-"173470nsntd": 2.0,
-"17a0vt3ji33": 11.8,
-"17a10buxz4e": 9.6,
-"17as5y218nq": 11.2,
-"17ejjhkvrhm": 15.8,
-"17k3xqtgmwo": 1.3,
-"17m5hwtbecz": 7.2,
-"17pc5qbpqeb": 3.6,
-"17s31z2h5rt": 2.8,
-"17s8y7u809b": 5.5,
-"17svr79agg9": 10.8,
-"17t7wiiuam2": 3.2,
-"17tbf4y9z4c": 5.9,
-"17thyh6jnay": 5.1,
-"17wsaire92b": 4.9,
-"17xu5tktuwh": 10.8,
-"17yczt38ysh": 7.3,
-"17z1qfgg0aw": 3.0,
-"17zihwhawgk": 6.4,
-"1822wmzb6go": 10.6,
-"1831aql4dl5": 3.0,
-"1859edpcw3h": 5.9,
-"189q91g6tn8": 9.6,
-"18bgfh3npjr": 3.4,
-"18box3hf8it": 6.8,
-"18burcbhfeh": 9.1,
-"18gd1praf23": 5.0,
-"18htbfqauh7": 12.0,
-"18jw8osy8f8": 3.1,
-"18mlc1tdvuz": 11.8,
-"18ocshbgyu9": 4.2,
-"18rbvsln0jx": 13.5,
-"18rtrj91d6b": 2.6,
-"18xr51va8fz": 8.9,
-"18y9oe5tda3": 5.3,
-"18zvpoiyiqf": 2.6,
-"190jthp17m2": 10.1,
-"195vgbdp6x9": 2.3,
-"197a1bdjshi": 3.3,
-"19bk4tojsmw": 12.3,
-"19bomyrr0sj": 2.9,
-"19ei5888yqj": 3.7,
-"19eqam4x24f": 5.5,
-"19ma4ba6tak": 10.2,
-"19o2693luz0": 2.8,
-"19oijdsmyga": 5.0,
-"19ts9gehh85": 1.9,
-"19uocgqa5c5": 3.6,
-"19uptquiyan": 3.5,
-"19v49vfqbc1": 2.8,
-"19xl6lyqnqf": 7.9,
-"19z3mdam4mh": 7.7,
-"1a0zrkc9ziq": 6.1,
-"1a1djmatzec": 4.4,
-"1a4ztz2algh": 6.2,
-"1a5h0m8wf5k": 3.2,
-"1a64wtdi1xm": 2.1,
-"1a6pd5bsjca": 5.4,
-"1a8wyic5ajy": 8.8,
-"1a8z6j1tb6w": 5.3,
-"1aazvnzlb7x": 2.4,
-"1abl9qv5ty2": 4.1,
-"1aduzzkn1te": 3.0,
-"1ae5oxq5ybm": 7.4,
-"1aer6eofle4": 9.7,
-"1ago17d3lcd": 10.0,
-"1aiojh6g9o1": 7.8,
-"1aj6r14nra4": 1.8,
-"1ajicjawzdp": 12.1,
-"1ajuiuj0vko": 3.5,
-"1atf1g08oys": 3.5,
-"1avd2tkmlbb": 4.4,
-"1avekuk2rpr": 7.6,
-"1avg0e5gzn2": 10.0,
-"1awbm59jzz9": 12.0,
-"1b1xjtydo7g": 11.8,
-"1b2amp66sed": 8.2,
-"1b3fnbw2ig3": 2.3,
-"1b3pal3y4wv": 2.4,
-"1b49n8ay8qz": 4.1,
-"1b7ycfjdbax": 3.0,
-"1bbc6ebzznp": 6.9,
-"1bbsa7dg1ql": 6.8,
-"1beng1zxwug": 1.7,
-"1bfgchjhnmp": 9.0,
-"1bgthw93z0v": 9.1,
-"1bjfjxpvimk": 11.2,
-"1bjykdgt0vd": 6.4,
-"1bkd56hfq4d": 2.5,
-"1bkeidm1fit": 2.3,
-"1bl46eggj16": 6.6,
-"1bljtr5bc36": 6.2,
-"1bnabuc8uxm": 3.5,
-"1bo8dagjrv": 4.0,
-"1boznh1o43u": 6.7,
-"1br4h685jeb": 13.9,
-"1bssz4ktstb": 8.5,
-"1bxba1cb834": 11.4,
-"1bxm2szszi4": 7.1,
-"1byjyj2mj6m": 3.3,
-"1bym57pww5j": 8.2,
-"1c1tsx6fuur": 7.1,
-"1c59gkte74v": 5.5,
-"1ccfzsk3tl6": 5.3,
-"1cg5b2lkbvu": 2.7,
-"1chwiavkzym": 2.7,
-"1cj4494sa5n": 5.6,
-"1cjkil0yxtw": 4.6,
-"1ck1awk8h37": 3.5,
-"1cuwy0i5ajy": 2.3,
-"1cx552lwvp7": 2.8,
-"1cxdmuzqdlf": 1.4,
-"1d1zd10fjvj": 5.5,
-"1d2y9dlf36w": 10.1,
-"1d6ewxyooqa": 7.4,
-"1d7hvx017qs": 1.7,
-"1d7jau5n02l": 5.1,
-"1d7tcma68iq": 4.3,
-"1d8prj9n0jq": 13.8,
-"1dfe0paygdz": 5.4,
-"1dgsczc5vxj": 9.4,
-"1ditq0el40k": 3.7,
-"1dk6xz23p9a": 3.6,
-"1dlei91hoec": 3.6,
-"1dnal2agjwq": 11.3,
-"1do430u7ub8": 4.2,
-"1doz3075vvw": 2.0,
-"1ds6he0jwa6": 3.9,
-"1dsk0tsvnyp": 8.3,
-"1dvdwpx7hpz": 7.3,
-"1dwama1kjxr": 11.3,
-"1dy45ybwjop": 6.9,
-"1e1okfu3e86": 4.4,
-"1e3523ppu6": 10.7,
-"1e4y68kyt05": 3.1,
-"1e5x7uz8vnk": 9.9,
-"1e6vky4i3vt": 2.8,
-"1e7qziifmby": 6.9,
-"1e8dz4ryv7t": 7.8,
-"1e916zqm7tc": 9.4,
-"1e9n34v8blz": 3.4,
-"1e9tv9iw3un": 11.1,
-"1eaxdr5wboh": 6.9,
-"1eazufz9ioh": 5.6,
-"1ed630nyotw": 2.4,
-"1ee6w5a8lbh": 2.0,
-"1ejf0jz92ru": 3.5,
-"1elfx6s2cdy": 2.3,
-"1elyc8h5uq7": 8.5,
-"1eo56zbgmoj": 5.9,
-"1eojon1v5jx": 2.9,
-"1eqpv78x0za": 5.7,
-"1ertcxkwwtu": 4.5,
-"1eung5hny48": 2.3,
-"1eurr2m5r6q": 1.7,
-"1ewaza76eg": 9.3,
-"1eyupeqhdaw": 7.0,
-"1ezh43zd3xt": 2.8,
-"1f233wsvqsj": 7.8,
-"1f5zp2fzfwo": 5.7,
-"1f7ecno0mcy": 3.0,
-"1f9zcv0i6nh": 11.0,
-"1fab2ah9r2c": 6.9,
-"1fc0qynwyaf": 7.5,
-"1fecqwts7m": 11.1,
-"1figjaysyv3": 4.0,
-"1fo9ganpkua": 3.1,
-"1fsepxwy772": 7.9,
-"1fsfwvx30k": 1.9,
-"1ft9e4acag7": 3.7,
-"1ftvs9l0xlq": 1.5,
-"1fu87pvyxqh": 6.9,
-"1fzmt8by68i": 6.0,
-"1g2twdss4df": 1.8,
-"1g5zj375wq6": 3.2,
-"1g8c4fwhgvi": 12.5,
-"1g8ntmewq1x": 2.3,
-"1gb3gwt3swr": 0.9,
-"1gbr3wnh0n8": 13.1,
-"1gc18ks6ivg": 7.1,
-"1gcf34g7rso": 2.4,
-"1gevwthote6": 10.9,
-"1gf96204gvn": 5.7,
-"1gg5mwwm0ws": 7.6,
-"1ggqp4zjvrm": 10.4,
-"1ghk8y0xi2k": 10.7,
-"1ghm7n72507": 3.4,
-"1gih1nb0z6c": 4.1,
-"1gj669tfvvo": 6.4,
-"1gkvj1s12ki": 3.8,
-"1gkzpnhod6f": 4.1,
-"1gmem99rb4e": 12.3,
-"1gmv26dwfkq": 9.3,
-"1gn2wdei6hp": 1.9,
-"1gn7psp4lsq": 5.7,
-"1gokctl6ul9": 13.3,
-"1govruwt4ew": 11.6,
-"1gp6s7ynaym": 8.8,
-"1gv06h844no": 10.2,
-"1gvlcwqggxh": 6.9,
-"1gvvvm7higm": 3.4,
-"1gzma9c3hd8": 9.8,
-"1gzsgekaloo": 3.2,
-"1h0r96lfb3a": 2.2,
-"1h48khsjqzx": 2.5,
-"1h58wkq8l7t": 12.0,
-"1h5i1clgdmz": 6.7,
-"1h5p7gve9xe": 3.1,
-"1h6ehv4jl1t": 3.9,
-"1h75wbnubaf": 6.7,
-"1h7m9onmwnl": 11.1,
-"1h7rhv2yj3s": 1.7,
-"1h832n5raug": 7.5,
-"1ha832fgewo": 11.0,
-"1hepd3nf4ks": 1.7,
-"1hhsu7np9t8": 8.5,
-"1hhxn5rdmx": 14.1,
-"1hielsf1a8i": 1.2,
-"1hik1l4l2db": 8.1,
-"1hkisy20t0t": 4.4,
-"1hkw7msss85": 6.3,
-"1hnhpzzi6w2": 6.7,
-"1ho5a94zr3i": 8.7,
-"1hpks0ft417": 5.8,
-"1hrekiyqk3f": 8.6,
-"1htbekskcsi": 11.5,
-"1hupzurvr0": 2.2,
-"1hy5qec3zov": 2.4,
-"1hytdgq8gy7": 6.6,
-"1i00yh24kra": 7.2,
-"1i047xe8kxd": 9.8,
-"1i1879wskwv": 3.9,
-"1i18ogn4rnm": 6.5,
-"1i1nzi27j1s": 9.4,
-"1i1tqxf950n": 7.3,
-"1i1ueexh6ub": 8.8,
-"1i2fezsrvg0": 1.4,
-"1i3ueyg3390": 7.4,
-"1i46ar62c1p": 5.9,
-"1i4y1wjouiw": 4.2,
-"1i5gl5akins": 9.1,
-"1i5n098fn8n": 2.6,
-"1i5niqp7vmx": 3.0,
-"1i703cjn3v1": 11.1,
-"1iaadbu8n9w": 9.8,
-"1ie3335p333": 6.1,
-"1ifdcj7kpan": 5.9,
-"1ig064t3bfc": 6.7,
-"1ihmjjq45ai": 4.6,
-"1ihv22kjike": 3.8,
-"1ijvrd5qbdf": 10.4,
-"1ilvhg27k68": 9.0,
-"1ilybto958z": 8.5,
-"1imgvc5rjxu": 11.0,
-"1imroncq6m1": 11.0,
-"1ioqm1isytp": 3.5,
-"1isivkvtg92": 10.7,
-"1iuxs2c4u4p": 2.8,
-"1iwam7cns4o": 6.9,
-"1ixgt598fdl": 2.6,
-"1ixmj70axer": 9.5,
-"1j0mztpxt9l": 6.2,
-"1j2w5mgplcm": 2.7,
-"1j41nurt3wh": 12.0,
-"1j5tdhwbqq": 8.4,
-"1j5v05ahyn9": 9.0,
-"1j6k56el7lm": 2.2,
-"1j7qtg4zwse": 4.0,
-"1jbconeps4o": 9.9,
-"1jcjb5xdkfz": 12.0,
-"1jd3uran2dh": 9.0,
-"1jg58qynz59": 10.2,
-"1jh0arf8xds": 2.1,
-"1jhga9gegbl": 6.3,
-"1jhqyaptstx": 9.3,
-"1jjnzs2ndlo": 4.9,
-"1jkbit6vmlo": 6.3,
-"1jkyfugjlor": 2.7,
-"1jlmf9d7awf": 7.7,
-"1jnhwkt5ldo": 2.6,
-"1jpih3qm7ew": 5.8,
-"1jpmp5qlwwi": 6.5,
-"1jrhwnefxdk": 12.6,
-"1js2uzxbmw3": 5.9,
-"1k03h0azvar": 3.3,
-"1k25mpau4cm": 11.2,
-"1k2bf4dhmr": 3.8,
-"1k30gctzhau": 6.3,
-"1k4uhsxo21j": 9.6,
-"1k6eu412r12": 9.0,
-"1k6jlc56ap8": 5.8,
-"1k6nguml56l": 13.1,
-"1k7kq39zxre": 2.1,
-"1kab8wxupb9": 3.1,
-"1kahvj29mq4": 6.7,
-"1kakurgo5dr": 2.1,
-"1kcvvtwop36": 2.7,
-"1kcwaeygbhw": 5.6,
-"1kemr48dxat": 1.7,
-"1kka8q1csg1": 7.6,
-"1ksdn228z98": 3.7,
-"1kudqyczpv": 6.2,
-"1kw3i71epdy": 4.5,
-"1kwj9bgef17": 3.8,
-"1kwpeuy2g39": 4.7,
-"1kx4g2vlf0r": 10.7,
-"1ky005dvgkf": 4.6,
-"1kynpwtuiuk": 8.0,
-"1kzk4f8wdcu": 13.4,
-"1kztvnh1tj": 11.9,
-"1l0bqk042uq": 2.9,
-"1l15renke6z": 2.4,
-"1l37vrvwy2a": 17.1,
-"1l3n7shacvu": 7.2,
-"1l3oi7ceiq9": 2.2,
-"1l40qkw1ygt": 7.5,
-"1l64vptdm1f": 6.3,
-"1ldc2llcfhg": 2.8,
-"1lhiykpvj12": 9.4,
-"1lknx5nz225": 6.8,
-"1lmwxt2m40f": 2.3,
-"1lpm3lc79qs": 10.2,
-"1lrrs3iq7va": 2.9,
-"1lskjufaqlw": 1.4,
-"1lubuys92an": 3.1,
-"1luwyj2pz35": 8.0,
-"1lwkm1q5wkx": 5.7,
-"1lwx3sl6257": 3.4,
-"1lxo223wwsl": 4.6,
-"1lybrzq2wt2": 8.6,
-"1m2iq8f9m76": 7.1,
-"1m4zwbwqm6w": 2.1,
-"1m5um00k4bc": 4.9,
-"1m9kiybjpvc": 6.6,
-"1ma791y4eqj": 9.4,
-"1matqyqxuh": 9.4,
-"1mawxavc6us": 8.8,
-"1mb6hflmf89": 12.6,
-"1mbi70tcb6d": 5.7,
-"1mfb6uep4r0": 3.1,
-"1mfp8i3uu8l": 7.7,
-"1mh1ja9e1cn": 2.4,
-"1mhwgag9x4t": 2.6,
-"1mjxk6my7c9": 2.2,
-"1mk6rsl59ie": 3.5,
-"1mqvyc2b0bt": 2.6,
-"1mrui0pblgi": 1.7,
-"1mv6aylvvii": 2.5,
-"1mvoyvtt3c7": 3.6,
-"1mvprpv6b19": 2.3,
-"1mw3djhh697": 6.1,
-"1mx2p28tpdv": 4.8,
-"1mxd8onzi4i": 2.6,
-"1mz8eaw1r3k": 5.4,
-"1n42r7exah2": 9.3,
-"1n4cshvpv4t": 5.3,
-"1n54za2sixp": 11.6,
-"1n5uvoh59pk": 8.7,
-"1n68lqxejv8": 7.3,
-"1n6kdffcq8o": 10.1,
-"1n9d8pwzkwc": 5.0,
-"1naxht3fulj": 12.7,
-"1ncqcvao167": 4.0,
-"1nfgbifjwi6": 6.0,
-"1nn3508j0c4": 6.2,
-"1no8rplv7r4": 7.1,
-"1ns3j96qulc": 3.8,
-"1nuukzbzbp7": 3.1,
-"1nvi1uyrv0l": 10.8,
-"1nwmk2sd6ho": 1.9,
-"1nzp3zt9271": 5.9,
-"1nzr0z83w2z": 3.6,
-"1nzsfo0ojg2": 4.4,
-"1o4nou8ll9a": 1.9,
-"1oabql9kv2z": 6.0,
-"1oak4gz36qy": 9.5,
-"1ob0qx3rcyk": 6.0,
-"1oewdugczfu": 3.9,
-"1oexqpdeyyb": 4.7,
-"1ofs0x3pcd2": 5.4,
-"1oh84jam8x7": 11.2,
-"1ohb6083rsm": 7.6,
-"1oimau1hyvg": 1.0,
-"1oj0kcbbbfu": 8.8,
-"1okpkb7rqsp": 6.4,
-"1olcn2i2fnm": 8.6,
-"1omyvzpmkzm": 10.2,
-"1on8xvz7n0h": 10.8,
-"1onfjp96zr4": 2.0,
-"1onyrmjf633": 8.1,
-"1or5ln2jr3q": 2.6,
-"1otykdu89hz": 8.8,
-"1ou8sg38myw": 10.2,
-"1oy9bktio47": 9.4,
-"1oybmwcuiz7": 4.2,
-"1ozdzeowtbg": 1.9,
-"1ozj5tpyybj": 7.1,
-"1p1zcl5q0ti": 8.1,
-"1p23yzm0wid": 10.7,
-"1p4v8zkei8": 7.5,
-"1p6y58tuink": 7.4,
-"1p7r0dwd1mf": 10.1,
-"1p883erwf9o": 9.2,
-"1pftt4i4v8j": 2.2,
-"1pgvng0073h": 4.8,
-"1phzrms6dl0": 6.1,
-"1pj6svcuowk": 2.2,
-"1pkz9f4prjz": 2.6,
-"1pmmjs27gqa": 7.8,
-"1pn5b7xxtb2": 8.4,
-"1pucknruih": 5.7,
-"1px558zfekd": 10.6,
-"1pyqcpxeouy": 7.1,
-"1pzk0x60ow4": 1.6,
-"1pzksy2ajsa": 4.6,
-"1q1bhq4t20j": 5.0,
-"1q3lg8wwu6l": 5.3,
-"1q3rch8r54a": 12.1,
-"1q4703k802s": 11.6,
-"1q5h44yhblb": 12.2,
-"1q77o70ha74": 10.7,
-"1q94uasx9ct": 4.8,
-"1qa8yyp3dpw": 5.2,
-"1qbucnlo4qz": 2.3,
-"1qbx1quwlhg": 11.8,
-"1qc0mxm6s1u": 11.3,
-"1qdjjv32bil": 5.8,
-"1qeogdazuay": 4.4,
-"1qg9zxyty7b": 3.3,
-"1qgk7nv9fv7": 12.9,
-"1qhl3zo7elw": 9.4,
-"1qjmkswm4ll": 6.8,
-"1qjzt7jkpit": 2.6,
-"1qkvxl95a8a": 7.6,
-"1qmjpec6uds": 3.2,
-"1qnwzfovtr2": 7.9,
-"1qps2m1r2gw": 8.3,
-"1qqyg2958a8": 4.8,
-"1quusoipwq7": 10.3,
-"1quzza224s1": 6.8,
-"1qx46h3zqr5": 7.2,
-"1r0gx1f7m9s": 2.0,
-"1r1bz9ofcjr": 2.6,
-"1r2fc101oj7": 6.1,
-"1r2rfocvcdt": 4.2,
-"1r3l2b758oy": 2.2,
-"1r4l3hztp8l": 3.6,
-"1r8f2x7p7t6": 2.2,
-"1r93uo4smsg": 4.2,
-"1r96alp7sx2": 10.5,
-"1r9s3arfs8w": 7.3,
-"1raagr836lq": 3.0,
-"1ragdrfe5n": 8.1,
-"1rbd9oslsnl": 4.9,
-"1rblhp2fi80": 4.7,
-"1rchzm1t9up": 6.4,
-"1rdey7kj07s": 9.8,
-"1rdndmhvp57": 6.8,
-"1re612to2g5": 4.1,
-"1rfaf8up78y": 6.7,
-"1rfjwgdbs7s": 5.8,
-"1rfp2qcz2m5": 2.4,
-"1rg0tkdf8mv": 5.2,
-"1rhdxsqhsu4": 11.4,
-"1rnm4ha4cr9": 1.1,
-"1rnsdi0zvh3": 2.6,
-"1rolx29jhgp": 4.0,
-"1rotmfhsj2j": 7.0,
-"1rqjolasur1": 5.7,
-"1rtjndw2gab": 7.7,
-"1rx8hbd9jn9": 3.0,
-"1rymrvcoszn": 9.6,
-"1rzu1j3mckm": 1.3,
-"1s066iun538": 15.2,
-"1s10w3tba39": 4.2,
-"1s2y6h40fxq": 9.7,
-"1s30vy3feg9": 6.7,
-"1s3pkhkz1b6": 10.1,
-"1s3qul5jww3": 10.7,
-"1s42o5gbb0d": 12.9,
-"1s4o8gkdo4z": 12.6,
-"1s67rl0meit": 5.5,
-"1s6ga6ju2bm": 3.1,
-"1s9cxv5fi1b": 6.0,
-"1sakylomtz6": 2.7,
-"1sckd301kpl": 2.1,
-"1sd4k4433vw": 8.7,
-"1sds43km0ae": 6.4,
-"1sdxxs5nomr": 9.8,
-"1semfbxp9o6": 5.2,
-"1sfyadqh0qs": 7.6,
-"1shrddtjhp6": 8.4,
-"1si19uj6qm7": 3.9,
-"1sj4lnjy2x4": 1.9,
-"1sjue0qhzq9": 9.3,
-"1sktbj1dwtu": 1.2,
-"1slc4c454yv": 2.1,
-"1sllyk8n2jb": 3.2,
-"1smqs2sloqx": 8.4,
-"1snpr1jribq": 2.1,
-"1sq0k062ue5": 3.5,
-"1stjqvn3dzh": 8.9,
-"1sumn3rgee5": 2.7,
-"1supaf3fo4g": 10.9,
-"1swdc6w3225": 4.1,
-"1swjwof22ay": 8.4,
-"1syzr6tbmu4": 9.7,
-"1szo35tp0cl": 5.1,
-"1szwhg0uung": 2.4,
-"1t0vpo8x292": 10.4,
-"1t2r5q0m3h6": 4.5,
-"1t2xc9f8a7a": 8.6,
-"1t7qagkbgx0": 8.6,
-"1t8o24ugeua": 3.6,
-"1t9t1x9avea": 4.4,
-"1tdmx24kuw8": 2.0,
-"1tewf9zwo2k": 12.1,
-"1tgj0vtep4p": 4.2,
-"1th9xrwpoqg": 7.6,
-"1tkqwy4uild": 2.6,
-"1tkuns9z8zk": 11.5,
-"1tl4cgg0bc4": 3.9,
-"1tnzldzmt5q": 3.1,
-"1ttnjfstg5k": 8.7,
-"1tv8c02f3cv": 3.4,
-"1twlmkdyeii": 6.2,
-"1tykwtkqr51": 10.0,
-"1tzjoeh3afe": 2.6,
-"1u0e9f0mxu1": 5.6,
-"1u2iejto4cn": 11.5,
-"1u2ntgfzcvu": 1.8,
-"1u4pob0n27z": 10.5,
-"1u5a0wvw7hi": 8.8,
-"1u5zree9207": 2.0,
-"1u6ovqn9ulf": 5.0,
-"1u6vn0q9u3d": 3.2,
-"1u9bypxmh7x": 11.4,
-"1u9pj6okqdo": 5.3,
-"1u9xqrgq4ne": 6.7,
-"1ua6tdlpbjt": 5.6,
-"1uc80colmr8": 10.8,
-"1ud76820z1y": 4.9,
-"1udch1alej4": 8.9,
-"1udlom3707": 2.1,
-"1uepczle1vh": 5.5,
-"1ufenu00847": 7.1,
-"1ufrfl6kx1a": 5.0,
-"1uh5x8mhuzu": 2.7,
-"1ukxpen6xit": 8.0,
-"1um1xzt087f": 7.6,
-"1unf9qmeqkf": 7.0,
-"1untkukufus": 5.7,
-"1uop3e438x": 2.7,
-"1upggzraedm": 6.7,
-"1uplpfv5ivc": 7.7,
-"1uvnjboliu3": 10.9,
-"1uw5xqy70qc": 12.0,
-"1uwoj20q48g": 2.8,
-"1uwufesu0ts": 2.6,
-"1ux9wm5a7g4": 6.9,
-"1uz205ugh4q": 9.1,
-"1uz68qzbtpd": 2.3,
-"1uzax2ce2gp": 6.7,
-"1v3xe39sxq7": 2.4,
-"1v4gjkx9zdo": 7.7,
-"1v4vadkmi20": 7.1,
-"1v5qj858lgh": 4.8,
-"1v7pg08gwxb": 10.1,
-"1v8uy7l2fwn": 8.2,
-"1vaqqx5uhrc": 4.7,
-"1vb3pzu7qk7": 8.2,
-"1vb5wqxbyse": 2.2,
-"1vc5dci86f2": 6.9,
-"1vcgb7vxyof": 9.3,
-"1vcq3zenty4": 7.9,
-"1ven9e9ojho": 3.2,
-"1vevqnxgi7d": 5.9,
-"1vg6ouxoawg": 6.6,
-"1vja9d44r5q": 8.4,
-"1vjqlsa52hi": 5.5,
-"1vks8gysbi0": 2.9,
-"1vnaxzkzeh1": 6.0,
-"1vpz8aby2pq": 5.7,
-"1vqjeprjsao": 3.9,
-"1vrsf4ai40s": 12.2,
-"1vrtfesbejj": 6.9,
-"1vrv5q4yml5": 10.4,
-"1vrvcd1pr12": 11.4,
-"1vsel2jtbdb": 5.0,
-"1vw9vsfgtf2": 6.5,
-"1vwpne1nyna": 5.8,
-"1w31qcs4fo6": 2.7,
-"1w39dfcnasp": 11.3,
-"1w407wdu3zs": 6.4,
-"1w6y1sazpa7": 5.5,
-"1wam6grmtj1": 5.2,
-"1wgnbm5zpt8": 9.1,
-"1wjujht9r4o": 10.8,
-"1wl3eurmu4u": 7.8,
-"1wlu35rkcgo": 3.4,
-"1wmj38ghiur": 4.1,
-"1wo8irkzro6": 7.0,
-"1wpmkefk1b2": 6.4,
-"1wpoumkuu2v": 3.5,
-"1wq99bupseo": 6.2,
-"1wt0n9c059u": 4.1,
-"1wti7q8zfut": 2.3,
-"1wtr915rnsp": 2.5,
-"1wtsycmpl8z": 3.3,
-"1wwnqnr97bp": 2.6,
-"1wxcrgj6b32": 1.4,
-"1wxy2snzm8k": 3.6,
-"1x0fbmxlqr4": 12.5,
-"1x10xaxv9jg": 8.6,
-"1x2lq0ekqfk": 2.3,
-"1x4evjb7p3j": 6.1,
-"1x4s31wgtr0": 7.6,
-"1x69qlj5jfz": 4.7,
-"1xerp2afef5": 10.4,
-"1xh6q3fham5": 1.2,
-"1xi3bxspuoc": 6.3,
-"1xnhqielc5q": 5.4,
-"1xnra3mwkd5": 1.2,
-"1xoihpnw3nl": 7.2,
-"1xqct3qqkvb": 4.2,
-"1xrd2ov7xff": 3.0,
-"1xsktrfc3uc": 1.3,
-"1xtkz7tf4q3": 12.6,
-"1xw0lqxpatg": 8.8,
-"1xzn8hho3hf": 3.4,
-"1xzuh67iuup": 11.3,
-"1y0s6nr0224": 10.9,
-"1y0yikizuna": 8.7,
-"1y153h1fxxf": 9.2,
-"1yapxo6a2ry": 6.2,
-"1yavae7x9f3": 3.0,
-"1yc15ipr090": 2.6,
-"1yd64tpo6rd": 11.8,
-"1ye3qgve4df": 3.1,
-"1yhazs1dsz6": 10.0,
-"1yjoi4vjt4w": 4.4,
-"1ymvww5whz5": 9.3,
-"1ynyxzc4s9f": 2.3,
-"1yovr188var": 8.5,
-"1yp077yksoz": 8.9,
-"1yp5f7udg4s": 12.0,
-"1yps40bwh9s": 4.4,
-"1yq1gyftbc9": 14.0,
-"1ysdv0ksxl2": 11.1,
-"1yvk6g6o8n8": 2.4,
-"1ywhef4cpm": 1.8,
-"1yxo452s1ih": 5.0,
-"1yxxtpqkygq": 8.2,
-"1yy4u4o5u0g": 4.1,
-"1yyoku0hqu2": 2.8,
-"1z15b6ae8p7": 5.7,
-"1z334wa30rs": 9.0,
-"1z3gpza34wk": 5.3,
-"1z3r4pqlnm1": 4.7,
-"1z54fwjzo5": 3.6,
-"1z7zx0t1n3t": 10.6,
-"1z91pasbrex": 2.2,
-"1z92couunhv": 10.9,
-"1z980qwx0kl": 7.2,
-"1z9govwayei": 11.9,
-"1zbkpdkk6sr": 11.7,
-"1zcwyqdzuv5": 1.8,
-"1zemts7ew4c": 6.1,
-"1zg8hqb2oao": 9.5,
-"1zhdibxv279": 7.6,
-"1zhtumsid5o": 7.7,
-"1zj9av60j73": 3.7,
-"1zjkh4dhw3f": 11.8,
-"1zmwpc132u6": 7.5,
-"1zneaptq4am": 3.7,
-"1znyqqmd7cy": 8.9,
-"1zo7cb90fqx": 2.7,
-"1zp9onp0ur9": 5.3,
-"1zqf6f1z0yk": 4.1,
-"1zqxduuterx": 3.1,
-"1zs5bh9l2bg": 7.0,
-"1zt1k2vxi7a": 9.0,
-"1zuumglvbcb": 8.1,
-"1zw5j6ekcd4": 5.5,
-"1zzfa5tfly8": 7.6,
-"1zzj1fnvcvt": 12.5,
-"2028d7wzgkg": 3.5,
-"20825gggzlt": 6.0,
-"20986viu5j3": 8.7,
-"20beg3y57pc": 2.6,
-"20btrrep42p": 3.2,
-"20bzsv0k2gd": 4.8,
-"20es6vevjp8": 3.1,
-"20fwh2kco25": 2.6,
-"20g4xlusees": 4.2,
-"20pt24ai9ey": 7.8,
-"20qtnyfsa2f": 5.1,
-"20sae6uwg6e": 11.4,
-"20ua0vikp2n": 1.6,
-"20uu05ujos7": 4.7,
-"20vhhwg91jf": 8.3,
-"20vxs6n0910": 1.7,
-"20wd17hrgop": 8.5,
-"211womzjwqf": 10.4,
-"212htlvb5k0": 3.8,
-"2132lvjrrd8": 5.5,
-"215fh0lffgr": 12.9,
-"216eia8s0rj": 9.7,
-"219dr605e4f": 5.2,
-"21ao05iof2l": 11.1,
-"21b5bk0pdwe": 5.1,
-"21cgyc6r1ul": 8.4,
-"21cia110qun": 8.1,
-"21dndslrue9": 4.6,
-"21fs1zg2eo7": 4.4,
-"21lbte8xsyj": 8.9,
-"21n5l5rox77": 4.9,
-"21oknyr9vao": 8.1,
-"21qm2htjvy5": 9.1,
-"21vdd0dpw4s": 1.8,
-"21vzil4dvf3": 8.0,
-"21wrpgmbf4e": 2.7,
-"21zhxeigb0g": 5.5,
-"2237f5dmssg": 2.0,
-"225oq6o9jio": 6.8,
-"227df2w5efd": 9.7,
-"228tsqf4mxo": 4.1,
-"22awbsdw8hi": 5.4,
-"22bf7qehl2n": 2.1,
-"22c73uttqtk": 7.6,
-"22cixrjevlp": 3.1,
-"22dft5gu4fl": 2.9,
-"22it8sptrss": 9.3,
-"22jjbkk62g0": 11.3,
-"22jktrptne": 6.2,
-"22kjlzgarer": 8.5,
-"22kmw7amqs1": 3.2,
-"22mpud6zcn0": 5.9,
-"22ognkqemdq": 5.9,
-"22qbdqd469g": 11.4,
-"22skee5zdam": 3.2,
-"22srvcai6l3": 1.8,
-"22tw5n7vm0v": 9.8,
-"22wk0lg9z46": 8.2,
-"22xaydhilw7": 8.3,
-"22xiqx9ry3s": 5.9,
-"22ysx6exaxr": 3.0,
-"22zhuvbbmqh": 1.3,
-"230d1j61bqb": 6.6,
-"230xlm6kih7": 2.1,
-"233t0i14ehf": 9.8,
-"233utnq4ixm": 1.8,
-"238cvrfn4es": 5.3,
-"238skql4gca": 3.3,
-"239zy0ewcah": 6.8,
-"23d32b9bxuq": 2.7,
-"23f9x6r89j9": 10.3,
-"23krgqb8dv5": 8.7,
-"23l4hwf3rj8": 4.1,
-"23lyo9rpzr0": 3.4,
-"23mgcoyl9lq": 5.7,
-"23mo6xaf8ko": 9.0,
-"23qjy0qj131": 6.3,
-"23szwrnw35n": 5.0,
-"23usot3j06p": 3.0,
-"23wjwxxi4bs": 1.5,
-"23wucfssa1z": 5.6,
-"23xybvjiq9a": 3.0,
-"23y30j4o902": 4.9,
-"23yg8t90k0e": 2.3,
-"240lek1pgsk": 2.0,
-"241dcyf7w38": 10.3,
-"241udv1ey2c": 6.1,
-"24506pfrsoj": 1.8,
-"245t92nx0v8": 7.4,
-"245wm3lu69h": 6.6,
-"247ulc9iwnd": 11.8,
-"24alq4p29jm": 2.7,
-"24as3p2v96w": 5.9,
-"24bcwxq1b8n": 12.2,
-"24bgc2awwww": 2.9,
-"24bvhbc85u9": 13.6,
-"24enz7z87eg": 12.8,
-"24j0l41nmcr": 10.8,
-"24kl6mkra9v": 3.1,
-"24l059l2403": 2.0,
-"24lypvz3jqj": 9.0,
-"24mv6yqosup": 6.2,
-"24na77bqsw4": 1.2,
-"24norp1f6se": 8.8,
-"24phr0g8zkj": 11.4,
-"24pysnkvzv5": 10.8,
-"24stol6gtbk": 4.9,
-"24szdp2o00d": 1.4,
-"24tp1jtdq4h": 11.3,
-"24u87400n1u": 2.8,
-"24u8gduipma": 8.7,
-"24v8hasrohq": 7.6,
-"24wndpfmii8": 4.9,
-"24wowxo7ouo": 8.1,
-"24yleqe4g2r": 10.8,
-"24zkmtqbdzm": 8.4,
-"250xxq2dq2c": 2.2,
-"253a220to5a": 7.0,
-"253htdfxs8l": 11.1,
-"258azrc63r3": 3.4,
-"259nhy8u5z3": 5.0,
-"259sccqmvby": 5.1,
-"259shx3tfli": 9.9,
-"25bjhbzc8cx": 5.6,
-"25d1dkq37ik": 3.2,
-"25d9wnopank": 3.4,
-"25fzdebtq3b": 11.3,
-"25gmyja20j4": 10.5,
-"25jd8hu1p54": 6.5,
-"25kkrdwtdzl": 3.3,
-"25mbqu3d7ld": 11.4,
-"25nbiig4r1l": 10.9,
-"25o9pxc4sw5": 7.6,
-"25qwgig9jv2": 7.7,
-"25sy1xkxyf5": 1.7,
-"25uqqc86ufg": 8.9,
-"25us5kib1wc": 2.3,
-"25utnd76lel": 6.8,
-"25v4rito4r5": 5.8,
-"25vilo71c7a": 3.8,
-"25vuw2ve2qt": 11.3,
-"25wdz878upn": 9.3,
-"25wr840ndxn": 7.4,
-"25wwrkabbwh": 1.1,
-"25xl5w21gg0": 12.6,
-"25z0h4y1qix": 9.9,
-"25z804ptemy": 11.7,
-"262ra448vgn": 1.7,
-"262z4xmf7x9": 9.5,
-"264bav2f037": 3.9,
-"2653jazh1mt": 8.0,
-"268etzz8lli": 9.7,
-"26bjq50069c": 9.9,
-"26bnxudyb1s": 2.8,
-"26clbg44bye": 9.9,
-"26d6vlyr811": 2.6,
-"26fgrrr4za3": 7.9,
-"26hviuj9fyo": 3.5,
-"26i0khp7mtd": 2.7,
-"26jundbuvax": 10.1,
-"26lgwtwhydw": 6.5,
-"26ocdz6gm9g": 9.9,
-"26phxsutz37": 5.0,
-"26rr0hjoswq": 6.4,
-"26v5g2stpis": 6.5,
-"26xb8hunlmz": 8.5,
-"26xctt0z63o": 3.2,
-"270b7vxk1tu": 4.0,
-"272eokvalty": 6.6,
-"272kl126pfp": 10.7,
-"272m41jbiml": 6.2,
-"2738dur0coa": 9.7,
-"273xd2rqha8": 10.4,
-"2757l7w68oy": 3.3,
-"276iii2ctw0": 10.8,
-"277gm13fwd9": 4.5,
-"277mv3uqd32": 6.8,
-"278ufsk9v5s": 2.3,
-"2794l5onvkg": 6.8,
-"27cb7ar111y": 3.7,
-"27cydug7m45": 1.4,
-"27ep10n6g1m": 4.9,
-"27esc7tt1aj": 6.0,
-"27ex80r93r0": 5.3,
-"27few1fzplb": 5.1,
-"27gijb3nhxy": 2.9,
-"27h7qe3ebhr": 2.7,
-"27ielrnbbvo": 7.6,
-"27kt04p9kub": 3.9,
-"27loz7wegv2": 3.6,
-"27n4rf9xtcs": 9.7,
-"27rhcus11k6": 3.4,
-"27t7nmvgiiw": 7.2,
-"27uaflotg7p": 3.9,
-"27vk3wly9do": 8.2,
-"27w9cl4je5d": 5.9,
-"27x0gyd3z93": 2.6,
-"281ld46yjcd": 11.9,
-"282ox6hwn8w": 13.7,
-"284ajmccabx": 6.8,
-"28624xdh3ff": 9.4,
-"287pk71f6ou": 9.3,
-"28b3wetypzw": 7.8,
-"28bvm7amt9p": 3.6,
-"28fhf5g9g4m": 4.9,
-"28ijwcdsbgl": 7.1,
-"28iplb00uk0": 1.6,
-"28li87fb14u": 4.0,
-"28lmocaq8zz": 7.6,
-"28pnm3tgv5o": 3.2,
-"28s17xclsqg": 11.1,
-"28vgys85hdl": 4.5,
-"28w89bxsu7z": 4.2,
-"2909o76za3n": 2.3,
-"296bl4eb0dt": 4.1,
-"296cedq83ic": 10.6,
-"29ai81flnz": 8.8,
-"29baao343f3": 10.6,
-"29bv4ro7x1u": 13.9,
-"29egtgc9kmq": 8.2,
-"29gyy40zwnv": 8.1,
-"29ktr803m7b": 5.9,
-"29lvnbwmxzv": 8.4,
-"29o8vglh0ri": 2.6,
-"29phbojja8w": 4.9,
-"29pj8un8cry": 5.8,
-"29tsingu7w5": 12.2,
-"29va19yx7ev": 3.4,
-"29wfh2i1hj8": 9.4,
-"29xtvfdyjsl": 1.9,
-"2a11fuhp3ar": 11.1,
-"2a1b38s6ulh": 4.0,
-"2a1l67q46ly": 3.3,
-"2a223usl06n": 11.1,
-"2a6jd059ndo": 5.6,
-"2a7n19fajrb": 6.0,
-"2a898hog357": 1.6,
-"2a9ecdowzzy": 11.5,
-"2a9pg5neonk": 10.2,
-"2a9t4zwnpso": 4.2,
-"2aaks59h6yc": 2.8,
-"2ahl8x7b95h": 5.2,
-"2amqkk56qim": 2.5,
-"2amtua7qv34": 5.6,
-"2amxx70pygd": 3.8,
-"2an8eg88o8p": 1.4,
-"2an9i0sq3j5": 2.3,
-"2anuxecmp0r": 9.9,
-"2aoppaeeurk": 8.2,
-"2aozyxz743a": 2.6,
-"2ar5ore4pl5": 2.8,
-"2ax9qd3ei0u": 5.7,
-"2ay6y90lfdo": 4.6,
-"2aypf3d6q76": 5.5,
-"2ayszryf395": 7.3,
-"2azfde13uxo": 5.1,
-"2b38p0ekqn5": 2.7,
-"2b41k87vr2d": 2.2,
-"2b5q953ikjr": 3.7,
-"2b6k6tcjuhs": 12.1,
-"2b6tijghkmk": 8.6,
-"2b7t7ocowsy": 10.4,
-"2b7yveg2uo9": 3.0,
-"2b8l2q5ojqz": 1.7,
-"2b8osdbybjj": 9.3,
-"2b9qwt4pvuz": 6.8,
-"2bb3pjql43k": 5.1,
-"2bc5ve1covn": 11.6,
-"2bd59iz7l6p": 1.7,
-"2bdh0sbo9f1": 2.8,
-"2bejqt7gjds": 6.6,
-"2bfn0npeb9g": 5.2,
-"2bfy8e3mww8": 10.3,
-"2bhe1d0vety": 5.8,
-"2bjyle1tuv0": 8.9,
-"2bkqydq844z": 2.0,
-"2bldqarzju": 10.8,
-"2bm8utp76as": 1.5,
-"2bpfzha2ybk": 5.3,
-"2bpka8tu01q": 5.1,
-"2bqd4bnxwgg": 8.9,
-"2bspfftz25m": 9.0,
-"2bti9eskk6m": 11.1,
-"2bv00l2t7ee": 5.5,
-"2bvk5rur3b6": 5.2,
-"2bxvrxp5nd0": 2.3,
-"2byay6r8yiq": 7.5,
-"2c1jpkjiu3n": 5.3,
-"2c1svrsops3": 9.1,
-"2c21ok9r4q": 7.8,
-"2c4c6cloyyz": 1.8,
-"2c5y910y4yj": 5.2,
-"2c6w274op3z": 2.6,
-"2c7f3uwq2jg": 10.7,
-"2caz9oqbidt": 6.8,
-"2cb74h34ynp": 6.9,
-"2cdgrwq8j80": 4.0,
-"2cfuh5p6ey9": 7.4,
-"2cgmruixots": 7.7,
-"2cgzceazsyn": 12.1,
-"2chzhszfc9g": 2.4,
-"2ci9grh4ped": 9.8,
-"2cj3f9cjoxr": 2.8,
-"2clo2jh5ci9": 4.8,
-"2cmtadzaoek": 4.5,
-"2cmxn2nxoou": 6.9,
-"2cqgyi2h049": 1.9,
-"2cqj3q9paau": 6.2,
-"2cqkjf3d5ma": 12.0,
-"2cqxu4btz9o": 8.1,
-"2cr57bqv4wz": 2.4,
-"2cuagvlh7tw": 3.4,
-"2cvj395hpmb": 5.0,
-"2cyppk521lr": 11.8,
-"2czdkdu6cn5": 5.8,
-"2d1chrimvo1": 5.0,
-"2d1qni3hs9q": 7.2,
-"2d5now613sq": 3.3,
-"2da3ye6e2hv": 9.2,
-"2dac7x45rvd": 5.6,
-"2dcs20enjc4": 6.7,
-"2deanazcj4s": 4.5,
-"2dga4w5umkj": 5.6,
-"2dgdi3pgyrh": 11.4,
-"2dh449fqi6i": 5.7,
-"2dkbhtiquih": 3.6,
-"2dlsonozkug": 2.4,
-"2dnavjv5hwv": 2.6,
-"2doo3sihnvt": 3.1,
-"2dpbcmd0aul": 2.1,
-"2drfja5v03n": 2.3,
-"2drg5xw1cos": 2.1,
-"2dsn3vq6qvm": 2.7,
-"2dtcukwm5yi": 7.0,
-"2dtip40f924": 12.5,
-"2dw98gceu9h": 3.1,
-"2dwufx2kcw7": 3.5,
-"2dyivtryata": 2.1,
-"2e0ehnbcig8": 5.3,
-"2e0sn3cuovd": 4.5,
-"2e3g1z03qao": 7.3,
-"2e5h91e9uap": 5.3,
-"2eatxc62mxb": 9.7,
-"2eb94bx5x0y": 11.6,
-"2ed9u9g5edl": 9.0,
-"2edin2ctji3": 3.1,
-"2ee7kvlxxq1": 9.3,
-"2eegq4ee39k": 3.7,
-"2ef3bf4qbup": 1.9,
-"2ehkzak9iz": 2.3,
-"2eimr4lmoxo": 7.1,
-"2eksd7m36v2": 10.1,
-"2elpodgqj7o": 5.8,
-"2elr9oukbg2": 1.4,
-"2eo87yzb1ef": 3.0,
-"2eppmfgx1rv": 3.8,
-"2eqvp28ex1": 10.9,
-"2ert7zxawqv": 3.3,
-"2es4xkr37e7": 5.4,
-"2esdokouinw": 11.6,
-"2etkarhxjzi": 12.1,
-"2eujw4kcdhw": 9.0,
-"2ev1260prvt": 2.7,
-"2ewfet83vz4": 4.7,
-"2exe6k9k7nm": 6.4,
-"2eyi3yr9uh9": 4.5,
-"2eyryv3gkja": 9.3,
-"2f0a7wxdz65": 7.9,
-"2f0v19g9bw1": 0.7,
-"2f3zyrr9lca": 4.8,
-"2f72mmc240q": 9.2,
-"2f97xpco51j": 6.9,
-"2fa3ihyxa09": 2.1,
-"2fccl7xb3bu": 1.6,
-"2fhm6imhano": 4.0,
-"2fkoifp7440": 6.2,
-"2fl80vtpnd1": 2.8,
-"2fl8nfiljjt": 6.2,
-"2fly5omzve8": 3.8,
-"2fmz3vbfiy9": 16.1,
-"2fn6c6n2g5z": 5.8,
-"2fnltl9upgl": 3.9,
-"2fq2dg254f": 4.8,
-"2fs2wd8rrhm": 11.1,
-"2fsa101ymam": 6.8,
-"2fsos5x6a0i": 8.9,
-"2fu1wmpa0iq": 3.9,
-"2fuyctcdbx5": 3.3,
-"2g01liqwxa": 3.9,
-"2g33dc6weir": 5.7,
-"2g3yuzoeruk": 4.4,
-"2g4a4yyc73j": 6.3,
-"2g50p4glij0": 4.6,
-"2g758kg2rgl": 7.9,
-"2g7h3uc1gh6": 7.1,
-"2g7w92rhsjs": 5.0,
-"2gatsveaqng": 11.2,
-"2gawsha7x2d": 3.2,
-"2ge7m834rhe": 7.5,
-"2gg4vnfzpp2": 10.7,
-"2gh4te7bhu4": 3.7,
-"2ghm0gfix9b": 6.0,
-"2givjl204zb": 2.1,
-"2gjk1srb79": 9.3,
-"2gk88hvb0jg": 3.3,
-"2gl9xycjewj": 7.4,
-"2gldwasscvr": 6.2,
-"2gni8tgsyuh": 12.6,
-"2gob4dlhw5n": 6.7,
-"2gof397ol8k": 6.7,
-"2j3lsiflb7": 1.7,
-"2joihxi355": 2.2,
-"2l2uta68tx": 12.7,
-"2l4tol7e1i": 2.4,
-"2lkdh5st8n": 6.7,
-"2mry0cqxx4": 10.6,
-"2ooz107mug": 9.3,
-"2qfuysn6t3": 4.3,
-"2sj1hlo08z": 2.8,
-"2tx6gatvvf": 9.7,
-"2w8t98y9lv": 3.1,
-"2wzrdnfvyb": 7.8,
-"2xv5sfi757": 1.8,
-"305vmckzd3": 9.4,
-"308znj4mo3": 3.2,
-"3536aabt2a": 6.9,
-"359r5xcspu": 2.5,
-"3bswifxnlb": 2.2,
-"3btdipzj28": 1.6,
-"3e6txyyo1b": 9.3,
-"3f6u2xqul9": 5.2,
-"3f9khgv8a0": 8.8,
-"3in3i73yuf": 4.9,
-"3iy3d1e6zu": 8.0,
-"3lo27ydr5f": 5.0,
-"3md24xnzvp": 1.7,
-"3ox10q2pwl": 1.5,
-"3pnmpau9tc": 3.4,
-"3px6nsbp6k": 8.0,
-"3rbc4xkk70": 5.2,
-"3rgkp2qh6r": 9.8,
-"3ruz2bdz6p": 4.8,
-"3sl7tpdaxo": 7.9,
-"3svbo7d5pi": 8.5,
-"3t8muic014": 3.1,
-"3vspjvsgt8": 3.1,
-"3z0o9yf9yo": 7.7,
-"423007vil0": 6.5,
-"42f4oybcfp": 6.0,
-"42qyly71fu": 13.6,
-"42r3bnfbio": 6.8,
-"441tm747ni": 1.9,
-"44pc8fobcg": 7.3,
-"461xsohnof": 8.9,
-"464is8dkcz": 11.7,
-"471tldtcqz": 2.7,
-"4c5b40oluv": 2.7,
-"4dvcdb0lca": 8.7,
-"4ecba7ajcs": 12.2,
-"4g7sucabrv": 7.8,
-"4gif517rpj": 4.6,
-"4gklz4zccp": 8.9,
-"4kymp1yh2q": 1.9,
-"4otf1o1lxv": 6.0,
-"4qbxp0jqjw": 12.2,
-"4rtjdst3ry": 3.2,
-"4t89ddrb25": 6.5,
-"4wnfcsfwta": 6.6,
-"4wybs6ehp": 9.2,
-"4zidczj7x2": 10.9,
-"4zn3b613ip": 8.6,
-"50ftesjgpp": 8.2,
-"50o1bhm984": 5.2,
-"511iwh91pu": 5.4,
-"51acqu35h8": 3.8,
-"53z437xh16": 4.8,
-"5782pokrtx": 7.9,
-"57a5dt29hh": 6.1,
-"59smzn6okb": 4.9,
-"5bc9avyrov": 2.2,
-"5boytoj92z": 4.6,
-"5c1xw3wz0v": 2.8,
-"5hv9731ya6": 10.1,
-"5inximmq74": 3.8,
-"5jwye178sd": 3.4,
-"5k7ie84z9g": 1.8,
-"5kzsombexw": 3.2,
-"5ngt4hisgc": 2.9,
-"5psm3sfks": 1.7,
-"5qa7jg88su": 3.0,
-"5udblcfcx7": 6.7,
-"5wiqzwwl1g": 3.5,
-"5xi14q0fuy": 6.4,
-"5xufwa2yke": 2.1,
-"60xh7398sp": 8.5,
-"62rbtht56w": 4.2,
-"62vvocr4cn": 1.5,
-"62w3ct1ncb": 6.2,
-"63r2wr5pg7": 6.7,
-"665eso0sxx": 3.3,
-"679onfs0s7": 10.9,
-"68j8nsdn1h": 10.5,
-"68lr0yxg1f": 9.1,
-"6bqorib6ox": 2.2,
-"6dg8gbawec": 5.4,
-"6guze6rxf0": 3.5,
-"6hwj5y7vn1": 2.7,
-"6izdfyt7nm": 3.0,
-"6jhcic4cox": 4.5,
-"6ldc14ydos": 7.8,
-"6p0iccb237": 3.4,
-"6pqjqrbtmn": 10.8,
-"6q38yhacvy": 9.9,
-"6qdx33r2ew": 7.6,
-"6rzbz3upy9": 2.9,
-"6siu1jz2u4": 8.4,
-"6t8cgs4o0l": 12.0,
-"6tdwa1ae27": 10.6,
-"6uz5fpdvsl": 4.9,
-"6ztw2mfq7q": 9.4,
-"71ga54jtke": 10.4,
-"73vm9bw0o7": 1.9,
-"74w8lzgo3m": 6.6,
-"7521ppycbt": 11.4,
-"75n4994blf": 11.4,
-"76flhxoywy": 4.8,
-"76ftj3n3ny": 8.1,
-"76zjgr0w2s": 10.0,
-"77aqka7la7": 3.1,
-"77bayy7wez": 5.6,
-"78tybwe1dg": 9.6,
-"7b3uw4g2v8": 10.0,
-"7elisezsuv": 3.7,
-"7g3vaa8166": 1.4,
-"7na8or0wx5": 2.2,
-"7ooijq47zm": 2.9,
-"7q6x4tnxs4": 1.8,
-"7tjzgrm333": 5.8,
-"7tnsw9cw5s": 5.9,
-"7v1hhvd8r3": 6.6,
-"7vrp6wsovf": 4.2,
-"7x98z6bqgd": 3.6,
-"7y203ucs51": 9.5,
-"7yq82ev8bk": 2.3,
-"81byw05fke": 5.9,
-"82a58rxi0i": 3.2,
-"82ra70exol": 5.0,
-"83iwaon58o": 9.0,
-"84iky92is9": 3.4,
-"85cohyf8n4": 4.8,
-"86gm0610du": 10.2,
-"89n4aas1uw": 8.8,
-"8a5bx11sum": 10.2,
-"8asnrw4bws": 10.7,
-"8b7htmnden": 12.3,
-"8bgkzafsjz": 4.5,
-"8cinkvjapj": 5.8,
-"8d6438gieq": 1.7,
-"8damcdixsz": 1.7,
-"8ffzj6ydf3": 4.3,
-"8isx61wdbc": 6.7,
-"8j1v218tw8": 10.4,
-"8lk8yamiot": 5.3,
-"8m27c6e2f7": 3.4,
-"8omk0ollug": 9.1,
-"8qcd8i3lwj": 10.7,
-"8sfdkoq9ly": 3.7,
-"8tfx0emqp2": 9.8,
-"8tmvbmndd0": 16.6,
-"90q3x78da7": 1.4,
-"90wgqyoapk": 11.6,
-"94hsvv6gw8": 1.4,
-"96tw7veh6m": 8.6,
-"9830cpupm0": 4.7,
-"99m5xhnlu0": 6.6,
-"9bdem8a7x5": 3.0,
-"9cc83u3ipq": 4.5,
-"9fvvxb52vt": 2.4,
-"9g7x4fnz9y": 1.1,
-"9kealton2p": 5.5,
-"9kq8wqf91d": 2.2,
-"9md5pv7k6w": 11.2,
-"9pt4iwuouf": 6.5,
-"9qdubfgty6": 11.4,
-"9r8vuxoq0w": 2.8,
-"9s8gpn7i6p": 8.4,
-"9sfoo2f594": 4.5,
-"9soz82s3hc": 2.7,
-"9u7h8fpn1r": 6.0,
-"9vaiwx087r": 6.7,
-"9vemmbe2fr": 10.5,
-"9vi1kenpxj": 11.6,
-"9wlc7oe0a3": 4.2,
-"9wlsmydma1": 8.2,
-"9yriuctw6o": 4.1,
-"9yv73g8pcs": 10.8,
-"9zp1u9jmp0": 2.2,
-"a1znwkvcvn": 1.9,
-"a2hgfo3rmb": 7.9,
-"a4ka99tgan": 11.7,
-"a4qotdpmyj": 5.7,
-"a52nbdz3fp": 8.7,
-"a7hy5rsqyr": 11.8,
-"a7ogtvbhpt": 3.3,
-"a88urbhzb6": 7.3,
-"a988oucfa4": 10.9,
-"aby0xc70rv": 13.5,
-"acyidlezaa": 5.4,
-"adgqqvfzj2": 7.9,
-"af5dj2xyz7": 10.0,
-"af6ybytivt": 2.6,
-"aff8r0nsb8": 6.4,
-"afl6yk1f5d": 2.7,
-"afrsbocqaw": 10.1,
-"aif75hqelp": 2.4,
-"ajmakxxly9": 4.0,
-"ajplwmsfjk": 7.8,
-"ajsd7oyq0a": 3.3,
-"aq13uwshpz": 6.2,
-"aqgyxom1hs": 9.5,
-"aqoe0tx8a9": 7.8,
-"at661lh02n": 12.5,
-"at9ny3xjyi": 7.4,
-"atay3tg8hw": 9.8,
-"ave7zcq9kz": 8.1,
-"avn1acfezt": 3.8,
-"aw22qxup93": 7.6,
-"awc6ut850p": 5.9,
-"azxomsr0m9": 4.7,
-"b1e15d53tv": 2.5,
-"b2gr54s411": 11.4,
-"b2m62u9g1i": 12.6,
-"b37oy57obe": 3.6,
-"b5v6j146tv": 3.9,
-"b9uhzc05i7": 7.2,
-"bb2a9svy9a": 7.2,
-"bbcff6snfv": 4.5,
-"bfyank7qfz": 9.6,
-"bh6wvz8t3": 10.3,
-"bi3lzeuahv": 5.8,
-"bis8gu3ktn": 6.3,
-"bm3315y1k5": 4.0,
-"bmvdif077e": 2.5,
-"bn3sepjcfg": 7.2,
-"bp68zw8jae": 4.4,
-"bq9vidfl77": 5.2,
-"br84i6jofl": 7.9,
-"brx9dfsn6w": 6.4,
-"bse0soxx22": 7.6,
-"bsgucfaomu": 4.7,
-"bxdz81a6oh": 12.6,
-"byypih7buo": 2.6,
-"bzcrs6zrhr": 3.9,
-"bzu40alrp2": 5.9,
-"c1x3insj42": 1.4,
-"c5p4u83iu6": 13.4,
-"c8os5avvlh": 2.6,
-"c8pqnjovak": 7.2,
-"c9wm6musdv": 1.7,
-"cdkcjndxg3": 4.0,
-"cf3yjrca4p": 2.0,
-"cf7afq5mt2": 3.9,
-"cfm1djqmg3": 11.9,
-"ch0k4l9d7x": 4.9,
-"cj4lxuk7i8": 2.6,
-"coohmapwtq": 10.5,
-"cp4gmwp8rm": 8.7,
-"cp69hjdi9j": 1.6,
-"cqv222odis": 12.3,
-"ctcz93gbl7": 12.0,
-"ctfykl0k9l": 3.4,
-"cuckq0bvnd": 3.4,
-"cwr3axpc5n": 6.7,
-"cwyg2by10a": 5.5,
-"cx5380bmql": 7.1,
-"cy6m46d3ao": 4.1,
-"czqodx4myx": 9.9,
-"d2ilu4s40v": 2.3,
-"d3o6g4my2e": 4.3,
-"d4267bvxxy": 1.7,
-"d599lbaf8k": 7.1,
-"d5icrpz9l3": 5.1,
-"d8k4nmuxse": 3.5,
-"ddnd964adp": 8.1,
-"detwjl9rbe": 9.9,
-"dhl669of64": 7.1,
-"dhwvxezmea": 8.4,
-"diev0bwrg5": 8.8,
-"dix44dk932": 1.8,
-"dnjo4cpht7": 11.8,
-"dojl8q4evr": 2.0,
-"dp6j9yc616": 7.8,
-"dsedgdr4l9": 4.5,
-"du71vyrx66": 5.9,
-"dz0erawihm": 3.1,
-"dz7ka8j9jd": 2.1,
-"dzm3fu2mty": 2.8,
-"e4m0gh92vn": 3.7,
-"e56e5aab72": 8.0,
-"e5ukht11wu": 9.5,
-"e6rtotzqtd": 10.7,
-"e7nj5g6ya0": 1.1,
-"e80to4nl94": 9.9,
-"e9jttzkusk": 10.8,
-"ebme7q145t": 5.0,
-"ebq604m4ep": 1.3,
-"ed8jtf9u81": 2.5,
-"ehtjf5v8a1": 5.1,
-"em6gr3zfw7": 2.1,
-"en7m9ucic": 7.1,
-"enuk85ffou": 3.2,
-"eojqz23waz": 5.6,
-"ep5dwqnsbq": 10.3,
-"epy2y8iv59": 10.7,
-"eqq6x8ubjj": 8.1,
-"eqx3bnj5on": 6.7,
-"es8984sby1": 2.1,
-"esibieiz9k": 5.9,
-"eves6f8bmd": 2.4,
-"ewlh5689b9": 12.3,
-"exa46vv9v0": 1.7,
-"eyc8wzzwd9": 2.2,
-"eyytgh0w1q": 1.1,
-"ezneu3653m": 1.4,
-"ezz8z4hku1": 3.0,
-"f1g8x45rz2": 11.5,
-"f229jshq4s": 7.6,
-"f41el54g0y": 7.1,
-"f6fonw2nec": 6.8,
-"f6qj6pt2z": 4.6,
-"f9akrujvg3": 4.4,
-"fauk1dts4f": 8.4,
-"fdirndm4aw": 1.5,
-"fdxoya591a": 7.3,
-"ffua2q4pkk": 7.6,
-"fgt4n9ng0a": 11.7,
-"fhpurp2t58": 6.8,
-"fi2flfmk0s": 5.4,
-"fjf5j8k53c": 8.0,
-"fjtjre6jp6": 3.1,
-"fmxtu68bgc": 2.7,
-"fq50twfvfl": 9.0,
-"fqy7kq53w8": 3.1,
-"frrnpb16gr": 3.8,
-"frwi3pketa": 8.3,
-"fryufvkwo5": 1.9,
-"fsjsvbnfpi": 8.6,
-"fv5xz769kk": 8.2,
-"fxydo66j6t": 2.7,
-"fycgb30xcz": 6.8,
-"fyrrd0y3j6": 2.3,
-"g5hlnk5sqv": 1.7,
-"g8joxhrlpn": 9.7,
-"g8x2m57ww": 12.6,
-"g9ubgkhpm2": 4.9,
-"gcomt4wzdv": 9.9,
-"gdwy6cjgcj": 7.1,
-"gdyu84cc8": 5.3,
-"gfl468nff1": 10.6,
-"gidwptrkwe": 4.0,
-"gmpuhnaibc": 7.8,
-"gnbmd406kv": 8.2,
-"gomq55j3eb": 2.7,
-"gpacnzfvub": 6.6,
-"gqbqunwflx": 1.6,
-"gtam90o2t9": 11.6,
-"gtpmu1cozr": 3.1,
-"gx63cgemp7": 5.4,
-"gy50rbv2l0": 9.8,
-"gydtd8pn0r": 9.2,
-"h1y3n184w": 7.3,
-"h27eqdmrnk": 4.4,
-"h33rubp0f5": 11.7,
-"h3v55zj71k": 5.7,
-"h4alnzzssn": 2.1,
-"h4hkb006qj": 7.0,
-"h4n0sw52aj": 14.7,
-"h5jffiwa5e": 3.8,
-"h6t0qjurnd": 9.2,
-"h7xx27q6en": 2.3,
-"h8ykeyxst2": 13.6,
-"hakgpyilwd": 9.9,
-"hcvmb4ka1f": 12.0,
-"heushc7xix": 8.3,
-"hf7l2h0bwg": 9.9,
-"hgep7z4t7j": 2.5,
-"hi7wh5o2w1": 9.8,
-"hk8zjfdunu": 6.2,
-"hkb8s834r4": 10.0,
-"hmpsyacwpp": 8.7,
-"hmwj4eypju": 6.5,
-"hn7bue76kw": 10.5,
-"hnxq4wmj9k": 2.2,
-"hpwzz6qw6m": 3.0,
-"hvhq7rcn4s": 6.0,
-"hx6dhjasfb": 5.6,
-"i2o8ben4rc": 6.1,
-"i4a9ho8n49": 13.1,
-"i4b01uoxhq": 8.4,
-"i4tf4hnjuk": 8.6,
-"i7al1cffvo": 2.7,
-"i8kpn89gqg": 4.5,
-"i9ggc88295": 12.5,
-"iaap9s227z": 5.1,
-"ib917vdl3o": 6.1,
-"icx3dft9z": 4.3,
-"ide4xi2jo6": 6.5,
-"igmhc6dd0z": 11.7,
-"iha7omlzsc": 2.7,
-"ij1v6q3c53": 2.6,
-"ilz7i6loy6": 2.6,
-"ip51ptwifk": 10.2,
-"ipl19m8at5": 10.9,
-"iseeglnp4a": 4.2,
-"itsffuo01z": 11.8,
-"iw5tcb1bhk": 4.6,
-"ixcn5isxch": 2.3,
-"j3dmfvh0z3": 11.9,
-"j4wdqvjirl": 2.7,
-"j8ljst7dmg": 8.1,
-"j8tvcmcdhj": 8.2,
-"j92v597a2l": 6.8,
-"j9i01ppbiy": 7.5,
-"jcpz3ts9qr": 6.6,
-"jctvtkqao8": 12.0,
-"jdbs3iz9in": 4.9,
-"jfozor8xep": 12.5,
-"jgq5xj10yt": 5.8,
-"jh8zzuuowj": 6.4,
-"jizfadtr73": 7.5,
-"jjbata5hwm": 5.2,
-"jmsimjazme": 1.9,
-"jnhw1f62lf": 12.1,
-"jo8qzhzva7": 7.2,
-"jox8q33ad6": 10.4,
-"jq5oel8dlq": 9.4,
-"jqbab4euil": 3.6,
-"jqebjqld14": 13.7,
-"jt5jk64fyv": 12.0,
-"jt63415l1x": 3.0,
-"ju5ule8wbj": 8.2,
-"jum1rylk0y": 8.3,
-"jvsg3j87wx": 8.9,
-"jxjphfbmyn": 9.9,
-"jxsm7tn3nf": 7.1,
-"jylkrsxj68": 8.2,
-"k19lm1edsz": 7.2,
-"k1p2qsoxkl": 1.8,
-"k1r8bu9rw2": 6.1,
-"k28npi4wrn": 8.1,
-"k4cwbdj9as": 7.1,
-"k4h2ntco51": 1.6,
-"k50frdn356": 6.7,
-"k5wrof735q": 6.3,
-"k8rrdda0rc": 6.2,
-"kc3q7cx0fg": 6.8,
-"kcetxtkxo9": 13.6,
-"kdbgl91ovs": 12.2,
-"kde3z1jq79": 2.3,
-"kgs98gfz7u": 2.1,
-"kmctegwudo": 5.1,
-"knp2qnlvwu": 1.8,
-"kodb9poxzr": 11.6,
-"kqhyloy1qe": 10.0,
-"kryzhxlew9": 7.5,
-"ktq9zpkh68": 3.7,
-"ku4iausmjr": 8.6,
-"kwa7rs48uz": 5.1,
-"kwpbmk84sd": 6.4,
-"l0u1u00joo": 4.2,
-"l2rhrq1mu3": 8.7,
-"l3npo5gzzo": 2.7,
-"l5sbu61z5q": 11.4,
-"l7xb1luvi7": 2.5,
-"l7y7h66pmb": 5.8,
-"l865xduyha": 5.7,
-"lal300lh4h": 11.8,
-"lba4f9sizc": 4.8,
-"lco9ncwou2": 1.5,
-"lcueqolfqd": 2.2,
-"lgwi1jea03": 6.5,
-"ll1jxvwwky": 1.8,
-"llhyf2nbgo": 8.1,
-"lm36lqqjsi": 5.8,
-"lp46dac9i6": 4.0,
-"lpa24d0qsd": 4.4,
-"lplyg3e179": 1.5,
-"lqtul7nm43": 2.1,
-"lrv5p0xdwp": 7.1,
-"ltgjle4bd": 7.2,
-"ltz094606u": 11.3,
-"lzwgad8ykq": 10.7,
-"m0j3zlqwtt": 10.0,
-"m1mj22ouu7": 2.1,
-"m2o3hzii68": 6.2,
-"m3ju61wlow": 4.8,
-"m61f8pybmg": 2.0,
-"m8tee07a41": 1.8,
-"mas82qrpxg": 8.6,
-"mbvhzo8xc4": 4.4,
-"mbysglvfok": 5.9,
-"mdgwwbm4ss": 6.9,
-"mefyxm6mkn": 6.2,
-"mh0mmrdios": 10.6,
-"mhs6mgcv5y": 7.9,
-"mkl8my0bou": 14.3,
-"mmhmem1fc": 8.4,
-"mnn26kk4qf": 1.8,
-"mr1yx76zmw": 4.4,
-"mr77ozfxcc": 6.0,
-"ms7ws1ubhd": 9.4,
-"mspkthzcyn": 4.0,
-"mx17pqav9j": 6.9,
-"myw3mbwdj5": 4.1,
-"mzfwmc5qk8": 9.5,
-"n1clsnmpne": 6.5,
-"n1l1svka": 6.6,
-"n1qqxplt7w": 8.4,
-"n5bu2lcdue": 5.2,
-"n7gykj3clt": 5.3,
-"n7qfdiwy4m": 7.8,
-"n9hotm8c80": 2.0,
-"namtvkflb7": 8.9,
-"nb5ptbxp83": 10.7,
-"ndpfitbszk": 2.0,
-"negtr1vvir": 1.2,
-"newjup5t2n": 3.7,
-"ng1fl39htb": 9.5,
-"ngn1e13jb9": 9.7,
-"njg56yhygg": 4.2,
-"nkyxokzb34": 3.4,
-"nldmg7u6no": 2.1,
-"nokoh1wklm": 9.9,
-"nol3soyu1b": 3.1,
-"npsbd48cse": 14.3,
-"nq747ohe3e": 1.8,
-"nrp968xsp5": 5.0,
-"nufms3755m": 2.2,
-"nza1r3gu60": 4.5,
-"o0qjhhkmlh": 6.7,
-"o38pic88jk": 11.8,
-"o3tna087h5": 9.9,
-"o7jgqkhwc5": 5.4,
-"o8f92lhsoy": 6.3,
-"odzb1tecsh": 6.3,
-"oesin29fmz": 6.0,
-"oexttdhbcy": 5.5,
-"ofebsrmmbl": 6.3,
-"oggpv2nzab": 5.9,
-"oh838lnqu2": 8.5,
-"ohvpld9wjr": 2.9,
-"ojm0f84iob": 9.2,
-"okd8jlrmio": 13.0,
-"olwmngd6fa": 8.5,
-"omclqqg7hg": 5.8,
-"omyi44hno5": 8.2,
-"ons3y752dh": 3.3,
-"oot0mwry4u": 6.1,
-"or5174negl": 3.2,
-"ou7tbdnzpk": 5.3,
-"ouocgg9s6o": 3.9,
-"ovez5xlp3": 10.4,
-"p1i5hjthih": 5.3,
-"p1mnwergeo": 9.8,
-"p3fq6fz6vn": 6.2,
-"p45rxufyeq": 8.6,
-"p5al164gjg": 1.3,
-"p912sqgp6k": 4.5,
-"pb5g195cq9": 2.3,
-"pcqrk4u411": 11.2,
-"pdam1h577w": 2.5,
-"pdoahxhd7x": 7.1,
-"pe2hevvgg6": 2.5,
-"phcqgb7qga": 2.8,
-"phhrdl2df5": 5.3,
-"pll532s7cj": 1.8,
-"pmhwrnmyao": 13.2,
-"pnhpiwxrau": 4.4,
-"po4p9glms0": 2.8,
-"poglnq8iga": 4.1,
-"pp4wficbgn": 7.0,
-"pporvi8lj3": 8.0,
-"pu72fijnwt": 5.3,
-"pu74tbayyg": 2.2,
-"pv6nm8ae2n": 3.2,
-"pv7h831zio": 3.8,
-"pz71fw3vk7": 6.7,
-"pzxx4dp2hx": 7.2,
-"q61zi4d73o": 11.1,
-"q6fl8b2sch": 8.4,
-"q7z8a48ctd": 6.3,
-"q8z9zyu8nk": 5.0,
-"q93o6g4drp": 3.3,
-"q9akegcwfq": 4.0,
-"qdbeo13b52": 6.2,
-"qe5yrtyoob": 8.4,
-"qf23mpep8j": 6.3,
-"qf2fdl0py1": 10.8,
-"qf78qiirun": 8.4,
-"qfdrb40l60": 10.7,
-"qhjj88unxe": 5.0,
-"qiubxgy43h": 11.6,
-"qiwt8cf442": 7.8,
-"qkyx3b9iy7": 9.3,
-"qlayrmyuso": 12.0,
-"qp8r9m1mjf": 10.8,
-"qtvahm7pbm": 2.2,
-"qtz3e6adpb": 11.1,
-"qzk5w1ts3e": 5.6,
-"r1iros8yfm": 8.7,
-"r2tt4a2skp": 8.2,
-"r3pqtw0lba": 8.9,
-"r4o5akjefz": 9.0,
-"r57ykglpwd": 9.6,
-"r7exsskv81": 3.2,
-"r84zqgn3lq": 7.4,
-"ra4125928o": 10.6,
-"rayf14cuqg": 8.3,
-"rbj3wr5geh": 4.0,
-"rc5fk22ogh": 8.9,
-"rccpzkyynm": 6.0,
-"rfoxlf0p3": 2.7,
-"ril2kagfmj": 2.8,
-"rj42vngma7": 4.8,
-"rkt3ao3042": 11.4,
-"rlt6675gtz": 6.6,
-"rmrpz4hb8m": 5.3,
-"rou8bmhxfo": 6.5,
-"rqbvx57lqx": 14.7,
-"rt57i3drdw": 1.3,
-"rusfvhriat": 3.9,
-"ruupgw3vbp": 7.3,
-"rv1nrvlaiq": 8.4,
-"rvo3ahwoo4": 9.0,
-"rxpwzgawr4": 10.8,
-"rylsv24mr4": 11.0,
-"ryxjeoefvd": 6.2,
-"rzh4lwmgpa": 7.3,
-"s0o4t129qf": 5.4,
-"s1cwootx1o": 1.3,
-"s3fioxytwu": 5.7,
-"s9fcdmp1ih": 2.3,
-"sc02q6u1be": 5.2,
-"scfuqs5lh6": 4.3,
-"sfz1ort33w": 6.7,
-"sh9sgelzgo": 7.1,
-"sjkwiawppb": 5.1,
-"sjylcund6n": 4.6,
-"skw5nc6e90": 11.0,
-"sl8jwr55b6": 7.1,
-"sn6trk9zn7": 7.9,
-"sngoqcjmqg": 3.4,
-"sokmzoahlo": 9.3,
-"spjxx7zbfv": 11.0,
-"sqlffj1iql": 5.2,
-"stuofc1qgs": 6.0,
-"surzk3zy2w": 4.9,
-"sver0eixhg": 5.8,
-"sxwztxvh2e": 12.1,
-"szjavc6cc0": 3.7,
-"szq03k3im1": 1.8,
-"t1bbjwbxs6": 10.8,
-"t1hcvhc0o8": 7.4,
-"t40kuiaoqg": 6.0,
-"t43xmrq483": 3.3,
-"t7xgyjvkfd": 6.0,
-"t88ou1cgs7": 6.6,
-"t8gt01b7g0": 8.5,
-"t932vnctrm": 3.0,
-"t9roz31egh": 3.6,
-"tbkwppxj5k": 5.8,
-"tca7xrvk6p": 6.8,
-"tcc7ezo4tw": 6.3,
-"td3ce2qq2v": 2.9,
-"tegq1i1yh8": 5.7,
-"tg1pjue9rm": 9.7,
-"tkpm9wko88": 9.2,
-"tn7wxhaghc": 14.5,
-"ts034he3k2": 6.2,
-"tt1e6ylrua": 8.2,
-"tu3ulsv3jd": 2.2,
-"tv2ez6yo3u": 5.8,
-"twfucttlk3": 10.6,
-"txwgauzz4u": 2.6,
-"u0begdtulh": 12.1,
-"u2f4hbwiuc": 8.6,
-"u7snl4aoqn": 8.2,
-"u8euduat34": 6.3,
-"u8vncdykoa": 1.2,
-"ubcknebmeg": 9.5,
-"ucwd3ebkvr": 6.8,
-"uff8guz7fc": 6.4,
-"ufysbu69el": 3.4,
-"uhf4jzd1zv": 7.6,
-"umksa1yd3a": 5.1,
-"uomjrnfu9z": 1.9,
-"uop1uuhjgj": 2.9,
-"up0k3qr7fn": 3.2,
-"uprpq9mxwa": 2.5,
-"uq80b81vnu": 5.7,
-"uta5i14y07": 10.6,
-"utvnpwmi4h": 11.3,
-"uvowuvzazr": 13.2,
-"uwwzw24rxr": 10.7,
-"uxtiku6mja": 7.1,
-"uyql7awd8w": 5.5,
-"uzxhb2j357": 2.6,
-"v0syk02rli": 3.9,
-"v165m6u8hm": 5.8,
-"v71qc3y265": 10.9,
-"v76o63oqw4": 5.5,
-"v9288bwybd": 7.6,
-"v9w2a691ea": 3.1,
-"vbi9ja51ll": 10.8,
-"vcmxbheg8z": 2.6,
-"vd7n1r1v5c": 3.2,
-"vebg219pem": 6.3,
-"ved285t487": 9.0,
-"vfu8erimtv": 10.8,
-"vgt0p18la2": 6.8,
-"vh7u8sibv7": 2.6,
-"vketjza3yf": 3.2,
-"vlfjmdv5ab": 12.5,
-"vncqahpkns": 4.9,
-"vpetmm399l": 10.8,
-"vv0j6imhqn": 4.3,
-"vxm7s6ohjk": 3.1,
-"vyog4zqar1": 6.8,
-"vyqq3n55e3": 7.2,
-"w1fe7rj9hp": 9.5,
-"w5kzr01neh": 8.2,
-"w69vhge51b": 6.8,
-"w6hup9rar7": 1.1,
-"w93pf5vj2u": 8.2,
-"w9o78g82y1": 11.2,
-"w9v79yg95h": 2.6,
-"wbjsxafdj0": 4.1,
-"wd31sbbso3": 3.0,
-"whc9u02kn9": 1.3,
-"whkrhua4mv": 7.5,
-"whzahdc9wg": 3.1,
-"wid5drhesk": 3.1,
-"wkommja7aj": 5.3,
-"wo97vyyes5": 8.8,
-"wprmjlrndj": 5.7,
-"wq0lr7ueu": 3.1,
-"wq2x69qds1": 6.3,
-"wqk8bgz2iw": 4.4,
-"wryqe4bmz3": 9.0,
-"wtmvkn5mrk": 8.8,
-"wuntjq290b": 9.0,
-"wvhojxbz7o": 8.7,
-"wy8z0jbi4v": 7.2,
-"x2k0vipi14": 2.1,
-"x2ur9svqwe": 4.7,
-"x39imei46p": 4.9,
-"x3gjcw6ux6": 6.2,
-"x3mp37cmdh": 11.4,
-"x4e5bc2wof": 1.9,
-"xa24ivhpm2": 6.3,
-"xcas4euglj": 5.3,
-"xdrlaxb1zg": 7.4,
-"xe4vo69nv9": 7.9,
-"xfwkveqy7v": 3.1,
-"xhiu7ewwh0": 9.1,
-"xhxjggga49": 11.9,
-"xje14sshh0": 7.2,
-"xkd58kzdlx": 10.6,
-"xljrxw7yo9": 6.0,
-"xlyvma6uzu": 11.6,
-"xpn6yg1odd": 12.3,
-"xse2jiuz53": 5.3,
-"xsk77orijd": 5.0,
-"xsp8ieunc3": 3.5,
-"xwal1o6wmk": 7.6,
-"xyh7n97u2j": 1.8,
-"y0yyibko7x": 3.9,
-"y1odk09zpt": 2.8,
-"y2rejikyk3": 9.2,
-"y4dijvelk3": 3.2,
-"yao5hq2rpq": 13.7,
-"ybw9yic03n": 5.4,
-"yf60182uzd": 9.4,
-"yhne99ck32": 13.0,
-"ykjj17hn80": 4.5,
-"ykjqryiwai": 5.5,
-"ym0hdbba3e": 9.3,
-"ymm4fdh9gt": 3.0,
-"yni5mglnti": 2.5,
-"yp8dzbua3": 3.2,
-"yq87kdlesc": 2.7,
-"ysa6xjo69n": 7.2,
-"ytc5nrw6nu": 2.9,
-"yue5rlzjcy": 3.7,
-"yvfl7tfs6l": 2.2,
-"yz0fq5b7qz": 8.3,
-"yzonmd30mk": 9.2,
-"z0hxs8ovb6": 8.8,
-"z1p3x10w3l": 1.8,
-"z2cfdwey53": 5.2,
-"z2roxwzm8r": 8.5,
-"z8dsfoj321": 11.6,
-"z8tpy1zswg": 2.4,
-"z9daghy4q2": 9.4,
-"z9otwqpb7q": 2.4,
-"zahtpnwmki": 3.1,
-"zdourzb20p": 3.5,
-"zfaekbatao": 8.7,
-"zlfp4wi0ia": 7.0,
-"znfjpyouvd": 1.6,
-"zr7ywzdc5n": 4.6,
-"zrsgptk0rq": 6.3,
-"zt4bsduc7v": 3.0,
-"zu0uqj8pl8": 7.7,
-"zu8sory026": 7.7,
-"zwpse1w1mu": 9.6,
-"zy3uinjik6": 8.7,
-"zzoai51umh": 6.6
+"100wvczsq0p":[
+10.9,
+"f78bbb"
+],
+"102bwpeodha":[
+7.8,
+"c3b354"
+],
+"102ve7fmwy4":[
+3.9,
+"738328"
+],
+"105q2df7230":[
+11.4,
+"684002"
+],
+"105z0cujaf4":[
+3.4,
+"6e2e86"
+],
+"1064azpvr31":[
+10.7,
+"648413"
+],
+"108fhqco081":[
+1.5,
+"1895ee"
+],
+"1094d8wjyxe":[
+3.7,
+"dfc5d0"
+],
+"10baw5tyxuo":[
+13.2,
+"fb32e4"
+],
+"10coa6cdrbu":[
+4.2,
+"e3630a"
+],
+"10d7kegj2p8":[
+9.1,
+"af04a7"
+],
+"10h7g8jdtvf":[
+12.0,
+"023a02"
+],
+"10i84esqkbh":[
+9.4,
+"762335"
+],
+"10j9gv7t7ez":[
+10.3,
+"ea9b09"
+],
+"10lftrg62yg":[
+4.5,
+"5a5ac9"
+],
+"10m1cdvf309":[
+1.7,
+"7b5ec4"
+],
+"10r62ovg48g":[
+2.1,
+"c1ea9d"
+],
+"10rxuaqm8g7":[
+6.8,
+"1619d7"
+],
+"10s94m0p1t3":[
+5.1,
+"d39978"
+],
+"10uye8sw6gx":[
+7.9,
+"6c498f"
+],
+"10vkd85pul":[
+2.8,
+"6764fa"
+],
+"10yf0p4wxwh":[
+6.9,
+"52ed3b"
+],
+"10zg06qdfzk":[
+9.7,
+"c647ec"
+],
+"10zrhddxhz8":[
+20.5,
+"0c215a"
+],
+"10zs21odu6x":[
+9.1,
+"b27bb2"
+],
+"110d7upnxfv":[
+10.6,
+"5c8fc5"
+],
+"111col68i9c":[
+2.3,
+"2927a7"
+],
+"1121ro3jhl0":[
+8.0,
+"515d25"
+],
+"114u5g9num8":[
+3.8,
+"f1bee7"
+],
+"118d9a7ae3i":[
+2.2,
+"d613f2"
+],
+"119ifpsu127":[
+2.4,
+"76ff7a"
+],
+"119sp3v91hp":[
+10.5,
+"49e00d"
+],
+"11acptdbcev":[
+10.0,
+"2c8929"
+],
+"11brv3rh87x":[
+13.6,
+"e1ae78"
+],
+"11fr4wcw9o4":[
+9.5,
+"65bfcc"
+],
+"11iwafgtwsy":[
+1.9,
+"e58d82"
+],
+"11j2h6g1or2":[
+7.0,
+"1221be"
+],
+"11jacyhovl8":[
+12.9,
+"efcd19"
+],
+"11lobo8hnw5":[
+3.9,
+"554fc3"
+],
+"11m44oz0y6z":[
+5.8,
+"1fbbb7"
+],
+"11ndvkgpi08":[
+6.7,
+"cbf30f"
+],
+"11oj6b8g29e":[
+2.0,
+"6c4de7"
+],
+"11oumdytiay":[
+3.2,
+"7066c8"
+],
+"11p0u0ml3av":[
+7.6,
+"2c4ad0"
+],
+"11p2vg82jar":[
+10.9,
+"787f70"
+],
+"11pncmxwbhg":[
+2.3,
+"96e0d7"
+],
+"11r9ozrnnc":[
+12.1,
+"7fe65e"
+],
+"11s6w4dqcl4":[
+3.0,
+"c1334d"
+],
+"11sybzqf0ff":[
+5.0,
+"d12387"
+],
+"11ugwqwcmzb":[
+11.4,
+"a72156"
+],
+"11uuazzgdry":[
+9.7,
+"fc3210"
+],
+"11we26jnpzk":[
+9.5,
+"9ca4c5"
+],
+"11wr9vnnr20":[
+5.9,
+"a797e8"
+],
+"11xdqooue14":[
+6.2,
+"3d83b0"
+],
+"11xxbqg048m":[
+2.7,
+"3f02ff"
+],
+"120jx2juqmt":[
+9.5,
+"2f3fa0"
+],
+"121k2dlgdmi":[
+11.2,
+"b2d44d"
+],
+"123fbtazri2":[
+6.2,
+"90c403"
+],
+"124c4u7loxl":[
+11.6,
+"22dece"
+],
+"124q4ab491v":[
+13.1,
+"db2144"
+],
+"125jjmpoub5":[
+1.4,
+"0918d3"
+],
+"1288rq6fml":[
+9.6,
+"e5d65e"
+],
+"12fu0t3u3b6":[
+10.7,
+"0ba830"
+],
+"12h57gx3pj8":[
+4.1,
+"2ed6b4"
+],
+"12ianvkmohw":[
+1.0,
+"0348c4"
+],
+"12iromvj38h":[
+8.9,
+"7c2b8e"
+],
+"12itkplssio":[
+2.6,
+"896882"
+],
+"12jsrvs3fy9":[
+8.1,
+"38c80f"
+],
+"12mcl738xxd":[
+6.5,
+"a0aee3"
+],
+"12pext4iltr":[
+4.7,
+"c8ca47"
+],
+"12psjavuw0p":[
+3.3,
+"07cb4c"
+],
+"12ysqc6i08":[
+12.6,
+"0112ba"
+],
+"12zmfcvjmx7":[
+3.9,
+"056bae"
+],
+"130e44gglvs":[
+1.6,
+"92e8de"
+],
+"131o60l6bgs":[
+6.6,
+"ebd68c"
+],
+"134w6dne6gl":[
+5.2,
+"b6299a"
+],
+"13829lm5pzn":[
+7.2,
+"6023cd"
+],
+"1384vquigfx":[
+2.8,
+"b2acb3"
+],
+"1390heqz5mu":[
+3.6,
+"2c110c"
+],
+"13adxsfahrq":[
+3.7,
+"e69613"
+],
+"13b4z1xg9t1":[
+4.1,
+"20d84c"
+],
+"13c3u5fi1md":[
+4.2,
+"e71a6b"
+],
+"13co7sn91tv":[
+4.8,
+"2d9bdf"
+],
+"13dtburgz8u":[
+8.3,
+"54487e"
+],
+"13gpzjp3r44":[
+1.8,
+"2ab442"
+],
+"13i338wftpl":[
+4.2,
+"44d655"
+],
+"13iw9e5q29n":[
+11.2,
+"cc6ceb"
+],
+"13kbqmpymqn":[
+8.7,
+"782536"
+],
+"13l7w7v4oae":[
+5.7,
+"d8c3c1"
+],
+"13lm9lo2pju":[
+8.2,
+"c56e23"
+],
+"13mtw4m3pjq":[
+4.8,
+"90bcb9"
+],
+"13ny5t7jh8g":[
+2.2,
+"6e16da"
+],
+"13oln9xfhor":[
+3.2,
+"bfe89a"
+],
+"13ovdjx5ub9":[
+7.2,
+"54aef3"
+],
+"13pmlf10el6":[
+8.1,
+"5d6ff3"
+],
+"13vi66dxyt1":[
+4.6,
+"94d419"
+],
+"13vo5p435ax":[
+6.7,
+"4c4acb"
+],
+"13xieado54i":[
+11.6,
+"03fe13"
+],
+"13xsgb33u40":[
+2.0,
+"d86acb"
+],
+"13y4z53873k":[
+4.4,
+"1bd104"
+],
+"13yalzkti89":[
+9.8,
+"8def11"
+],
+"141f6jqjpfn":[
+2.4,
+"f528af"
+],
+"142g9i3n1pf":[
+5.7,
+"eac87e"
+],
+"144sx1hu8fv":[
+2.1,
+"a0e89b"
+],
+"1469j4pdmew":[
+8.1,
+"040124"
+],
+"146oiemcj8e":[
+3.3,
+"255dd6"
+],
+"147i4kvp0st":[
+1.4,
+"9a948a"
+],
+"149l34npvmt":[
+8.9,
+"1c8732"
+],
+"14bik49jq39":[
+4.0,
+"250ca1"
+],
+"14bmeuzlx03":[
+5.4,
+"e0580f"
+],
+"14boyt6my0l":[
+7.5,
+"148d55"
+],
+"14cmg6h72df":[
+9.1,
+"c9a18e"
+],
+"14eo2pw4tb":[
+12.3,
+"9d3a09"
+],
+"14fjhz9g2wd":[
+3.7,
+"0a5bb7"
+],
+"14hmo0umtu7":[
+2.0,
+"049f57"
+],
+"14i8dhbwxbq":[
+3.3,
+"62adc4"
+],
+"14k4hx5zfmc":[
+3.0,
+"4171bc"
+],
+"14lyxyh8n07":[
+4.8,
+"8cb96d"
+],
+"14nh2h59aqu":[
+9.2,
+"d5950e"
+],
+"14ouavlsrsq":[
+10.4,
+"bd6e3a"
+],
+"14p3bjz4jgj":[
+8.6,
+"962a0e"
+],
+"14qh5wr9xt6":[
+7.2,
+"0bf595"
+],
+"14qoztu2p9b":[
+5.5,
+"b41ea5"
+],
+"14qukamqxm9":[
+7.5,
+"96de00"
+],
+"14szqroweq":[
+6.9,
+"ff8ac9"
+],
+"14ut03x3t7k":[
+8.9,
+"92b165"
+],
+"14vgdf4e580":[
+7.6,
+"ed1c4f"
+],
+"14xzm0mt440":[
+8.3,
+"377604"
+],
+"14xzq9b5z9d":[
+1.5,
+"b89136"
+],
+"1513qqqiam":[
+2.7,
+"e7473b"
+],
+"151j2km5o0g":[
+12.5,
+"39451c"
+],
+"151ol76v653":[
+1.7,
+"b29573"
+],
+"154l78ajm0r":[
+3.1,
+"f23c39"
+],
+"157mkr2xay5":[
+5.2,
+"05d0f9"
+],
+"158uu1d2jtl":[
+7.3,
+"096b62"
+],
+"1592vq6peqb":[
+3.6,
+"190141"
+],
+"1599yp1r2aq":[
+1.8,
+"c86064"
+],
+"15akry4h16h":[
+6.3,
+"90f834"
+],
+"15apkjgdxe1":[
+7.0,
+"bec568"
+],
+"15dugxqx9fw":[
+3.6,
+"ad642b"
+],
+"15eqv62lvdl":[
+6.2,
+"d467f8"
+],
+"15gq0n85ehb":[
+13.1,
+"f470e9"
+],
+"15hesuelbdm":[
+3.8,
+"d4f12e"
+],
+"15k13xpkvu0":[
+6.3,
+"43cb7b"
+],
+"15l8zssbatf":[
+11.9,
+"834187"
+],
+"15okza2f5df":[
+10.4,
+"336a50"
+],
+"15pffrsnura":[
+6.8,
+"34b0b8"
+],
+"15r7asl5q66":[
+1.9,
+"c4b5f1"
+],
+"15srgm9xbcq":[
+8.2,
+"5f84e0"
+],
+"15u2kahbvxm":[
+11.1,
+"8394a9"
+],
+"15uyijfnwyf":[
+4.3,
+"f93242"
+],
+"15v8ttib1ga":[
+8.9,
+"9e8870"
+],
+"15vcyo4mr9k":[
+5.8,
+"d8db74"
+],
+"15vwqfqsocl":[
+5.1,
+"306495"
+],
+"15z979p8l9e":[
+9.3,
+"5d49c7"
+],
+"1605ct5cwe7":[
+1.1,
+"f4da61"
+],
+"16060eqw8bk":[
+3.7,
+"6752ce"
+],
+"163ft8dda2k":[
+11.4,
+"42c591"
+],
+"167rq54b5x7":[
+7.3,
+"4bafcb"
+],
+"168onwi8teg":[
+4.9,
+"1fcf92"
+],
+"169l3g4lm4z":[
+5.7,
+"4ceb24"
+],
+"169z6ue7g4e":[
+5.5,
+"bd95f4"
+],
+"16axg9my8xj":[
+5.4,
+"02e50c"
+],
+"16blqylar06":[
+5.7,
+"26dbfe"
+],
+"16idvm9xhpq":[
+13.4,
+"1fcf68"
+],
+"16iy80ws64b":[
+3.5,
+"8e9029"
+],
+"16li5jcn46y":[
+2.5,
+"0ba166"
+],
+"16o31b77zsl":[
+5.0,
+"011d4a"
+],
+"16ptmv458t9":[
+3.4,
+"b9394c"
+],
+"16rnzzcon2u":[
+5.8,
+"1f8863"
+],
+"16t832yjy78":[
+6.8,
+"50093d"
+],
+"16uxg9ix8t2":[
+3.8,
+"1b4f99"
+],
+"16vepo37znq":[
+10.8,
+"12bc44"
+],
+"16vfne2odl7":[
+8.9,
+"f4dfcb"
+],
+"16wqpptiw8c":[
+7.4,
+"cc60d2"
+],
+"173470nsntd":[
+2.0,
+"f3f7ae"
+],
+"17a0vt3ji33":[
+11.8,
+"07becb"
+],
+"17a10buxz4e":[
+9.6,
+"67620e"
+],
+"17as5y218nq":[
+11.2,
+"6b797c"
+],
+"17ejjhkvrhm":[
+15.8,
+"772bd1"
+],
+"17k3xqtgmwo":[
+1.3,
+"858191"
+],
+"17m5hwtbecz":[
+7.2,
+"ce1341"
+],
+"17pc5qbpqeb":[
+3.6,
+"512607"
+],
+"17s31z2h5rt":[
+2.8,
+"4565df"
+],
+"17s8y7u809b":[
+5.5,
+"a68492"
+],
+"17svr79agg9":[
+10.8,
+"c96d83"
+],
+"17t7wiiuam2":[
+3.2,
+"71a2e2"
+],
+"17tbf4y9z4c":[
+5.9,
+"48c107"
+],
+"17thyh6jnay":[
+5.1,
+"11aa04"
+],
+"17wsaire92b":[
+4.9,
+"8db1fc"
+],
+"17xu5tktuwh":[
+10.8,
+"e89ba5"
+],
+"17yczt38ysh":[
+7.3,
+"ffcbf0"
+],
+"17z1qfgg0aw":[
+3.0,
+"cbaef4"
+],
+"17zihwhawgk":[
+6.4,
+"440b87"
+],
+"1822wmzb6go":[
+10.6,
+"5ca903"
+],
+"1831aql4dl5":[
+3.0,
+"2bef3a"
+],
+"1859edpcw3h":[
+5.9,
+"881f32"
+],
+"189q91g6tn8":[
+9.6,
+"243016"
+],
+"18bgfh3npjr":[
+3.4,
+"5e0a7f"
+],
+"18box3hf8it":[
+6.8,
+"919e97"
+],
+"18burcbhfeh":[
+9.1,
+"83b1f5"
+],
+"18gd1praf23":[
+5.0,
+"ad72fb"
+],
+"18htbfqauh7":[
+12.0,
+"c71bd7"
+],
+"18jw8osy8f8":[
+3.1,
+"7df68b"
+],
+"18mlc1tdvuz":[
+11.8,
+"b0eb12"
+],
+"18ocshbgyu9":[
+4.2,
+"225431"
+],
+"18rbvsln0jx":[
+13.5,
+"1600ac"
+],
+"18rtrj91d6b":[
+2.6,
+"5d9146"
+],
+"18xr51va8fz":[
+8.9,
+"4f788e"
+],
+"18y9oe5tda3":[
+5.3,
+"704087"
+],
+"18zvpoiyiqf":[
+2.6,
+"75c35a"
+],
+"190jthp17m2":[
+10.1,
+"cb4340"
+],
+"195vgbdp6x9":[
+2.3,
+"1a4b5e"
+],
+"197a1bdjshi":[
+3.3,
+"143bff"
+],
+"19bk4tojsmw":[
+12.3,
+"b8d367"
+],
+"19bomyrr0sj":[
+2.9,
+"57947e"
+],
+"19ei5888yqj":[
+3.7,
+"a11972"
+],
+"19eqam4x24f":[
+5.5,
+"1dc07e"
+],
+"19ma4ba6tak":[
+10.2,
+"537278"
+],
+"19o2693luz0":[
+2.8,
+"620a5a"
+],
+"19oijdsmyga":[
+5.0,
+"3ee54b"
+],
+"19ts9gehh85":[
+1.9,
+"c5d0ef"
+],
+"19uocgqa5c5":[
+3.6,
+"873b5e"
+],
+"19uptquiyan":[
+3.5,
+"e5507c"
+],
+"19v49vfqbc1":[
+2.8,
+"e3a820"
+],
+"19xl6lyqnqf":[
+7.9,
+"a93321"
+],
+"19z3mdam4mh":[
+7.7,
+"760b23"
+],
+"1a0zrkc9ziq":[
+6.1,
+"42f62f"
+],
+"1a1djmatzec":[
+4.4,
+"9ad10c"
+],
+"1a4ztz2algh":[
+6.2,
+"3f5eca"
+],
+"1a5h0m8wf5k":[
+3.2,
+"75bd5c"
+],
+"1a64wtdi1xm":[
+2.1,
+"69fc3a"
+],
+"1a6pd5bsjca":[
+5.4,
+"c14304"
+],
+"1a8wyic5ajy":[
+8.8,
+"9bcdcb"
+],
+"1a8z6j1tb6w":[
+5.3,
+"24c580"
+],
+"1aazvnzlb7x":[
+2.4,
+"fc6c31"
+],
+"1abl9qv5ty2":[
+4.1,
+"48feae"
+],
+"1aduzzkn1te":[
+3.0,
+"90f26f"
+],
+"1ae5oxq5ybm":[
+7.4,
+"25e131"
+],
+"1aer6eofle4":[
+9.7,
+"1e3f56"
+],
+"1ago17d3lcd":[
+10.0,
+"1125b9"
+],
+"1aiojh6g9o1":[
+7.8,
+"893407"
+],
+"1aj6r14nra4":[
+1.8,
+"0e6c80"
+],
+"1ajicjawzdp":[
+12.1,
+"e9117e"
+],
+"1ajuiuj0vko":[
+3.5,
+"6b3b65"
+],
+"1atf1g08oys":[
+3.5,
+"c1f484"
+],
+"1avd2tkmlbb":[
+4.4,
+"f3cc74"
+],
+"1avekuk2rpr":[
+7.6,
+"e31e02"
+],
+"1avg0e5gzn2":[
+10.0,
+"c91e49"
+],
+"1awbm59jzz9":[
+12.0,
+"8bc673"
+],
+"1b1xjtydo7g":[
+11.8,
+"7bc005"
+],
+"1b2amp66sed":[
+8.2,
+"958c1e"
+],
+"1b3fnbw2ig3":[
+2.3,
+"890456"
+],
+"1b3pal3y4wv":[
+2.4,
+"95dc25"
+],
+"1b49n8ay8qz":[
+4.1,
+"1ba554"
+],
+"1b7ycfjdbax":[
+3.0,
+"eedc4d"
+],
+"1bbc6ebzznp":[
+6.9,
+"91cd36"
+],
+"1bbsa7dg1ql":[
+6.8,
+"01a042"
+],
+"1beng1zxwug":[
+1.7,
+"3e69b5"
+],
+"1bfgchjhnmp":[
+9.0,
+"588aa7"
+],
+"1bgthw93z0v":[
+9.1,
+"a3e978"
+],
+"1bjfjxpvimk":[
+11.2,
+"4386df"
+],
+"1bjykdgt0vd":[
+6.4,
+"c0f824"
+],
+"1bkd56hfq4d":[
+2.5,
+"4424bc"
+],
+"1bkeidm1fit":[
+2.3,
+"4cd61d"
+],
+"1bl46eggj16":[
+6.6,
+"3c694e"
+],
+"1bljtr5bc36":[
+6.2,
+"2a8a43"
+],
+"1bnabuc8uxm":[
+3.5,
+"4166c1"
+],
+"1bo8dagjrv":[
+4.0,
+"489159"
+],
+"1boznh1o43u":[
+6.7,
+"e6c2d4"
+],
+"1br4h685jeb":[
+13.9,
+"cf22e7"
+],
+"1bssz4ktstb":[
+8.5,
+"3c4172"
+],
+"1bxba1cb834":[
+11.4,
+"cb4533"
+],
+"1bxm2szszi4":[
+7.1,
+"56f9d6"
+],
+"1byjyj2mj6m":[
+3.3,
+"37e31e"
+],
+"1bym57pww5j":[
+8.2,
+"aa9fe0"
+],
+"1c1tsx6fuur":[
+7.1,
+"9011db"
+],
+"1c59gkte74v":[
+5.5,
+"f72d4e"
+],
+"1ccfzsk3tl6":[
+5.3,
+"1cc452"
+],
+"1cg5b2lkbvu":[
+2.7,
+"aa7b6b"
+],
+"1chwiavkzym":[
+2.7,
+"2f2495"
+],
+"1cj4494sa5n":[
+5.6,
+"89e4f9"
+],
+"1cjkil0yxtw":[
+4.6,
+"cabf6f"
+],
+"1ck1awk8h37":[
+3.5,
+"fabb33"
+],
+"1cuwy0i5ajy":[
+2.3,
+"597564"
+],
+"1cx552lwvp7":[
+2.8,
+"4da856"
+],
+"1cxdmuzqdlf":[
+1.4,
+"1bf431"
+],
+"1d1zd10fjvj":[
+5.5,
+"91309e"
+],
+"1d2y9dlf36w":[
+10.1,
+"f6e1d6"
+],
+"1d6ewxyooqa":[
+7.4,
+"df75a9"
+],
+"1d7hvx017qs":[
+1.7,
+"b7b266"
+],
+"1d7jau5n02l":[
+5.1,
+"04d1a0"
+],
+"1d7tcma68iq":[
+4.3,
+"bb506e"
+],
+"1d8prj9n0jq":[
+13.8,
+"ff10bd"
+],
+"1dfe0paygdz":[
+5.4,
+"b3b416"
+],
+"1dgsczc5vxj":[
+9.4,
+"2d2b69"
+],
+"1ditq0el40k":[
+3.7,
+"ddcedd"
+],
+"1dk6xz23p9a":[
+3.6,
+"923044"
+],
+"1dlei91hoec":[
+3.6,
+"5e369c"
+],
+"1dnal2agjwq":[
+11.3,
+"e67704"
+],
+"1do430u7ub8":[
+4.2,
+"fc8c52"
+],
+"1doz3075vvw":[
+2.0,
+"67038e"
+],
+"1ds6he0jwa6":[
+3.9,
+"87023f"
+],
+"1dsk0tsvnyp":[
+8.3,
+"87d7ea"
+],
+"1dvdwpx7hpz":[
+7.3,
+"83fc9a"
+],
+"1dwama1kjxr":[
+11.3,
+"557f56"
+],
+"1dy45ybwjop":[
+6.9,
+"921219"
+],
+"1e1okfu3e86":[
+4.4,
+"c910be"
+],
+"1e3523ppu6":[
+10.7,
+"f2b3ac"
+],
+"1e4y68kyt05":[
+3.1,
+"46ec79"
+],
+"1e5x7uz8vnk":[
+9.9,
+"e8b463"
+],
+"1e6vky4i3vt":[
+2.8,
+"561b2f"
+],
+"1e7qziifmby":[
+6.9,
+"e24fc1"
+],
+"1e8dz4ryv7t":[
+7.8,
+"07826a"
+],
+"1e916zqm7tc":[
+9.4,
+"8090cf"
+],
+"1e9n34v8blz":[
+3.4,
+"bfba28"
+],
+"1e9tv9iw3un":[
+11.1,
+"dc1bde"
+],
+"1eaxdr5wboh":[
+6.9,
+"0dbc92"
+],
+"1eazufz9ioh":[
+5.6,
+"85e8b5"
+],
+"1ed630nyotw":[
+2.4,
+"1b6d06"
+],
+"1ee6w5a8lbh":[
+2.0,
+"11a02f"
+],
+"1ejf0jz92ru":[
+3.5,
+"789113"
+],
+"1elfx6s2cdy":[
+2.3,
+"0cfef3"
+],
+"1elyc8h5uq7":[
+8.5,
+"be70c5"
+],
+"1eo56zbgmoj":[
+5.9,
+"1a2739"
+],
+"1eojon1v5jx":[
+2.9,
+"49b4d2"
+],
+"1eqpv78x0za":[
+5.7,
+"85d2bf"
+],
+"1ertcxkwwtu":[
+4.5,
+"b38720"
+],
+"1eung5hny48":[
+2.3,
+"907fa0"
+],
+"1eurr2m5r6q":[
+1.7,
+"895b3d"
+],
+"1ewaza76eg":[
+9.3,
+"fafe49"
+],
+"1eyupeqhdaw":[
+7.0,
+"ea5ade"
+],
+"1ezh43zd3xt":[
+2.8,
+"416d75"
+],
+"1f233wsvqsj":[
+7.8,
+"45c0c1"
+],
+"1f5zp2fzfwo":[
+5.7,
+"f4609f"
+],
+"1f7ecno0mcy":[
+3.0,
+"3c769e"
+],
+"1f9zcv0i6nh":[
+11.0,
+"183b65"
+],
+"1fab2ah9r2c":[
+6.9,
+"75dbd8"
+],
+"1fc0qynwyaf":[
+7.5,
+"ec90b5"
+],
+"1fecqwts7m":[
+11.1,
+"0ebaa4"
+],
+"1figjaysyv3":[
+4.0,
+"9f3c0f"
+],
+"1fo9ganpkua":[
+3.1,
+"e1fb09"
+],
+"1fsepxwy772":[
+7.9,
+"ac084b"
+],
+"1fsfwvx30k":[
+1.9,
+"2bbd43"
+],
+"1ft9e4acag7":[
+3.7,
+"74c331"
+],
+"1ftvs9l0xlq":[
+1.5,
+"32b4f1"
+],
+"1fu87pvyxqh":[
+6.9,
+"2f6c73"
+],
+"1fzmt8by68i":[
+6.0,
+"0c8ecd"
+],
+"1g2twdss4df":[
+1.8,
+"f6db21"
+],
+"1g5zj375wq6":[
+3.2,
+"c3b711"
+],
+"1g8c4fwhgvi":[
+12.5,
+"008298"
+],
+"1g8ntmewq1x":[
+2.3,
+"788098"
+],
+"1gb3gwt3swr":[
+0.9,
+"aea5a5"
+],
+"1gbr3wnh0n8":[
+13.1,
+"d85a20"
+],
+"1gc18ks6ivg":[
+7.1,
+"ff3c36"
+],
+"1gcf34g7rso":[
+2.4,
+"7d651c"
+],
+"1gevwthote6":[
+10.9,
+"b18133"
+],
+"1gf96204gvn":[
+5.7,
+"3c6691"
+],
+"1gg5mwwm0ws":[
+7.6,
+"7d1e2f"
+],
+"1ggqp4zjvrm":[
+10.4,
+"b9e81d"
+],
+"1ghk8y0xi2k":[
+10.7,
+"ecc236"
+],
+"1ghm7n72507":[
+3.4,
+"e7c4c7"
+],
+"1gih1nb0z6c":[
+4.1,
+"944679"
+],
+"1gj669tfvvo":[
+6.4,
+"949476"
+],
+"1gkvj1s12ki":[
+3.8,
+"245085"
+],
+"1gkzpnhod6f":[
+4.1,
+"3b2ce0"
+],
+"1gmem99rb4e":[
+12.3,
+"cef3b2"
+],
+"1gmv26dwfkq":[
+9.3,
+"fd9654"
+],
+"1gn2wdei6hp":[
+1.9,
+"d66678"
+],
+"1gn7psp4lsq":[
+5.7,
+"40071f"
+],
+"1gokctl6ul9":[
+13.3,
+"9c99a4"
+],
+"1govruwt4ew":[
+11.6,
+"3309d3"
+],
+"1gp6s7ynaym":[
+8.8,
+"c2290d"
+],
+"1gv06h844no":[
+10.2,
+"b3626b"
+],
+"1gvlcwqggxh":[
+6.9,
+"b39604"
+],
+"1gvvvm7higm":[
+3.4,
+"b8435d"
+],
+"1gzma9c3hd8":[
+9.8,
+"e4cfed"
+],
+"1gzsgekaloo":[
+3.2,
+"6d16ac"
+],
+"1h0r96lfb3a":[
+2.2,
+"2c70e3"
+],
+"1h48khsjqzx":[
+2.5,
+"c93fb7"
+],
+"1h58wkq8l7t":[
+12.0,
+"3c4bb7"
+],
+"1h5i1clgdmz":[
+6.7,
+"fbda24"
+],
+"1h5p7gve9xe":[
+3.1,
+"4a6436"
+],
+"1h6ehv4jl1t":[
+3.9,
+"e0be8b"
+],
+"1h75wbnubaf":[
+6.7,
+"4f18cc"
+],
+"1h7m9onmwnl":[
+11.1,
+"16be91"
+],
+"1h7rhv2yj3s":[
+1.7,
+"2f3dff"
+],
+"1h832n5raug":[
+7.5,
+"8d3f5a"
+],
+"1ha832fgewo":[
+11.0,
+"01e1e3"
+],
+"1hepd3nf4ks":[
+1.7,
+"17cbef"
+],
+"1hhsu7np9t8":[
+8.5,
+"726f4a"
+],
+"1hhxn5rdmx":[
+14.1,
+"37ea5c"
+],
+"1hielsf1a8i":[
+1.2,
+"5de756"
+],
+"1hik1l4l2db":[
+8.1,
+"5c563e"
+],
+"1hkisy20t0t":[
+4.4,
+"783e35"
+],
+"1hkw7msss85":[
+6.3,
+"b8dffc"
+],
+"1hnhpzzi6w2":[
+6.7,
+"7543ee"
+],
+"1ho5a94zr3i":[
+8.7,
+"17177d"
+],
+"1hpks0ft417":[
+5.8,
+"1fc247"
+],
+"1hrekiyqk3f":[
+8.6,
+"7b1d6f"
+],
+"1htbekskcsi":[
+11.5,
+"726cbf"
+],
+"1hupzurvr0":[
+2.2,
+"7c60dd"
+],
+"1hy5qec3zov":[
+2.4,
+"b67fd9"
+],
+"1hytdgq8gy7":[
+6.6,
+"4c4e6c"
+],
+"1i00yh24kra":[
+7.2,
+"d1c4c9"
+],
+"1i047xe8kxd":[
+9.8,
+"012d72"
+],
+"1i1879wskwv":[
+3.9,
+"6e7aa3"
+],
+"1i18ogn4rnm":[
+6.5,
+"cbb66e"
+],
+"1i1nzi27j1s":[
+9.4,
+"83bb5c"
+],
+"1i1tqxf950n":[
+7.3,
+"9a90f5"
+],
+"1i1ueexh6ub":[
+8.8,
+"dafb81"
+],
+"1i2fezsrvg0":[
+1.4,
+"c9a767"
+],
+"1i3ueyg3390":[
+7.4,
+"cd97f2"
+],
+"1i46ar62c1p":[
+5.9,
+"a79325"
+],
+"1i4y1wjouiw":[
+4.2,
+"9da577"
+],
+"1i5gl5akins":[
+9.1,
+"a16a0a"
+],
+"1i5n098fn8n":[
+2.6,
+"affc7d"
+],
+"1i5niqp7vmx":[
+3.0,
+"ed1cf3"
+],
+"1i703cjn3v1":[
+11.1,
+"93613e"
+],
+"1iaadbu8n9w":[
+9.8,
+"ad2164"
+],
+"1ie3335p333":[
+6.1,
+"406a2d"
+],
+"1ifdcj7kpan":[
+5.9,
+"e5fb5d"
+],
+"1ig064t3bfc":[
+6.7,
+"e5ace4"
+],
+"1ihmjjq45ai":[
+4.6,
+"1d5c76"
+],
+"1ihv22kjike":[
+3.8,
+"a53def"
+],
+"1ijvrd5qbdf":[
+10.4,
+"31dae2"
+],
+"1ilvhg27k68":[
+9.0,
+"4ef648"
+],
+"1ilybto958z":[
+8.5,
+"1f9dd5"
+],
+"1imgvc5rjxu":[
+11.0,
+"94488e"
+],
+"1imroncq6m1":[
+11.0,
+"7814e2"
+],
+"1ioqm1isytp":[
+3.5,
+"cd918c"
+],
+"1isivkvtg92":[
+10.7,
+"100ce7"
+],
+"1iuxs2c4u4p":[
+2.8,
+"aa033f"
+],
+"1iwam7cns4o":[
+6.9,
+"8a935b"
+],
+"1ixgt598fdl":[
+2.6,
+"68d8f3"
+],
+"1ixmj70axer":[
+9.5,
+"4fe59f"
+],
+"1j0mztpxt9l":[
+6.2,
+"14e4e7"
+],
+"1j2w5mgplcm":[
+2.7,
+"eb919f"
+],
+"1j41nurt3wh":[
+12.0,
+"36ccf9"
+],
+"1j5tdhwbqq":[
+8.4,
+"2e0111"
+],
+"1j5v05ahyn9":[
+9.0,
+"c847db"
+],
+"1j6k56el7lm":[
+2.2,
+"4d312e"
+],
+"1j7qtg4zwse":[
+4.0,
+"609c1f"
+],
+"1jbconeps4o":[
+9.9,
+"8c3ada"
+],
+"1jcjb5xdkfz":[
+12.0,
+"cb8f2b"
+],
+"1jd3uran2dh":[
+9.0,
+"37cebc"
+],
+"1jg58qynz59":[
+10.2,
+"ccd518"
+],
+"1jh0arf8xds":[
+2.1,
+"2790fa"
+],
+"1jhga9gegbl":[
+6.3,
+"07dc96"
+],
+"1jhqyaptstx":[
+9.3,
+"b66f96"
+],
+"1jjnzs2ndlo":[
+4.9,
+"142fbf"
+],
+"1jkbit6vmlo":[
+6.3,
+"26859b"
+],
+"1jkyfugjlor":[
+2.7,
+"6c968e"
+],
+"1jlmf9d7awf":[
+7.7,
+"b23938"
+],
+"1jnhwkt5ldo":[
+2.6,
+"80be4f"
+],
+"1jpih3qm7ew":[
+5.8,
+"4cf1df"
+],
+"1jpmp5qlwwi":[
+6.5,
+"9569bf"
+],
+"1jrhwnefxdk":[
+12.6,
+"272421"
+],
+"1js2uzxbmw3":[
+5.9,
+"954d1f"
+],
+"1k03h0azvar":[
+3.3,
+"b44589"
+],
+"1k25mpau4cm":[
+11.2,
+"0fdabb"
+],
+"1k2bf4dhmr":[
+3.8,
+"3cbe74"
+],
+"1k30gctzhau":[
+6.3,
+"5bcbe6"
+],
+"1k4uhsxo21j":[
+9.6,
+"f03d5d"
+],
+"1k6eu412r12":[
+9.0,
+"d089db"
+],
+"1k6jlc56ap8":[
+5.8,
+"de2934"
+],
+"1k6nguml56l":[
+13.1,
+"9ce764"
+],
+"1k7kq39zxre":[
+2.1,
+"fd7512"
+],
+"1kab8wxupb9":[
+3.1,
+"0bb0dd"
+],
+"1kahvj29mq4":[
+6.7,
+"5012dd"
+],
+"1kakurgo5dr":[
+2.1,
+"52a900"
+],
+"1kcvvtwop36":[
+2.7,
+"8fd70c"
+],
+"1kcwaeygbhw":[
+5.6,
+"ec9b83"
+],
+"1kemr48dxat":[
+1.7,
+"e9b491"
+],
+"1kka8q1csg1":[
+7.6,
+"5e5c72"
+],
+"1ksdn228z98":[
+3.7,
+"1fd53c"
+],
+"1kudqyczpv":[
+6.2,
+"d0bb64"
+],
+"1kw3i71epdy":[
+4.5,
+"42c564"
+],
+"1kwj9bgef17":[
+3.8,
+"4b09d4"
+],
+"1kwpeuy2g39":[
+4.7,
+"bbf8ff"
+],
+"1kx4g2vlf0r":[
+10.7,
+"f2dd60"
+],
+"1ky005dvgkf":[
+4.6,
+"816dda"
+],
+"1kynpwtuiuk":[
+8.0,
+"0c637e"
+],
+"1kzk4f8wdcu":[
+13.4,
+"7174db"
+],
+"1kztvnh1tj":[
+11.9,
+"792968"
+],
+"1l0bqk042uq":[
+2.9,
+"2b1661"
+],
+"1l15renke6z":[
+2.4,
+"87a989"
+],
+"1l37vrvwy2a":[
+17.1,
+"dee40c"
+],
+"1l3n7shacvu":[
+7.2,
+"ed2135"
+],
+"1l3oi7ceiq9":[
+2.2,
+"7eebef"
+],
+"1l40qkw1ygt":[
+7.5,
+"1a7ac6"
+],
+"1l64vptdm1f":[
+6.3,
+"74b2b0"
+],
+"1ldc2llcfhg":[
+2.8,
+"82a7e5"
+],
+"1lhiykpvj12":[
+9.4,
+"e805b5"
+],
+"1lknx5nz225":[
+6.8,
+"8d909a"
+],
+"1lmwxt2m40f":[
+2.3,
+"74b89c"
+],
+"1lpm3lc79qs":[
+10.2,
+"190a48"
+],
+"1lrrs3iq7va":[
+2.9,
+"d0a746"
+],
+"1lskjufaqlw":[
+1.4,
+"a2fc79"
+],
+"1lubuys92an":[
+3.1,
+"6a7117"
+],
+"1luwyj2pz35":[
+8.0,
+"4b932f"
+],
+"1lwkm1q5wkx":[
+5.7,
+"b137a6"
+],
+"1lwx3sl6257":[
+3.4,
+"640761"
+],
+"1lxo223wwsl":[
+4.6,
+"299b81"
+],
+"1lybrzq2wt2":[
+8.6,
+"a239e6"
+],
+"1m2iq8f9m76":[
+7.1,
+"d44513"
+],
+"1m4zwbwqm6w":[
+2.1,
+"ad35c9"
+],
+"1m5um00k4bc":[
+4.9,
+"da965f"
+],
+"1m9kiybjpvc":[
+6.6,
+"e86aeb"
+],
+"1ma791y4eqj":[
+9.4,
+"b3667c"
+],
+"1matqyqxuh":[
+9.4,
+"489e8b"
+],
+"1mawxavc6us":[
+8.8,
+"c33168"
+],
+"1mb6hflmf89":[
+12.6,
+"fa5762"
+],
+"1mbi70tcb6d":[
+5.7,
+"34fa08"
+],
+"1mfb6uep4r0":[
+3.1,
+"371a01"
+],
+"1mfp8i3uu8l":[
+7.7,
+"e67e15"
+],
+"1mh1ja9e1cn":[
+2.4,
+"de5857"
+],
+"1mhwgag9x4t":[
+2.6,
+"179e32"
+],
+"1mjxk6my7c9":[
+2.2,
+"e322a0"
+],
+"1mk6rsl59ie":[
+3.5,
+"03e3e3"
+],
+"1mqvyc2b0bt":[
+2.6,
+"6d73c1"
+],
+"1mrui0pblgi":[
+1.7,
+"1c75f0"
+],
+"1mv6aylvvii":[
+2.5,
+"674c5a"
+],
+"1mvoyvtt3c7":[
+3.6,
+"36f0b6"
+],
+"1mvprpv6b19":[
+2.3,
+"066b2a"
+],
+"1mw3djhh697":[
+6.1,
+"9b112a"
+],
+"1mx2p28tpdv":[
+4.8,
+"9f1775"
+],
+"1mxd8onzi4i":[
+2.6,
+"e2ce8a"
+],
+"1mz8eaw1r3k":[
+5.4,
+"5680eb"
+],
+"1n42r7exah2":[
+9.3,
+"c1b2a6"
+],
+"1n4cshvpv4t":[
+5.3,
+"f219a3"
+],
+"1n54za2sixp":[
+11.6,
+"1ad79e"
+],
+"1n5uvoh59pk":[
+8.7,
+"98fd58"
+],
+"1n68lqxejv8":[
+7.3,
+"bb2837"
+],
+"1n6kdffcq8o":[
+10.1,
+"08401a"
+],
+"1n9d8pwzkwc":[
+5.0,
+"15f798"
+],
+"1naxht3fulj":[
+12.7,
+"f7f9b0"
+],
+"1ncqcvao167":[
+4.0,
+"e7524b"
+],
+"1nfgbifjwi6":[
+6.0,
+"832c97"
+],
+"1nn3508j0c4":[
+6.2,
+"8a3eb1"
+],
+"1no8rplv7r4":[
+7.1,
+"83255d"
+],
+"1ns3j96qulc":[
+3.8,
+"993478"
+],
+"1nuukzbzbp7":[
+3.1,
+"a74f40"
+],
+"1nvi1uyrv0l":[
+10.8,
+"e9407e"
+],
+"1nwmk2sd6ho":[
+1.9,
+"6bd568"
+],
+"1nzp3zt9271":[
+5.9,
+"f15756"
+],
+"1nzr0z83w2z":[
+3.6,
+"40466b"
+],
+"1nzsfo0ojg2":[
+4.4,
+"8c7280"
+],
+"1o4nou8ll9a":[
+1.9,
+"66a994"
+],
+"1oabql9kv2z":[
+6.0,
+"3534e5"
+],
+"1oak4gz36qy":[
+9.5,
+"8cc70e"
+],
+"1ob0qx3rcyk":[
+6.0,
+"52ecfb"
+],
+"1oewdugczfu":[
+3.9,
+"f54bc6"
+],
+"1oexqpdeyyb":[
+4.7,
+"2a5318"
+],
+"1ofs0x3pcd2":[
+5.4,
+"c2e5b6"
+],
+"1oh84jam8x7":[
+11.2,
+"acf8ad"
+],
+"1ohb6083rsm":[
+7.6,
+"868529"
+],
+"1oimau1hyvg":[
+1.0,
+"9d9108"
+],
+"1oj0kcbbbfu":[
+8.8,
+"9c0478"
+],
+"1okpkb7rqsp":[
+6.4,
+"8d2279"
+],
+"1olcn2i2fnm":[
+8.6,
+"510b06"
+],
+"1omyvzpmkzm":[
+10.2,
+"c08b87"
+],
+"1on8xvz7n0h":[
+10.8,
+"844a8f"
+],
+"1onfjp96zr4":[
+2.0,
+"96ec3e"
+],
+"1onyrmjf633":[
+8.1,
+"b4f11a"
+],
+"1or5ln2jr3q":[
+2.6,
+"026762"
+],
+"1otykdu89hz":[
+8.8,
+"5fb7e2"
+],
+"1ou8sg38myw":[
+10.2,
+"99cd2e"
+],
+"1oy9bktio47":[
+9.4,
+"cd882a"
+],
+"1oybmwcuiz7":[
+4.2,
+"4b4c02"
+],
+"1ozdzeowtbg":[
+1.9,
+"7d9e62"
+],
+"1ozj5tpyybj":[
+7.1,
+"8c97fd"
+],
+"1p1zcl5q0ti":[
+8.1,
+"6ad0d9"
+],
+"1p23yzm0wid":[
+10.7,
+"4ec760"
+],
+"1p4v8zkei8":[
+7.5,
+"5c2c9f"
+],
+"1p6y58tuink":[
+7.4,
+"bbfaa8"
+],
+"1p7r0dwd1mf":[
+10.1,
+"5db00d"
+],
+"1p883erwf9o":[
+9.2,
+"0879fc"
+],
+"1pftt4i4v8j":[
+2.2,
+"63098e"
+],
+"1pgvng0073h":[
+4.8,
+"37c8b1"
+],
+"1phzrms6dl0":[
+6.1,
+"00557c"
+],
+"1pj6svcuowk":[
+2.2,
+"b3f576"
+],
+"1pkz9f4prjz":[
+2.6,
+"47792e"
+],
+"1pmmjs27gqa":[
+7.8,
+"6a7a7e"
+],
+"1pn5b7xxtb2":[
+8.4,
+"e5c286"
+],
+"1pucknruih":[
+5.7,
+"d87448"
+],
+"1px558zfekd":[
+10.6,
+"d5aff1"
+],
+"1pyqcpxeouy":[
+7.1,
+"5e15c1"
+],
+"1pzk0x60ow4":[
+1.6,
+"b05f5e"
+],
+"1pzksy2ajsa":[
+4.6,
+"b01ae2"
+],
+"1q1bhq4t20j":[
+5.0,
+"9fec58"
+],
+"1q3lg8wwu6l":[
+5.3,
+"792645"
+],
+"1q3rch8r54a":[
+12.1,
+"3c6cc0"
+],
+"1q4703k802s":[
+11.6,
+"a2e026"
+],
+"1q5h44yhblb":[
+12.2,
+"031649"
+],
+"1q77o70ha74":[
+10.7,
+"8bbfad"
+],
+"1q94uasx9ct":[
+4.8,
+"8fd837"
+],
+"1qa8yyp3dpw":[
+5.2,
+"17e511"
+],
+"1qbucnlo4qz":[
+2.3,
+"6992e5"
+],
+"1qbx1quwlhg":[
+11.8,
+"4ea258"
+],
+"1qc0mxm6s1u":[
+11.3,
+"f52293"
+],
+"1qdjjv32bil":[
+5.8,
+"cf1ad8"
+],
+"1qeogdazuay":[
+4.4,
+"8dcc02"
+],
+"1qg9zxyty7b":[
+3.3,
+"4cb859"
+],
+"1qgk7nv9fv7":[
+12.9,
+"abdefe"
+],
+"1qhl3zo7elw":[
+9.4,
+"88ddb5"
+],
+"1qjmkswm4ll":[
+6.8,
+"d96aa9"
+],
+"1qjzt7jkpit":[
+2.6,
+"cca153"
+],
+"1qkvxl95a8a":[
+7.6,
+"583c93"
+],
+"1qmjpec6uds":[
+3.2,
+"5b4f1a"
+],
+"1qnwzfovtr2":[
+7.9,
+"6d49c8"
+],
+"1qps2m1r2gw":[
+8.3,
+"32ca7d"
+],
+"1qqyg2958a8":[
+4.8,
+"99517f"
+],
+"1quusoipwq7":[
+10.3,
+"0caff9"
+],
+"1quzza224s1":[
+6.8,
+"c1a94e"
+],
+"1qx46h3zqr5":[
+7.2,
+"36e0f8"
+],
+"1r0gx1f7m9s":[
+2.0,
+"2a66b3"
+],
+"1r1bz9ofcjr":[
+2.6,
+"4095aa"
+],
+"1r2fc101oj7":[
+6.1,
+"09c45a"
+],
+"1r2rfocvcdt":[
+4.2,
+"e08442"
+],
+"1r3l2b758oy":[
+2.2,
+"e0c9a7"
+],
+"1r4l3hztp8l":[
+3.6,
+"402944"
+],
+"1r8f2x7p7t6":[
+2.2,
+"840d04"
+],
+"1r93uo4smsg":[
+4.2,
+"1b675e"
+],
+"1r96alp7sx2":[
+10.5,
+"2aa6ce"
+],
+"1r9s3arfs8w":[
+7.3,
+"0de1be"
+],
+"1raagr836lq":[
+3.0,
+"610a08"
+],
+"1ragdrfe5n":[
+8.1,
+"591ee2"
+],
+"1rbd9oslsnl":[
+4.9,
+"f9de3b"
+],
+"1rblhp2fi80":[
+4.7,
+"806da8"
+],
+"1rchzm1t9up":[
+6.4,
+"f0354f"
+],
+"1rdey7kj07s":[
+9.8,
+"8baa8f"
+],
+"1rdndmhvp57":[
+6.8,
+"696a14"
+],
+"1re612to2g5":[
+4.1,
+"cfc1fc"
+],
+"1rfaf8up78y":[
+6.7,
+"d76627"
+],
+"1rfjwgdbs7s":[
+5.8,
+"a09402"
+],
+"1rfp2qcz2m5":[
+2.4,
+"97f996"
+],
+"1rg0tkdf8mv":[
+5.2,
+"d19276"
+],
+"1rhdxsqhsu4":[
+11.4,
+"a38620"
+],
+"1rnm4ha4cr9":[
+1.1,
+"b3020a"
+],
+"1rnsdi0zvh3":[
+2.6,
+"da168a"
+],
+"1rolx29jhgp":[
+4.0,
+"ffaacb"
+],
+"1rotmfhsj2j":[
+7.0,
+"68b8da"
+],
+"1rqjolasur1":[
+5.7,
+"89c737"
+],
+"1rtjndw2gab":[
+7.7,
+"ade0e6"
+],
+"1rx8hbd9jn9":[
+3.0,
+"09c3d7"
+],
+"1rymrvcoszn":[
+9.6,
+"e26665"
+],
+"1rzu1j3mckm":[
+1.3,
+"963e78"
+],
+"1s066iun538":[
+15.2,
+"cdc999"
+],
+"1s10w3tba39":[
+4.2,
+"b77d40"
+],
+"1s2y6h40fxq":[
+9.7,
+"9c98ec"
+],
+"1s30vy3feg9":[
+6.7,
+"4d25b9"
+],
+"1s3pkhkz1b6":[
+10.1,
+"507433"
+],
+"1s3qul5jww3":[
+10.7,
+"4cef07"
+],
+"1s42o5gbb0d":[
+12.9,
+"492ecc"
+],
+"1s4o8gkdo4z":[
+12.6,
+"76c715"
+],
+"1s67rl0meit":[
+5.5,
+"16ad43"
+],
+"1s6ga6ju2bm":[
+3.1,
+"6db929"
+],
+"1s9cxv5fi1b":[
+6.0,
+"5993b9"
+],
+"1sakylomtz6":[
+2.7,
+"d5dcc8"
+],
+"1sckd301kpl":[
+2.1,
+"42bb76"
+],
+"1sd4k4433vw":[
+8.7,
+"326a70"
+],
+"1sds43km0ae":[
+6.4,
+"579cf5"
+],
+"1sdxxs5nomr":[
+9.8,
+"c24534"
+],
+"1semfbxp9o6":[
+5.2,
+"8181b2"
+],
+"1sfyadqh0qs":[
+7.6,
+"0d1cae"
+],
+"1shrddtjhp6":[
+8.4,
+"928591"
+],
+"1si19uj6qm7":[
+3.9,
+"daf5a0"
+],
+"1sj4lnjy2x4":[
+1.9,
+"568e38"
+],
+"1sjue0qhzq9":[
+9.3,
+"434795"
+],
+"1sktbj1dwtu":[
+1.2,
+"c60794"
+],
+"1slc4c454yv":[
+2.1,
+"8bac5b"
+],
+"1sllyk8n2jb":[
+3.2,
+"c6aa8d"
+],
+"1smqs2sloqx":[
+8.4,
+"243678"
+],
+"1snpr1jribq":[
+2.1,
+"4e6d92"
+],
+"1sq0k062ue5":[
+3.5,
+"7f09f3"
+],
+"1stjqvn3dzh":[
+8.9,
+"94ce27"
+],
+"1sumn3rgee5":[
+2.7,
+"ac2a70"
+],
+"1supaf3fo4g":[
+10.9,
+"2f622e"
+],
+"1swdc6w3225":[
+4.1,
+"b295a7"
+],
+"1swjwof22ay":[
+8.4,
+"337084"
+],
+"1syzr6tbmu4":[
+9.7,
+"4baec6"
+],
+"1szo35tp0cl":[
+5.1,
+"854ea2"
+],
+"1szwhg0uung":[
+2.4,
+"b2b67d"
+],
+"1t0vpo8x292":[
+10.4,
+"149290"
+],
+"1t2r5q0m3h6":[
+4.5,
+"52a36f"
+],
+"1t2xc9f8a7a":[
+8.6,
+"05bdae"
+],
+"1t7qagkbgx0":[
+8.6,
+"205beb"
+],
+"1t8o24ugeua":[
+3.6,
+"fbb66b"
+],
+"1t9t1x9avea":[
+4.4,
+"e55cd0"
+],
+"1tdmx24kuw8":[
+2.0,
+"0ab140"
+],
+"1tewf9zwo2k":[
+12.1,
+"e7fa6b"
+],
+"1tgj0vtep4p":[
+4.2,
+"4cf7de"
+],
+"1th9xrwpoqg":[
+7.6,
+"b729b7"
+],
+"1tkqwy4uild":[
+2.6,
+"822d9f"
+],
+"1tkuns9z8zk":[
+11.5,
+"dbea49"
+],
+"1tl4cgg0bc4":[
+3.9,
+"0f4ff4"
+],
+"1tnzldzmt5q":[
+3.1,
+"1814f2"
+],
+"1ttnjfstg5k":[
+8.7,
+"a6fe25"
+],
+"1tv8c02f3cv":[
+3.4,
+"f4e517"
+],
+"1twlmkdyeii":[
+6.2,
+"eef443"
+],
+"1tykwtkqr51":[
+10.0,
+"4bff70"
+],
+"1tzjoeh3afe":[
+2.6,
+"c472fe"
+],
+"1u0e9f0mxu1":[
+5.6,
+"92506e"
+],
+"1u2iejto4cn":[
+11.5,
+"c6a7b0"
+],
+"1u2ntgfzcvu":[
+1.8,
+"db41a2"
+],
+"1u4pob0n27z":[
+10.5,
+"076b29"
+],
+"1u5a0wvw7hi":[
+8.8,
+"219f3e"
+],
+"1u5zree9207":[
+2.0,
+"8a9eb7"
+],
+"1u6ovqn9ulf":[
+5.0,
+"edbb69"
+],
+"1u6vn0q9u3d":[
+3.2,
+"c6fc1a"
+],
+"1u9bypxmh7x":[
+11.4,
+"043734"
+],
+"1u9pj6okqdo":[
+5.3,
+"759914"
+],
+"1u9xqrgq4ne":[
+6.7,
+"7fd8cc"
+],
+"1ua6tdlpbjt":[
+5.6,
+"3f9f34"
+],
+"1uc80colmr8":[
+10.8,
+"ca6070"
+],
+"1ud76820z1y":[
+4.9,
+"a9e00c"
+],
+"1udch1alej4":[
+8.9,
+"9f9aac"
+],
+"1udlom3707":[
+2.1,
+"0daad7"
+],
+"1uepczle1vh":[
+5.5,
+"ada75c"
+],
+"1ufenu00847":[
+7.1,
+"b9f847"
+],
+"1ufrfl6kx1a":[
+5.0,
+"606b50"
+],
+"1uh5x8mhuzu":[
+2.7,
+"b753f4"
+],
+"1ukxpen6xit":[
+8.0,
+"4ba9ca"
+],
+"1um1xzt087f":[
+7.6,
+"afd1c2"
+],
+"1unf9qmeqkf":[
+7.0,
+"c39ab6"
+],
+"1untkukufus":[
+5.7,
+"0541b9"
+],
+"1uop3e438x":[
+2.7,
+"5fda6b"
+],
+"1upggzraedm":[
+6.7,
+"d0c3ae"
+],
+"1uplpfv5ivc":[
+7.7,
+"1b2a9d"
+],
+"1uvnjboliu3":[
+10.9,
+"9cd9a9"
+],
+"1uw5xqy70qc":[
+12.0,
+"11e802"
+],
+"1uwoj20q48g":[
+2.8,
+"ad4630"
+],
+"1uwufesu0ts":[
+2.6,
+"204256"
+],
+"1ux9wm5a7g4":[
+6.9,
+"e26cce"
+],
+"1uz205ugh4q":[
+9.1,
+"e61b7a"
+],
+"1uz68qzbtpd":[
+2.3,
+"e81600"
+],
+"1uzax2ce2gp":[
+6.7,
+"d7d0b3"
+],
+"1v3xe39sxq7":[
+2.4,
+"0629b5"
+],
+"1v4gjkx9zdo":[
+7.7,
+"5ea4f9"
+],
+"1v4vadkmi20":[
+7.1,
+"7aad42"
+],
+"1v5qj858lgh":[
+4.8,
+"bc0742"
+],
+"1v7pg08gwxb":[
+10.1,
+"1e1a43"
+],
+"1v8uy7l2fwn":[
+8.2,
+"52553f"
+],
+"1vaqqx5uhrc":[
+4.7,
+"5f3e0d"
+],
+"1vb3pzu7qk7":[
+8.2,
+"addf29"
+],
+"1vb5wqxbyse":[
+2.2,
+"fd24d2"
+],
+"1vc5dci86f2":[
+6.9,
+"e8174b"
+],
+"1vcgb7vxyof":[
+9.3,
+"350b2c"
+],
+"1vcq3zenty4":[
+7.9,
+"8ca265"
+],
+"1ven9e9ojho":[
+3.2,
+"f3bf06"
+],
+"1vevqnxgi7d":[
+5.9,
+"07455c"
+],
+"1vg6ouxoawg":[
+6.6,
+"5d6552"
+],
+"1vja9d44r5q":[
+8.4,
+"e10147"
+],
+"1vjqlsa52hi":[
+5.5,
+"193e97"
+],
+"1vks8gysbi0":[
+2.9,
+"00f26e"
+],
+"1vnaxzkzeh1":[
+6.0,
+"ad4973"
+],
+"1vpz8aby2pq":[
+5.7,
+"4ca8e9"
+],
+"1vqjeprjsao":[
+3.9,
+"11f45b"
+],
+"1vrsf4ai40s":[
+12.2,
+"4ecf56"
+],
+"1vrtfesbejj":[
+6.9,
+"0c0463"
+],
+"1vrv5q4yml5":[
+10.4,
+"e506ce"
+],
+"1vrvcd1pr12":[
+11.4,
+"1abe68"
+],
+"1vsel2jtbdb":[
+5.0,
+"29ebdd"
+],
+"1vw9vsfgtf2":[
+6.5,
+"ec85c4"
+],
+"1vwpne1nyna":[
+5.8,
+"4e3d78"
+],
+"1w31qcs4fo6":[
+2.7,
+"38644e"
+],
+"1w39dfcnasp":[
+11.3,
+"04c351"
+],
+"1w407wdu3zs":[
+6.4,
+"1bc5de"
+],
+"1w6y1sazpa7":[
+5.5,
+"40d276"
+],
+"1wam6grmtj1":[
+5.2,
+"7492e7"
+],
+"1wgnbm5zpt8":[
+9.1,
+"4cd6c1"
+],
+"1wjujht9r4o":[
+10.8,
+"bc7ffc"
+],
+"1wl3eurmu4u":[
+7.8,
+"d131a7"
+],
+"1wlu35rkcgo":[
+3.4,
+"88778b"
+],
+"1wmj38ghiur":[
+4.1,
+"68101a"
+],
+"1wo8irkzro6":[
+7.0,
+"b20bbc"
+],
+"1wpmkefk1b2":[
+6.4,
+"d4f39e"
+],
+"1wpoumkuu2v":[
+3.5,
+"96f751"
+],
+"1wq99bupseo":[
+6.2,
+"5c896f"
+],
+"1wt0n9c059u":[
+4.1,
+"2d3cc9"
+],
+"1wti7q8zfut":[
+2.3,
+"cfd3ff"
+],
+"1wtr915rnsp":[
+2.5,
+"ed8db5"
+],
+"1wtsycmpl8z":[
+3.3,
+"08ff7e"
+],
+"1wwnqnr97bp":[
+2.6,
+"cdd5d3"
+],
+"1wxcrgj6b32":[
+1.4,
+"6f75a3"
+],
+"1wxy2snzm8k":[
+3.6,
+"b6508b"
+],
+"1x0fbmxlqr4":[
+12.5,
+"ea5c9e"
+],
+"1x10xaxv9jg":[
+8.6,
+"c2af36"
+],
+"1x2lq0ekqfk":[
+2.3,
+"a8a440"
+],
+"1x4evjb7p3j":[
+6.1,
+"921171"
+],
+"1x4s31wgtr0":[
+7.6,
+"088608"
+],
+"1x69qlj5jfz":[
+4.7,
+"d39754"
+],
+"1xerp2afef5":[
+10.4,
+"b21233"
+],
+"1xh6q3fham5":[
+1.2,
+"d94e99"
+],
+"1xi3bxspuoc":[
+6.3,
+"4913ac"
+],
+"1xnhqielc5q":[
+5.4,
+"a34794"
+],
+"1xnra3mwkd5":[
+1.2,
+"c23b65"
+],
+"1xoihpnw3nl":[
+7.2,
+"abaadd"
+],
+"1xqct3qqkvb":[
+4.2,
+"147058"
+],
+"1xrd2ov7xff":[
+3.0,
+"f2471d"
+],
+"1xsktrfc3uc":[
+1.3,
+"26e263"
+],
+"1xtkz7tf4q3":[
+12.6,
+"bee70f"
+],
+"1xw0lqxpatg":[
+8.8,
+"6de58c"
+],
+"1xzn8hho3hf":[
+3.4,
+"e4d0eb"
+],
+"1xzuh67iuup":[
+11.3,
+"23b2b0"
+],
+"1y0s6nr0224":[
+10.9,
+"c00d5d"
+],
+"1y0yikizuna":[
+8.7,
+"a1d3ef"
+],
+"1y153h1fxxf":[
+9.2,
+"fbf748"
+],
+"1yapxo6a2ry":[
+6.2,
+"e0f237"
+],
+"1yavae7x9f3":[
+3.0,
+"50f796"
+],
+"1yc15ipr090":[
+2.6,
+"1329ab"
+],
+"1yd64tpo6rd":[
+11.8,
+"53a654"
+],
+"1ye3qgve4df":[
+3.1,
+"8719f5"
+],
+"1yhazs1dsz6":[
+10.0,
+"031017"
+],
+"1yjoi4vjt4w":[
+4.4,
+"09cfe9"
+],
+"1ymvww5whz5":[
+9.3,
+"6b722e"
+],
+"1ynyxzc4s9f":[
+2.3,
+"c6a372"
+],
+"1yovr188var":[
+8.5,
+"934588"
+],
+"1yp077yksoz":[
+8.9,
+"f7a651"
+],
+"1yp5f7udg4s":[
+12.0,
+"2840d2"
+],
+"1yps40bwh9s":[
+4.4,
+"22a39f"
+],
+"1yq1gyftbc9":[
+14.0,
+"50c0ad"
+],
+"1ysdv0ksxl2":[
+11.1,
+"3355cc"
+],
+"1yvk6g6o8n8":[
+2.4,
+"8b79e3"
+],
+"1ywhef4cpm":[
+1.8,
+"254126"
+],
+"1yxo452s1ih":[
+5.0,
+"dad82d"
+],
+"1yxxtpqkygq":[
+8.2,
+"4e84a7"
+],
+"1yy4u4o5u0g":[
+4.1,
+"197057"
+],
+"1yyoku0hqu2":[
+2.8,
+"d2d22b"
+],
+"1z15b6ae8p7":[
+5.7,
+"8b5cbc"
+],
+"1z334wa30rs":[
+9.0,
+"67af7c"
+],
+"1z3gpza34wk":[
+5.3,
+"6db802"
+],
+"1z3r4pqlnm1":[
+4.7,
+"dc4dde"
+],
+"1z54fwjzo5":[
+3.6,
+"97069e"
+],
+"1z7zx0t1n3t":[
+10.6,
+"4a7f1b"
+],
+"1z91pasbrex":[
+2.2,
+"73ad5f"
+],
+"1z92couunhv":[
+10.9,
+"259923"
+],
+"1z980qwx0kl":[
+7.2,
+"4dc62e"
+],
+"1z9govwayei":[
+11.9,
+"62717f"
+],
+"1zbkpdkk6sr":[
+11.7,
+"03fdd7"
+],
+"1zcwyqdzuv5":[
+1.8,
+"300440"
+],
+"1zemts7ew4c":[
+6.1,
+"7fd5aa"
+],
+"1zg8hqb2oao":[
+9.5,
+"6b7c0f"
+],
+"1zhdibxv279":[
+7.6,
+"acbfce"
+],
+"1zhtumsid5o":[
+7.7,
+"7b7d22"
+],
+"1zj9av60j73":[
+3.7,
+"25914a"
+],
+"1zjkh4dhw3f":[
+11.8,
+"d7c59c"
+],
+"1zmwpc132u6":[
+7.5,
+"d7428a"
+],
+"1zneaptq4am":[
+3.7,
+"91a53e"
+],
+"1znyqqmd7cy":[
+8.9,
+"093d92"
+],
+"1zo7cb90fqx":[
+2.7,
+"21ffcd"
+],
+"1zp9onp0ur9":[
+5.3,
+"e728fe"
+],
+"1zqf6f1z0yk":[
+4.1,
+"617a35"
+],
+"1zqxduuterx":[
+3.1,
+"77944f"
+],
+"1zs5bh9l2bg":[
+7.0,
+"1e8ab3"
+],
+"1zt1k2vxi7a":[
+9.0,
+"a11860"
+],
+"1zuumglvbcb":[
+8.1,
+"4fda1c"
+],
+"1zw5j6ekcd4":[
+5.5,
+"fb1500"
+],
+"1zzfa5tfly8":[
+7.6,
+"2c7695"
+],
+"1zzj1fnvcvt":[
+12.5,
+"36465b"
+],
+"2028d7wzgkg":[
+3.5,
+"4ca399"
+],
+"20825gggzlt":[
+6.0,
+"667cbb"
+],
+"20986viu5j3":[
+8.7,
+"783755"
+],
+"20beg3y57pc":[
+2.6,
+"63f4e0"
+],
+"20btrrep42p":[
+3.2,
+"92fbc9"
+],
+"20bzsv0k2gd":[
+4.8,
+"aea5cf"
+],
+"20es6vevjp8":[
+3.1,
+"29f1cb"
+],
+"20fwh2kco25":[
+2.6,
+"b17d76"
+],
+"20g4xlusees":[
+4.2,
+"27430e"
+],
+"20pt24ai9ey":[
+7.8,
+"c2ef0d"
+],
+"20qtnyfsa2f":[
+5.1,
+"0a6892"
+],
+"20sae6uwg6e":[
+11.4,
+"f1d91d"
+],
+"20ua0vikp2n":[
+1.6,
+"f5b4cb"
+],
+"20uu05ujos7":[
+4.7,
+"a59267"
+],
+"20vhhwg91jf":[
+8.3,
+"b14987"
+],
+"20vxs6n0910":[
+1.7,
+"a1b044"
+],
+"20wd17hrgop":[
+8.5,
+"afa86b"
+],
+"211womzjwqf":[
+10.4,
+"2d2c96"
+],
+"212htlvb5k0":[
+3.8,
+"7eb969"
+],
+"2132lvjrrd8":[
+5.5,
+"39dc60"
+],
+"215fh0lffgr":[
+12.9,
+"308b67"
+],
+"216eia8s0rj":[
+9.7,
+"7b1ace"
+],
+"219dr605e4f":[
+5.2,
+"f7967b"
+],
+"21ao05iof2l":[
+11.1,
+"2a9607"
+],
+"21b5bk0pdwe":[
+5.1,
+"e60fb8"
+],
+"21cgyc6r1ul":[
+8.4,
+"f242e4"
+],
+"21cia110qun":[
+8.1,
+"915f8d"
+],
+"21dndslrue9":[
+4.6,
+"4d4121"
+],
+"21fs1zg2eo7":[
+4.4,
+"41157e"
+],
+"21lbte8xsyj":[
+8.9,
+"ef2934"
+],
+"21n5l5rox77":[
+4.9,
+"7898aa"
+],
+"21oknyr9vao":[
+8.1,
+"1b3827"
+],
+"21qm2htjvy5":[
+9.1,
+"8a8b04"
+],
+"21vdd0dpw4s":[
+1.8,
+"a7f0a0"
+],
+"21vzil4dvf3":[
+8.0,
+"a8f955"
+],
+"21wrpgmbf4e":[
+2.7,
+"6566b0"
+],
+"21zhxeigb0g":[
+5.5,
+"792626"
+],
+"2237f5dmssg":[
+2.0,
+"ae7a67"
+],
+"225oq6o9jio":[
+6.8,
+"5f8eea"
+],
+"227df2w5efd":[
+9.7,
+"c4a263"
+],
+"228tsqf4mxo":[
+4.1,
+"017ae5"
+],
+"22awbsdw8hi":[
+5.4,
+"251ff1"
+],
+"22bf7qehl2n":[
+2.1,
+"095739"
+],
+"22c73uttqtk":[
+7.6,
+"b4ce83"
+],
+"22cixrjevlp":[
+3.1,
+"794e9d"
+],
+"22dft5gu4fl":[
+2.9,
+"10df6d"
+],
+"22it8sptrss":[
+9.3,
+"aeecb0"
+],
+"22jjbkk62g0":[
+11.3,
+"35b4fe"
+],
+"22jktrptne":[
+6.2,
+"827f0a"
+],
+"22kjlzgarer":[
+8.5,
+"bf77c8"
+],
+"22kmw7amqs1":[
+3.2,
+"febf6e"
+],
+"22mpud6zcn0":[
+5.9,
+"720e2f"
+],
+"22ognkqemdq":[
+5.9,
+"d56ffd"
+],
+"22qbdqd469g":[
+11.4,
+"fcd678"
+],
+"22skee5zdam":[
+3.2,
+"3c6475"
+],
+"22srvcai6l3":[
+1.8,
+"7d0cd4"
+],
+"22tw5n7vm0v":[
+9.8,
+"0a567d"
+],
+"22wk0lg9z46":[
+8.2,
+"300852"
+],
+"22xaydhilw7":[
+8.3,
+"272158"
+],
+"22xiqx9ry3s":[
+5.9,
+"ece7d0"
+],
+"22ysx6exaxr":[
+3.0,
+"e88497"
+],
+"22zhuvbbmqh":[
+1.3,
+"5d754b"
+],
+"230d1j61bqb":[
+6.6,
+"bff08a"
+],
+"230xlm6kih7":[
+2.1,
+"fce423"
+],
+"233t0i14ehf":[
+9.8,
+"94e0b9"
+],
+"233utnq4ixm":[
+1.8,
+"af3c00"
+],
+"238cvrfn4es":[
+5.3,
+"7ac620"
+],
+"238skql4gca":[
+3.3,
+"8d0d2d"
+],
+"239zy0ewcah":[
+6.8,
+"4199f0"
+],
+"23d32b9bxuq":[
+2.7,
+"19b2b7"
+],
+"23f9x6r89j9":[
+10.3,
+"740e60"
+],
+"23krgqb8dv5":[
+8.7,
+"fa430a"
+],
+"23l4hwf3rj8":[
+4.1,
+"913583"
+],
+"23lyo9rpzr0":[
+3.4,
+"80b30c"
+],
+"23mgcoyl9lq":[
+5.7,
+"8dc814"
+],
+"23mo6xaf8ko":[
+9.0,
+"4cae59"
+],
+"23qjy0qj131":[
+6.3,
+"77dfb2"
+],
+"23szwrnw35n":[
+5.0,
+"cbef57"
+],
+"23usot3j06p":[
+3.0,
+"97a615"
+],
+"23wjwxxi4bs":[
+1.5,
+"d478d2"
+],
+"23wucfssa1z":[
+5.6,
+"4eef72"
+],
+"23xybvjiq9a":[
+3.0,
+"d3ee33"
+],
+"23y30j4o902":[
+4.9,
+"341018"
+],
+"23yg8t90k0e":[
+2.3,
+"678a09"
+],
+"240lek1pgsk":[
+2.0,
+"a3b926"
+],
+"241dcyf7w38":[
+10.3,
+"6aaf88"
+],
+"241udv1ey2c":[
+6.1,
+"ceca65"
+],
+"24506pfrsoj":[
+1.8,
+"2edb42"
+],
+"245t92nx0v8":[
+7.4,
+"288cec"
+],
+"245wm3lu69h":[
+6.6,
+"c12edd"
+],
+"247ulc9iwnd":[
+11.8,
+"2c959b"
+],
+"24alq4p29jm":[
+2.7,
+"9669a2"
+],
+"24as3p2v96w":[
+5.9,
+"ef2faa"
+],
+"24bcwxq1b8n":[
+12.2,
+"8df0a5"
+],
+"24bgc2awwww":[
+2.9,
+"fb913a"
+],
+"24bvhbc85u9":[
+13.6,
+"9fd95f"
+],
+"24enz7z87eg":[
+12.8,
+"9ab34f"
+],
+"24j0l41nmcr":[
+10.8,
+"687e83"
+],
+"24kl6mkra9v":[
+3.1,
+"4274bc"
+],
+"24l059l2403":[
+2.0,
+"de912c"
+],
+"24lypvz3jqj":[
+9.0,
+"6623a7"
+],
+"24mv6yqosup":[
+6.2,
+"100f4e"
+],
+"24na77bqsw4":[
+1.2,
+"64dfb5"
+],
+"24norp1f6se":[
+8.8,
+"cebfff"
+],
+"24phr0g8zkj":[
+11.4,
+"969f13"
+],
+"24pysnkvzv5":[
+10.8,
+"438c35"
+],
+"24stol6gtbk":[
+4.9,
+"3d205c"
+],
+"24szdp2o00d":[
+1.4,
+"41dcb4"
+],
+"24tp1jtdq4h":[
+11.3,
+"568494"
+],
+"24u87400n1u":[
+2.8,
+"d65ece"
+],
+"24u8gduipma":[
+8.7,
+"3c0256"
+],
+"24v8hasrohq":[
+7.6,
+"7337be"
+],
+"24wndpfmii8":[
+4.9,
+"0082c2"
+],
+"24wowxo7ouo":[
+8.1,
+"979459"
+],
+"24yleqe4g2r":[
+10.8,
+"48947b"
+],
+"24zkmtqbdzm":[
+8.4,
+"207de7"
+],
+"250xxq2dq2c":[
+2.2,
+"4c2a23"
+],
+"253a220to5a":[
+7.0,
+"ae7cbe"
+],
+"253htdfxs8l":[
+11.1,
+"0e3193"
+],
+"258azrc63r3":[
+3.4,
+"da4006"
+],
+"259nhy8u5z3":[
+5.0,
+"ea041a"
+],
+"259sccqmvby":[
+5.1,
+"85eac1"
+],
+"259shx3tfli":[
+9.9,
+"2b7b4d"
+],
+"25bjhbzc8cx":[
+5.6,
+"fe2c83"
+],
+"25d1dkq37ik":[
+3.2,
+"550eaf"
+],
+"25d9wnopank":[
+3.4,
+"817645"
+],
+"25fzdebtq3b":[
+11.3,
+"a91902"
+],
+"25gmyja20j4":[
+10.5,
+"4ab832"
+],
+"25jd8hu1p54":[
+6.5,
+"8cd733"
+],
+"25kkrdwtdzl":[
+3.3,
+"562c80"
+],
+"25mbqu3d7ld":[
+11.4,
+"b3a2e9"
+],
+"25nbiig4r1l":[
+10.9,
+"8776b0"
+],
+"25o9pxc4sw5":[
+7.6,
+"237486"
+],
+"25qwgig9jv2":[
+7.7,
+"124fa1"
+],
+"25sy1xkxyf5":[
+1.7,
+"52c2ee"
+],
+"25uqqc86ufg":[
+8.9,
+"3b4906"
+],
+"25us5kib1wc":[
+2.3,
+"8b7de5"
+],
+"25utnd76lel":[
+6.8,
+"916409"
+],
+"25v4rito4r5":[
+5.8,
+"2fd770"
+],
+"25vilo71c7a":[
+3.8,
+"fcf092"
+],
+"25vuw2ve2qt":[
+11.3,
+"47c7e2"
+],
+"25wdz878upn":[
+9.3,
+"db36a1"
+],
+"25wr840ndxn":[
+7.4,
+"0eae11"
+],
+"25wwrkabbwh":[
+1.1,
+"96931d"
+],
+"25xl5w21gg0":[
+12.6,
+"2d6921"
+],
+"25z0h4y1qix":[
+9.9,
+"738aed"
+],
+"25z804ptemy":[
+11.7,
+"99ac24"
+],
+"262ra448vgn":[
+1.7,
+"0f03ae"
+],
+"262z4xmf7x9":[
+9.5,
+"1925f8"
+],
+"264bav2f037":[
+3.9,
+"59defa"
+],
+"2653jazh1mt":[
+8.0,
+"8a8ab4"
+],
+"268etzz8lli":[
+9.7,
+"ff4120"
+],
+"26bjq50069c":[
+9.9,
+"cc805f"
+],
+"26bnxudyb1s":[
+2.8,
+"5e9f45"
+],
+"26clbg44bye":[
+9.9,
+"e70ac3"
+],
+"26d6vlyr811":[
+2.6,
+"873f35"
+],
+"26fgrrr4za3":[
+7.9,
+"f100e2"
+],
+"26hviuj9fyo":[
+3.5,
+"b2b9b4"
+],
+"26i0khp7mtd":[
+2.7,
+"29bd87"
+],
+"26jundbuvax":[
+10.1,
+"c006b2"
+],
+"26lgwtwhydw":[
+6.5,
+"0885a0"
+],
+"26ocdz6gm9g":[
+9.9,
+"64114b"
+],
+"26phxsutz37":[
+5.0,
+"233b26"
+],
+"26rr0hjoswq":[
+6.4,
+"a09e15"
+],
+"26v5g2stpis":[
+6.5,
+"6a511e"
+],
+"26xb8hunlmz":[
+8.5,
+"5890cf"
+],
+"26xctt0z63o":[
+3.2,
+"62ef97"
+],
+"270b7vxk1tu":[
+4.0,
+"adf505"
+],
+"272eokvalty":[
+6.6,
+"85c5e1"
+],
+"272kl126pfp":[
+10.7,
+"e370f5"
+],
+"272m41jbiml":[
+6.2,
+"24c511"
+],
+"2738dur0coa":[
+9.7,
+"27ce40"
+],
+"273xd2rqha8":[
+10.4,
+"2c3899"
+],
+"2757l7w68oy":[
+3.3,
+"28723b"
+],
+"276iii2ctw0":[
+10.8,
+"f9f1ab"
+],
+"277gm13fwd9":[
+4.5,
+"cef251"
+],
+"277mv3uqd32":[
+6.8,
+"019f6a"
+],
+"278ufsk9v5s":[
+2.3,
+"e9ed7b"
+],
+"2794l5onvkg":[
+6.8,
+"ffad6a"
+],
+"27cb7ar111y":[
+3.7,
+"9003be"
+],
+"27cydug7m45":[
+1.4,
+"8acaf3"
+],
+"27ep10n6g1m":[
+4.9,
+"8804ec"
+],
+"27esc7tt1aj":[
+6.0,
+"9bb189"
+],
+"27ex80r93r0":[
+5.3,
+"686bb0"
+],
+"27few1fzplb":[
+5.1,
+"87f4e6"
+],
+"27gijb3nhxy":[
+2.9,
+"afd6af"
+],
+"27h7qe3ebhr":[
+2.7,
+"e24d14"
+],
+"27ielrnbbvo":[
+7.6,
+"593044"
+],
+"27kt04p9kub":[
+3.9,
+"95b060"
+],
+"27loz7wegv2":[
+3.6,
+"f4405b"
+],
+"27n4rf9xtcs":[
+9.7,
+"760eb2"
+],
+"27rhcus11k6":[
+3.4,
+"76633b"
+],
+"27t7nmvgiiw":[
+7.2,
+"781940"
+],
+"27uaflotg7p":[
+3.9,
+"3e003f"
+],
+"27vk3wly9do":[
+8.2,
+"c010e3"
+],
+"27w9cl4je5d":[
+5.9,
+"2ed9bd"
+],
+"27x0gyd3z93":[
+2.6,
+"86d33c"
+],
+"281ld46yjcd":[
+11.9,
+"042838"
+],
+"282ox6hwn8w":[
+13.7,
+"bd87c4"
+],
+"284ajmccabx":[
+6.8,
+"ba6212"
+],
+"28624xdh3ff":[
+9.4,
+"fb37d8"
+],
+"287pk71f6ou":[
+9.3,
+"8ad818"
+],
+"28b3wetypzw":[
+7.8,
+"8d78f1"
+],
+"28bvm7amt9p":[
+3.6,
+"cccee4"
+],
+"28fhf5g9g4m":[
+4.9,
+"a3088e"
+],
+"28ijwcdsbgl":[
+7.1,
+"b8b430"
+],
+"28iplb00uk0":[
+1.6,
+"2fbbf1"
+],
+"28li87fb14u":[
+4.0,
+"7788f9"
+],
+"28lmocaq8zz":[
+7.6,
+"a129ac"
+],
+"28pnm3tgv5o":[
+3.2,
+"b033e6"
+],
+"28s17xclsqg":[
+11.1,
+"b3d912"
+],
+"28vgys85hdl":[
+4.5,
+"1d09b3"
+],
+"28w89bxsu7z":[
+4.2,
+"254f01"
+],
+"2909o76za3n":[
+2.3,
+"1c94cf"
+],
+"296bl4eb0dt":[
+4.1,
+"e42ef3"
+],
+"296cedq83ic":[
+10.6,
+"13b74c"
+],
+"29ai81flnz":[
+8.8,
+"eca592"
+],
+"29baao343f3":[
+10.6,
+"76dff2"
+],
+"29bv4ro7x1u":[
+13.9,
+"33418c"
+],
+"29egtgc9kmq":[
+8.2,
+"22de6a"
+],
+"29gyy40zwnv":[
+8.1,
+"8cfa26"
+],
+"29ktr803m7b":[
+5.9,
+"a0603c"
+],
+"29lvnbwmxzv":[
+8.4,
+"2d12fc"
+],
+"29o8vglh0ri":[
+2.6,
+"017d8f"
+],
+"29phbojja8w":[
+4.9,
+"772b19"
+],
+"29pj8un8cry":[
+5.8,
+"db2a5b"
+],
+"29tsingu7w5":[
+12.2,
+"1a7dc9"
+],
+"29va19yx7ev":[
+3.4,
+"ca97c7"
+],
+"29wfh2i1hj8":[
+9.4,
+"7f3fe0"
+],
+"29xtvfdyjsl":[
+1.9,
+"20455c"
+],
+"2a11fuhp3ar":[
+11.1,
+"a742e4"
+],
+"2a1b38s6ulh":[
+4.0,
+"eeb765"
+],
+"2a1l67q46ly":[
+3.3,
+"cde1c9"
+],
+"2a223usl06n":[
+11.1,
+"a6767f"
+],
+"2a6jd059ndo":[
+5.6,
+"a447bd"
+],
+"2a7n19fajrb":[
+6.0,
+"e06da1"
+],
+"2a898hog357":[
+1.6,
+"5f25d0"
+],
+"2a9ecdowzzy":[
+11.5,
+"252abc"
+],
+"2a9pg5neonk":[
+10.2,
+"fb48b4"
+],
+"2a9t4zwnpso":[
+4.2,
+"1ec0a3"
+],
+"2aaks59h6yc":[
+2.8,
+"83f92a"
+],
+"2ahl8x7b95h":[
+5.2,
+"90dba4"
+],
+"2amqkk56qim":[
+2.5,
+"525aff"
+],
+"2amtua7qv34":[
+5.6,
+"9b643f"
+],
+"2amxx70pygd":[
+3.8,
+"6598f9"
+],
+"2an8eg88o8p":[
+1.4,
+"0f4627"
+],
+"2an9i0sq3j5":[
+2.3,
+"8856cf"
+],
+"2anuxecmp0r":[
+9.9,
+"551afe"
+],
+"2aoppaeeurk":[
+8.2,
+"e1437e"
+],
+"2aozyxz743a":[
+2.6,
+"149c1c"
+],
+"2ar5ore4pl5":[
+2.8,
+"fe5e12"
+],
+"2ax9qd3ei0u":[
+5.7,
+"09b494"
+],
+"2ay6y90lfdo":[
+4.6,
+"64101f"
+],
+"2aypf3d6q76":[
+5.5,
+"0c549e"
+],
+"2ayszryf395":[
+7.3,
+"30e4db"
+],
+"2azfde13uxo":[
+5.1,
+"654c11"
+],
+"2b38p0ekqn5":[
+2.7,
+"c1911b"
+],
+"2b41k87vr2d":[
+2.2,
+"e8a6ed"
+],
+"2b5q953ikjr":[
+3.7,
+"7e8da3"
+],
+"2b6k6tcjuhs":[
+12.1,
+"9315b2"
+],
+"2b6tijghkmk":[
+8.6,
+"bce9d5"
+],
+"2b7t7ocowsy":[
+10.4,
+"03c060"
+],
+"2b7yveg2uo9":[
+3.0,
+"6edd5e"
+],
+"2b8l2q5ojqz":[
+1.7,
+"7da877"
+],
+"2b8osdbybjj":[
+9.3,
+"98379f"
+],
+"2b9qwt4pvuz":[
+6.8,
+"d733f1"
+],
+"2bb3pjql43k":[
+5.1,
+"6c1599"
+],
+"2bc5ve1covn":[
+11.6,
+"c02b1a"
+],
+"2bd59iz7l6p":[
+1.7,
+"5ff353"
+],
+"2bdh0sbo9f1":[
+2.8,
+"24748f"
+],
+"2bejqt7gjds":[
+6.6,
+"f88999"
+],
+"2bfn0npeb9g":[
+5.2,
+"077fe9"
+],
+"2bfy8e3mww8":[
+10.3,
+"87df59"
+],
+"2bhe1d0vety":[
+5.8,
+"57bfe0"
+],
+"2bjyle1tuv0":[
+8.9,
+"259cf3"
+],
+"2bkqydq844z":[
+2.0,
+"f48191"
+],
+"2bldqarzju":[
+10.8,
+"1063a0"
+],
+"2bm8utp76as":[
+1.5,
+"cb953a"
+],
+"2bpfzha2ybk":[
+5.3,
+"0490f6"
+],
+"2bpka8tu01q":[
+5.1,
+"7588df"
+],
+"2bqd4bnxwgg":[
+8.9,
+"b707fe"
+],
+"2bspfftz25m":[
+9.0,
+"4543dd"
+],
+"2bti9eskk6m":[
+11.1,
+"520732"
+],
+"2bv00l2t7ee":[
+5.5,
+"1ae226"
+],
+"2bvk5rur3b6":[
+5.2,
+"ba5887"
+],
+"2bxvrxp5nd0":[
+2.3,
+"7b3630"
+],
+"2byay6r8yiq":[
+7.5,
+"dba8fd"
+],
+"2c1jpkjiu3n":[
+5.3,
+"8c0b6c"
+],
+"2c1svrsops3":[
+9.1,
+"fe964b"
+],
+"2c21ok9r4q":[
+7.8,
+"1d0c2e"
+],
+"2c4c6cloyyz":[
+1.8,
+"39241e"
+],
+"2c5y910y4yj":[
+5.2,
+"3a916c"
+],
+"2c6w274op3z":[
+2.6,
+"3782f9"
+],
+"2c7f3uwq2jg":[
+10.7,
+"7fd9c1"
+],
+"2caz9oqbidt":[
+6.8,
+"44a244"
+],
+"2cb74h34ynp":[
+6.9,
+"a37f1a"
+],
+"2cdgrwq8j80":[
+4.0,
+"67fa22"
+],
+"2cfuh5p6ey9":[
+7.4,
+"60918b"
+],
+"2cgmruixots":[
+7.7,
+"55b4d9"
+],
+"2cgzceazsyn":[
+12.1,
+"76da5b"
+],
+"2chzhszfc9g":[
+2.4,
+"25ad37"
+],
+"2ci9grh4ped":[
+9.8,
+"c823b9"
+],
+"2cj3f9cjoxr":[
+2.8,
+"9359f1"
+],
+"2clo2jh5ci9":[
+4.8,
+"585fac"
+],
+"2cmtadzaoek":[
+4.5,
+"7f6442"
+],
+"2cmxn2nxoou":[
+6.9,
+"9d8bcd"
+],
+"2cqgyi2h049":[
+1.9,
+"88e2c4"
+],
+"2cqj3q9paau":[
+6.2,
+"8f18ea"
+],
+"2cqkjf3d5ma":[
+12.0,
+"cb90ab"
+],
+"2cqxu4btz9o":[
+8.1,
+"71492a"
+],
+"2cr57bqv4wz":[
+2.4,
+"41ac04"
+],
+"2cuagvlh7tw":[
+3.4,
+"f19d5e"
+],
+"2cvj395hpmb":[
+5.0,
+"1cac90"
+],
+"2cyppk521lr":[
+11.8,
+"03acbf"
+],
+"2czdkdu6cn5":[
+5.8,
+"bcf25c"
+],
+"2d1chrimvo1":[
+5.0,
+"1c6771"
+],
+"2d1qni3hs9q":[
+7.2,
+"d4a547"
+],
+"2d5now613sq":[
+3.3,
+"e53e54"
+],
+"2da3ye6e2hv":[
+9.2,
+"e292a3"
+],
+"2dac7x45rvd":[
+5.6,
+"1d58a2"
+],
+"2dcs20enjc4":[
+6.7,
+"66a665"
+],
+"2deanazcj4s":[
+4.5,
+"676f00"
+],
+"2dga4w5umkj":[
+5.6,
+"bef1ea"
+],
+"2dgdi3pgyrh":[
+11.4,
+"40003b"
+],
+"2dh449fqi6i":[
+5.7,
+"bab3ba"
+],
+"2dkbhtiquih":[
+3.6,
+"f24244"
+],
+"2dlsonozkug":[
+2.4,
+"8b7360"
+],
+"2dnavjv5hwv":[
+2.6,
+"e0436b"
+],
+"2doo3sihnvt":[
+3.1,
+"efef6b"
+],
+"2dpbcmd0aul":[
+2.1,
+"9220e2"
+],
+"2drfja5v03n":[
+2.3,
+"7904b8"
+],
+"2drg5xw1cos":[
+2.1,
+"7575ae"
+],
+"2dsn3vq6qvm":[
+2.7,
+"7b3be6"
+],
+"2dtcukwm5yi":[
+7.0,
+"d21a9f"
+],
+"2dtip40f924":[
+12.5,
+"ffce25"
+],
+"2dw98gceu9h":[
+3.1,
+"1499fd"
+],
+"2dwufx2kcw7":[
+3.5,
+"f34235"
+],
+"2dyivtryata":[
+2.1,
+"88d832"
+],
+"2e0ehnbcig8":[
+5.3,
+"84a57a"
+],
+"2e0sn3cuovd":[
+4.5,
+"b00dc5"
+],
+"2e3g1z03qao":[
+7.3,
+"56c197"
+],
+"2e5h91e9uap":[
+5.3,
+"12734c"
+],
+"2eatxc62mxb":[
+9.7,
+"11e3d1"
+],
+"2eb94bx5x0y":[
+11.6,
+"d3e77c"
+],
+"2ed9u9g5edl":[
+9.0,
+"54503c"
+],
+"2edin2ctji3":[
+3.1,
+"4ce70f"
+],
+"2ee7kvlxxq1":[
+9.3,
+"f9d6f4"
+],
+"2eegq4ee39k":[
+3.7,
+"7a44ab"
+],
+"2ef3bf4qbup":[
+1.9,
+"dbc242"
+],
+"2ehkzak9iz":[
+2.3,
+"05817f"
+],
+"2eimr4lmoxo":[
+7.1,
+"0a46a0"
+],
+"2eksd7m36v2":[
+10.1,
+"e0b94c"
+],
+"2elpodgqj7o":[
+5.8,
+"52ca9b"
+],
+"2elr9oukbg2":[
+1.4,
+"0fbc2f"
+],
+"2eo87yzb1ef":[
+3.0,
+"451e3a"
+],
+"2eppmfgx1rv":[
+3.8,
+"ece7ab"
+],
+"2eqvp28ex1":[
+10.9,
+"35c26d"
+],
+"2ert7zxawqv":[
+3.3,
+"6fccc5"
+],
+"2es4xkr37e7":[
+5.4,
+"038673"
+],
+"2esdokouinw":[
+11.6,
+"26f769"
+],
+"2etkarhxjzi":[
+12.1,
+"216560"
+],
+"2eujw4kcdhw":[
+9.0,
+"4f50f5"
+],
+"2ev1260prvt":[
+2.7,
+"ffec17"
+],
+"2ewfet83vz4":[
+4.7,
+"67792d"
+],
+"2exe6k9k7nm":[
+6.4,
+"5c3fba"
+],
+"2eyi3yr9uh9":[
+4.5,
+"40a15b"
+],
+"2eyryv3gkja":[
+9.3,
+"9e3ae2"
+],
+"2f0a7wxdz65":[
+7.9,
+"7aefd1"
+],
+"2f0v19g9bw1":[
+0.7,
+"6878b8"
+],
+"2f3zyrr9lca":[
+4.8,
+"22842c"
+],
+"2f72mmc240q":[
+9.2,
+"07ace2"
+],
+"2f97xpco51j":[
+6.9,
+"731f33"
+],
+"2fa3ihyxa09":[
+2.1,
+"70eb03"
+],
+"2fccl7xb3bu":[
+1.6,
+"0dbb94"
+],
+"2fhm6imhano":[
+4.0,
+"dde5aa"
+],
+"2fkoifp7440":[
+6.2,
+"7ab01e"
+],
+"2fl80vtpnd1":[
+2.8,
+"68efdd"
+],
+"2fl8nfiljjt":[
+6.2,
+"4cf670"
+],
+"2fly5omzve8":[
+3.8,
+"95bdd3"
+],
+"2fmz3vbfiy9":[
+16.1,
+"1d618d"
+],
+"2fn6c6n2g5z":[
+5.8,
+"72cdaa"
+],
+"2fnltl9upgl":[
+3.9,
+"bc8c29"
+],
+"2fq2dg254f":[
+4.8,
+"b4ac6c"
+],
+"2fs2wd8rrhm":[
+11.1,
+"b77121"
+],
+"2fsa101ymam":[
+6.8,
+"79bdd8"
+],
+"2fsos5x6a0i":[
+8.9,
+"cae8b6"
+],
+"2fu1wmpa0iq":[
+3.9,
+"d422a6"
+],
+"2fuyctcdbx5":[
+3.3,
+"7fcd5e"
+],
+"2g01liqwxa":[
+3.9,
+"0e440d"
+],
+"2g33dc6weir":[
+5.7,
+"853247"
+],
+"2g3yuzoeruk":[
+4.4,
+"76a3e2"
+],
+"2g4a4yyc73j":[
+6.3,
+"17f44c"
+],
+"2g50p4glij0":[
+4.6,
+"5d19fa"
+],
+"2g758kg2rgl":[
+7.9,
+"3b0726"
+],
+"2g7h3uc1gh6":[
+7.1,
+"642be3"
+],
+"2g7w92rhsjs":[
+5.0,
+"3a7d21"
+],
+"2gatsveaqng":[
+11.2,
+"9d67d7"
+],
+"2gawsha7x2d":[
+3.2,
+"c71d1c"
+],
+"2ge7m834rhe":[
+7.5,
+"ce47ae"
+],
+"2gg4vnfzpp2":[
+10.7,
+"5c0a30"
+],
+"2gh4te7bhu4":[
+3.7,
+"7bba35"
+],
+"2ghm0gfix9b":[
+6.0,
+"1c326f"
+],
+"2givjl204zb":[
+2.1,
+"246836"
+],
+"2gjk1srb79":[
+9.3,
+"0cf043"
+],
+"2gk88hvb0jg":[
+3.3,
+"9ebe92"
+],
+"2gl9xycjewj":[
+7.4,
+"d03774"
+],
+"2gldwasscvr":[
+6.2,
+"133c07"
+],
+"2gni8tgsyuh":[
+12.6,
+"ec68c1"
+],
+"2gob4dlhw5n":[
+6.7,
+"b61a37"
+],
+"2gof397ol8k":[
+6.7,
+"f7e14f"
+],
+"2j3lsiflb7":[
+1.7,
+"8d6fce"
+],
+"2joihxi355":[
+2.2,
+"5f7c29"
+],
+"2l2uta68tx":[
+12.7,
+"a35e2e"
+],
+"2l4tol7e1i":[
+2.4,
+"818d44"
+],
+"2lkdh5st8n":[
+6.7,
+"c5e059"
+],
+"2mry0cqxx4":[
+10.6,
+"08d55e"
+],
+"2ooz107mug":[
+9.3,
+"45b5c9"
+],
+"2qfuysn6t3":[
+4.3,
+"820e09"
+],
+"2sj1hlo08z":[
+2.8,
+"096f6f"
+],
+"2tx6gatvvf":[
+9.7,
+"7a0d87"
+],
+"2w8t98y9lv":[
+3.1,
+"68db8c"
+],
+"2wzrdnfvyb":[
+7.8,
+"c532b7"
+],
+"2xv5sfi757":[
+1.8,
+"e0383d"
+],
+"305vmckzd3":[
+9.4,
+"741d06"
+],
+"308znj4mo3":[
+3.2,
+"abff56"
+],
+"3536aabt2a":[
+6.9,
+"dd6525"
+],
+"359r5xcspu":[
+2.5,
+"810107"
+],
+"3bswifxnlb":[
+2.2,
+"f61618"
+],
+"3btdipzj28":[
+1.6,
+"843314"
+],
+"3e6txyyo1b":[
+9.3,
+"2b43ae"
+],
+"3f6u2xqul9":[
+5.2,
+"df90c5"
+],
+"3f9khgv8a0":[
+8.8,
+"07f3bc"
+],
+"3in3i73yuf":[
+4.9,
+"eca30c"
+],
+"3iy3d1e6zu":[
+8.0,
+"88ad0a"
+],
+"3lo27ydr5f":[
+5.0,
+"5b5dcd"
+],
+"3md24xnzvp":[
+1.7,
+"0692e6"
+],
+"3ox10q2pwl":[
+1.5,
+"6f6cdb"
+],
+"3pnmpau9tc":[
+3.4,
+"6b9570"
+],
+"3px6nsbp6k":[
+8.0,
+"9ec8da"
+],
+"3rbc4xkk70":[
+5.2,
+"cc0730"
+],
+"3rgkp2qh6r":[
+9.8,
+"4f9273"
+],
+"3ruz2bdz6p":[
+4.8,
+"40bf4a"
+],
+"3sl7tpdaxo":[
+7.9,
+"e71511"
+],
+"3svbo7d5pi":[
+8.5,
+"a2e5a8"
+],
+"3t8muic014":[
+3.1,
+"177fa5"
+],
+"3vspjvsgt8":[
+3.1,
+"efb505"
+],
+"3z0o9yf9yo":[
+7.7,
+"ac7a6a"
+],
+"423007vil0":[
+6.5,
+"d6ab62"
+],
+"42f4oybcfp":[
+6.0,
+"89fc7d"
+],
+"42qyly71fu":[
+13.6,
+"bd9ef7"
+],
+"42r3bnfbio":[
+6.8,
+"8c2899"
+],
+"441tm747ni":[
+1.9,
+"fffdd8"
+],
+"44pc8fobcg":[
+7.3,
+"7da62c"
+],
+"461xsohnof":[
+8.9,
+"8a3e7d"
+],
+"464is8dkcz":[
+11.7,
+"480ec8"
+],
+"471tldtcqz":[
+2.7,
+"57e739"
+],
+"4c5b40oluv":[
+2.7,
+"412f2e"
+],
+"4dvcdb0lca":[
+8.7,
+"d30dce"
+],
+"4ecba7ajcs":[
+12.2,
+"72db88"
+],
+"4g7sucabrv":[
+7.8,
+"f68ed9"
+],
+"4gif517rpj":[
+4.6,
+"ca8803"
+],
+"4gklz4zccp":[
+8.9,
+"0bd8d9"
+],
+"4kymp1yh2q":[
+1.9,
+"3a98d1"
+],
+"4otf1o1lxv":[
+6.0,
+"1aecb2"
+],
+"4qbxp0jqjw":[
+12.2,
+"6a17ea"
+],
+"4rtjdst3ry":[
+3.2,
+"9db5be"
+],
+"4t89ddrb25":[
+6.5,
+"7b440d"
+],
+"4wnfcsfwta":[
+6.6,
+"0ded7a"
+],
+"4wybs6ehp":[
+9.2,
+"61eeae"
+],
+"4zidczj7x2":[
+10.9,
+"5281fc"
+],
+"4zn3b613ip":[
+8.6,
+"7a75da"
+],
+"50ftesjgpp":[
+8.2,
+"dc016f"
+],
+"50o1bhm984":[
+5.2,
+"4258ed"
+],
+"511iwh91pu":[
+5.4,
+"c03e8f"
+],
+"51acqu35h8":[
+3.8,
+"b88315"
+],
+"53z437xh16":[
+4.8,
+"da7e45"
+],
+"5782pokrtx":[
+7.9,
+"91c454"
+],
+"57a5dt29hh":[
+6.1,
+"a9a247"
+],
+"59smzn6okb":[
+4.9,
+"378be5"
+],
+"5bc9avyrov":[
+2.2,
+"55e340"
+],
+"5boytoj92z":[
+4.6,
+"bd77bc"
+],
+"5c1xw3wz0v":[
+2.8,
+"62ad93"
+],
+"5hv9731ya6":[
+10.1,
+"44515e"
+],
+"5inximmq74":[
+3.8,
+"ce2a85"
+],
+"5jwye178sd":[
+3.4,
+"778282"
+],
+"5k7ie84z9g":[
+1.8,
+"656580"
+],
+"5kzsombexw":[
+3.2,
+"6c719a"
+],
+"5ngt4hisgc":[
+2.9,
+"54e496"
+],
+"5psm3sfks":[
+1.7,
+"4c53bb"
+],
+"5qa7jg88su":[
+3.0,
+"9932c1"
+],
+"5udblcfcx7":[
+6.7,
+"c42e07"
+],
+"5wiqzwwl1g":[
+3.5,
+"4c85de"
+],
+"5xi14q0fuy":[
+6.4,
+"67fd87"
+],
+"5xufwa2yke":[
+2.1,
+"386d05"
+],
+"60xh7398sp":[
+8.5,
+"6c009d"
+],
+"62rbtht56w":[
+4.2,
+"9a0480"
+],
+"62vvocr4cn":[
+1.5,
+"767949"
+],
+"62w3ct1ncb":[
+6.2,
+"ce8fc1"
+],
+"63r2wr5pg7":[
+6.7,
+"9c754c"
+],
+"665eso0sxx":[
+3.3,
+"06c544"
+],
+"679onfs0s7":[
+10.9,
+"d39131"
+],
+"68j8nsdn1h":[
+10.5,
+"50f43f"
+],
+"68lr0yxg1f":[
+9.1,
+"63aa48"
+],
+"6bqorib6ox":[
+2.2,
+"fc6d73"
+],
+"6dg8gbawec":[
+5.4,
+"072060"
+],
+"6guze6rxf0":[
+3.5,
+"d8ac43"
+],
+"6hwj5y7vn1":[
+2.7,
+"f8222f"
+],
+"6izdfyt7nm":[
+3.0,
+"e5098a"
+],
+"6jhcic4cox":[
+4.5,
+"b69b96"
+],
+"6ldc14ydos":[
+7.8,
+"10c7bc"
+],
+"6p0iccb237":[
+3.4,
+"5a1e58"
+],
+"6pqjqrbtmn":[
+10.8,
+"60365b"
+],
+"6q38yhacvy":[
+9.9,
+"194aab"
+],
+"6qdx33r2ew":[
+7.6,
+"ee78d6"
+],
+"6rzbz3upy9":[
+2.9,
+"e8847e"
+],
+"6siu1jz2u4":[
+8.4,
+"c88bc8"
+],
+"6t8cgs4o0l":[
+12.0,
+"d565e7"
+],
+"6tdwa1ae27":[
+10.6,
+"0f65df"
+],
+"6uz5fpdvsl":[
+4.9,
+"52a66f"
+],
+"6ztw2mfq7q":[
+9.4,
+"a9a1b6"
+],
+"71ga54jtke":[
+10.4,
+"9f20c2"
+],
+"73vm9bw0o7":[
+1.9,
+"861695"
+],
+"74w8lzgo3m":[
+6.6,
+"08a008"
+],
+"7521ppycbt":[
+11.4,
+"ebb6e0"
+],
+"75n4994blf":[
+11.4,
+"ced9af"
+],
+"76flhxoywy":[
+4.8,
+"a614fd"
+],
+"76ftj3n3ny":[
+8.1,
+"2c25ca"
+],
+"76zjgr0w2s":[
+10.0,
+"d5447d"
+],
+"77aqka7la7":[
+3.1,
+"48d652"
+],
+"77bayy7wez":[
+5.6,
+"259549"
+],
+"78tybwe1dg":[
+9.6,
+"c421e1"
+],
+"7b3uw4g2v8":[
+10.0,
+"c5daa8"
+],
+"7elisezsuv":[
+3.7,
+"80327d"
+],
+"7g3vaa8166":[
+1.4,
+"ae7198"
+],
+"7na8or0wx5":[
+2.2,
+"c0f674"
+],
+"7ooijq47zm":[
+2.9,
+"60fef3"
+],
+"7q6x4tnxs4":[
+1.8,
+"10f866"
+],
+"7tjzgrm333":[
+5.8,
+"d27838"
+],
+"7tnsw9cw5s":[
+5.9,
+"4d0b56"
+],
+"7v1hhvd8r3":[
+6.6,
+"e42e85"
+],
+"7vrp6wsovf":[
+4.2,
+"75ad6e"
+],
+"7x98z6bqgd":[
+3.6,
+"465c4f"
+],
+"7y203ucs51":[
+9.5,
+"6f810f"
+],
+"7yq82ev8bk":[
+2.3,
+"972201"
+],
+"81byw05fke":[
+5.9,
+"93b929"
+],
+"82a58rxi0i":[
+3.2,
+"b47512"
+],
+"82ra70exol":[
+5.0,
+"ba6e43"
+],
+"83iwaon58o":[
+9.0,
+"8a69d4"
+],
+"84iky92is9":[
+3.4,
+"82a8f9"
+],
+"85cohyf8n4":[
+4.8,
+"a8003c"
+],
+"86gm0610du":[
+10.2,
+"f02f73"
+],
+"89n4aas1uw":[
+8.8,
+"6f5a04"
+],
+"8a5bx11sum":[
+10.2,
+"d099c9"
+],
+"8asnrw4bws":[
+10.7,
+"2d447c"
+],
+"8b7htmnden":[
+12.3,
+"93e794"
+],
+"8bgkzafsjz":[
+4.5,
+"fef744"
+],
+"8cinkvjapj":[
+5.8,
+"3e1d71"
+],
+"8d6438gieq":[
+1.7,
+"7e9053"
+],
+"8damcdixsz":[
+1.7,
+"2bc052"
+],
+"8ffzj6ydf3":[
+4.3,
+"576f99"
+],
+"8isx61wdbc":[
+6.7,
+"bd5e45"
+],
+"8j1v218tw8":[
+10.4,
+"60e709"
+],
+"8lk8yamiot":[
+5.3,
+"76d206"
+],
+"8m27c6e2f7":[
+3.4,
+"c6a235"
+],
+"8omk0ollug":[
+9.1,
+"af2aec"
+],
+"8qcd8i3lwj":[
+10.7,
+"f01640"
+],
+"8sfdkoq9ly":[
+3.7,
+"b7c12c"
+],
+"8tfx0emqp2":[
+9.8,
+"db4e44"
+],
+"8tmvbmndd0":[
+16.6,
+"65b38a"
+],
+"90q3x78da7":[
+1.4,
+"8f84a9"
+],
+"90wgqyoapk":[
+11.6,
+"f7fe18"
+],
+"94hsvv6gw8":[
+1.4,
+"13618e"
+],
+"96tw7veh6m":[
+8.6,
+"f3a4b4"
+],
+"9830cpupm0":[
+4.7,
+"f265ba"
+],
+"99m5xhnlu0":[
+6.6,
+"437a14"
+],
+"9bdem8a7x5":[
+3.0,
+"e109c8"
+],
+"9cc83u3ipq":[
+4.5,
+"237969"
+],
+"9fvvxb52vt":[
+2.4,
+"3ffa35"
+],
+"9g7x4fnz9y":[
+1.1,
+"3b39f3"
+],
+"9kealton2p":[
+5.5,
+"3ea845"
+],
+"9kq8wqf91d":[
+2.2,
+"73ad2e"
+],
+"9md5pv7k6w":[
+11.2,
+"f9b33c"
+],
+"9pt4iwuouf":[
+6.5,
+"d8d576"
+],
+"9qdubfgty6":[
+11.4,
+"0a29af"
+],
+"9r8vuxoq0w":[
+2.8,
+"6734c9"
+],
+"9s8gpn7i6p":[
+8.4,
+"8ecbaf"
+],
+"9sfoo2f594":[
+4.5,
+"aca682"
+],
+"9soz82s3hc":[
+2.7,
+"be02c4"
+],
+"9u7h8fpn1r":[
+6.0,
+"e12795"
+],
+"9vaiwx087r":[
+6.7,
+"8de000"
+],
+"9vemmbe2fr":[
+10.5,
+"c0cc13"
+],
+"9vi1kenpxj":[
+11.6,
+"b1a23f"
+],
+"9wlc7oe0a3":[
+4.2,
+"a36511"
+],
+"9wlsmydma1":[
+8.2,
+"0d426f"
+],
+"9yriuctw6o":[
+4.1,
+"7e9eab"
+],
+"9yv73g8pcs":[
+10.8,
+"79e70f"
+],
+"9zp1u9jmp0":[
+2.2,
+"a7242e"
+],
+"a1znwkvcvn":[
+1.9,
+"ad96b5"
+],
+"a2hgfo3rmb":[
+7.9,
+"cb5439"
+],
+"a4ka99tgan":[
+11.7,
+"65a3b5"
+],
+"a4qotdpmyj":[
+5.7,
+"63fbf9"
+],
+"a52nbdz3fp":[
+8.7,
+"f174b8"
+],
+"a7hy5rsqyr":[
+11.8,
+"39942f"
+],
+"a7ogtvbhpt":[
+3.3,
+"caa691"
+],
+"a88urbhzb6":[
+7.3,
+"70f633"
+],
+"a988oucfa4":[
+10.9,
+"5b8342"
+],
+"aby0xc70rv":[
+13.5,
+"f1bdb1"
+],
+"acyidlezaa":[
+5.4,
+"4a2745"
+],
+"adgqqvfzj2":[
+7.9,
+"33b2b6"
+],
+"af5dj2xyz7":[
+10.0,
+"21c1de"
+],
+"af6ybytivt":[
+2.6,
+"93c4ee"
+],
+"aff8r0nsb8":[
+6.4,
+"bcf3b5"
+],
+"afl6yk1f5d":[
+2.7,
+"2533fa"
+],
+"afrsbocqaw":[
+10.1,
+"f886b5"
+],
+"aif75hqelp":[
+2.4,
+"fc52b5"
+],
+"ajmakxxly9":[
+4.0,
+"c54abb"
+],
+"ajplwmsfjk":[
+7.8,
+"6150f2"
+],
+"ajsd7oyq0a":[
+3.3,
+"c93fbd"
+],
+"aq13uwshpz":[
+6.2,
+"88de55"
+],
+"aqgyxom1hs":[
+9.5,
+"442b72"
+],
+"aqoe0tx8a9":[
+7.8,
+"d7e744"
+],
+"at661lh02n":[
+12.5,
+"6b3fd6"
+],
+"at9ny3xjyi":[
+7.4,
+"317392"
+],
+"atay3tg8hw":[
+9.8,
+"929a38"
+],
+"ave7zcq9kz":[
+8.1,
+"1f581f"
+],
+"avn1acfezt":[
+3.8,
+"1f8332"
+],
+"aw22qxup93":[
+7.6,
+"bdd80c"
+],
+"awc6ut850p":[
+5.9,
+"4b51a9"
+],
+"azxomsr0m9":[
+4.7,
+"a63ffe"
+],
+"b1e15d53tv":[
+2.5,
+"939eef"
+],
+"b2gr54s411":[
+11.4,
+"4705f7"
+],
+"b2m62u9g1i":[
+12.6,
+"ff3ab8"
+],
+"b37oy57obe":[
+3.6,
+"79052f"
+],
+"b5v6j146tv":[
+3.9,
+"f4af39"
+],
+"b9uhzc05i7":[
+7.2,
+"850b92"
+],
+"bb2a9svy9a":[
+7.2,
+"d7815d"
+],
+"bbcff6snfv":[
+4.5,
+"3d38f2"
+],
+"bfyank7qfz":[
+9.6,
+"140bc3"
+],
+"bh6wvz8t3":[
+10.3,
+"489bed"
+],
+"bi3lzeuahv":[
+5.8,
+"266a49"
+],
+"bis8gu3ktn":[
+6.3,
+"b6fc43"
+],
+"bm3315y1k5":[
+4.0,
+"70aeba"
+],
+"bmvdif077e":[
+2.5,
+"1b81cb"
+],
+"bn3sepjcfg":[
+7.2,
+"b0547d"
+],
+"bp68zw8jae":[
+4.4,
+"1a1126"
+],
+"bq9vidfl77":[
+5.2,
+"96fc15"
+],
+"br84i6jofl":[
+7.9,
+"a39fd6"
+],
+"brx9dfsn6w":[
+6.4,
+"0cdef2"
+],
+"bse0soxx22":[
+7.6,
+"e383f3"
+],
+"bsgucfaomu":[
+4.7,
+"5582dc"
+],
+"bxdz81a6oh":[
+12.6,
+"a350b1"
+],
+"byypih7buo":[
+2.6,
+"e45a9e"
+],
+"bzcrs6zrhr":[
+3.9,
+"b51053"
+],
+"bzu40alrp2":[
+5.9,
+"7bed94"
+],
+"c1x3insj42":[
+1.4,
+"a3e008"
+],
+"c5p4u83iu6":[
+13.4,
+"fdc0ba"
+],
+"c8os5avvlh":[
+2.6,
+"ac77ac"
+],
+"c8pqnjovak":[
+7.2,
+"380598"
+],
+"c9wm6musdv":[
+1.7,
+"a6c779"
+],
+"cdkcjndxg3":[
+4.0,
+"4f8771"
+],
+"cf3yjrca4p":[
+2.0,
+"b3b902"
+],
+"cf7afq5mt2":[
+3.9,
+"47c79b"
+],
+"cfm1djqmg3":[
+11.9,
+"8f6919"
+],
+"ch0k4l9d7x":[
+4.9,
+"65874f"
+],
+"cj4lxuk7i8":[
+2.6,
+"0fb3f4"
+],
+"coohmapwtq":[
+10.5,
+"98bb4a"
+],
+"cp4gmwp8rm":[
+8.7,
+"5e3dbc"
+],
+"cp69hjdi9j":[
+1.6,
+"462292"
+],
+"cqv222odis":[
+12.3,
+"88429d"
+],
+"ctcz93gbl7":[
+12.0,
+"fb7d81"
+],
+"ctfykl0k9l":[
+3.4,
+"8fa772"
+],
+"cuckq0bvnd":[
+3.4,
+"b9bc50"
+],
+"cwr3axpc5n":[
+6.7,
+"2649c9"
+],
+"cwyg2by10a":[
+5.5,
+"dfd415"
+],
+"cx5380bmql":[
+7.1,
+"df582a"
+],
+"cy6m46d3ao":[
+4.1,
+"01b577"
+],
+"czqodx4myx":[
+9.9,
+"c64ec6"
+],
+"d2ilu4s40v":[
+2.3,
+"bb630c"
+],
+"d3o6g4my2e":[
+4.3,
+"5c4623"
+],
+"d4267bvxxy":[
+1.7,
+"5e4313"
+],
+"d599lbaf8k":[
+7.1,
+"bf2eb0"
+],
+"d5icrpz9l3":[
+5.1,
+"dfe665"
+],
+"d8k4nmuxse":[
+3.5,
+"be27cf"
+],
+"ddnd964adp":[
+8.1,
+"8a63a2"
+],
+"detwjl9rbe":[
+9.9,
+"b046a6"
+],
+"dhl669of64":[
+7.1,
+"7227ef"
+],
+"dhwvxezmea":[
+8.4,
+"809b6d"
+],
+"diev0bwrg5":[
+8.8,
+"8277bc"
+],
+"dix44dk932":[
+1.8,
+"162487"
+],
+"dnjo4cpht7":[
+11.8,
+"fb72dd"
+],
+"dojl8q4evr":[
+2.0,
+"457f70"
+],
+"dp6j9yc616":[
+7.8,
+"f4251c"
+],
+"dsedgdr4l9":[
+4.5,
+"c626df"
+],
+"du71vyrx66":[
+5.9,
+"46bcb0"
+],
+"dz0erawihm":[
+3.1,
+"6ad032"
+],
+"dz7ka8j9jd":[
+2.1,
+"64dc7a"
+],
+"dzm3fu2mty":[
+2.8,
+"19bd7a"
+],
+"e4m0gh92vn":[
+3.7,
+"905308"
+],
+"e56e5aab72":[
+8.0,
+"6c3d7a"
+],
+"e5ukht11wu":[
+9.5,
+"2e226b"
+],
+"e6rtotzqtd":[
+10.7,
+"06209f"
+],
+"e7nj5g6ya0":[
+1.1,
+"0a60e7"
+],
+"e80to4nl94":[
+9.9,
+"ffc80a"
+],
+"e9jttzkusk":[
+10.8,
+"fd098d"
+],
+"ebme7q145t":[
+5.0,
+"817334"
+],
+"ebq604m4ep":[
+1.3,
+"06d48c"
+],
+"ed8jtf9u81":[
+2.5,
+"99bb04"
+],
+"ehtjf5v8a1":[
+5.1,
+"06ab94"
+],
+"em6gr3zfw7":[
+2.1,
+"4c380f"
+],
+"en7m9ucic":[
+7.1,
+"71ba4b"
+],
+"enuk85ffou":[
+3.2,
+"24908d"
+],
+"eojqz23waz":[
+5.6,
+"eb21dc"
+],
+"ep5dwqnsbq":[
+10.3,
+"713ffa"
+],
+"epy2y8iv59":[
+10.7,
+"a7f2ab"
+],
+"eqq6x8ubjj":[
+8.1,
+"9db2ad"
+],
+"eqx3bnj5on":[
+6.7,
+"cdad3e"
+],
+"es8984sby1":[
+2.1,
+"906b56"
+],
+"esibieiz9k":[
+5.9,
+"6da663"
+],
+"eves6f8bmd":[
+2.4,
+"aa38f2"
+],
+"ewlh5689b9":[
+12.3,
+"44697d"
+],
+"exa46vv9v0":[
+1.7,
+"e2113d"
+],
+"eyc8wzzwd9":[
+2.2,
+"1d88e1"
+],
+"eyytgh0w1q":[
+1.1,
+"2abbdf"
+],
+"ezneu3653m":[
+1.4,
+"e0c6f4"
+],
+"ezz8z4hku1":[
+3.0,
+"dbeecf"
+],
+"f1g8x45rz2":[
+11.5,
+"9d5181"
+],
+"f229jshq4s":[
+7.6,
+"5700b9"
+],
+"f41el54g0y":[
+7.1,
+"0c65cb"
+],
+"f6fonw2nec":[
+6.8,
+"e6b00a"
+],
+"f6qj6pt2z":[
+4.6,
+"b3541c"
+],
+"f9akrujvg3":[
+4.4,
+"b73491"
+],
+"fauk1dts4f":[
+8.4,
+"ec55e0"
+],
+"fdirndm4aw":[
+1.5,
+"5697c6"
+],
+"fdxoya591a":[
+7.3,
+"ca5723"
+],
+"ffua2q4pkk":[
+7.6,
+"d16243"
+],
+"fgt4n9ng0a":[
+11.7,
+"6754e9"
+],
+"fhpurp2t58":[
+6.8,
+"455fe0"
+],
+"fi2flfmk0s":[
+5.4,
+"4e5d4f"
+],
+"fjf5j8k53c":[
+8.0,
+"050ce2"
+],
+"fjtjre6jp6":[
+3.1,
+"ca7c66"
+],
+"fmxtu68bgc":[
+2.7,
+"753082"
+],
+"fq50twfvfl":[
+9.0,
+"b753f1"
+],
+"fqy7kq53w8":[
+3.1,
+"88e8a3"
+],
+"frrnpb16gr":[
+3.8,
+"ded0be"
+],
+"frwi3pketa":[
+8.3,
+"bdb026"
+],
+"fryufvkwo5":[
+1.9,
+"df3839"
+],
+"fsjsvbnfpi":[
+8.6,
+"4bc182"
+],
+"fv5xz769kk":[
+8.2,
+"7edf0a"
+],
+"fxydo66j6t":[
+2.7,
+"2d1292"
+],
+"fycgb30xcz":[
+6.8,
+"ead118"
+],
+"fyrrd0y3j6":[
+2.3,
+"bd3371"
+],
+"g5hlnk5sqv":[
+1.7,
+"1df428"
+],
+"g8joxhrlpn":[
+9.7,
+"8f7969"
+],
+"g8x2m57ww":[
+12.6,
+"bca6a5"
+],
+"g9ubgkhpm2":[
+4.9,
+"5b6840"
+],
+"gcomt4wzdv":[
+9.9,
+"5b7dcf"
+],
+"gdwy6cjgcj":[
+7.1,
+"a97638"
+],
+"gdyu84cc8":[
+5.3,
+"31dfe9"
+],
+"gfl468nff1":[
+10.6,
+"16c37e"
+],
+"gidwptrkwe":[
+4.0,
+"83d77e"
+],
+"gmpuhnaibc":[
+7.8,
+"4277d5"
+],
+"gnbmd406kv":[
+8.2,
+"f859bf"
+],
+"gomq55j3eb":[
+2.7,
+"41ae16"
+],
+"gpacnzfvub":[
+6.6,
+"9f353f"
+],
+"gqbqunwflx":[
+1.6,
+"554167"
+],
+"gtam90o2t9":[
+11.6,
+"1f62bf"
+],
+"gtpmu1cozr":[
+3.1,
+"031ced"
+],
+"gx63cgemp7":[
+5.4,
+"f3dd28"
+],
+"gy50rbv2l0":[
+9.8,
+"7d0f9c"
+],
+"gydtd8pn0r":[
+9.2,
+"1135fa"
+],
+"h1y3n184w":[
+7.3,
+"125978"
+],
+"h27eqdmrnk":[
+4.4,
+"6749d5"
+],
+"h33rubp0f5":[
+11.7,
+"deda86"
+],
+"h3v55zj71k":[
+5.7,
+"2751d3"
+],
+"h4alnzzssn":[
+2.1,
+"fdb0f3"
+],
+"h4hkb006qj":[
+7.0,
+"30dc4a"
+],
+"h4n0sw52aj":[
+14.7,
+"2cd43e"
+],
+"h5jffiwa5e":[
+3.8,
+"b0fae2"
+],
+"h6t0qjurnd":[
+9.2,
+"1342d4"
+],
+"h7xx27q6en":[
+2.3,
+"438a1c"
+],
+"h8ykeyxst2":[
+13.6,
+"a6837e"
+],
+"hakgpyilwd":[
+9.9,
+"80954e"
+],
+"hcvmb4ka1f":[
+12.0,
+"ea7731"
+],
+"heushc7xix":[
+8.3,
+"490228"
+],
+"hf7l2h0bwg":[
+9.9,
+"ab4829"
+],
+"hgep7z4t7j":[
+2.5,
+"cb02ce"
+],
+"hi7wh5o2w1":[
+9.8,
+"821477"
+],
+"hk8zjfdunu":[
+6.2,
+"d43aef"
+],
+"hkb8s834r4":[
+10.0,
+"8677d3"
+],
+"hmpsyacwpp":[
+8.7,
+"485646"
+],
+"hmwj4eypju":[
+6.5,
+"308224"
+],
+"hn7bue76kw":[
+10.5,
+"7e29f0"
+],
+"hnxq4wmj9k":[
+2.2,
+"b30e9a"
+],
+"hpwzz6qw6m":[
+3.0,
+"a79057"
+],
+"hvhq7rcn4s":[
+6.0,
+"7bb71c"
+],
+"hx6dhjasfb":[
+5.6,
+"b050af"
+],
+"i2o8ben4rc":[
+6.1,
+"3c2313"
+],
+"i4a9ho8n49":[
+13.1,
+"253951"
+],
+"i4b01uoxhq":[
+8.4,
+"86e769"
+],
+"i4tf4hnjuk":[
+8.6,
+"d30020"
+],
+"i7al1cffvo":[
+2.7,
+"e8adbc"
+],
+"i8kpn89gqg":[
+4.5,
+"8cf98a"
+],
+"i9ggc88295":[
+12.5,
+"bba46b"
+],
+"iaap9s227z":[
+5.1,
+"23f8e3"
+],
+"ib917vdl3o":[
+6.1,
+"a00db6"
+],
+"icx3dft9z":[
+4.3,
+"2afb82"
+],
+"ide4xi2jo6":[
+6.5,
+"4cc318"
+],
+"igmhc6dd0z":[
+11.7,
+"62b96f"
+],
+"iha7omlzsc":[
+2.7,
+"9cbbe9"
+],
+"ij1v6q3c53":[
+2.6,
+"8820fb"
+],
+"ilz7i6loy6":[
+2.6,
+"eee6de"
+],
+"ip51ptwifk":[
+10.2,
+"54c179"
+],
+"ipl19m8at5":[
+10.9,
+"6b6c05"
+],
+"iseeglnp4a":[
+4.2,
+"f5a735"
+],
+"itsffuo01z":[
+11.8,
+"6b36b3"
+],
+"iw5tcb1bhk":[
+4.6,
+"3c12eb"
+],
+"ixcn5isxch":[
+2.3,
+"81c199"
+],
+"j3dmfvh0z3":[
+11.9,
+"5817e6"
+],
+"j4wdqvjirl":[
+2.7,
+"20d6a5"
+],
+"j8ljst7dmg":[
+8.1,
+"6f4253"
+],
+"j8tvcmcdhj":[
+8.2,
+"5ce709"
+],
+"j92v597a2l":[
+6.8,
+"70839e"
+],
+"j9i01ppbiy":[
+7.5,
+"36713f"
+],
+"jcpz3ts9qr":[
+6.6,
+"29fad3"
+],
+"jctvtkqao8":[
+12.0,
+"649f34"
+],
+"jdbs3iz9in":[
+4.9,
+"519bff"
+],
+"jfozor8xep":[
+12.5,
+"8329cf"
+],
+"jgq5xj10yt":[
+5.8,
+"6df874"
+],
+"jh8zzuuowj":[
+6.4,
+"da2e81"
+],
+"jizfadtr73":[
+7.5,
+"ea26e6"
+],
+"jjbata5hwm":[
+5.2,
+"624dbc"
+],
+"jmsimjazme":[
+1.9,
+"d9849c"
+],
+"jnhw1f62lf":[
+12.1,
+"2921a7"
+],
+"jo8qzhzva7":[
+7.2,
+"4fbeb9"
+],
+"jox8q33ad6":[
+10.4,
+"c8fd95"
+],
+"jq5oel8dlq":[
+9.4,
+"212bd9"
+],
+"jqbab4euil":[
+3.6,
+"4d70c1"
+],
+"jqebjqld14":[
+13.7,
+"66915f"
+],
+"jt5jk64fyv":[
+12.0,
+"827bc5"
+],
+"jt63415l1x":[
+3.0,
+"f2b297"
+],
+"ju5ule8wbj":[
+8.2,
+"5cd01c"
+],
+"jum1rylk0y":[
+8.3,
+"8d0d1a"
+],
+"jvsg3j87wx":[
+8.9,
+"efbf3d"
+],
+"jxjphfbmyn":[
+9.9,
+"200b92"
+],
+"jxsm7tn3nf":[
+7.1,
+"a0bcfb"
+],
+"jylkrsxj68":[
+8.2,
+"fdfd28"
+],
+"k19lm1edsz":[
+7.2,
+"4e7db5"
+],
+"k1p2qsoxkl":[
+1.8,
+"c8977b"
+],
+"k1r8bu9rw2":[
+6.1,
+"8fd11a"
+],
+"k28npi4wrn":[
+8.1,
+"46c22a"
+],
+"k4cwbdj9as":[
+7.1,
+"578b17"
+],
+"k4h2ntco51":[
+1.6,
+"96dd4f"
+],
+"k50frdn356":[
+6.7,
+"18263e"
+],
+"k5wrof735q":[
+6.3,
+"5e1a5b"
+],
+"k8rrdda0rc":[
+6.2,
+"f6fb80"
+],
+"kc3q7cx0fg":[
+6.8,
+"cf0b81"
+],
+"kcetxtkxo9":[
+13.6,
+"231135"
+],
+"kdbgl91ovs":[
+12.2,
+"62301e"
+],
+"kde3z1jq79":[
+2.3,
+"1e45db"
+],
+"kgs98gfz7u":[
+2.1,
+"a98d94"
+],
+"kmctegwudo":[
+5.1,
+"e94133"
+],
+"knp2qnlvwu":[
+1.8,
+"0c000b"
+],
+"kodb9poxzr":[
+11.6,
+"b480ab"
+],
+"kqhyloy1qe":[
+10.0,
+"647ea0"
+],
+"kryzhxlew9":[
+7.5,
+"a20eef"
+],
+"ktq9zpkh68":[
+3.7,
+"cac051"
+],
+"ku4iausmjr":[
+8.6,
+"805f6f"
+],
+"kwa7rs48uz":[
+5.1,
+"8e6974"
+],
+"kwpbmk84sd":[
+6.4,
+"f6399c"
+],
+"l0u1u00joo":[
+4.2,
+"529095"
+],
+"l2rhrq1mu3":[
+8.7,
+"2c365b"
+],
+"l3npo5gzzo":[
+2.7,
+"9ea712"
+],
+"l5sbu61z5q":[
+11.4,
+"fbe203"
+],
+"l7xb1luvi7":[
+2.5,
+"71f94c"
+],
+"l7y7h66pmb":[
+5.8,
+"3ddd09"
+],
+"l865xduyha":[
+5.7,
+"53d88e"
+],
+"lal300lh4h":[
+11.8,
+"67de4d"
+],
+"lba4f9sizc":[
+4.8,
+"2c1f37"
+],
+"lco9ncwou2":[
+1.5,
+"d0fa26"
+],
+"lcueqolfqd":[
+2.2,
+"1ea762"
+],
+"lgwi1jea03":[
+6.5,
+"6ba58c"
+],
+"ll1jxvwwky":[
+1.8,
+"ca8d3f"
+],
+"llhyf2nbgo":[
+8.1,
+"c5a3b0"
+],
+"lm36lqqjsi":[
+5.8,
+"0bcd63"
+],
+"lp46dac9i6":[
+4.0,
+"9a1886"
+],
+"lpa24d0qsd":[
+4.4,
+"38010f"
+],
+"lplyg3e179":[
+1.5,
+"112b45"
+],
+"lqtul7nm43":[
+2.1,
+"301f20"
+],
+"lrv5p0xdwp":[
+7.1,
+"59e8c0"
+],
+"ltgjle4bd":[
+7.2,
+"ddd4b0"
+],
+"ltz094606u":[
+11.3,
+"05751c"
+],
+"lzwgad8ykq":[
+10.7,
+"4c8a54"
+],
+"m0j3zlqwtt":[
+10.0,
+"8fd4fd"
+],
+"m1mj22ouu7":[
+2.1,
+"1a635b"
+],
+"m2o3hzii68":[
+6.2,
+"84172a"
+],
+"m3ju61wlow":[
+4.8,
+"a51cd8"
+],
+"m61f8pybmg":[
+2.0,
+"c3ace7"
+],
+"m8tee07a41":[
+1.8,
+"dcac9d"
+],
+"mas82qrpxg":[
+8.6,
+"6356ac"
+],
+"mbvhzo8xc4":[
+4.4,
+"0f93e3"
+],
+"mbysglvfok":[
+5.9,
+"49d4c0"
+],
+"mdgwwbm4ss":[
+6.9,
+"48efdb"
+],
+"mefyxm6mkn":[
+6.2,
+"9ceb21"
+],
+"mh0mmrdios":[
+10.6,
+"58e39c"
+],
+"mhs6mgcv5y":[
+7.9,
+"dae2e3"
+],
+"mkl8my0bou":[
+14.3,
+"207f10"
+],
+"mmhmem1fc":[
+8.4,
+"a9df51"
+],
+"mnn26kk4qf":[
+1.8,
+"47635e"
+],
+"mr1yx76zmw":[
+4.4,
+"aa5c60"
+],
+"mr77ozfxcc":[
+6.0,
+"07e070"
+],
+"ms7ws1ubhd":[
+9.4,
+"8ac9fa"
+],
+"mspkthzcyn":[
+4.0,
+"0cb3ef"
+],
+"mx17pqav9j":[
+6.9,
+"40af21"
+],
+"myw3mbwdj5":[
+4.1,
+"aea2bb"
+],
+"mzfwmc5qk8":[
+9.5,
+"a5cc4c"
+],
+"n1clsnmpne":[
+6.5,
+"8b3480"
+],
+"n1l1svka":[
+6.6,
+"7b0fd4"
+],
+"n1qqxplt7w":[
+8.4,
+"29c6c5"
+],
+"n5bu2lcdue":[
+5.2,
+"0fc6ac"
+],
+"n7gykj3clt":[
+5.3,
+"9d8941"
+],
+"n7qfdiwy4m":[
+7.8,
+"f78354"
+],
+"n9hotm8c80":[
+2.0,
+"60047d"
+],
+"namtvkflb7":[
+8.9,
+"45b782"
+],
+"nb5ptbxp83":[
+10.7,
+"e4ca9b"
+],
+"ndpfitbszk":[
+2.0,
+"86a83a"
+],
+"negtr1vvir":[
+1.2,
+"6269be"
+],
+"newjup5t2n":[
+3.7,
+"2665e6"
+],
+"ng1fl39htb":[
+9.5,
+"cb7eaf"
+],
+"ngn1e13jb9":[
+9.7,
+"ab7811"
+],
+"njg56yhygg":[
+4.2,
+"6369b4"
+],
+"nkyxokzb34":[
+3.4,
+"a3ed9d"
+],
+"nldmg7u6no":[
+2.1,
+"7d1e3b"
+],
+"nokoh1wklm":[
+9.9,
+"8a20fa"
+],
+"nol3soyu1b":[
+3.1,
+"b965b7"
+],
+"npsbd48cse":[
+14.3,
+"b65405"
+],
+"nq747ohe3e":[
+1.8,
+"02fff4"
+],
+"nrp968xsp5":[
+5.0,
+"b8ca56"
+],
+"nufms3755m":[
+2.2,
+"13d306"
+],
+"nza1r3gu60":[
+4.5,
+"1d9b9a"
+],
+"o0qjhhkmlh":[
+6.7,
+"696cce"
+],
+"o38pic88jk":[
+11.8,
+"99f2fb"
+],
+"o3tna087h5":[
+9.9,
+"64686f"
+],
+"o7jgqkhwc5":[
+5.4,
+"7a7818"
+],
+"o8f92lhsoy":[
+6.3,
+"70d786"
+],
+"odzb1tecsh":[
+6.3,
+"309cc2"
+],
+"oesin29fmz":[
+6.0,
+"226b0f"
+],
+"oexttdhbcy":[
+5.5,
+"ac865c"
+],
+"ofebsrmmbl":[
+6.3,
+"d96a2e"
+],
+"oggpv2nzab":[
+5.9,
+"5d3d0d"
+],
+"oh838lnqu2":[
+8.5,
+"8e24bb"
+],
+"ohvpld9wjr":[
+2.9,
+"76b413"
+],
+"ojm0f84iob":[
+9.2,
+"12d0d4"
+],
+"okd8jlrmio":[
+13.0,
+"ad2b10"
+],
+"olwmngd6fa":[
+8.5,
+"a6a98f"
+],
+"omclqqg7hg":[
+5.8,
+"92c9ae"
+],
+"omyi44hno5":[
+8.2,
+"186b59"
+],
+"ons3y752dh":[
+3.3,
+"3367e2"
+],
+"oot0mwry4u":[
+6.1,
+"fe4bef"
+],
+"or5174negl":[
+3.2,
+"6c00c0"
+],
+"ou7tbdnzpk":[
+5.3,
+"27009c"
+],
+"ouocgg9s6o":[
+3.9,
+"062df0"
+],
+"ovez5xlp3":[
+10.4,
+"119b28"
+],
+"p1i5hjthih":[
+5.3,
+"170ba7"
+],
+"p1mnwergeo":[
+9.8,
+"95e669"
+],
+"p3fq6fz6vn":[
+6.2,
+"9face5"
+],
+"p45rxufyeq":[
+8.6,
+"e52bd3"
+],
+"p5al164gjg":[
+1.3,
+"a9a7a9"
+],
+"p912sqgp6k":[
+4.5,
+"16f46e"
+],
+"pb5g195cq9":[
+2.3,
+"76d597"
+],
+"pcqrk4u411":[
+11.2,
+"02bce9"
+],
+"pdam1h577w":[
+2.5,
+"d428b1"
+],
+"pdoahxhd7x":[
+7.1,
+"422ac2"
+],
+"pe2hevvgg6":[
+2.5,
+"6c0a8a"
+],
+"phcqgb7qga":[
+2.8,
+"f8c554"
+],
+"phhrdl2df5":[
+5.3,
+"1bb866"
+],
+"pll532s7cj":[
+1.8,
+"cbb97f"
+],
+"pmhwrnmyao":[
+13.2,
+"85ce64"
+],
+"pnhpiwxrau":[
+4.4,
+"0aeb4b"
+],
+"po4p9glms0":[
+2.8,
+"6aa92f"
+],
+"poglnq8iga":[
+4.1,
+"6a5f02"
+],
+"pp4wficbgn":[
+7.0,
+"85b0ce"
+],
+"pporvi8lj3":[
+8.0,
+"93d62a"
+],
+"pu72fijnwt":[
+5.3,
+"dd4c6c"
+],
+"pu74tbayyg":[
+2.2,
+"d9b14f"
+],
+"pv6nm8ae2n":[
+3.2,
+"c86ed4"
+],
+"pv7h831zio":[
+3.8,
+"d69691"
+],
+"pz71fw3vk7":[
+6.7,
+"9c1758"
+],
+"pzxx4dp2hx":[
+7.2,
+"64fea4"
+],
+"q61zi4d73o":[
+11.1,
+"96e8fc"
+],
+"q6fl8b2sch":[
+8.4,
+"29fe59"
+],
+"q7z8a48ctd":[
+6.3,
+"cf5750"
+],
+"q8z9zyu8nk":[
+5.0,
+"8d5372"
+],
+"q93o6g4drp":[
+3.3,
+"2b8914"
+],
+"q9akegcwfq":[
+4.0,
+"e8edf6"
+],
+"qdbeo13b52":[
+6.2,
+"86182f"
+],
+"qe5yrtyoob":[
+8.4,
+"f634b6"
+],
+"qf23mpep8j":[
+6.3,
+"54268c"
+],
+"qf2fdl0py1":[
+10.8,
+"c5303e"
+],
+"qf78qiirun":[
+8.4,
+"46d38d"
+],
+"qfdrb40l60":[
+10.7,
+"5e2cf6"
+],
+"qhjj88unxe":[
+5.0,
+"34ae76"
+],
+"qiubxgy43h":[
+11.6,
+"db9199"
+],
+"qiwt8cf442":[
+7.8,
+"cd0ff3"
+],
+"qkyx3b9iy7":[
+9.3,
+"e4e8ae"
+],
+"qlayrmyuso":[
+12.0,
+"f66256"
+],
+"qp8r9m1mjf":[
+10.8,
+"0314a0"
+],
+"qtvahm7pbm":[
+2.2,
+"20a9de"
+],
+"qtz3e6adpb":[
+11.1,
+"971829"
+],
+"qzk5w1ts3e":[
+5.6,
+"d9a073"
+],
+"r1iros8yfm":[
+8.7,
+"9fe377"
+],
+"r2tt4a2skp":[
+8.2,
+"3fbe9e"
+],
+"r3pqtw0lba":[
+8.9,
+"0fd9e8"
+],
+"r4o5akjefz":[
+9.0,
+"6541d9"
+],
+"r57ykglpwd":[
+9.6,
+"10da96"
+],
+"r7exsskv81":[
+3.2,
+"0429cb"
+],
+"r84zqgn3lq":[
+7.4,
+"7f4e00"
+],
+"ra4125928o":[
+10.6,
+"fbb83c"
+],
+"rayf14cuqg":[
+8.3,
+"1a8cb7"
+],
+"rbj3wr5geh":[
+4.0,
+"ca5f25"
+],
+"rc5fk22ogh":[
+8.9,
+"123525"
+],
+"rccpzkyynm":[
+6.0,
+"2c7a84"
+],
+"rfoxlf0p3":[
+2.7,
+"96d4a8"
+],
+"ril2kagfmj":[
+2.8,
+"b12c96"
+],
+"rj42vngma7":[
+4.8,
+"83ed9a"
+],
+"rkt3ao3042":[
+11.4,
+"dfb3e4"
+],
+"rlt6675gtz":[
+6.6,
+"4b86b3"
+],
+"rmrpz4hb8m":[
+5.3,
+"c93064"
+],
+"rou8bmhxfo":[
+6.5,
+"4f7baf"
+],
+"rqbvx57lqx":[
+14.7,
+"849a3c"
+],
+"rt57i3drdw":[
+1.3,
+"5cc324"
+],
+"rusfvhriat":[
+3.9,
+"bb4508"
+],
+"ruupgw3vbp":[
+7.3,
+"fe596c"
+],
+"rv1nrvlaiq":[
+8.4,
+"014d47"
+],
+"rvo3ahwoo4":[
+9.0,
+"46e025"
+],
+"rxpwzgawr4":[
+10.8,
+"e9675a"
+],
+"rylsv24mr4":[
+11.0,
+"ce0105"
+],
+"ryxjeoefvd":[
+6.2,
+"0fe473"
+],
+"rzh4lwmgpa":[
+7.3,
+"80f95e"
+],
+"s0o4t129qf":[
+5.4,
+"b3bda3"
+],
+"s1cwootx1o":[
+1.3,
+"3b93a1"
+],
+"s3fioxytwu":[
+5.7,
+"e88b43"
+],
+"s9fcdmp1ih":[
+2.3,
+"386486"
+],
+"sc02q6u1be":[
+5.2,
+"22477f"
+],
+"scfuqs5lh6":[
+4.3,
+"739390"
+],
+"sfz1ort33w":[
+6.7,
+"1cb58a"
+],
+"sh9sgelzgo":[
+7.1,
+"d0523c"
+],
+"sjkwiawppb":[
+5.1,
+"353aeb"
+],
+"sjylcund6n":[
+4.6,
+"6567b0"
+],
+"skw5nc6e90":[
+11.0,
+"fd9800"
+],
+"sl8jwr55b6":[
+7.1,
+"c77ab9"
+],
+"sn6trk9zn7":[
+7.9,
+"725563"
+],
+"sngoqcjmqg":[
+3.4,
+"daf286"
+],
+"sokmzoahlo":[
+9.3,
+"c9137e"
+],
+"spjxx7zbfv":[
+11.0,
+"6e1ce3"
+],
+"sqlffj1iql":[
+5.2,
+"ccbc25"
+],
+"stuofc1qgs":[
+6.0,
+"e85dc6"
+],
+"surzk3zy2w":[
+4.9,
+"20e97d"
+],
+"sver0eixhg":[
+5.8,
+"173aa0"
+],
+"sxwztxvh2e":[
+12.1,
+"f77250"
+],
+"szjavc6cc0":[
+3.7,
+"979cdb"
+],
+"szq03k3im1":[
+1.8,
+"7b90d1"
+],
+"t1bbjwbxs6":[
+10.8,
+"39a172"
+],
+"t1hcvhc0o8":[
+7.4,
+"50d15a"
+],
+"t40kuiaoqg":[
+6.0,
+"f05ec7"
+],
+"t43xmrq483":[
+3.3,
+"5a2fd7"
+],
+"t7xgyjvkfd":[
+6.0,
+"d181d9"
+],
+"t88ou1cgs7":[
+6.6,
+"9a36d9"
+],
+"t8gt01b7g0":[
+8.5,
+"d35247"
+],
+"t932vnctrm":[
+3.0,
+"d9df3a"
+],
+"t9roz31egh":[
+3.6,
+"f027e2"
+],
+"tbkwppxj5k":[
+5.8,
+"980963"
+],
+"tca7xrvk6p":[
+6.8,
+"a150ae"
+],
+"tcc7ezo4tw":[
+6.3,
+"c6df0b"
+],
+"td3ce2qq2v":[
+2.9,
+"099f01"
+],
+"tegq1i1yh8":[
+5.7,
+"33b1e6"
+],
+"tg1pjue9rm":[
+9.7,
+"2aa44c"
+],
+"tkpm9wko88":[
+9.2,
+"3c71af"
+],
+"tn7wxhaghc":[
+14.5,
+"8c4b56"
+],
+"ts034he3k2":[
+6.2,
+"11462a"
+],
+"tt1e6ylrua":[
+8.2,
+"9835f2"
+],
+"tu3ulsv3jd":[
+2.2,
+"636e81"
+],
+"tv2ez6yo3u":[
+5.8,
+"8ec697"
+],
+"twfucttlk3":[
+10.6,
+"1bda71"
+],
+"txwgauzz4u":[
+2.6,
+"26693e"
+],
+"u0begdtulh":[
+12.1,
+"661e88"
+],
+"u2f4hbwiuc":[
+8.6,
+"7c9818"
+],
+"u7snl4aoqn":[
+8.2,
+"617f26"
+],
+"u8euduat34":[
+6.3,
+"d34bad"
+],
+"u8vncdykoa":[
+1.2,
+"19c220"
+],
+"ubcknebmeg":[
+9.5,
+"62f747"
+],
+"ucwd3ebkvr":[
+6.8,
+"a7cd3a"
+],
+"uff8guz7fc":[
+6.4,
+"e2d560"
+],
+"ufysbu69el":[
+3.4,
+"f2ee88"
+],
+"uhf4jzd1zv":[
+7.6,
+"0bda37"
+],
+"umksa1yd3a":[
+5.1,
+"9ff701"
+],
+"uomjrnfu9z":[
+1.9,
+"cccf55"
+],
+"uop1uuhjgj":[
+2.9,
+"2be04d"
+],
+"up0k3qr7fn":[
+3.2,
+"c19b80"
+],
+"uprpq9mxwa":[
+2.5,
+"72864f"
+],
+"uq80b81vnu":[
+5.7,
+"8f2227"
+],
+"uta5i14y07":[
+10.6,
+"8b65c9"
+],
+"utvnpwmi4h":[
+11.3,
+"94da5d"
+],
+"uvowuvzazr":[
+13.2,
+"ef9699"
+],
+"uwwzw24rxr":[
+10.7,
+"98b58c"
+],
+"uxtiku6mja":[
+7.1,
+"410a56"
+],
+"uyql7awd8w":[
+5.5,
+"0b5920"
+],
+"uzxhb2j357":[
+2.6,
+"08fb4a"
+],
+"v0syk02rli":[
+3.9,
+"b47fbd"
+],
+"v165m6u8hm":[
+5.8,
+"36c8f5"
+],
+"v71qc3y265":[
+10.9,
+"0b8a3a"
+],
+"v76o63oqw4":[
+5.5,
+"ce3fa1"
+],
+"v9288bwybd":[
+7.6,
+"b0e0bf"
+],
+"v9w2a691ea":[
+3.1,
+"d65b89"
+],
+"vbi9ja51ll":[
+10.8,
+"047abf"
+],
+"vcmxbheg8z":[
+2.6,
+"ebcb4c"
+],
+"vd7n1r1v5c":[
+3.2,
+"58295e"
+],
+"vebg219pem":[
+6.3,
+"eee6ab"
+],
+"ved285t487":[
+9.0,
+"773995"
+],
+"vfu8erimtv":[
+10.8,
+"6fd5cc"
+],
+"vgt0p18la2":[
+6.8,
+"b2d9b1"
+],
+"vh7u8sibv7":[
+2.6,
+"779e92"
+],
+"vketjza3yf":[
+3.2,
+"77b891"
+],
+"vlfjmdv5ab":[
+12.5,
+"fb3347"
+],
+"vncqahpkns":[
+4.9,
+"3c705e"
+],
+"vpetmm399l":[
+10.8,
+"71027b"
+],
+"vv0j6imhqn":[
+4.3,
+"5592bd"
+],
+"vxm7s6ohjk":[
+3.1,
+"9cd3c2"
+],
+"vyog4zqar1":[
+6.8,
+"a9d324"
+],
+"vyqq3n55e3":[
+7.2,
+"4ba944"
+],
+"w1fe7rj9hp":[
+9.5,
+"cf224a"
+],
+"w5kzr01neh":[
+8.2,
+"c50e29"
+],
+"w69vhge51b":[
+6.8,
+"4e6b36"
+],
+"w6hup9rar7":[
+1.1,
+"e62c3b"
+],
+"w93pf5vj2u":[
+8.2,
+"6495bf"
+],
+"w9o78g82y1":[
+11.2,
+"8d2465"
+],
+"w9v79yg95h":[
+2.6,
+"8001a3"
+],
+"wbjsxafdj0":[
+4.1,
+"755ad0"
+],
+"wd31sbbso3":[
+3.0,
+"c156b5"
+],
+"whc9u02kn9":[
+1.3,
+"41b3c2"
+],
+"whkrhua4mv":[
+7.5,
+"d29b27"
+],
+"whzahdc9wg":[
+3.1,
+"60d468"
+],
+"wid5drhesk":[
+3.1,
+"7c34c8"
+],
+"wkommja7aj":[
+5.3,
+"aa98cb"
+],
+"wo97vyyes5":[
+8.8,
+"a2a6fb"
+],
+"wprmjlrndj":[
+5.7,
+"ca4ba8"
+],
+"wq0lr7ueu":[
+3.1,
+"57d6bd"
+],
+"wq2x69qds1":[
+6.3,
+"77db53"
+],
+"wqk8bgz2iw":[
+4.4,
+"09ac9e"
+],
+"wryqe4bmz3":[
+9.0,
+"2deef4"
+],
+"wtmvkn5mrk":[
+8.8,
+"88b721"
+],
+"wuntjq290b":[
+9.0,
+"7daa0e"
+],
+"wvhojxbz7o":[
+8.7,
+"3ec26a"
+],
+"wy8z0jbi4v":[
+7.2,
+"36b475"
+],
+"x2k0vipi14":[
+2.1,
+"b8e5c2"
+],
+"x2ur9svqwe":[
+4.7,
+"e7cc32"
+],
+"x39imei46p":[
+4.9,
+"bb962f"
+],
+"x3gjcw6ux6":[
+6.2,
+"3be35f"
+],
+"x3mp37cmdh":[
+11.4,
+"978717"
+],
+"x4e5bc2wof":[
+1.9,
+"5cc572"
+],
+"xa24ivhpm2":[
+6.3,
+"a06c98"
+],
+"xcas4euglj":[
+5.3,
+"797fa2"
+],
+"xdrlaxb1zg":[
+7.4,
+"d8dbc6"
+],
+"xe4vo69nv9":[
+7.9,
+"567fdb"
+],
+"xfwkveqy7v":[
+3.1,
+"0a7e97"
+],
+"xhiu7ewwh0":[
+9.1,
+"cefb1a"
+],
+"xhxjggga49":[
+11.9,
+"6f6a15"
+],
+"xje14sshh0":[
+7.2,
+"568c15"
+],
+"xkd58kzdlx":[
+10.6,
+"d3d278"
+],
+"xljrxw7yo9":[
+6.0,
+"5fb2ee"
+],
+"xlyvma6uzu":[
+11.6,
+"86312e"
+],
+"xpn6yg1odd":[
+12.3,
+"832788"
+],
+"xse2jiuz53":[
+5.3,
+"f3fbc6"
+],
+"xsk77orijd":[
+5.0,
+"f94b89"
+],
+"xsp8ieunc3":[
+3.5,
+"462887"
+],
+"xwal1o6wmk":[
+7.6,
+"4a4f76"
+],
+"xyh7n97u2j":[
+1.8,
+"2b604f"
+],
+"y0yyibko7x":[
+3.9,
+"76fe00"
+],
+"y1odk09zpt":[
+2.8,
+"026b98"
+],
+"y2rejikyk3":[
+9.2,
+"770deb"
+],
+"y4dijvelk3":[
+3.2,
+"33570f"
+],
+"yao5hq2rpq":[
+13.7,
+"5aff70"
+],
+"ybw9yic03n":[
+5.4,
+"886189"
+],
+"yf60182uzd":[
+9.4,
+"a4d2f7"
+],
+"yhne99ck32":[
+13.0,
+"288af6"
+],
+"ykjj17hn80":[
+4.5,
+"1675b2"
+],
+"ykjqryiwai":[
+5.5,
+"fdc543"
+],
+"ym0hdbba3e":[
+9.3,
+"286b07"
+],
+"ymm4fdh9gt":[
+3.0,
+"50aafb"
+],
+"yni5mglnti":[
+2.5,
+"7e4a48"
+],
+"yp8dzbua3":[
+3.2,
+"261776"
+],
+"yq87kdlesc":[
+2.7,
+"959dfd"
+],
+"ysa6xjo69n":[
+7.2,
+"dc89d4"
+],
+"ytc5nrw6nu":[
+2.9,
+"2a3407"
+],
+"yue5rlzjcy":[
+3.7,
+"8ee7a6"
+],
+"yvfl7tfs6l":[
+2.2,
+"c54e50"
+],
+"yz0fq5b7qz":[
+8.3,
+"551e5b"
+],
+"yzonmd30mk":[
+9.2,
+"0f31ef"
+],
+"z0hxs8ovb6":[
+8.8,
+"6e8de6"
+],
+"z1p3x10w3l":[
+1.8,
+"6766bf"
+],
+"z2cfdwey53":[
+5.2,
+"059389"
+],
+"z2roxwzm8r":[
+8.5,
+"697e99"
+],
+"z8dsfoj321":[
+11.6,
+"966e9b"
+],
+"z8tpy1zswg":[
+2.4,
+"320d0f"
+],
+"z9daghy4q2":[
+9.4,
+"949310"
+],
+"z9otwqpb7q":[
+2.4,
+"10d083"
+],
+"zahtpnwmki":[
+3.1,
+"71876c"
+],
+"zdourzb20p":[
+3.5,
+"3cec6f"
+],
+"zfaekbatao":[
+8.7,
+"1e45da"
+],
+"zlfp4wi0ia":[
+7.0,
+"4b8c8a"
+],
+"znfjpyouvd":[
+1.6,
+"2abe29"
+],
+"zr7ywzdc5n":[
+4.6,
+"a67baa"
+],
+"zrsgptk0rq":[
+6.3,
+"2314b0"
+],
+"zt4bsduc7v":[
+3.0,
+"2f66df"
+],
+"zu0uqj8pl8":[
+7.7,
+"ebff59"
+],
+"zu8sory026":[
+7.7,
+"0c604e"
+],
+"zwpse1w1mu":[
+9.6,
+"b57a07"
+],
+"zy3uinjik6":[
+8.7,
+"6e2b0a"
+],
+"zzoai51umh":[
+6.6,
+"e4b3e8"
+]
 }

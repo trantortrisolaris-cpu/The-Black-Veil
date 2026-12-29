@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../../app/store';
+import { VoiceDownload } from '../../components/VoiceDownload';
 import { Sheet } from '../../components/Sheet';
 import { recordingsAvailable } from '../../services/recordings';
 import { assignVoices, openVoiceInstall, previewVoice, recordedVoice, setRecordedVoice, setVoiceFor, spanishVoices, type DeviceVoice } from '../../services/voice';
@@ -30,9 +31,10 @@ export function VoiceCastSheet({ onClose }: { onClose: () => void }) {
           </div>
           <p className="small muted">
             {recorded
-              ? 'La narración viene grabada en la app, con una voz para cada personaje. La voz del móvil solo dice lo que no está grabado, como los nombres que inventéis.'
+              ? 'La narración está grabada, con una voz para cada personaje. La voz del móvil solo dice lo que no está grabado, como los nombres que inventéis.'
               : 'Todo lo lee la voz del sistema.'}
           </p>
+          {recorded && <VoiceDownload />}
         </>
       )}
       {recorded && (

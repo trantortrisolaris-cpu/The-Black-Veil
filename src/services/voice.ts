@@ -1,7 +1,7 @@
 /**
  * Voz del máster: el móvil narra en voz alta.
  *
- * - Primero busca la grabación de cada frase (public/voice, voces neuronales con
+ * - Primero busca la grabación de cada frase (voces neuronales con
  *   interpretación y sala propias; ver engine/narrative/recording.ts).
  * - Si una frase no está grabada (contenido nuevo, nombres inventados, voz grabada
  *   desactivada), la dice el motor de voz del sistema:
@@ -314,6 +314,12 @@ async function run(segments: SpeechSegment[], opts: NarrateOptions): Promise<boo
   } finally {
     if (my === token) setSpeaking(false);
   }
+}
+
+/** Va trayendo las grabaciones de lo que está a punto de decirse. */
+export function prepareVoices(segments: SpeechSegment[], names?: string[]): void {
+  if (!recordedVoice()) return;
+  for (const line of linesOf(segments, { cast: [], names })) if (line.key) preloadRecording(line.key);
 }
 
 let interruptions = 0;

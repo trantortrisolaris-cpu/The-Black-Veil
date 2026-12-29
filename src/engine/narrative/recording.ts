@@ -2,13 +2,14 @@
  * Narración grabada: qué frases se graban y cómo se localiza cada grabación.
  *
  * Cada fragmento hablado se parte en unidades de una a tres frases. Cada unidad
- * se graba en `public/voice/<clave>.mp3`, donde la clave depende solo del papel
+ * se graba en `public/voice/<clave>.mp3` (en la web; el APK los descarga), donde la clave depende solo del papel
  * y del texto: si el contenido cambia, la clave deja de existir y el móvil lee
  * esa frase con la voz del sistema hasta que se vuelva a grabar
  * (`npm run voice:lines` + `scripts/voice/render.py`; ver docs/AUDIO.md).
  *
  * Código puro: lo comparten el reproductor, el estudio de grabación y las pruebas.
  */
+import { DEGREE_LABEL } from '../rules/dice';
 import type { Campaign } from './campaign';
 import type { Mood } from './content-schema';
 import { DIRECTOR_EMOTION, directorLines } from './director-lines';
@@ -134,6 +135,12 @@ export function allUnits(c: Campaign, investigators: string[], degrees: string[]
   for (const d of c.improv) [d.result, d.check?.exito, d.check?.fallo].forEach((r) => r?.say.forEach((x) => add(x, 'investigacion')));
   for (const v of c.cast) add(presentation(v), 'calma', say(v.id));
   return [...found.values()];
+}
+
+/** Lo que se puede oír en una escena (y las tiradas), para descargarlo con tiempo. */
+export function sceneKeys(c: Campaign, sceneId: string, names: string[]): string[] {
+  const only = { ...c, introduction: [], acts: [], scenes: c.scenes.filter((s) => s.id === sceneId), clues: [], documents: [], privateMessages: [], talks: [], improv: [], cast: [] };
+  return allUnits(only, names, Object.values(DEGREE_LABEL)).map((u) => u.key);
 }
 
 /** Frase de muestra de cada papel en la pantalla del reparto. */

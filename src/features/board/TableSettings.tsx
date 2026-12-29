@@ -3,6 +3,7 @@ import { useRoom } from '../../app/room';
 import { useGame } from '../../app/store';
 import { Qr, RoomCode } from '../../components/Qr';
 import { SoundMixer } from '../../components/SoundMixer';
+import { VoiceDownload } from '../../components/VoiceDownload';
 import { Sheet } from '../../components/Sheet';
 import { bench, setDirector, type Context } from '../../engine/director';
 import { updateSettings } from '../../engine/state/engine';
@@ -53,6 +54,7 @@ export function TableSettings({ context, onClose, onExit, onRemove }: { context:
       <div className="section-label">Sonido</div>
       <SoundMixer settings={s} set={set} />
       {recordingsAvailable() && <button className={`chip ${recorded ? 'on' : ''}`} aria-pressed={recorded} onClick={() => { setRecordedVoice(!recorded); setRecorded(!recorded); }}>{recorded ? 'Voces grabadas' : 'Voz del dispositivo'}</button>}
+      {recordingsAvailable() && recorded && <VoiceDownload />}
       <div className="section-label">Secretos</div>
       <button className={`chip ${game.table.decoys ? 'on' : ''}`} aria-pressed={game.table.decoys} onClick={() => commit((g) => ({ ...g, table: { ...g.table, decoys: !g.table.decoys } }))}>Señuelos: {game.table.decoys ? 'sí' : 'no'}</button>
       <p className="small muted">Cuando alguien recibe un secreto, los demás reciben un sobre sin importancia.</p>
