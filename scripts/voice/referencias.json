@@ -1,0 +1,162 @@
+{
+ "narrador": {
+  "lector": 1,
+  "formant": 0.96,
+  "f0": 92,
+  "range": 1.0,
+  "clips": [
+   "593405e0-d71d-41b7-923a-cb276910d0e1.wav",
+   "d74d1a99-6c19-48fa-827a-2be07c5d28c5.wav"
+  ]
+ },
+ "hargreaves": {
+  "lector": 10,
+  "formant": 0.98,
+  "f0": 107,
+  "range": 1.0,
+  "clips": [
+   "34420a0f-5529-4836-a964-dac1e0228ae2.wav",
+   "8af0ed0c-5834-4723-8db6-091996bc2b53.wav"
+  ]
+ },
+ "dobbs": {
+  "lector": 8,
+  "formant": 1.04,
+  "f0": 152,
+  "range": 1.15,
+  "clips": [
+   "9a49ee07-ec00-455b-8a72-8a9025ce016e.wav",
+   "99562b3e-2c68-4374-ab1a-53aec0137b71.wav"
+  ]
+ },
+ "wren": {
+  "lector": 8,
+  "formant": 0.97,
+  "f0": 118,
+  "range": 0.85,
+  "clips": [
+   "2f5d316c-6e10-49dc-8ea3-6dd69d9a7e2a.wav",
+   "b861d9d3-e223-4373-a1e8-fc8cff723513.wav"
+  ]
+ },
+ "voz_telefono": {
+  "lector": 10,
+  "formant": 0.88,
+  "f0": 92,
+  "range": 0.7,
+  "clips": [
+   "8baef445-8b0f-49a2-85ad-55cc4da4553b.wav",
+   "dc6f9424-d24a-4157-8e0a-2c532f59eab3.wav"
+  ]
+ },
+ "crowe": {
+  "lector": 10,
+  "formant": 1.06,
+  "f0": 126,
+  "range": 1.0,
+  "clips": [
+   "8baef445-8b0f-49a2-85ad-55cc4da4553b.wav",
+   "dc6f9424-d24a-4157-8e0a-2c532f59eab3.wav"
+  ]
+ },
+ "bell": {
+  "lector": 1,
+  "formant": 0.87,
+  "f0": 82,
+  "range": 0.95,
+  "clips": [
+   "fce67afe-64bd-4bb4-8951-f069632cc63b.wav",
+   "90bd3062-8c5f-456c-b2f4-4c48de934163.wav"
+  ]
+ },
+ "marlowe": {
+  "lector": 1,
+  "formant": 1.08,
+  "f0": 130,
+  "range": 1.15,
+  "clips": [
+   "ebd4d3ae-ecbb-4a30-acea-1731b559aad6.wav",
+   "372c8a16-3fde-4390-8385-22e7d7501a31.wav"
+  ]
+ },
+ "tibbs": {
+  "lector": 8,
+  "formant": 0.89,
+  "f0": 100,
+  "range": 1.1,
+  "clips": [
+   "99562b3e-2c68-4374-ab1a-53aec0137b71.wav",
+   "d63f2722-8532-4c79-8207-9128b6be41e9.wav"
+  ]
+ },
+ "oake": {
+  "lector": 8,
+  "formant": 1.1,
+  "f0": 146,
+  "range": 0.85,
+  "clips": [
+   "8575d57a-1d8a-4e1d-831e-75363dd60843.wav",
+   "51e2a8fe-8186-4e94-917b-7133d5262e57.wav"
+  ]
+ },
+ "pym": {
+  "lector": 8,
+  "formant": 1.09,
+  "f0": 164,
+  "range": 1.0,
+  "clips": [
+   "977fd974-90e0-491a-8910-6ed64dc22737.wav",
+   "06d55991-9b93-413f-bcb4-360ae39caa15.wav"
+  ]
+ },
+ "pike": {
+  "lector": 8,
+  "formant": 0.98,
+  "f0": 136,
+  "range": 1.1,
+  "clips": [
+   "9a49ee07-ec00-455b-8a72-8a9025ce016e.wav",
+   "99562b3e-2c68-4374-ab1a-53aec0137b71.wav"
+  ]
+ },
+ "noakes": {
+  "lector": 10,
+  "formant": 1.0,
+  "f0": 114,
+  "range": 0.7,
+  "clips": [
+   "8baef445-8b0f-49a2-85ad-55cc4da4553b.wav",
+   "dc6f9424-d24a-4157-8e0a-2c532f59eab3.wav"
+  ]
+ },
+ "finch": {
+  "lector": 0,
+  "formant": 1.03,
+  "f0": 210,
+  "range": 1.1,
+  "clips": [
+   "6f8e428a-bd48-4935-b982-e6a819c99e30.wav",
+   "a30d0711-7daa-490c-aeda-730a966cb869.wav"
+  ]
+ },
+ "lady_margaret": {
+  "lector": 13,
+  "formant": 1.0,
+  "f0": 182,
+  "range": 1.1,
+  "clips": [
+   "3f5c4257-ab30-41c0-872b-1eb6c41105d5.wav",
+   "6503fd3e-1a75-472e-991c-19070af1f547.wav"
+  ]
+ },
+ "quill": {
+  "lector": 0,
+  "formant": 0.95,
+  "f0": 186,
+  "range": 0.85,
+  "clips": [
+   "4a4de8ae-6a28-4502-a4d5-53a905d83b1f.wav",
+   "2049cc74-b4a5-41bd-ac51-9857c6228afd.wav"
+  ]
+ }
+}

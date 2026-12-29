@@ -7,6 +7,7 @@ import { shortName } from '../../components/Face';
 import { busy, dropFor, pause, proceed, recap, repeatLast, resume, rollFor, skipLine } from '../../engine/director';
 import { actOf } from '../../engine/narrative/campaign';
 import { canFinishSelection, startIntroduction } from '../../engine/state/engine';
+import { chronicle, type Chronicle } from '../../engine/investigation';
 import { moveToken, removePlayer } from '../../engine/table/table';
 import { boardView } from '../../engine/table/views';
 import { audio } from '../../services/audio';
@@ -104,9 +105,10 @@ export function TableApp() {
       {!lit ? (
         <div className="reopen">
           <h1>{view.interlude || view.phase !== 'juego' ? view.table : view.beatTitle}</h1>
+          {view.phase === 'juego' && !view.ended && <Previously c={chronicle(game, campaign)} />}
           <button className="btn primary big" onClick={light}>Continuar la partida</button>
           {view.phase === 'juego' && story.recap.length > 0 && (
-            <button className="btn" onClick={() => { commit((g) => recap(g, campaign)); light(); }}>Recordar antes lo que ha pasado</button>
+            <button className="btn" onClick={() => { commit((g) => recap(g, campaign)); light(); }}>Contarlo antes en voz alta</button>
           )}
           <p className="small muted">El toque enciende el sonido. Subid el volumen de la tableta.</p>
         </div>
@@ -179,5 +181,21 @@ function Prompts({ view, quiet, onRoll, onDrop, onProceed }: { view: ReturnType<
       {quiet && !auto.waiting.length && auto.hint.length > 0 && <div className="prompt hint"><span>Podríais probar: {auto.hint.join(' · ')}</span></div>}
       {quiet && voting && <button className="btn small" onClick={onProceed}>Cerrar la votación</button>}
     </div>
+  );
+}
+
+/** «Previamente…»: para retomar la partida otro día. Solo lo que sabe toda la mesa. */
+function Previously({ c }: { c: Chronicle }) {
+  return (
+    <section className="previously">
+      <h2>Previamente…</h2>
+      <p className="muted"><span className="cap">{c.when}</span> · {c.chapter}</p>
+      {c.story.map((t, i) => <p key={i}>{t}</p>)}
+      <dl>
+        <dt>Habéis estado en</dt><dd>{c.places.join(' · ')}</dd>
+        {c.clues.length > 0 && <><dt>Sabéis todos</dt><dd>{c.clues.join(' · ')}</dd></>}
+        {c.theories.length > 0 && <><dt>Creéis que</dt><dd>{c.theories.map((t) => `«${t}»`).join(' ')}</dd></>}
+      </dl>
+    </section>
   );
 }

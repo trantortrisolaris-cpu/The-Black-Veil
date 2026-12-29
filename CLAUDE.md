@@ -35,6 +35,7 @@ Juego de rol de mesa para 3–6 jugadores, cada uno con su móvil, y una tableta
 - Estado de ánimo: `mood` en la escena o en el momento (`calma`, `investigacion`, `tension`, `horror`, `silencio`). Elige la música (`public/music/<mood>.mp3`) y el tono del narrador. Si se cambia el compositor (`src/services/music.ts`), regenerar con `npm run music:render`.
 - Lo que se contesta fuera del guion está en `conversaciones.ts` (personajes, por temas) e `improvisacion.ts` (entorno y verbos): nunca da pistas ni nombra investigadores (`docs/VOICE_ACTIONS.md` §Improvisar).
 - **Texto narrado nuevo o cambiado**: hay que grabarlo (`npm run voice:lines` y `scripts/voice/render.py`, ver `docs/AUDIO.md`). `npm test` lista lo que falta. Las frases que construye el código para decirlas en voz alta viven en `src/engine/narrative/recording.ts`.
+- Sitio nuevo en Londres o periódico nuevo: `src/data/campaigns/room17/londres.ts` (`docs/INVESTIGATION.md`). La prensa nunca lleva pistas y el juego nunca dice si una teoría es cierta.
 - Elementos de una escena con `panorama`: necesitan `view: { x, y }` (en %) sobre la imagen; las calcula `scripts/art/pano.py`.
 - Ilustraciones: archivos en `src/assets/art/<carpeta>/<id>.webp` según `docs/ART_LIST.md`; no requieren código.
 - Tras cambiar contenido, ejecuta `npm test`: las pruebas de integridad detectan referencias rotas, flags que nada establece y pistas esenciales bloqueables.

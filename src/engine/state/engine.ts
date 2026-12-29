@@ -92,6 +92,8 @@ export function createGame(input: NewGameInput): GameState {
       sceneId: scene.id,
       beatId: scene.startBeat,
       scenesVisited: [scene.id],
+      visits: [{ scene: scene.id, minute: 0 }],
+      news: [],
       sceneStart: { minutes: 0, done: 0 },
       interlude: null,
       ended: null,
@@ -770,6 +772,15 @@ export function canLeaveScene(state: GameState, campaign: Campaign): boolean {
  * Da por terminada la exploración. Regla de oro: las pistas esenciales que no
  * se hayan encontrado se descubren ahora a nivel básico, para no bloquear la historia.
  */
+/** Notas privadas que acompañan al hallazgo de una pista en el guion (las de la primera acción que la da). */
+function notesWith(scene: Scene, clue: string): Operation[] {
+  const actions = [...scene.beats.flatMap((b) => b.actions), ...scene.elements.flatMap((e) => e.actions)];
+  for (const a of actions)
+    for (const o of [a.result, a.outcomes?.exito, a.outcomes?.critico, a.outcomes?.fallo])
+      if (o?.ops.some((x) => x.op === 'discover_clue' && x.clue === clue)) return o.ops.filter((x) => x.op === 'private_message');
+  return [];
+}
+
 export function leaveScene(state: GameState, campaign: Campaign, actorId: string): ActionResult {
   if (!canLeaveScene(state, campaign)) throw new GameError('Todavía no podéis dar la escena por terminada.');
   const s = draft(state);
@@ -786,6 +797,8 @@ export function leaveScene(state: GameState, campaign: Campaign, actorId: string
       discover(s, campaign, c.id, 'base', actorId);
       s.evidence[c.id]!.knownBy = s.investigators.map((i) => i.id);
       s.evidence[c.id]!.status = 'compartida';
+      // Quien la habría encontrado por su cuenta recibía además algo solo para sus ojos.
+      applyOps(s, campaign, notesWith(scene, c.id), actorId);
     }
   }
   s.table.votes = {};
@@ -816,10 +829,21 @@ export function sceneExits(state: GameState, campaign: Campaign): ExitOption[] {
 }
 
 /** Minutos que faltan para la próxima vez que el reloj de juego marque esa hora. */
-function minutesUntil(start: string, minutes: number, hhmm: string): number {
+export function minutesUntil(start: string, minutes: number, hhmm: string): number {
   const at = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
   const now = (at(start.slice(11, 16)) + minutes) % 1440;
   return (at(hhmm) - now + 1440) % 1440;
+}
+
+/** Prensa que ha salido mientras se viajaba o se esperaba. */
+function publishNews(s: GameState, campaign: Campaign): void {
+  const start = Number(s.clock.start.slice(11, 13)) * 60 + Number(s.clock.start.slice(14, 16));
+  for (const n of campaign.news) {
+    const minute = n.day * 1440 + Number(n.at.slice(0, 2)) * 60 + Number(n.at.slice(3, 5)) - start;
+    if (minute > s.clock.minutes || s.campaign.news.some((x) => x.id === n.id)) continue;
+    s.campaign.news.push({ id: n.id, minute });
+    pushLog(s, 'evento', `Prensa: ${campaign.documents.find((d) => d.id === n.document)!.title}.`);
+  }
 }
 
 /** Toma una salida. Si la escena es de otro acto, queda abierta su portada (`interlude`). */
@@ -836,6 +860,8 @@ export function takeExit(state: GameState, campaign: Campaign, exitId: string): 
   s.clock.minutes += exit.minutes;
   if (exit.arrive) s.clock.minutes += minutesUntil(s.clock.start, s.clock.minutes, exit.arrive);
   if (exit.flag) s.campaign.flags[exit.flag.key] = exit.flag.value;
+  s.campaign.visits.push({ scene: scene.id, minute: s.clock.minutes });
+  if (campaign.places.some((p) => p.scene === scene.id)) publishNews(s, campaign);
   s.campaign.sceneId = scene.id;
   s.campaign.beatId = scene.startBeat;
   if (!s.campaign.scenesVisited.includes(scene.id)) s.campaign.scenesVisited.push(scene.id);

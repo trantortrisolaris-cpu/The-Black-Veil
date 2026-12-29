@@ -4,10 +4,32 @@ import { shortName } from '../../components/Face';
 import { Sheet } from '../../components/Sheet';
 import type { PlayerView } from '../../engine/table/views';
 import type { DocumentContent } from '../../engine/table/table';
+import { Agenda, Theories } from './Notebook';
 import type { Send } from './PlayerApp';
 
-/** Lo que sabe tu personaje. Enseñarlo es decisión tuya. */
+const PARTS = [['pistas', 'Pistas'], ['teorias', 'Teorías'], ['agenda', 'Agenda']] as const;
+
+/** Todo lo de investigar: lo que sabes tú, lo que creéis todos y lo que ha pasado. */
 export function CluesTab({ view, send }: { view: PlayerView; send: Send }) {
+  const [part, setPart] = useState<(typeof PARTS)[number][0]>('pistas');
+  return (
+    <>
+      <div className="chips parts" role="tablist">
+        {PARTS.map(([id, label]) => (
+          <button key={id} role="tab" aria-selected={part === id} className={`chip ${part === id ? 'on' : ''}`} onClick={() => setPart(id)}>
+            {label}{id === 'teorias' && view.theories.length > 0 && ` (${view.theories.length})`}
+          </button>
+        ))}
+      </div>
+      {part === 'pistas' && <Clues view={view} send={send} />}
+      {part === 'teorias' && <Theories view={view} send={send} />}
+      {part === 'agenda' && <Agenda view={view} />}
+    </>
+  );
+}
+
+/** Lo que sabe tu personaje. Enseñarlo es decisión tuya. */
+function Clues({ view, send }: { view: PlayerView; send: Send }) {
   const [doc, setDoc] = useState<DocumentContent | null>(null);
   const [show, setShow] = useState<string | null>(null);
   const others = view.party.filter((p) => p.id !== view.me!.id);

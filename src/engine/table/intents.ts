@@ -7,6 +7,7 @@ import type { Campaign } from '../narrative/campaign';
 import { StatIdSchema } from '../narrative/content-schema';
 import { castVote } from '../director/votes';
 import { choose, handleUtterance, relay, rollStability, showClue, whisper, type Interpreter } from '../director/utterance';
+import { discard, judge, pinClue, propose, showTheories } from '../investigation';
 import { assignInvestigator, chooseReaction, GameError, markPrivateDelivered, markSheetSeen, setJournal, setSecretStatus } from '../state/engine';
 import { ActionRefSchema, SecretStatus, type GameState } from '../state/schema';
 import { dropRequest, investigatorOf, moveToken, passNote, requestAction, requestFree, sitDown, submitRoll } from './table';
@@ -35,6 +36,12 @@ export const PlayerIntentSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('abrir'), message: z.string() }),
   z.object({ t: z.literal('mostrar'), clue: z.string(), to: z.string().nullable() }),
   z.object({ t: z.literal('nota'), to: z.string(), text: Text }),
+  /** Tablero de teorías: proponer, unir una pista, creer o dudar, retirar y enseñarlo. */
+  z.object({ t: z.literal('teoria'), text: z.string().max(240), clues: z.array(z.string()).max(8).default([]) }),
+  z.object({ t: z.literal('hilo'), theory: z.string(), clue: z.string(), on: z.boolean() }),
+  z.object({ t: z.literal('juicio'), theory: z.string(), vote: z.enum(['creo', 'dudo']).nullable() }),
+  z.object({ t: z.literal('quitar_teoria'), theory: z.string() }),
+  z.object({ t: z.literal('ver_teorias') }),
   z.object({ t: z.literal('diario'), text: z.string().max(5000) }),
   z.object({ t: z.literal('secreto'), status: SecretStatus }),
 ]);
@@ -97,6 +104,16 @@ export function applyPlayerIntent(state: GameState, campaign: Campaign, device: 
       return showClue(state, campaign, me.id, i.clue, i.to);
     case 'nota':
       return passNote(state, me.id, i.to, i.text);
+    case 'teoria':
+      return propose(state, me.id, i.text, i.clues);
+    case 'hilo':
+      return pinClue(state, i.theory, i.clue, i.on);
+    case 'juicio':
+      return judge(state, i.theory, me.id, i.vote);
+    case 'quitar_teoria':
+      return discard(state, i.theory, me.id);
+    case 'ver_teorias':
+      return showTheories(state);
     case 'diario':
       return setJournal(state, me.id, i.text);
     case 'secreto':

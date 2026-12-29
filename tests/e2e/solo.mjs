@@ -86,6 +86,33 @@ try {
   await pause(900);
   await shot(gm, 'solo_3_dobbs');
   await shot(me, 'solo_4_jugador');
+  // Investigar: la teoría dicha al móvil se clava en el tablero.
+  await until(async () => !(await skip.isEnabled()), 'el silencio');
+  if (await write.isVisible().catch(() => false)) await write.click();
+  await me.getByLabel('Escribe qué haces').fill('Mi teoría es que Dobbs miente');
+  await me.keyboard.press('Enter');
+  await gm.locator('.cork article', { hasText: 'Dobbs miente' }).waitFor();
+  await pause(900);
+  await shot(gm, 'solo_5_teorias');
+  await me.getByRole('button', { name: /Pistas/ }).last().click();
+  await me.getByRole('tab', { name: /Teorías \(1\)/ }).click();
+  await btn(me, 'Lo dudo').click();
+  await me.locator('.theory', { hasText: 'Lo dudan: Tú' }).waitFor();
+  await me.getByRole('tab', { name: 'Agenda' }).click();
+  await me.locator('.agenda li', { hasText: 'El despacho de Frederick Wren' }).waitFor();
+  await me.locator('.london .here').waitFor();
+  await me.locator('details', { hasText: 'Dobbs' }).waitFor();
+  await shot(me, 'solo_6_agenda');
+  console.log('teoría clavada, plano, agenda y cuaderno');
+
+  // Al reabrir la mesa se cuenta por dónde iba.
+  await pause(1200);
+  await gm.reload();
+  await btn(gm, 'Continuar', { exact: true }).first().click();
+  await gm.locator('.previously', { hasText: 'Habéis estado en' }).waitFor();
+  await shot(gm, 'solo_7_previamente');
+  await btn(gm, 'Continuar la partida').click();
+  console.log('mesa reabierta');
   if (!voices.size) throw new Error('no ha sonado ninguna grabación');
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`bien: ${voices.size} grabaciones cargadas, sin errores`);

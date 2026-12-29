@@ -12,6 +12,7 @@ Campaña (Actos II–V):
 - `props.py` mobiliario y objetos; `decorado.py` montajes por coordenadas del plano (en %): el mismo decorado da el plano cenital, los momentos y los objetos.
 - `cast2.py` retratos nuevos; `retratos.py` rostros de los cuadros del club (antes de `acto2.py`).
 - `acto2.py` … `acto5.py <escena> [% de tamaño] [muestras] [tomas…]`: por ejemplo, `python acto3.py tren_nocturno 52 10 tunel`. Con `34 7` salen borradores rápidos. Una toma con `.exr` ya hecho no se repite. En `acto5.py`, `pared` va después de `huesped_dieciocho`.
+- `prensa.py prensa 100 32` los periódicos de cada mañana (`documentos/doc_prensa_*`).
 - `borrado.py` pinta la tinta corrida de `tras_borrado` (470 470 65 .55) después del acabado.
 - `acabado.py <destino> <tomas…>` expone y acaba; `huecos.json` dice qué toma va a qué hueco y `niebla.json`, cuánta niebla lleva cada exterior. `poner.sh <destino>` acaba todo lo que falte; `hoja.py` monta hojas de contacto para revisar.
 

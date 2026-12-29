@@ -9,6 +9,7 @@
 import { actOf, speechOf, type Campaign } from '../narrative/campaign';
 import { DIRECTOR_EMOTION, DIRECTOR_HINTS, DIRECTOR_LINES } from '../narrative/director-lines';
 import { NARRATOR, stripSpeaker } from '../narrative/speech-text';
+import { tellNews } from '../investigation';
 import { carryOut, rolled } from '../improv';
 import {
   actionAvailability,
@@ -279,6 +280,8 @@ function story(state: GameState, campaign: Campaign, ctx: Context): GameState | 
   }
   const beat = currentBeat(state, campaign);
   const id = `momento:${beat.id}`;
+  const news = tellNews(state, campaign);
+  if (news) return news;
   if (told.includes(id)) {
     if (state.table.director.beat === beat.id) return null;
     const s = draft(state);

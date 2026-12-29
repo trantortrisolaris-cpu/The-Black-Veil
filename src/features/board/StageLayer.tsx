@@ -3,12 +3,14 @@ import { DocumentView } from '../../components/DocumentView';
 import { Panorama } from '../../components/Panorama';
 import { getCampaign, getScene } from '../../engine/narrative/campaign';
 import type { BoardView } from '../../engine/table/views';
+import { TheoryBoard } from './TheoryBoard';
 import { artUrl } from '../../services/art';
 
 /** Lo que se pone encima del plano: ilustraciones, documentos, pistas o la vista de 360°. */
 export function StageLayer({ view }: { view: BoardView }) {
   const st = view.stage;
   if (st.kind === 'plano') return null;
+  if (st.kind === 'teorias') return <TheoryBoard view={view} />;
   if (st.kind === 'panorama') {
     const pano = getScene(getCampaign(view.campaign), view.sceneId).panorama;
     return pano ? (

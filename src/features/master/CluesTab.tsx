@@ -54,6 +54,7 @@ export function CluesTab() {
 
   return (
     <>
+      {game.table.theories.length > 0 && <button className="btn small" style={{ marginBottom: 14 }} onClick={() => act((g) => setStage(g, { kind: 'teorias' }))}>Enseñar las teorías en el tablero ({game.table.theories.length})</button>}
       <h2>Encontradas ({found.length})</h2>
       {found.map(card)}
       {!found.length && <p className="muted">Ninguna todavía.</p>}

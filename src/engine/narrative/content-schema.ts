@@ -357,6 +357,30 @@ export const ImprovDefSchema = z.object({
 });
 export type ImprovDef = z.input<typeof ImprovDefSchema>;
 
+/** Un sitio real en el plano de Londres (en % del dibujo). */
+export const PlaceDefSchema = z.object({
+  scene: z.string(),
+  name: z.string(),
+  area: z.string(),
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+  /** Lado del rótulo, para que no se pisen. */
+  side: z.enum(['izq', 'der']).default('der'),
+  /** Cuándo se puede ir, en palabras. La espera la calcula `ExitDef.arrive`. */
+  hours: z.string().optional(),
+});
+export type PlaceDef = z.input<typeof PlaceDefSchema>;
+
+/** Algo que ocurre un día a una hora, estén donde estén: la prensa de la mañana. */
+export const NewsDefSchema = z.object({
+  id: z.string(),
+  /** Días desde el comienzo (0 es el primero). */
+  day: z.number().int().min(0),
+  at: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  document: z.string(),
+});
+export type NewsDef = z.input<typeof NewsDefSchema>;
+
 export const CampaignDefSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -375,6 +399,9 @@ export const CampaignDefSchema = z.object({
   talks: z.array(TalkDefSchema).default([]),
   /** Respuestas a lo que no está en el guion; gana la más concreta. */
   improv: z.array(ImprovDefSchema).default([]),
+  /** Plano de la ciudad y calendario. */
+  places: z.array(PlaceDefSchema).default([]),
+  news: z.array(NewsDefSchema).default([]),
   npcs: z.array(
     z.object({
       id: z.string(),

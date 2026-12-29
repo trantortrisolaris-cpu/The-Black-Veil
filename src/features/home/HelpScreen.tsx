@@ -25,6 +25,8 @@ export function HelpScreen() {
         <li>Si es arriesgado, tu móvil te pide una tirada. El tablero cuenta lo que ocurre, de uno en uno.</li>
         <li>Lo que descubres aparece solo en tu móvil. Enseñarlo, contarlo a medias o callarlo es cosa tuya.</li>
       </ol>
+      <h3>Investigar</h3>
+      <p>En «Pistas» tienes lo que sabes, las teorías de la mesa y la agenda, con el plano de Londres y lo que ha contado cada personaje. Para proponer una teoría, escríbela o di «Mi teoría es que…». El juego no os dirá si acertáis.</p>
       <h3>Decidir juntos</h3>
       <p>
         Para dar un lugar por terminado o elegir camino, cada uno vota en su móvil. Para terminar hace falta más de la mitad; entre caminos gana el más votado y, si hay empate, el

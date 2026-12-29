@@ -98,7 +98,7 @@ function Table({ view, onMove }: { view: BoardView; onMove: (i: string, z: strin
       </footer>
       <StageLayer view={view} />
       {(view.interlude || view.ended) && <ActCover view={view} />}
-      <DecisionPanel view={view} />
+      {!['teorias', 'documento', 'pista'].includes(view.stage.kind) && <DecisionPanel view={view} />}
       {view.phase === 'juego' && !view.interlude && <BeatCurtain id={view.beatId} title={view.beatTitle} />}
     </div>
   );

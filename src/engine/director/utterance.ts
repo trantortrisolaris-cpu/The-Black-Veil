@@ -13,6 +13,7 @@ import { playerView, type PlayerView } from '../table/views';
 import { statLabel } from '../rules/skills';
 import { understand } from '../understand';
 import type { Candidate, Move, Understanding } from '../understand/types';
+import { heardTheory, propose, showTheories } from '../investigation';
 import { carryOut, plan } from '../improv';
 import { stripSpeaker } from '../narrative/speech-text';
 import { DIRECTOR_LINES } from '../narrative/director-lines';
@@ -68,6 +69,14 @@ export function handleUtterance(state: GameState, campaign: Campaign, investigat
   if (state.campaign.ended) return answer(state, investigatorId, { heard, text: 'La historia ha terminado.' });
   if (state.campaign.interlude) return answer(state, investigatorId, { heard, text: 'Un momento. Escucha.' });
 
+  const theory = heardTheory(heard);
+  if (theory) {
+    try {
+      return answer(showTheories(propose(state, investigatorId, theory)), investigatorId, { heard, text: 'Apuntada en el tablero de teorías.', silent: true });
+    } catch (e) {
+      return answer(state, investigatorId, { heard, text: why(e) });
+    }
+  }
   const u = interpret(state, campaign, investigatorId, heard, alternatives);
   // Lo que no está en el guion también tiene respuesta, en voz alta y con consecuencias.
   const p = plan(state, campaign, investigatorId, heard, u);
@@ -211,6 +220,8 @@ export function whisper(state: GameState, investigatorId: string, text: string):
  */
 export function relay(state: GameState, campaign: Campaign, investigatorId: string, text: string, alternatives: string[], interpret: Interpreter = understand): GameState {
   if (state.phase !== 'juego') return requestFree(state, investigatorId, text);
+  const theory = heardTheory(text);
+  if (theory) return propose(state, investigatorId, theory);
   const u = interpret(state, campaign, investigatorId, text, alternatives);
   const p = plan(state, campaign, investigatorId, text, u);
   if (p?.text) {

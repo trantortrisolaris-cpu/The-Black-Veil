@@ -409,6 +409,9 @@ Planos, zonas y coordenadas: [CAMPAIGN_PLAN.md](CAMPAIGN_PLAN.md). Los planos de
 | `documentos/doc_procedimiento.webp` | Pergamino con círculo abierto y diecisiete trazos |
 | `documentos/doc_expediente_17.webp` | Carpetas alineadas con etiqueta |
 | `documentos/doc_carta_daniel.webp` | Papel con membrete de hotel Meridian |
+| `documentos/doc_prensa_miercoles.webp` | Periódico doblado: «Niebla sobre Londres» |
+| `documentos/doc_prensa_jueves.webp` | Periódico doblado, luz fría: «Continúa la lluvia» |
+| `documentos/doc_prensa_viernes.webp` | Periódico doblado junto a una vela: «El Yard se muda» |
 | `privadas/puerta_verde.webp` | Puerta verde botella, 17 en pintura blanca, pomo de latón |
 | `privadas/puerta_burdeos.webp` | Puerta burdeos, 17 en cifras de latón, pomo de porcelana |
 | `privadas/lista_tu_nombre.webp` | Lista de nombres con el último legible solo a medias |
