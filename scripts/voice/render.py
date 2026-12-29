@@ -3,6 +3,8 @@
 Uso:  VOICE_MODELS=/ruta/modelos python scripts/voice/render.py [--only papel…] [--redo clave…] [--limit n] [--batch 24]
 """
 import argparse
+import ctypes
+import gc
 import json
 import os
 import subprocess
@@ -15,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.environ.get('VOICE_OUT', os.path.join(ROOT, 'public', 'voice'))
 MANIFEST = os.environ.get('VOICE_MANIFEST', os.path.join(ROOT, 'src', 'data', 'voice', 'manifest.json'))
 TRIES, GOOD = 4, 0.06
+CHARS = 1900  # letras por lote, con relleno: cabe en 15 GB
 
 
 def seconds(f):
@@ -57,10 +60,15 @@ def main():
             old.pop(x['key'], None)
             if err > 0.12:
                 bad.append((round(err, 2), x['key'], x['voice'], x['text']))
+                print('DUDOSA', *bad[-1], flush=True)
 
         with ThreadPoolExecutor(os.cpu_count()) as pool:
             while queue:
-                group, queue = queue[:a.batch], queue[a.batch:]
+                # Lo que ocupa un lote crece con lo largo de sus frases: menos frases cuanto más largas.
+                n = 1
+                while n < min(a.batch, len(queue)) and (n + 1) * max(len(x['text']) for x, _ in queue[:n + 1]) <= CHARS:
+                    n += 1
+                group, queue = queue[:n], queue[n:]
                 items = []
                 for x, t in group:
                     ex, cfg = studio.EMOTION[x.get('emotion') or 'neutra'][:2]
@@ -82,8 +90,10 @@ def main():
                         print('SIN VOZ', x['key'], x['text'], flush=True)
                 list(pool.map(finish, ready))
                 finished += len(ready)
-                queue = again + queue if len(again) >= a.batch // 2 or not queue else queue[:a.batch] + again + queue[a.batch:]
+                queue = again + queue if len(again) >= n // 2 + 1 or not queue else queue[:a.batch] + again + queue[a.batch:]
                 print(f'{finished}/{len(todo)} · repiten {len(again)} · {(time.time() - start) / 60:.0f} min', flush=True)
+                gc.collect()
+                ctypes.CDLL('libc.so.6').malloc_trim(0)
     if not (a.limit or a.keys or a.only):
         # Grabaciones de frases que ya no existen.
         for f in os.listdir(OUT):
